@@ -113,3 +113,11 @@ REGLAS NUEVAS: cuadro 0 = título grande + imagen con contradicción; la 1ª fra
 - Rompí la regla título/miniatura: el título repetía lo que dice la portada. El título COMPLETA la miniatura (dice lo que ella no dice), corto y con brecha de curiosidad.
 - Control antes de entregar: [ ] gancho distinto entre los 2 videos y distinto de los últimos que fallaron · [ ] título ≠ texto de portada · [ ] título + portada juntos generan una pregunta que solo el video responde.
 - TRÍADA DEL GANCHO (usuario): verbal (lo que se dice: plantea sin revelar) · visual (la escena muestra lo incómodo; el cerebro ve antes de oír) · textual (texto en pantalla < 7 palabras, alto contraste, que NO repite la pregunta hablada). La pregunta se hace con la escena, no escribiéndola. Título del post ≠ texto de portada.
+
+## 17. NUEVO ESTILO ZK (usuario, 29 nov.): "curiosidades bíblicas épicas" + Dark
+Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "¿Cómo será la batalla final entre Dios y Satanás?", "¿Qué pasaría si el diablo se arrepintiera…?". 58–70 s.
+- Guion: PREGUNTA ÉPICA de curiosidad que todos se han hecho (fin del mundo, cielo, infierno, diablo, ángeles) → respuesta en orden con datos bíblicos concretos (cifras, objetos, nombres) → "lo que casi nadie cuenta" a mitad → conclusión que da esperanza/giro → CTA de compartir: "Envíaselo a ese amigo que…".
+- Imagen: ilustración vectorial luminosa, escala ÉPICA (ejércitos de cientos, ángeles en fila, ciudades de oro, sol negro, luna roja), siluetas sin cara, luz como protagonista (rayos, brillos, fuego), partículas, rollos con la cita bíblica. Un plano nuevo por frase con zoom lento; transiciones por fundido/luz.
+- Subtítulo: arriba, 2–4 palabras, sans blanca, palabra clave en negrita con recuadro azul.
+- Voz: narrador tranquilo, claro, ritmo constante. Música épica suave.
+- Lo que añadimos (Dark): paleta noche/negro con rojo #D30F17 y oro; subtítulo con recuadro ROJO (regla ZK); grano y viñeta.
