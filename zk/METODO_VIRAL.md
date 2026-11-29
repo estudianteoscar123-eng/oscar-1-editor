@@ -123,3 +123,7 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Lo que añadimos (Dark): paleta noche/negro con rojo #D30F17 y oro; subtítulo con recuadro ROJO (regla ZK); grano y viñeta.
 - DECISIÓN (29 nov.): estilo 2 (referencia + Dark). Regla: cada video > 1 min (65–75 s). Dinamismo total: algo nuevo cada ~1 s, cada frase ilustrada literal; nunca un plano quieto.
 - Sin CTA: el final empalma con el inicio (bucle). Nada de "envíaselo…".
+
+## Regla: música de fondo con efecto "ahogado" (siempre)
+- La canción de fondo SIEMPRE va ahogada: sin agudos, suena lejana/apagada (como detrás de una pared); la voz queda adelante.
+- Cómo: usar la versión `*_ah.mp3` (ffmpeg `lowpass=f=1800,lowpass=f=1800,alimiter=limit=0.89:level=false`). Volumen en Remotion ~0.26.
