@@ -121,3 +121,4 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Subtítulo: arriba, 2–4 palabras, sans blanca, palabra clave en negrita con recuadro azul.
 - Voz: narrador tranquilo, claro, ritmo constante. Música épica suave.
 - Lo que añadimos (Dark): paleta noche/negro con rojo #D30F17 y oro; subtítulo con recuadro ROJO (regla ZK); grano y viñeta.
+- DECISIÓN (29 nov.): estilo 2 (referencia + Dark). Regla: cada video > 1 min (65–75 s). Dinamismo total: algo nuevo cada ~1 s, cada frase ilustrada literal; nunca un plano quieto.
