@@ -191,7 +191,7 @@ export const ZKGehena: React.FC = () => {
       <Finish f={f} />
       {f > 1 ? <Cap t={t} W={WG} keys={new Set(["infierno", "gehena", "jerusalen", "hijos", "moloc", "matanza", "maldijo", "fuego", "once", "existe", "parque", "picnic"])} /> : null}
       <Audio src={staticFile("zk17/gehena.wav")} />
-      <Audio src={staticFile("zk/songs/short3.mp3")} volume={(fr) => 0.2 * (1 - io(fr / FPS, T - 0.4, T))} />
+      <Audio src={staticFile("zk/songs/short2.mp3")} trimBefore={80 * FPS} volume={(fr) => 0.2 * (1 - io(fr / FPS, T - 0.4, T))} />
     </AbsoluteFill>
   );
 };
