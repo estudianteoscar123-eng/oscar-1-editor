@@ -85,14 +85,16 @@ const Scene: React.FC<{ p: Pal; dark: boolean }> = ({ p, dark }) => {
           {Array.from({ length: 60 }, (_, i) => <g key={i}><circle cx={300 + i * 8 + rnd(i) * 6} cy={1168 - rnd(i + 2) * 6} r={3} fill={p.sil} /><rect x={298 + i * 8 + rnd(i) * 6} y={1170 - rnd(i + 2) * 6} width={4} height={10} fill={p.sil} /></g>)}
         </g>
         {/* persona de espaldas en primer plano, sobre una roca, mirando el abismo */}
-        <g transform={`translate(${300 - io(t, 0, 5) * 20} 1920)`}>
+        <g transform={`translate(${300 - io(t, 0, 5) * 20} 1920) scale(0.8)`}>
           <path d="M-400 0 L -400 -330 Q -200 -400 -40 -360 Q 120 -330 180 -250 L 260 0 Z" fill="#030102" />
           <path d="M-40 -360 Q 120 -330 180 -250" stroke={p.rim} strokeWidth={5} fill="none" />
           <g transform="translate(0 -345)">
-            <path d={`M-110 0 Q -120 -200 -86 -330 Q -60 -420 0 -470 Q 60 -420 86 -330 Q 120 -200 ${120 + Math.sin(t * 2) * 10} 0 Z`} fill="#050203" />
-            <path d="M-46 -420 Q 0 -500 46 -420 Q 30 -440 0 -444 Q -30 -440 -46 -420 Z" fill="#050203" />
-            <path d={`M86 -330 Q 120 -200 ${120 + Math.sin(t * 2) * 10} 0`} stroke={p.rim} strokeWidth={5} fill="none" />
-            <path d="M0 -470 Q 60 -420 86 -330" stroke={p.rim} strokeWidth={4} fill="none" opacity={0.8} />
+            <path d={`M-120 0 Q -130 -180 -118 -300 Q -110 -350 -60 -362 L 60 -362 Q 110 -350 118 -300 Q 130 -180 ${124 + Math.sin(t * 2) * 8} 0 Z`} fill="#050203" />
+            <rect x={-26} y={-392} width={52} height={40} fill="#050203" />
+            <ellipse cx={0} cy={-440} rx={50} ry={58} fill="#050203" />
+            <path d="M-50 -470 Q 0 -520 50 -470 Q 30 -486 0 -490 Q -30 -486 -50 -470 Z" fill="#050203" />
+            <path d={`M118 -300 Q 130 -180 ${124 + Math.sin(t * 2) * 8} 0`} stroke={p.rim} strokeWidth={5} fill="none" />
+            <path d="M60 -362 Q 110 -350 118 -300 M 44 -472 Q 54 -440 42 -404" stroke={p.rim} strokeWidth={4} fill="none" />
           </g>
         </g>
         {/* silueta pequeña al borde: escala épica */}
