@@ -198,3 +198,4 @@ REGLAS NUEVAS SL: anime solo de fuente original (episodios), nunca de edits ajen
 ## Regla: música de fondo con efecto "ahogado" (siempre)
 - La canción de fondo SIEMPRE va ahogada: sin agudos, suena lejana/apagada (como detrás de una pared); la voz queda adelante.
 - Cómo: usar la versión `*_ah.mp3` (ffmpeg `lowpass=f=1800,lowpass=f=1800,alimiter=limit=0.89:level=false`). Volumen en Remotion ~0.26.
+- OBLIGATORIO en CADA video (ZK y SL), sin excepción: solo la canción de fondo va ahogada (la voz NO). Nunca usar el .mp3 original, siempre el `_ah.mp3`.
