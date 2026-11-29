@@ -76,6 +76,7 @@ import { ZKJuan, ZKJUAN_TOTAL, ZKDavid, ZKDAVID_TOTAL } from "./yt/ZK14";
 import { ZKToonTest } from "./yt/ToonTest";
 import { ZKJuan2, ZKJUAN2_TOTAL, ZKDavid2, ZKDAVID2_TOTAL } from "./yt/ZK15";
 import { ZK16A, ZK16B, ZK16_TOTAL } from "./yt/ZK16";
+import { ZKGehena, ZKGEH_TOTAL, ZKLucifer, ZKLUC_TOTAL } from "./yt/ZK17";
 import { SubsA, SubsB, SUBS_TOTAL } from "./sl/SubsTest";
 import { SL15, SL15_TOTAL } from "./sl/SL15";
 import { SLV1, SLV1_TOTAL, SLV2, SLV2_TOTAL, SLStoic, SLST_TOTAL } from "./sl/SLVideo";
@@ -185,6 +186,8 @@ export const Main = () => {
       <Composition id="SL15" component={SL15} durationInFrames={SL15_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLSubsA" component={SubsA} durationInFrames={SUBS_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLSubsB" component={SubsB} durationInFrames={SUBS_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKGehena" component={ZKGehena} durationInFrames={ZKGEH_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKLucifer" component={ZKLucifer} durationInFrames={ZKLUC_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZK16A" component={ZK16A} durationInFrames={ZK16_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZK16B" component={ZK16B} durationInFrames={ZK16_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKJuan2" component={ZKJuan2} durationInFrames={ZKJUAN2_TOTAL} fps={30} width={1080} height={1920} />

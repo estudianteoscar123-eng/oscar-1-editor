@@ -20,7 +20,7 @@ const finder = (W: Wd[]) => (k: string, nth = 0, d = 0) => W.filter((w) => nrm(w
 // ---------- piezas ----------
 const Defs = () => (
   <defs>
-    <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#020103" /><stop offset="65%" stopColor="#14030A" /><stop offset="100%" stopColor="#5A0A0E" /></linearGradient>
+    <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#06030A" /><stop offset="55%" stopColor="#2A0812" /><stop offset="100%" stopColor="#A0141A" /></linearGradient>
     <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A2A3A" /><stop offset="70%" stopColor="#7A4A30" /><stop offset="100%" stopColor="#E8A060" /></linearGradient>
     <radialGradient id="fglow"><stop offset="0%" stopColor={FIRE2} stopOpacity={0.85} /><stop offset="100%" stopColor={FIRE1} stopOpacity={0} /></radialGradient>
     <radialGradient id="lglow"><stop offset="0%" stopColor="#FFF4D8" stopOpacity={1} /><stop offset="35%" stopColor={GOLD} stopOpacity={0.6} /><stop offset="100%" stopColor={GOLD} stopOpacity={0} /></radialGradient>
@@ -72,8 +72,9 @@ const Moloch: React.FC<{ x: number; y: number; s: number; t: number; heat: numbe
     <path d="M140 -700 L 170 -140" stroke={RIM} strokeWidth={6} />
   </g>
 );
-const Walls: React.FC<{ y: number; c?: string }> = ({ y, c = "#0C0608" }) => (
+const Walls: React.FC<{ y: number; c?: string }> = ({ y, c = "#2A161C" }) => (
   <g>
+    <ellipse cx={540} cy={y - 150} rx={700} ry={260} fill="url(#fglow)" opacity={0.45} />
     <rect x={-100} y={y - 120} width={1300} height={130} fill={c} />
     {Array.from({ length: 26 }, (_, i) => <rect key={i} x={-100 + i * 52} y={y - 150} width={30} height={34} fill={c} />)}
     {[180, 520, 860].map((x, i) => <g key={i}><rect x={x - 50} y={y - 260} width={100} height={150} fill={c} />{Array.from({ length: 4 }, (_, k) => <rect key={k} x={x - 50 + k * 28} y={y - 286} width={18} height={30} fill={c} />)}<rect x={x - 12} y={y - 220} width={24} height={36} fill={FIRE3} opacity={0.6} /></g>)}
@@ -136,7 +137,7 @@ const Finish: React.FC<{ f: number }> = ({ f }) => (
 );
 
 // ======================== VIDEO 1 · GEHENA ========================
-const WG = words(dg, { Gehena: "Gehena", gehena: "Gehena" });
+const WG = words(dg, { Hinnom: "Hinom", Moloch: "Moloc", "pícnic": "picnic" });
 const FG = finder(WG);
 export const ZKGEH_TOTAL = Math.round((WG[WG.length - 1].e + 0.3) * FPS);
 const valleyNight = (t: number, heat = 1) => (
@@ -144,12 +145,13 @@ const valleyNight = (t: number, heat = 1) => (
     <rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} n={80} h={700} />
     <path d="M-100 1100 Q 200 860 420 1180 L 660 1180 Q 880 860 1180 1100 L 1180 1920 L -100 1920 Z" fill="#0C0608" />
     <path d="M-100 1100 Q 200 860 420 1180 M 660 1180 Q 880 860 1180 1100" stroke={RIM} strokeWidth={4} fill="none" opacity={0.6 * heat} />
-    <Flames x0={380} x1={700} y={1210} h={120 * heat} t={t} n={10} />
+    <ellipse cx={540} cy={1200} rx={520} ry={200} fill="url(#fglow)" opacity={0.9 * heat} />
+    <Flames x0={240} x1={840} y={1230} h={230 * heat} t={t} n={16} />
   </g>
 );
 const SG: Sc[] = [
   // 0 · Jesús hablando del infierno: figura en lo alto señalando el valle en llamas
-  { at: 0, cam: [1.0, 1.18, 0, 60], draw: (lt, t) => (<g>{valleyNight(t)}<Ground y={1500} /><Fig x={300} y={1500} s={1.1} t={t} arms={0.5 + 0.1 * Math.sin(t * 3)} rim={GOLD} /><Embers t={t} /></g>) },
+  { at: 0, cam: [1.0, 1.18, 0, 60], draw: (lt, t) => (<g>{valleyNight(t)}<Ground y={1500} c="#140608" /><path d="M-200 1500 Q 300 1440 700 1500" stroke={RIM} strokeWidth={4} fill="none" /><Fig x={300} y={1500} s={1.5} t={t} arms={0.5 + 0.1 * Math.sin(t * 3)} rim={GOLD} /><Embers t={t} /></g>) },
   // 1 · un lugar real: mapa / Jerusalén y el valle marcado
   { at: FG("existia", 0, 3), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0406" /><Walls y={980} /><path d="M120 1260 Q 540 1420 960 1260" stroke={RED} strokeWidth={10} fill="none" strokeDasharray={1000} strokeDashoffset={1000 * (1 - io(lt, 0.2, 1.4))} /><circle cx={540} cy={1340} r={40 + Math.sin(t * 6) * 6} fill="none" stroke={RED} strokeWidth={5} opacity={io(lt, 1.2, 1.6)} /><text x={540} y={1450} textAnchor="middle" fontFamily={KFONT} fontWeight={800} fontSize={58} fill="#fff" opacity={io(lt, 1.3, 1.7)}>JERUSALÉN</text><Embers t={t} n={20} /></g>) },
   // 2 · Gehena: nombre que aparece en hebreo sobre el valle
@@ -179,7 +181,7 @@ const SG: Sc[] = [
   // 14 · hoy es un parque: familias haciendo picnic, árboles
   { at: FG("parque", 0, 43), cam: [1.0, 1.15, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#dsky)" /><Walls y={880} c="#6A5A48" /><path d="M-100 1040 Q 540 1440 1180 1040 L 1180 1920 L -100 1920 Z" fill="#3E6A30" />{[140, 900, 640].map((x, k) => <g key={k}><rect x={x - 12} y={1180} width={24} height={160} fill="#3A2A1A" /><circle cx={x} cy={1160} r={90 + Math.sin(t * 2 + k) * 4} fill="#2A5A24" /></g>)}<rect x={360} y={1430} width={260} height={90} rx={8} fill="#D84A4A" transform="skewX(-12)" />{[380, 470, 560].map((x, k) => <Fig key={k} x={x} y={1440} s={0.55} t={t + k} child={k === 1} arms={k === 1 ? 0.6 + 0.4 * Math.sin(t * 5) : 0} fill="#2A2228" rim="#FFE0A0" />)}<circle cx={760 + Math.sin(t * 3) * 120} cy={1380 - Math.abs(Math.sin(t * 6)) * 80} r={18} fill="#fff" /></g>) },
   // 15 · el mismo lugar que Jesús escogió → vuelve al cuadro 0 (bucle)
-  { at: FG("mismo", 0, 47), cam: [1.15, 1.0, 0, 60], draw: (lt, t) => { const n = io(lt, 0.4, 2.4); return (<g><rect width={1080} height={1920} fill="url(#dsky)" /><rect width={1080} height={1920} fill="url(#nsky)" opacity={n} /><Stars t={t} n={80} h={700} /><path d="M-100 1100 Q 200 860 420 1180 L 660 1180 Q 880 860 1180 1100 L 1180 1920 L -100 1920 Z" fill={n > 0.5 ? "#0C0608" : "#3E6A30"} /><g opacity={n}><Flames x0={380} x1={700} y={1210} h={120} t={t} n={10} /></g><Ground y={1500} /><Fig x={300} y={1500} s={1.1} t={t} arms={0.5} rim={GOLD} /><Embers t={t} n={Math.round(45 * n)} /></g>); } },
+  { at: FG("mismo", 0, 47), cam: [1.15, 1.0, 0, 60], draw: (lt, t) => { const n = io(lt, 0.4, 2.4); return (<g><rect width={1080} height={1920} fill="url(#dsky)" /><rect width={1080} height={1920} fill="url(#nsky)" opacity={n} /><Stars t={t} n={80} h={700} /><path d="M-100 1100 Q 200 860 420 1180 L 660 1180 Q 880 860 1180 1100 L 1180 1920 L -100 1920 Z" fill={n > 0.5 ? "#0C0608" : "#3E6A30"} /><g opacity={n}><Flames x0={380} x1={700} y={1210} h={120} t={t} n={10} /></g><Ground y={1500} c="#140608" /><Fig x={300} y={1500} s={1.5} t={t} arms={0.5} rim={GOLD} /><Embers t={t} n={Math.round(45 * n)} /></g>); } },
 ];
 export const ZKGehena: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS, T = ZKGEH_TOTAL / FPS;
