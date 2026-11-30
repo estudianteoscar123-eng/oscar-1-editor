@@ -135,3 +135,9 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Comparar: Gedeón 6.439 (portada CON texto en recuadro rojo "Gedeón tenía treinta…"), cómico de la cama 8.754.
 - Lectura: el cuerpo retiene bien (~40 % al final); se pierde 61–68 % ANTES de 3 s. El frame 0 (zigurat oscuro vacío / silueta) no da razón para quedarse y la primera frase tarda en dar el golpe.
 - Acción: frame 0 con imagen-pregunta fuerte y contraste alto (no escena oscura vacía), golpe de curiosidad en el primer segundo, y probar subtítulo visible desde el frame 0 (como Gedeón).
+
+## Regla: varias razones para quedarse (ZK y SL, usuario 30 nov.)
+- El espectador recibe VARIAS razones para escucharme: la 1ª en el segundo 0–1 (nunca intro) y una NUEVA cada 8–10 s hasta el final.
+- Tipos: curiosidad (pregunta/dato), promesa ("lo que pasó después…"), le toca a él, secreto ("lo que casi nadie sabe"), giro, final pendiente.
+- Control: antes de grabar, marcar en el guion dónde cae cada razón; tramo > 10 s sin razón nueva = reescribir.
+- Frame 0: imagen de alto contraste que ya sea una pregunta (algo raro/imposible), nunca escena oscura vacía.

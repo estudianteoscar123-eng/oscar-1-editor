@@ -288,3 +288,7 @@ export const ZKLucifer: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// piezas compartidas con ZK18+
+export { Defs, Stars, Embers, Flames, Fig, Walls, Scroll, Ground, Stage, Cap, Finish, words, finder, io, cl, rnd, RED, GOLD, RIM, FIRE1, FIRE2, FIRE3, SIL, Lightning, Morning, FallingStar };
+export type { Sc, Wd };

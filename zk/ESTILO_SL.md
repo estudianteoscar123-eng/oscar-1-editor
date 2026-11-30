@@ -199,3 +199,9 @@ REGLAS NUEVAS SL: anime solo de fuente original (episodios), nunca de edits ajen
 - La canción de fondo SIEMPRE va ahogada: sin agudos, suena lejana/apagada (como detrás de una pared); la voz queda adelante.
 - Cómo: usar la versión `*_ah.mp3` (ffmpeg `lowpass=f=1800,lowpass=f=1800,alimiter=limit=0.89:level=false`). Volumen en Remotion ~0.26.
 - OBLIGATORIO en CADA video (ZK y SL), sin excepción: solo la canción de fondo va ahogada (la voz NO). Nunca usar el .mp3 original, siempre el `_ah.mp3`.
+
+## Regla: varias razones para quedarse (ZK y SL, usuario 30 nov.)
+- El espectador recibe VARIAS razones para escucharme: la 1ª en el segundo 0–1 (nunca intro) y una NUEVA cada 8–10 s hasta el final.
+- Tipos: curiosidad (pregunta/dato), promesa ("lo que pasó después…"), le toca a él, secreto ("lo que casi nadie sabe"), giro, final pendiente.
+- Control: antes de grabar, marcar en el guion dónde cae cada razón; tramo > 10 s sin razón nueva = reescribir.
+- Frame 0: imagen de alto contraste que ya sea una pregunta (algo raro/imposible), nunca escena oscura vacía.
