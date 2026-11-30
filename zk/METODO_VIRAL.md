@@ -128,3 +128,10 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - La canción de fondo SIEMPRE va ahogada: sin agudos, suena lejana/apagada (como detrás de una pared); la voz queda adelante.
 - Cómo: usar la versión `*_ah.mp3` (ffmpeg `lowpass=f=1800,lowpass=f=1800,alimiter=limit=0.89:level=false`). Volumen en Remotion ~0.26.
 - OBLIGATORIO en CADA video (ZK y SL), sin excepción: solo la canción de fondo va ahogada (la voz NO). Nunca usar el .mp3 original, siempre el `_ah.mp3`.
+
+## 18. Datos estilo 2 Dark (FB, 30 nov., ~15 h)
+- Gehena: 2.151 vistas, 842 pasan 3 s (39 %), +121 % vs típico, 8 seguidores. Retención ~55 % a 0:13 y ~40 % al final (0:52).
+- Lucifer: 2.245 vistas, 726 pasan 3 s (32 %), aviso "problemas que limitan el rendimiento". Retención ~40 % al final (0:48).
+- Comparar: Gedeón 6.439 (portada CON texto en recuadro rojo "Gedeón tenía treinta…"), cómico de la cama 8.754.
+- Lectura: el cuerpo retiene bien (~40 % al final); se pierde 61–68 % ANTES de 3 s. El frame 0 (zigurat oscuro vacío / silueta) no da razón para quedarse y la primera frase tarda en dar el golpe.
+- Acción: frame 0 con imagen-pregunta fuerte y contraste alto (no escena oscura vacía), golpe de curiosidad en el primer segundo, y probar subtítulo visible desde el frame 0 (como Gedeón).
