@@ -139,7 +139,7 @@ const SA: Sc[] = [
   // 9 · sube al templo, extiende la carta delante de Dios, y ora
   { at: 20.2, cam: [1.0, 1.18, 0, 60], draw: (lt, t) => (<g>{sky(t, 80)}<rect x={440} y={0} width={200} height={1500} fill="url(#lglow)" opacity={0.3 + 0.3 * io(lt, 1, 2.5)} /><Temple y={1500} /><Ground y={1500} /><Fig x={540} y={1440} s={0.8} crown t={t} arms={io(lt, 0.8, 1.6)} rim="#FFF4D8" /><rect x={500} y={1100 - io(lt, 0.8, 1.6) * 60} width={80} height={50} fill="url(#parch)" opacity={io(lt, 0.8, 1.2)} /></g>) },
   // 10 · esa misma noche el ángel sale al campamento: columna de luz cae
-  { at: 25.3, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => { const d = io(lt, 0, 1.2); return (<g>{sky(t)}<Camp y={1200} t={t} rows={7} /><rect x={540 - 120 * d} y={0} width={240 * d} height={1500 * d} fill="url(#lglow)" opacity={0.8} /><Wings x={540} y={-200 + d * 700} s={0.6} t={t} /></g>); } },
+  { at: 25.3, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => { const d = io(lt, 0, 1.2); return (<g>{sky(t)}<Camp y={1200} t={t} rows={7} /><rect x={540 - 120 * d} y={0} width={240 * d} height={1500 * d} fill="url(#lglow)" opacity={0.8} /><Wings x={540} y={-100 + d * 900} s={0.6} t={t} /></g>); } },
   // 11 · al amanecer, 185.000 cuerpos: campamento apagado y humo
   { at: 27.8, cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#dsky)" /><Camp y={1150} t={t} rows={7} fires={0} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${60 + i * 90} 1300 q ${Math.sin(t + i) * 30} -150 0 -${300 + (i % 3) * 80}`} stroke="#8A7A70" strokeWidth={10} fill="none" opacity={0.3} />)}<Big txt="185.000" y={760} on={io(lt, 0.6, 1)} size={190} c="#F4E6D0" /></g>) },
   // 12 · lo que casi nadie sabe: grabado en piedra
