@@ -47,10 +47,11 @@ const City: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y, 
 );
 const Wings: React.FC<{ x: number; y: number; s: number; t: number; o?: number }> = ({ x, y, s, t, o = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-    <circle r={480} fill="url(#lglow)" />
-    {[-1, 1].map((sd) => <path key={sd} d={`M0 -120 Q ${sd * 260} ${-420 - Math.sin(t * 3) * 30} ${sd * 520} -260 Q ${sd * 380} -150 ${sd * 440} -40 Q ${sd * 280} -60 ${sd * 300} 80 Q ${sd * 160} 0 0 60 Z`} fill="#FFF4D8" opacity={0.92} />)}
-    <path d="M-50 260 Q -60 40 -40 -100 Q 0 -140 40 -100 Q 60 40 50 260 Z" fill="#FFFFFF" />
-    <circle cx={0} cy={-160} r={44} fill="#FFFFFF" />
+    <circle r={560} fill="url(#lglow)" />
+    {[-1, 1].map((sd) => <g key={sd} transform={`scale(${sd} 1) rotate(${Math.sin(t * 2.2) * 4} 0 -80)`}>{Array.from({ length: 7 }, (_, k) => <ellipse key={k} cx={170 + k * 14} cy={-170 + k * 40} rx={250 - k * 20} ry={30} fill={k % 2 ? "#FFF4D8" : "#FFFFFF"} opacity={0.95 - k * 0.06} transform={`rotate(${-30 + k * 9} 40 -80)`} />)}</g>)}
+    <path d="M-48 260 Q -62 40 -40 -100 Q 0 -130 40 -100 Q 62 40 48 260 Z" fill="#FFFFFF" />
+    <circle cx={0} cy={-158} r={44} fill="#FFFFFF" />
+    <circle cx={0} cy={-158} r={90} fill="url(#lglow)" opacity={0.8} />
   </g>
 );
 const Camp: React.FC<{ y: number; t: number; fires?: number; rows?: number }> = ({ y, t, fires = 1, rows = 5 }) => (
@@ -59,7 +60,7 @@ const Camp: React.FC<{ y: number; t: number; fires?: number; rows?: number }> = 
       const n = 12 + r * 3, w = 1300 / n, x = -110 + i * w + (r % 2) * w / 2, yy = y + r * 70, sz = 22 + r * 9;
       return (<g key={`${r}-${i}`}><path d={`M${x - sz} ${yy} L ${x} ${yy - sz * 1.2} L ${x + sz} ${yy} Z`} fill={r % 2 ? "#1A0C0A" : "#140808"} stroke={RIM} strokeWidth={1.5} strokeOpacity={0.4} />{(i + r) % 3 === 0 ? <circle cx={x + sz * 1.3} cy={yy - 4} r={(4 + r) * (0.8 + 0.3 * Math.sin(t * 9 + i))} fill={FIRE3} opacity={fires} /> : null}</g>);
     }))}
-    <ellipse cx={540} cy={y + 150} rx={800} ry={260} fill="url(#fglow)" opacity={0.35 * fires} />
+    <rect x={-100} y={y + rows * 70 - 30} width={1300} height={900} fill="#0A0406" /><ellipse cx={540} cy={y + 150} rx={800} ry={260} fill="url(#fglow)" opacity={0.35 * fires} />
   </g>
 );
 const Soldiers: React.FC<{ y: number; t: number; n?: number; s?: number; march?: number }> = ({ y, t, n = 14, s = 0.32, march = 0 }) => (
@@ -103,7 +104,8 @@ const Label: React.FC<{ txt: string; y: number; on: number }> = ({ txt, y, on })
 const sky = (t: number, n = 120) => (<g><rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} n={n} /></g>);
 
 // ======================== VIDEO 1 · UN SOLO ÁNGEL (185.000) ========================
-const WA = words(da, {});
+const merge = (W: ReturnType<typeof words>) => W.reduce((o, w) => { const p = o[o.length - 1]; if (p && /^\./.test(w.w)) { p.w += w.w; p.e = w.e; } else o.push({ ...w }); return o; }, [] as ReturnType<typeof words>);
+const WA = merge(words(da, { "años": "Año", Sennacherib: "Senaquerib", a: "a" }));
 const FA = finder(WA);
 export const ZKANG185_TOTAL = Math.round((WA[WA.length - 1].e + 0.3) * FPS);
 const angelCamp = (lt: number, t: number, wing = 1) => (
@@ -111,64 +113,75 @@ const angelCamp = (lt: number, t: number, wing = 1) => (
     {sky(t)}
     <Walls y={1080} />
     <Camp y={1230} t={t} />
-    <rect x={540 - 70} y={0} width={140} height={1300} fill="url(#lglow)" opacity={0.35 * wing} />
-    <Wings x={540} y={560 + Math.sin(t * 1.5) * 12} s={0.85} t={t} o={wing} />
+    <rect x={540 - 70} y={800} width={140} height={500} fill="url(#lglow)" opacity={0.35 * wing} />
+    <Wings x={540} y={820 + Math.sin(t * 1.5) * 12} s={0.8} t={t} o={wing} />
   </g>
 );
 const SA: Sc[] = [
   // 0 · Un solo ángel: figura alada de luz sobre un campamento infinito (portada)
   { at: 0, cam: [1.0, 1.12, 0, 60], draw: (lt, t) => angelCamp(lt, t) },
   // 1 · Una sola noche: luna roja y miles de fogatas
-  { at: FA("una", 1, 1.4), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{sky(t, 160)}<circle cx={760} cy={420} r={130} fill="#E8C8A0" /><circle cx={760} cy={420} r={130} fill={RED} opacity={0.35} /><circle cx={760} cy={420} r={300} fill="url(#lglow)" opacity={0.3} /><Camp y={1100} t={t} rows={7} /></g>) },
+  { at: 1.0, cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{sky(t, 160)}<circle cx={760} cy={720} r={130} fill="#E8C8A0" /><circle cx={760} cy={720} r={130} fill={RED} opacity={0.35} /><circle cx={760} cy={720} r={300} fill="url(#lglow)" opacity={0.3} /><Camp y={1100} t={t} rows={7} /></g>) },
   // 2 · 185.000 soldados: filas marchando
-  { at: FA("ciento", 0, 2.6), cam: [1.0, 1.15, 0, 40], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1500} c="#0C0608" /><Soldiers y={1380} t={t} n={16} march={1} /><Big txt="185.000" y={900} on={io(lt, 0, 0.3)} size={200} /></g>) },
+  { at: 2.1, cam: [1.0, 1.15, 0, 40], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1500} c="#0C0608" /><Soldiers y={1380} t={t} n={16} march={1} /><Big txt="185.000" y={900} on={io(lt, 0, 0.3)} size={200} /></g>) },
   // 3 · Año 701 a.C.: sol de desierto
-  { at: FA("ano", 0, 5), cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><circle cx={540} cy={1250} r={260} fill="#FFE0A0" opacity={0.9} /><circle cx={540} cy={1250} r={520} fill="url(#lglow)" opacity={0.5} /><path d="M-100 1350 Q 300 1260 600 1340 Q 900 1420 1180 1330 L 1180 1920 L -100 1920 Z" fill="#2A1608" /><Big txt="701 a.C." y={800} on={io(lt, 0, 0.3)} size={150} /></g>) },
+  { at: 4.4, cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><circle cx={540} cy={1250} r={260} fill="#FFE0A0" opacity={0.9} /><circle cx={540} cy={1250} r={520} fill="url(#lglow)" opacity={0.5} /><path d="M-100 1350 Q 300 1260 600 1340 Q 900 1420 1180 1330 L 1180 1920 L -100 1920 Z" fill="#2A1608" /><Big txt="701 a.C." y={800} on={io(lt, 0, 0.3)} size={150} /></g>) },
   // 4 · el ejército de Asiria, el más temido: muro de lanzas y estandartes
-  { at: FA("ejercito", 0, 7), cam: [1.0, 1.2, 0, 100], draw: (lt, t) => (<g>{sky(t)}<Ground y={1600} c="#0C0608" /><Soldiers y={1450} t={t} n={12} s={0.55} />{[200, 540, 880].map((x, k) => <g key={k}><path d={`M${x} 1300 L ${x} 760`} stroke="#3A2A22" strokeWidth={8} /><path d={`M${x} 760 l 120 30 l -120 50 Z`} fill={RED} transform={`skewY(${Math.sin(t * 4 + k) * 4})`} /></g>)}<Embers t={t} /></g>) },
+  { at: 6.8, cam: [1.0, 1.2, 0, 100], draw: (lt, t) => (<g>{sky(t)}<Ground y={1600} c="#0C0608" /><Soldiers y={1450} t={t} n={12} s={0.55} />{[200, 540, 880].map((x, k) => <g key={k}><path d={`M${x} 1300 L ${x} 760`} stroke="#3A2A22" strokeWidth={8} /><path d={`M${x} 760 l 120 30 l -120 50 Z`} fill={RED} transform={`skewY(${Math.sin(t * 4 + k) * 4})`} /></g>)}<Embers t={t} /></g>) },
   // 5 · rodea Jerusalén: anillo de fogatas alrededor de la ciudad
-  { at: FA("rodea", 0, 10), cam: [1.25, 1.0, 0, 0], draw: (lt, t) => (<g>{sky(t)}<Walls y={1100} /><Camp y={1250} t={t} rows={6} /><Label txt="JERUSALÉN" y={760} on={io(lt, 0.2, 0.6)} /></g>) },
+  { at: 9.9, cam: [1.25, 1.0, 0, 0], draw: (lt, t) => (<g>{sky(t)}<Walls y={1100} /><Camp y={1250} t={t} rows={6} /><Label txt="JERUSALÉN" y={760} on={io(lt, 0.2, 0.6)} /></g>) },
   // 6 · Senaquerib manda una carta: rey en su trono y mensajero corriendo
-  { at: FA("senaquerib", 0, 12), cam: [1.0, 1.15, -60, 0], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1550} /><path d="M120 1550 L 120 1050 Q 300 960 480 1050 L 480 1550 Z" fill={GOLD} opacity={0.85} /><path d="M150 1550 L 150 1080 Q 300 1000 450 1080 L 450 1550 Z" fill="#2A0A10" /><Fig x={300} y={1550} s={1.0} crown t={t} arms={0.5} rim={GOLD} /><g transform={`translate(${io(lt, 0, 2.2) * 400} 0)`}><Fig x={600} y={1550} s={0.75} t={t} walk={1} rim={GOLD} /><rect x={640} y={1300} width={60} height={30} fill="url(#parch)" /></g><Label txt="SENAQUERIB, REY DE ASIRIA" y={1680} on={io(lt, 0.3, 0.7)} /></g>) },
+  { at: 11.2, cam: [1.0, 1.15, -60, 0], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1550} /><path d="M120 1550 L 120 1050 Q 300 960 480 1050 L 480 1550 Z" fill={GOLD} opacity={0.85} /><path d="M150 1550 L 150 1080 Q 300 1000 450 1080 L 450 1550 Z" fill="#2A0A10" /><Fig x={300} y={1550} s={1.0} crown t={t} arms={0.5} rim={GOLD} /><g transform={`translate(${io(lt, 0, 2.2) * 400} 0)`}><Fig x={600} y={1550} s={0.75} t={t} walk={1} rim={GOLD} /><rect x={640} y={1300} width={60} height={30} fill="url(#parch)" /></g><Label txt="SENAQUERIB, REY DE ASIRIA" y={1680} on={io(lt, 0.3, 0.7)} /></g>) },
   // 7 · la amenaza escrita
-  { at: FA("ningun", 0, 15), cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><circle cx={540} cy={960} r={520} fill="url(#fglow)" opacity={0.35} /><Scroll txt={["«Ningún dios", "ha podido librar", "a su pueblo de mi mano»"]} ref_="2 REYES 19" on={io(lt, 0, 0.35)} /><Embers t={t} n={30} /></g>) },
+  { at: 15.0, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><circle cx={540} cy={960} r={520} fill="url(#fglow)" opacity={0.35} /><Scroll txt={["«Ningún dios", "ha podido librar", "a su pueblo de mi mano»"]} ref_="2 REYES 19" on={io(lt, 0, 0.35)} /><Embers t={t} n={30} /></g>) },
   // 8 · Ezequías no prepara armas: espadas en el suelo
-  { at: FA("ezequias", 1, 18), cam: [1.0, 1.2, 0, 80], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1550} />{[0, 1, 2].map((k) => <g key={k} transform={`rotate(${-70 + k * 20 + io(lt, 0, 0.6) * 10} ${380 + k * 160} 1540)`}><rect x={370 + k * 160} y={1200} width={18} height={340} fill="#B8B0A8" /><rect x={340 + k * 160} y={1500} width={78} height={14} fill={GOLD} /></g>)}<Fig x={820} y={1550} s={1.1} crown t={t} arms={0.1} rim={GOLD} face={-1} /></g>) },
+  { at: 18.1, cam: [1.0, 1.2, 0, 80], draw: (lt, t) => (<g>{sky(t, 60)}<Ground y={1550} />{[0, 1, 2].map((k) => <g key={k} transform={`rotate(${-70 + k * 20 + io(lt, 0, 0.6) * 10} ${380 + k * 160} 1540)`}><rect x={370 + k * 160} y={1200} width={18} height={340} fill="#B8B0A8" /><rect x={340 + k * 160} y={1500} width={78} height={14} fill={GOLD} /></g>)}<Fig x={820} y={1550} s={1.1} crown t={t} arms={0.1} rim={GOLD} face={-1} /></g>) },
   // 9 · sube al templo, extiende la carta delante de Dios, y ora
-  { at: FA("sube", 0, 20), cam: [1.0, 1.18, 0, 60], draw: (lt, t) => (<g>{sky(t, 80)}<rect x={440} y={0} width={200} height={1500} fill="url(#lglow)" opacity={0.3 + 0.3 * io(lt, 1, 2.5)} /><Temple y={1500} /><Ground y={1500} /><Fig x={540} y={1440} s={0.8} crown t={t} arms={io(lt, 0.8, 1.6)} rim="#FFF4D8" /><rect x={500} y={1100 - io(lt, 0.8, 1.6) * 60} width={80} height={50} fill="url(#parch)" opacity={io(lt, 0.8, 1.2)} /></g>) },
+  { at: 20.2, cam: [1.0, 1.18, 0, 60], draw: (lt, t) => (<g>{sky(t, 80)}<rect x={440} y={0} width={200} height={1500} fill="url(#lglow)" opacity={0.3 + 0.3 * io(lt, 1, 2.5)} /><Temple y={1500} /><Ground y={1500} /><Fig x={540} y={1440} s={0.8} crown t={t} arms={io(lt, 0.8, 1.6)} rim="#FFF4D8" /><rect x={500} y={1100 - io(lt, 0.8, 1.6) * 60} width={80} height={50} fill="url(#parch)" opacity={io(lt, 0.8, 1.2)} /></g>) },
   // 10 · esa misma noche el ángel sale al campamento: columna de luz cae
-  { at: FA("esa", 0, 24), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => { const d = io(lt, 0, 1.2); return (<g>{sky(t)}<Camp y={1200} t={t} rows={7} /><rect x={540 - 120 * d} y={0} width={240 * d} height={1500 * d} fill="url(#lglow)" opacity={0.8} /><Wings x={540} y={-200 + d * 700} s={0.6} t={t} /></g>); } },
+  { at: 25.3, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => { const d = io(lt, 0, 1.2); return (<g>{sky(t)}<Camp y={1200} t={t} rows={7} /><rect x={540 - 120 * d} y={0} width={240 * d} height={1500 * d} fill="url(#lglow)" opacity={0.8} /><Wings x={540} y={-200 + d * 700} s={0.6} t={t} /></g>); } },
   // 11 · al amanecer, 185.000 cuerpos: campamento apagado y humo
-  { at: FA("amanecer", 0, 27), cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#dsky)" /><Camp y={1150} t={t} rows={7} fires={0} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${60 + i * 90} 1300 q ${Math.sin(t + i) * 30} -150 0 -${300 + (i % 3) * 80}`} stroke="#8A7A70" strokeWidth={10} fill="none" opacity={0.3} />)}<Big txt="185.000" y={760} on={io(lt, 0.6, 1)} size={190} c="#F4E6D0" /></g>) },
+  { at: 27.8, cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#dsky)" /><Camp y={1150} t={t} rows={7} fires={0} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${60 + i * 90} 1300 q ${Math.sin(t + i) * 30} -150 0 -${300 + (i % 3) * 80}`} stroke="#8A7A70" strokeWidth={10} fill="none" opacity={0.3} />)}<Big txt="185.000" y={760} on={io(lt, 0.6, 1)} size={190} c="#F4E6D0" /></g>) },
   // 12 · lo que casi nadie sabe: grabado en piedra
-  { at: FA("pero", 0, 30), cam: [1.3, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><Prism x={540} y={1050} s={1.1} t={t} on={io(lt, 0.2, 2.5)} /><Embers t={t} n={30} c={GOLD} /></g>) },
+  { at: 33.3, cam: [1.3, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><Prism x={540} y={1050} s={1.1} t={t} on={io(lt, 0.2, 2.5)} /><Embers t={t} n={30} c={GOLD} /></g>) },
   // 13 · como un pájaro en una jaula
-  { at: FA("prisma", 0, 34), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g>{sky(t)}<Walls y={1300} /><Cage x={540} y={900} s={1.4} t={t} /><Label txt="PRISMA DE SENAQUERIB · 691 a.C." y={1560} on={io(lt, 0.3, 0.7)} /></g>) },
+  { at: 38.5, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g>{sky(t)}<Walls y={1300} /><Cage x={540} y={900} s={1.4} t={t} /><Label txt="PRISMA DE SENAQUERIB · 691 a.C." y={1560} on={io(lt, 0.3, 0.7)} /></g>) },
   // 14 · nunca dice que tomó Jerusalén
-  { at: FA("nunca", 0, 37), cam: [1.0, 1.15, 0, -40], draw: (lt, t) => (<g>{sky(t)}<circle cx={540} cy={900} r={600} fill="url(#lglow)" opacity={0.35} /><Walls y={1300} c="#3A2A20" /><Ground y={1300} /><path d={`M300 600 L ${300 + 480 * io(lt, 0.3, 0.8)} ${600 + 480 * io(lt, 0.3, 0.8)}`} stroke={RED} strokeWidth={22} strokeLinecap="round" /><path d={`M780 600 L ${780 - 480 * io(lt, 0.6, 1.1)} ${600 + 480 * io(lt, 0.6, 1.1)}`} stroke={RED} strokeWidth={22} strokeLinecap="round" /><Label txt="NUNCA LA TOMÓ" y={1500} on={io(lt, 0.8, 1.2)} /></g>) },
+  { at: 41.9, cam: [1.0, 1.15, 0, -40], draw: (lt, t) => (<g>{sky(t)}<circle cx={540} cy={900} r={600} fill="url(#lglow)" opacity={0.35} /><Walls y={1300} c="#3A2A20" /><Ground y={1300} /><path d={`M300 600 L ${300 + 480 * io(lt, 0.3, 0.8)} ${600 + 480 * io(lt, 0.3, 0.8)}`} stroke={RED} strokeWidth={22} strokeLinecap="round" /><path d={`M780 600 L ${780 - 480 * io(lt, 0.6, 1.1)} ${600 + 480 * io(lt, 0.6, 1.1)}`} stroke={RED} strokeWidth={22} strokeLinecap="round" /><Label txt="NUNCA LA TOMÓ" y={1500} on={io(lt, 0.8, 1.2)} /></g>) },
   // 15 · volvió a su tierra: el rey camina solo por el desierto
-  { at: FA("volvio", 0, 40), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><circle cx={300} cy={1250} r={200} fill="#FFE0A0" opacity={0.8} /><path d="M-100 1350 Q 300 1260 600 1340 Q 900 1420 1180 1330 L 1180 1920 L -100 1920 Z" fill="#1A0E06" /><Fig x={200 + lt * 160} y={1400} s={0.9} crown t={t} walk={1} rim={GOLD} /></g>) },
+  { at: 44.2, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><circle cx={300} cy={1250} r={200} fill="#FFE0A0" opacity={0.8} /><path d="M-100 1350 Q 300 1260 600 1340 Q 900 1420 1180 1330 L 1180 1920 L -100 1920 Z" fill="#1A0E06" /><Fig x={200 + lt * 160} y={1400} s={0.9} crown t={t} walk={1} rim={GOLD} /></g>) },
   // 16 · mientras adoraba a su dios: ídolo y antorchas
-  { at: FA("mientras", 0, 42), cam: [1.0, 1.2, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0204" /><Flames x0={120} x1={220} y={1300} h={140} t={t} n={4} /><Flames x0={860} x1={960} y={1300} h={140} t={t + 2} n={4} /><path d="M380 1500 L 380 900 Q 540 700 700 900 L 700 1500 Z" fill="url(#bronze)" /><path d="M420 880 L 360 760 M 660 880 L 720 760" stroke="#7A5A30" strokeWidth={30} strokeLinecap="round" /><Ground y={1500} /><g transform="rotate(-25 540 1500)"><Fig x={540} y={1560} s={0.8} crown t={t} arms={0.8} rim={GOLD} /></g></g>) },
+  { at: 45.2, cam: [1.0, 1.2, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0204" /><Flames x0={120} x1={220} y={1300} h={140} t={t} n={4} /><Flames x0={860} x1={960} y={1300} h={140} t={t + 2} n={4} /><path d="M380 1500 L 380 900 Q 540 700 700 900 L 700 1500 Z" fill="url(#bronze)" /><path d="M420 880 L 360 760 M 660 880 L 720 760" stroke="#7A5A30" strokeWidth={30} strokeLinecap="round" /><Ground y={1500} /><g transform="rotate(-25 540 1500)"><Fig x={540} y={1560} s={0.8} crown t={t} arms={0.8} rim={GOLD} /></g></g>) },
   // 17 · sus propios hijos lo mataron: dos sombras con dagas, golpe rojo
-  { at: FA("sus", 0, 44), cam: [1.0, 1.25, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0204" /><Ground y={1500} /><Fig x={540} y={1500} s={0.9} crown t={t} rim={GOLD} /><g transform={`translate(${-60 + io(lt, 0.2, 0.7) * 60} 0)`}><Fig x={240} y={1500} s={1.1} t={t} arms={0.9} rim={RED} /></g><g transform={`translate(${60 - io(lt, 0.2, 0.7) * 60} 0)`}><Fig x={840} y={1500} s={1.1} t={t} arms={0.9} rim={RED} face={-1} /></g><rect width={1080} height={1920} fill={RED} opacity={0.5 * (io(lt, 0.7, 0.8) - io(lt, 0.8, 1.3))} /></g>) },
+  { at: 47.3, cam: [1.0, 1.25, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0204" /><circle cx={540} cy={1200} r={600} fill="url(#fglow)" opacity={0.7} /><Flames x0={60} x1={160} y={1500} h={160} t={t} n={4} /><Flames x0={920} x1={1020} y={1500} h={160} t={t + 1} n={4} /><Ground y={1500} /><Fig x={540} y={1500} s={0.9} crown t={t} rim={GOLD} /><g transform={`translate(${-60 + io(lt, 0.2, 0.7) * 60} 0)`}><Fig x={240} y={1500} s={1.1} t={t} arms={0.9} rim={RED} /></g><g transform={`translate(${60 - io(lt, 0.2, 0.7) * 60} 0)`}><Fig x={840} y={1500} s={1.1} t={t} arms={0.9} rim={RED} face={-1} /></g><rect width={1080} height={1920} fill={RED} opacity={0.5 * (io(lt, 0.7, 0.8) - io(lt, 0.8, 1.3))} /></g>) },
   // 18 · no tomó una espada: espada cae y se apaga
-  { at: FA("todo", 0, 47), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><g transform={`translate(0 ${io(lt, 0.3, 1.2) * 500}) rotate(${io(lt, 0.3, 1.2) * 30} 540 900)`} opacity={1 - io(lt, 1, 1.6)}><rect x={530} y={500} width={22} height={700} fill="#C8C0B8" /><rect x={480} y={1150} width={122} height={20} fill={GOLD} /><rect x={530} y={1170} width={22} height={120} fill="#3A2410" /></g><Fig x={540} y={1700} s={1.2} crown t={t} rim={GOLD} /></g>) },
+  { at: 49.4, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><g transform={`translate(0 ${io(lt, 0.3, 1.2) * 500}) rotate(${io(lt, 0.3, 1.2) * 30} 540 900)`} opacity={1 - io(lt, 1, 1.6)}><rect x={530} y={500} width={22} height={700} fill="#C8C0B8" /><rect x={480} y={1150} width={122} height={20} fill={GOLD} /><rect x={530} y={1170} width={22} height={120} fill="#3A2410" /></g><Fig x={540} y={1700} s={1.2} crown t={t} rim={GOLD} /></g>) },
   // 19 · tomó una carta y la puso delante de Dios: la carta brilla en el altar
-  { at: FA("tomo", 1, 49), cam: [1.0, 1.2, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><rect x={420} y={0} width={240} height={1200} fill="url(#lglow)" opacity={0.3 + 0.5 * io(lt, 0.5, 2)} /><rect x={300} y={1200} width={480} height={300} fill="#24160F" stroke={GOLD} strokeWidth={4} /><rect x={420} y={1130} width={240} height={80} fill="url(#parch)" /><circle cx={540} cy={1170} r={200} fill="url(#lglow)" opacity={io(lt, 0.3, 1.5)} /></g>) },
+  { at: 52.2, cam: [1.0, 1.2, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><rect x={420} y={0} width={240} height={1200} fill="url(#lglow)" opacity={0.3 + 0.5 * io(lt, 0.5, 2)} /><rect x={300} y={1200} width={480} height={300} fill="#24160F" stroke={GOLD} strokeWidth={4} /><rect x={420} y={1130} width={240} height={80} fill="url(#parch)" /><circle cx={540} cy={1170} r={200} fill="url(#lglow)" opacity={io(lt, 0.3, 1.5)} /></g>) },
   // 20 · y esa noche bajó: la luz desciende → empalma con el cuadro 0
-  { at: FA("y", -1, 51), cam: [1.0, 1.12, 0, 60], draw: (lt, t) => angelCamp(lt, t, io(lt, 0, 0.8)) },
+  { at: 54.6, cam: [1.0, 1.12, 0, 60], draw: (lt, t) => angelCamp(lt, t, io(lt, 0, 0.8)) },
+  // N · al rey Ezequías: el rey de Jerusalén recibe la carta
+  { at: 13.9, cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{sky(t, 60)}<Walls y={1250} c="#3A2A20" /><Ground y={1250} /><Fig x={540} y={1650} s={1.3} crown t={t} arms={0.4} rim="#FFF4D8" /><rect x={600} y={1250} width={110} height={70} fill="url(#parch)" /><Label txt="EZEQUÍAS, REY DE JUDÁ" y={1780} on={io(lt, 0.2, 0.6)} /></g>) },
+  // N · extiende la carta: la carta abierta bajo la luz
+  { at: 21.4, cam: [1.3, 1.05, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#050203" /><rect x={340} y={0} width={400} height={1920} fill="url(#lglow)" opacity={0.45} /><rect x={240} y={800 + (1 - io(lt, 0, 0.6)) * 80} width={600} height={420 * io(lt, 0, 0.6) + 20} fill="url(#parch)" />{Array.from({ length: 6 }, (_, k) => <rect key={k} x={300} y={860 + k * 55} width={480 - (k % 3) * 60} height={10} rx={5} fill="#6A4A2A" opacity={io(lt, 0.4, 0.8)} />)}<Embers t={t} n={25} c={GOLD} /></g>) },
+  // N · esa misma noche: luna sobre el campamento dormido
+  { at: 24.2, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g>{sky(t, 160)}<circle cx={300} cy={720} r={110} fill="#E8D8C0" /><circle cx={300} cy={720} r={260} fill="url(#lglow)" opacity={0.25} /><Camp y={1150} t={t} rows={7} /></g>) },
+  // N · lo que casi nadie sabe: oscuridad y una tablilla que asoma
+  { at: 31.3, cam: [1.0, 1.35, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#020103" /><circle cx={540} cy={960} r={200 + lt * 60} fill="url(#lglow)" opacity={0.3} /><Big txt="?" y={1050} on={io(lt, 0, 0.3)} size={260} c={RED} /><Embers t={t} n={30} c={GOLD} /></g>) },
+  // N · Senaquerib presume: rey arrogante junto a su prisma
+  { at: 35.8, cam: [1.0, 1.15, 60, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} /><Ground y={1600} /><Prism x={760} y={1250} s={0.95} t={t} on={1} /><Fig x={330} y={1600} s={1.2} crown t={t} arms={0.7 + 0.2 * Math.sin(t * 3)} rim={GOLD} /><Label txt="SENAQUERIB" y={1720} on={io(lt, 0.2, 0.6)} /></g>) },
 ];
+const SAS = [...SA].sort((x, y) => x.at - y.at);
 export const ZKAngel185: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS, T = ZKANG185_TOTAL / FPS;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <svg width={0} height={0} style={{ position: "absolute" }}><PDefs /></svg>
-      <Stage scenes={SA} t={t} />
+      <Stage scenes={SAS} t={t} />
       <Finish f={f} />
       <Cap t={Math.max(t, WA[0].s)} W={WA} keys={new Set(["angel", "noche", "185000", "ciento", "asiria", "jerusalen", "carta", "armas", "ora", "cuerpos", "piedra", "jaula", "nunca", "hijos", "espada", "bajo"])} />
       <Audio src={staticFile("zk18/angel.wav")} />
-      <Audio src={staticFile("zk/songs/short3_ah.mp3")} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} />
+      <Audio src={staticFile("zk/songs/short2_ah.mp3")} trimBefore={150 * FPS} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} />
     </AbsoluteFill>
   );
 };
