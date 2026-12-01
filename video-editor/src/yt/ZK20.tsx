@@ -15,6 +15,7 @@ const merge = (W: ReturnType<typeof words>) => W.reduce((o, w) => { const p = o[
 const XDefs = () => (
   <defs>
     <linearGradient id="hellsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0A0204" /><stop offset="60%" stopColor="#2A0608" /><stop offset="100%" stopColor="#6A0A0E" /></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0A0E22" /><stop offset="60%" stopColor="#1E2444" /><stop offset="100%" stopColor="#3A3A5A" /></linearGradient>
     <linearGradient id="heaven" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A1A2E" /><stop offset="55%" stopColor="#6A5A6A" /><stop offset="100%" stopColor="#F4E0B8" /></linearGradient>
     <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFD06A" /><stop offset="40%" stopColor="#FF6A1A" /><stop offset="100%" stopColor="#8A0A0A" /></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFF4D8" stopOpacity={0} /><stop offset="50%" stopColor="#FFF4D8" stopOpacity={0.9} /><stop offset="100%" stopColor="#FFF4D8" stopOpacity={0} /></linearGradient>
@@ -138,53 +139,77 @@ const WD = merge(words(ddi, { perdonar: "perdón a", "Enviáselo": "Envíaselo",
 const D = finder(WD);
 export const ZKDIABLO_TOTAL = Math.round((WD[WD.length - 1].e + 0.4) * FPS);
 const hell = (t: number) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} n={60} h={800} /><Embers t={t} n={30} /></g>);
+// ángel de luz (o rojo) con alas horizontales de plumas, estrella sobre la cabeza y brazos que se alzan
+const LightAngel: React.FC<{ x: number; y: number; s: number; t: number; arms?: number; red?: number; star?: number }> = ({ x, y, s, t, arms = 0, red = 0, star = 1 }) => {
+  const W = red > 0.5 ? "#8A1A20" : "#FFE6A8", B = red > 0.5 ? "#B0141C" : "#FFF4D8", f = Math.sin(t * 2.4) * 8;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx={0} cy={-220} r={420} fill={red > 0.5 ? "url(#rglow)" : "url(#lglow)"} opacity={0.8} />
+      {[-1, 1].map((sd) => <g key={sd} transform={`scale(${sd} 1)`}><path d={`M20 -250 Q 260 ${-330 - f} 560 ${-300 - f} L 520 -262 L 540 -240 L 480 -222 L 500 -200 L 430 -190 L 440 -166 L 360 -164 L 360 -140 L 270 -150 L 260 -126 L 170 -150 Q 80 -170 20 -170 Z`} fill={W} opacity={0.95} /><path d={`M20 -250 Q 260 ${-330 - f} 560 ${-300 - f}`} stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={red > 0.5 ? 0.2 : 0.8} /></g>)}
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 40} -250 Q ${sd * (90 + arms * 30)} ${-200 - arms * 120} ${sd * (80 + arms * 70)} ${-130 - arms * 280}`} stroke={B} strokeWidth={30} fill="none" strokeLinecap="round" />)}
+      <path d="M-62 120 Q -76 -60 -50 -250 Q 0 -280 50 -250 Q 76 -60 62 120 Z" fill={B} />
+      <circle cx={0} cy={-300} r={46} fill={B} />
+      <g opacity={star}><circle cx={0} cy={-470} r={110} fill={red > 0.5 ? "url(#rglow)" : "url(#lglow)"} /><circle cx={0} cy={-470} r={26} fill="#FFFFFF" />{Array.from({ length: 8 }, (_, k) => <path key={k} d={`M0 -470 L ${Math.cos(k * 0.785 + t * 0.4) * 150} ${-470 + Math.sin(k * 0.785 + t * 0.4) * 150}`} stroke="#FFFFFF" strokeWidth={3} opacity={0.6} />)}</g>
+    </g>
+  );
+};
+const Shatter: React.FC<{ p: number }> = ({ p }) => p <= 0 || p >= 1 ? null : (
+  <g>
+    {p < 0.45 ? <g stroke="#FFFFFF" strokeWidth={3} fill="none" opacity={0.9}>{Array.from({ length: 12 }, (_, k) => <path key={k} d={`M540 1000 L ${540 + Math.cos(k * 0.52) * 1400 * io(p, 0, 0.3)} ${1000 + Math.sin(k * 0.52) * 1400 * io(p, 0, 0.3)}`} />)}{[120, 260, 420].map((r, k) => <circle key={k} cx={540} cy={1000} r={r * io(p, 0.1, 0.4)} />)}<circle cx={540} cy={1000} r={30} fill="#FFFFFF" /></g> : null}
+    {p >= 0.45 ? Array.from({ length: 26 }, (_, i) => { const q = io(p, 0.45, 1); const x = rnd(i) * 1080, y = rnd(i + 2) * 1920 + q * q * 1400; return <path key={i} d={`M${x} ${y} l ${60 + rnd(i + 3) * 90} ${-30 + rnd(i + 4) * 80} l ${-40 + rnd(i + 5) * 60} ${70 + rnd(i + 6) * 80} Z`} fill="#2A0A0C" stroke="#FFFFFF" strokeWidth={2} transform={`rotate(${q * 200 * (rnd(i + 7) - 0.5)} ${x} ${y})`} opacity={1 - q} />; }) : null}
+  </g>
+);
+const DemonBig: React.FC<{ t: number; arms: number; wing?: number; y?: number; s?: number; o?: number }> = ({ t, arms, wing = 1, y = 1450, s = 1.6, o = 1 }) => (
+  <g opacity={o}><g transform={`translate(540 ${y}) scale(${0.4 + 0.6 * wing} 1) translate(-540 ${-y})`}><Demon x={540} y={y} s={s * 1.25} t={t} arms={0} o={0.0001} /></g><Demon x={540} y={y} s={s} t={t} arms={arms} wing={wing} /></g>
+);
+const nightSky = (t: number) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} n={90} h={1200} /></g>);
 const SD: Sc[] = [
-  // 0 · el demonio sobre tierra agrietada (portada)
-  { at: 0, cam: [1.0, 1.12, 0, 60], draw: (lt, t) => (<g>{hell(t)}<Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.6} t={t} /></g>) },
-  // 1 · pedir perdón: alza los brazos
-  { at: 2.4, cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.5} t={t} arms={io(lt, 0, 0.6)} /></g>) },
-  // 2 · ¿lo perdonaría?: una columna de luz cae sobre él
-  { at: 4.0, cam: [1.0, 1.15, 0, 40], draw: (lt, t) => (<g>{hell(t)}<rect x={460} y={0} width={160} height={1500 * io(lt, 0, 0.5)} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.5} t={t} arms={1} /></g>) },
-  // 3 · ángel perfecto, lleno de luz
-  { at: 5.0, cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><Beams t={t} n={5} /><Wings x={540} y={900} s={1.1} t={t} /><Clouds y={1350} t={t} c="#FFF4E8" /></g>) },
-  // 4 · quiso ser como Dios: sube con los brazos abiertos
-  { at: 8.4, cam: [1.0, 1.15, 0, -80], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><Wings x={540} y={1000 - lt * 80} s={0.9} t={t} /><Clouds y={1400} t={t} c="#FFF4E8" /></g>) },
-  // 5 · «subiré al cielo» (Isaías 14)
-  { at: 10.0, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><Wings x={540} y={760} s={0.7} t={t} /><Clouds y={1400} t={t} c="#FFF4E8" /><g transform="translate(0 260)"><Scroll txt={["«Subiré al cielo…", "y seré semejante", "al Altísimo»"]} ref_="ISAÍAS 14:14" on={io(lt, 0, 0.35)} /></g></g>) },
-  // 6 · y Jesús dijo: se vuelve rojo, alas oscuras
-  { at: 13.3, cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><rect width={1080} height={1920} fill="#5A0A10" opacity={0.5 * io(lt, 0, 1)} /><Clouds y={1400} t={t} c="#F0C8C0" /><g transform={`translate(540 ${820 + io(lt, 0.4, 2) * 200})`}><circle r={420} fill="url(#rglow)" /><Fig x={0} y={300} s={1.3} t={t} arms={0.6} fill="#8A0A12" rim={RIM} /></g></g>) },
-  // 7 · «caer del cielo como un rayo» (Lucas 10)
-  { at: 14.4, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0406" /><Lightning on={0.5 + 0.4 * Math.sin(t * 30)} t={t} /><Scroll txt={["«Yo veía a Satanás", "caer del cielo", "como un rayo»"]} ref_="LUCAS 10:18" on={io(lt, 0, 0.35)} /></g>) },
-  // 8 · ahora fíjate en algo raro: el demonio bajo columnas de luz
-  { at: 17.3, cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Beams t={t} n={3} /><Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.4} t={t} /></g>) },
-  // 9 · el diablo nunca quiere volver: se da la vuelta
-  { at: 20.3, cam: [1.0, 1.15, 0, 40], draw: (lt, t) => (<g>{hell(t)}<rect x={480} y={0} width={120} height={1500} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={540 + io(lt, 0, 1.5) * 220} y={1450} s={1.3} t={t} o={1 - io(lt, 1, 2) * 0.3} /></g>) },
-  // 10 · Santiago: creen y tiemblan
-  { at: 22.2, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Scroll txt={["«También los demonios", "creen, y tiemblan»"]} ref_="SANTIAGO 2:19" on={io(lt, 0, 0.35)} /></g>) },
-  // 11 · multitud de demonios temblando bajo la luz
-  { at: 24.3, cam: [1.0, 1.15, 0, 60], draw: (lt, t) => (<g>{hell(t)}<Beams t={t} n={4} /><Cracks y={1450} t={t} />{Array.from({ length: 7 }, (_, i) => <g key={i} transform={`translate(${Math.sin(t * 40 + i) * 4} 0)`}><Demon x={90 + i * 150} y={1450 + (i % 2) * 40} s={0.55} t={t + i} wing={0.4} /></g>)}</g>) },
-  // 12 · creen, pero no se arrepienten
-  { at: 25.5, cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Cracks y={1450} t={t} />{Array.from({ length: 5 }, (_, i) => <Demon key={i} x={140 + i * 200} y={1500} s={0.75} t={t + i} />)}<circle cx={540} cy={1100} r={200} fill="url(#rglow)" opacity={0.8} /></g>) },
-  // 13 · padre de mentira: el árbol del Edén y la serpiente
-  { at: 27.0, cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Stars t={t} n={60} /><Tree x={600} y={1500} t={t} /><Ground y={1500} c="#0A0A10" /><Fig x={300} y={1500} s={0.8} t={t} fill="#1A2A4A" rim="#8AB0E8" /><g transform="translate(0 420)"><Scroll txt={["«Es mentiroso,", "y padre de mentira»"]} ref_="JUAN 8:44" on={io(lt, 0.4, 0.8)} /></g></g>) },
-  // 14 · desde el Edén no ha dejado de engañar
-  { at: 29.5, cam: [1.2, 1.35, 60, -100], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Tree x={600} y={1500} t={t} /><Ground y={1500} c="#0A0A10" /><Fig x={300} y={1500} s={0.8} t={t} arms={0.4} fill="#1A2A4A" rim="#8AB0E8" /></g>) },
-  // 15 · por eso el Apocalipsis ya escribió su final
-  { at: 31.9, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0204" /><Lava y={1500 + (1 - io(lt, 0, 2)) * 300} t={t} /><Scroll txt={["«El diablo fue lanzado", "al lago de fuego»"]} ref_="APOCALIPSIS 20:10" on={io(lt, 0.3, 0.7)} /></g>) },
-  // 16 · el lago de fuego
-  { at: 34.7, cam: [1.0, 1.25, 0, 200], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A0404" /><Lava y={900} t={t} /><Embers t={t} n={80} /></g>) },
-  // 17 · Hebreos: no vino por los ángeles
-  { at: 35.6, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><rect x={460} y={0} width={160} height={1920} fill="url(#beam)" /><Clouds y={700} t={t} c="#E8E0E8" o={0.6} /><Scroll txt={["«No socorrió a los ángeles,", "sino a la descendencia", "de Abraham»"]} ref_="HEBREOS 2:16" on={io(lt, 0, 0.35)} /></g>) },
-  // 18 · no vino a rescatar ángeles: filas de ángeles arriba
-  { at: 38.5, cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" />{Array.from({ length: 5 }, (_, i) => <Wings key={i} x={140 + i * 200} y={640 + (i % 2) * 70} s={0.25} t={t + i} />)}<Clouds y={850} t={t} c="#FFF4E8" /><People y={1600} t={t} /></g>) },
-  // 19 · vino por nosotros: Jesús de luz baja hasta la gente
-  { at: 40.6, cam: [1.0, 1.15, 0, 80], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><rect x={420} y={0} width={240} height={1600} fill="url(#beam)" /><LightPerson x={540} y={900 + io(lt, 0, 1.5) * 500} s={0.9} t={t} arms={0.8} /><People y={1650} t={t} arms={0.5} /></g>) },
-  // 20 · la pregunta no es si Dios lo perdonaría
-  { at: 42.1, cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.5} t={t} arms={0.3} /></g>) },
-  // 21 · nunca quiso pedirlo: se aleja de la luz
-  { at: 45.4, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g>{hell(t)}<rect x={440} y={0} width={200} height={1500} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={760 + io(lt, 0, 1.5) * 200} y={1450} s={1.2} t={t} /></g>) },
-  // 22 · a ti, Dios te espera con los brazos abiertos: camino de luz
-  { at: 47.6, cam: [1.0, 1.2, 0, -120], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#sea)" /><Clouds y={500} t={t} c="#D8D0E0" o={0.5} /><path d="M480 1920 L 600 1920 L 560 900 L 520 900 Z" fill="#FFF4D8" opacity={0.7} /><LightPerson x={540} y={900} s={0.8} t={t} arms={1} /><Fig x={540} y={1700 - io(lt, 0, 3) * 200} s={0.7} t={t} walk={1} fill="#1A2A4A" rim="#FFF4D8" /></g>) },
+  // 0 · primer plano de la cara → la cámara se aleja, abre las alas y extiende los brazos (portada)
+  { at: 0, cam: [1.0, 1.0, 0, 0], draw: (lt, t) => { const z = 3.2 - 2.2 * io(lt, 0, 1.4); return (<g>{hell(t)}<g transform={`translate(540 ${840 + (1 - io(lt, 0, 1.4)) * 0}) scale(${z}) translate(-540 -840)`}><Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.6} t={t} arms={io(lt, 1.8, 2.3) * 0.45} wing={io(lt, 1.0, 1.6)} /></g><circle cx={540} cy={1450} r={260 * io(lt, 1.4, 1.7)} fill="url(#rglow)" opacity={1 - io(lt, 1.7, 2.3)} /></g>); } },
+  // 1 · perdón: alza los brazos en V, alas abiertas
+  { at: 2.4, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g>{hell(t)}<Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.6} t={t} arms={0.45 + 0.55 * io(lt, 0, 0.4)} /></g>) },
+  // 2 · ¿lo perdonaría?: un haz de luz baja desde arriba hasta él
+  { at: 4.0, cam: [1.06, 1.12, 0, 0], draw: (lt, t) => (<g>{hell(t)}<rect x={490} y={0} width={100} height={260 + 1190 * io(lt, 0.2, 0.95)} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.6} t={t} arms={1} /></g>) },
+  // 3 · era un ángel perfecto, lleno de luz: el haz lo envuelve y aparece el ángel
+  { at: 5.0, cam: [1.25, 1.05, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect x={440} y={0} width={200} height={1920} fill="url(#beam)" opacity={1 - io(lt, 0.4, 1.2) * 0.6} /><LightAngel x={540} y={1050} s={1.05} t={t} star={io(lt, 0.6, 1.4)} /><Clouds y={1380} t={t} c="#F0DCC0" /><Clouds y={1560} t={t + 4} c="#C8B49A" /></g>) },
+  // 4 · quiso ser como Dios: alza los brazos
+  { at: 8.4, cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><LightAngel x={540} y={1050} s={1.05} t={t} arms={io(lt, 0.7, 1.2)} /><Clouds y={1380} t={t} c="#F0DCC0" /><Clouds y={1560} t={t + 4} c="#C8B49A" /></g>) },
+  // 5 · «subiré al cielo»: rollo abajo, el ángel arriba con los brazos alzados
+  { at: 10.0, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><LightAngel x={540} y={900} s={0.9} t={t} arms={1} /><Clouds y={1380} t={t} c="#F0DCC0" /><g transform="translate(0 420)"><Scroll txt={["«Subiré al cielo…", "y seré semejante", "al Altísimo»"]} ref_="ISAÍAS 14:13-14" on={io(lt, 0, 0.35)} /></g></g>) },
+  // 6 · al Altísimo: destello rojo y el ángel se vuelve rojo
+  { at: 12.3, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect width={1080} height={1920} fill="#3A0A10" opacity={0.5} /><LightAngel x={540} y={900} s={0.9} t={t} red={io(lt, 0.1, 0.3)} star={0.6} /><circle cx={540} cy={700} r={120 + io(lt, 0, 0.6) * 500} fill="none" stroke={RED} strokeWidth={8} opacity={1 - io(lt, 0.3, 0.8)} /><Clouds y={1380} t={t} c="#E8C8C0" /><g transform="translate(0 420)"><Scroll txt={["«Subiré al cielo…", "y seré semejante", "al Altísimo»"]} ref_="ISAÍAS 14:13-14" on={1 - io(lt, 0.8, 1.1)} /></g></g>) },
+  // 7 · «yo veía a Satanás caer del cielo como un rayo»: rollo, rayo, cae como punto rojo entre nubes
+  { at: 14.4, cam: [1.0, 1.0, 0, 0], draw: (lt, t) => { const fall = io(lt, 1.2, 2.8); return (<g><rect width={1080} height={1920} fill="url(#navy)" /><g transform={`translate(0 ${-fall * 900})`}><g opacity={1 - io(lt, 1.1, 1.4)}><LightAngel x={540} y={900} s={0.9} t={t} red={1} star={0.6} /></g><Clouds y={1380} t={t} c="#E8C8C0" /><Clouds y={2100} t={t + 2} c="#C8B4B0" /><Clouds y={2500} t={t + 5} c="#C8B4B0" /></g><g opacity={io(lt, 1.0, 1.12) * (1 - io(lt, 2.6, 2.9))}><Lightning on={0.6 + 0.4 * Math.sin(t * 30)} t={t} /><circle cx={540} cy={700 + fall * 900} r={22} fill={RED} /><circle cx={540} cy={700 + fall * 900} r={90} fill="url(#rglow)" /></g><g transform="translate(0 420)"><Scroll txt={["«Yo veía a Satanás", "caer del cielo", "como un rayo»"]} ref_="LUCAS 10:18" on={io(lt, 0, 0.3) * (1 - io(lt, 1.1, 1.3))} /></g></g>); } },
+  // 8 · ahora fíjate en algo raro: aterriza el demonio (chispas) y aparece un haz a la izquierda
+  { at: 17.3, cam: [1.12, 1.0, 0, 0], draw: (lt, t) => { const d = io(lt, 0, 0.25); return (<g>{hell(t)}<rect x={220} y={0} width={110} height={1500} fill="url(#beam)" opacity={io(lt, 1.0, 1.4)} /><Cracks y={1300} t={t} /><Demon x={540} y={1300 - (1 - d) * 900} s={1.3} t={t} wing={0.4 + 0.6 * io(lt, 0.2, 0.6)} /><circle cx={540} cy={1300} r={300} fill="url(#rglow)" opacity={io(lt, 0.2, 0.3) * (1 - io(lt, 0.4, 1))} /><Embers t={t} n={50} /></g>); } },
+  // 9 · el diablo nunca quiere volver: retrocede y se desvanece
+  { at: 20.3, cam: [1.0, 1.05, 0, 0], draw: (lt, t) => { const b = io(lt, 0.6, 1.8); return (<g>{hell(t)}<rect x={220} y={0} width={110} height={1500} fill="url(#beam)" /><Cracks y={1300} t={t} /><Demon x={540} y={1300 - b * 120} s={1.3 - b * 0.6} t={t} o={1 - b * 0.7} /></g>); } },
+  // 10 · Santiago escribió
+  { at: 22.2, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{hell(t)}<rect x={220} y={0} width={110} height={1500} fill="url(#beam)" /><Cracks y={1300} t={t} /><Scroll txt={["«También los demonios", "creen, y tiemblan»"]} ref_="SANTIAGO 2:19" on={io(lt, 0, 0.3)} /></g>) },
+  // 11 · los demonios creen en Dios… y tiemblan: multitud bajo el haz
+  { at: 23.3, cam: [1.0, 1.1, 0, 60], draw: (lt, t) => { const sh = io(lt, 1.4, 1.6); return (<g>{hell(t)}<rect x={180} y={0} width={160} height={1500} fill="url(#beam)" /><Cracks y={1320} t={t} />{Array.from({ length: 3 }, (_, r) => Array.from({ length: 7 + r * 2 }, (_, i) => <g key={`${r}${i}`} transform={`translate(${Math.sin(t * 45 + i + r) * 5 * sh} 0)`}><Demon x={40 + i * (1000 / (6 + r * 2))} y={1320 + r * 110} s={0.32 + r * 0.1} t={t + i} wing={0.7} /></g>))}</g>); } },
+  // 12 · creen, pero no se arrepienten: la multitud se oscurece, brillo rojo abajo
+  { at: 25.5, cam: [1.12, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#1A0204" /><Cracks y={1320} t={t} />{Array.from({ length: 2 }, (_, r) => Array.from({ length: 9 }, (_, i) => <Demon key={`${r}${i}`} x={60 + i * 120} y={1340 + r * 110} s={0.38 + r * 0.1} t={t + i} wing={0.7} o={0.7} />))}<circle cx={540} cy={1700} r={260} fill="url(#rglow)" /></g>) },
+  // 13 · padre de mentira: el Edén
+  { at: 27.0, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<Tree x={620} y={1450} t={t} /><Ground y={1450} c="#0E1222" /><Fig x={290} y={1450} s={1.1} t={t} fill="#2C3E70" rim="#A8C8FF" /><g transform="translate(0 120)"><Scroll txt={["«Es mentiroso,", "y padre de mentira»"]} ref_="JUAN 8:44" on={io(lt, 1.5, 1.8)} /></g></g>) },
+  // 14 · desde el Edén no ha dejado de engañar: estira la mano y toma el fruto, que brilla en rojo
+  { at: 29.5, cam: [1.0, 1.1, 60, 0], draw: (lt, t) => { const r = io(lt, 0.5, 1.4); return (<g>{nightSky(t)}<Tree x={620} y={1450} t={t} /><Ground y={1450} c="#0E1222" /><Fig x={290} y={1450} s={1.1} t={t} fill="#2C3E70" rim="#A8C8FF" /><path d={`M330 1170 L ${330 + r * 220} ${1170 - r * 100}`} stroke="#2C3E70" strokeWidth={30} strokeLinecap="round" /><circle cx={560} cy={1060} r={18 + io(lt, 1.5, 1.8) * 6} fill={io(lt, 1.5, 1.8) > 0.5 ? RED : "#FFB040"} /><circle cx={560} cy={1060} r={90} fill="url(#rglow)" opacity={io(lt, 1.5, 1.9)} /></g>); } },
+  // 15 · por eso el Apocalipsis ya escribió su final: rollo sobre la lava; el rollo se inclina y cae
+  { at: 31.9, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => { const fl = io(lt, 2.1, 2.8); return (<g><rect width={1080} height={1920} fill="#140406" /><Lava y={1650 - io(lt, 2.0, 2.8) * 200} t={t} /><g transform={`translate(${fl * 60} ${fl * 700}) rotate(${fl * 25} 540 960)`} opacity={1 - io(lt, 2.6, 2.8)}><Scroll txt={["«El diablo fue lanzado", "al lago de fuego»"]} ref_="APOCALIPSIS 20:10" on={io(lt, 0.2, 0.5)} /></g></g>); } },
+  // 16 · el lago de fuego: la lava sube y lo llena todo
+  { at: 34.7, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A0404" /><Lava y={1450 - io(lt, 0, 0.6) * 550} t={t} /><circle cx={540} cy={900} r={300} fill="url(#lglow)" opacity={0.6} /><Embers t={t} n={80} /></g>) },
+  // 17 · Hebreos: cielo azul de noche, haz central, ángeles en V y el rollo
+  { at: 35.6, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<rect x={440} y={0} width={200} height={1920} fill="url(#beam)" />{Array.from({ length: 8 }, (_, i) => { const sd = i < 4 ? -1 : 1, k = i % 4; return <LightAngel key={i} x={540 + sd * (130 + k * 110)} y={1250 - k * 60} s={0.22} t={t + i} star={0} />; })}<Clouds y={1600} t={t} c="#B8A890" o={0.6} /><Scroll txt={["«No socorrió a los ángeles,", "sino a la descendencia", "de Abraham»"]} ref_="HEBREOS 2:16" on={io(lt, 0, 0.3)} /></g>) },
+  // 18 · no vino a rescatar ángeles: los ángeles en V suben, la gente abajo, Jesús baja por el haz
+  { at: 38.5, cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<rect x={440} y={0} width={200} height={1920} fill="url(#beam)" />{Array.from({ length: 8 }, (_, i) => { const sd = i < 4 ? -1 : 1, k = i % 4; return <LightAngel key={i} x={540 + sd * (130 + k * 110)} y={560 - k * 60 - lt * 40} s={0.2} t={t + i} star={0} />; })}<Clouds y={900} t={t} c="#B8A890" o={0.5} /><g transform={`translate(0 ${io(lt, 0.4, 2) * 500})`}><circle cx={540} cy={880} r={220} fill="url(#lglow)" /><Fig x={540} y={1050} s={0.75} t={t} fill="#FFF4D8" rim="#FFFFFF" /></g><People y={1760} n={11} s={0.5} t={t} /></g>) },
+  // 19 · vino por nosotros: Jesús entre la gente abre los brazos
+  { at: 40.6, cam: [1.05, 1.15, 0, 80], draw: (lt, t) => (<g>{nightSky(t)}<rect x={440} y={0} width={200} height={1920} fill="url(#beam)" /><LightPerson x={540} y={1560} s={0.8} t={t} arms={io(lt, 0.4, 0.8)} /><circle cx={540} cy={1300} r={500} fill="url(#lglow)" opacity={io(lt, 0.4, 0.9) * 0.7} /><People y={1780} n={11} s={0.5} t={t} /></g>) },
+  // 20 · así que la pregunta no es si Dios lo perdonaría: el demonio con los brazos en V, haz pequeño arriba
+  { at: 42.1, cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g>{hell(t)}<rect x={490} y={0} width={100} height={300} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={540} y={1450} s={1.6} t={t} arms={1} /></g>) },
+  // 21 · es que el diablo nunca quiso pedirlo: la pantalla se rompe; queda lejos, de espaldas a la luz, y se va
+  { at: 45.4, cam: [1.0, 1.0, 0, 0], draw: (lt, t) => { const b = io(lt, 1.2, 2.2); return (<g>{hell(t)}<rect x={220} y={0} width={130} height={1500} fill="url(#beam)" opacity={io(lt, 0.5, 0.8)} /><Cracks y={1450} t={t} />{lt < 0.35 ? <Demon x={540} y={1450} s={1.6} t={t} arms={1} /> : <Demon x={620} y={1450 - b * 100} s={1.0 - b * 0.4} t={t} o={1 - b * 0.8} />}<Shatter p={io(lt, 0, 0.8)} /></g>); } },
+  // 22 · pero a ti, Dios todavía te espera con los brazos abiertos: camino de luz sobre el mar
+  { at: 47.6, cam: [1.0, 1.08, 0, 0], draw: (lt, t) => { const op = io(lt, 2.0, 2.4); return (<g>{nightSky(t)}<Clouds y={500} t={t} c="#C8B49A" o={0.7} /><Clouds y={760} t={t + 3} c="#A89880" o={0.5} />{sea(1080)}<path d="M500 1080 L 580 1080 L 900 1920 L 180 1920 Z" fill="#FFE6A8" opacity={0.55} /><g opacity={io(lt, 0.3, 0.9)}><LightPerson x={540} y={1080} s={0.55} t={t} arms={op} /></g><circle cx={540} cy={960} r={500} fill="url(#lglow)" opacity={op * (1 - io(lt, 2.5, 3)) * 0.9} /><Fig x={540} y={1760 - io(lt, 0, 2.5) * 120} s={0.85} t={t} walk={1 - op} arms={io(lt, 2.2, 2.6) * 0.5} fill="#1A2A4A" rim="#FFF4D8" /></g>); } },
 ];
 const SDS = [...SD].sort((a, b) => a.at - b.at);
 export const ZKDiablo: React.FC = () => {
