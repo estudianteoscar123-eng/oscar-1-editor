@@ -185,8 +185,6 @@ const SD: Sc[] = [
   { at: 45.4, cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g>{hell(t)}<rect x={440} y={0} width={200} height={1500} fill="url(#beam)" /><Cracks y={1450} t={t} /><Demon x={760 + io(lt, 0, 1.5) * 200} y={1450} s={1.2} t={t} /></g>) },
   // 22 · a ti, Dios te espera con los brazos abiertos: camino de luz
   { at: 47.6, cam: [1.0, 1.2, 0, -120], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#sea)" /><Clouds y={500} t={t} c="#D8D0E0" o={0.5} /><path d="M480 1920 L 600 1920 L 560 900 L 520 900 Z" fill="#FFF4D8" opacity={0.7} /><LightPerson x={540} y={900} s={0.8} t={t} arms={1} /><Fig x={540} y={1700 - io(lt, 0, 3) * 200} s={0.7} t={t} walk={1} fill="#1A2A4A" rim="#FFF4D8" /></g>) },
-  // 23 · envíaselo…: nubes
-  { at: 50.5, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><Clouds y={900} t={t} c="#FFF4E8" /><Clouds y={1300} t={t + 3} c="#FFF4E8" /><LightPerson x={540} y={800} s={0.6} t={t} arms={1} /></g>) },
 ];
 const SDS = [...SD].sort((a, b) => a.at - b.at);
 export const ZKDiablo: React.FC = () => {
@@ -198,7 +196,7 @@ export const ZKDiablo: React.FC = () => {
       <Finish f={f} />
       <Cap t={Math.max(t, WD[0].s)} W={WD} keys={new Set(["diablo", "perdon", "perdonaria", "perfecto", "luz", "dios", "satanas", "rayo", "raro", "tiemblan", "arrepienten", "mentira", "final", "fuego", "angeles", "nosotros", "abiertos"])} />
       <Audio src={staticFile("zk20/diablo.wav")} />
-      <Audio src={staticFile("zk/songs/short3_ah.mp3")} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} loop />
+      <Audio src={staticFile("zk/songs/short1_ah.mp3")} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} />
     </AbsoluteFill>
   );
 };

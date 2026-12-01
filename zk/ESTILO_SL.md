@@ -205,3 +205,8 @@ REGLAS NUEVAS SL: anime solo de fuente original (episodios), nunca de edits ajen
 - Tipos: curiosidad (pregunta/dato), promesa ("lo que pasó después…"), le toca a él, secreto ("lo que casi nadie sabe"), giro, final pendiente.
 - Control: antes de grabar, marcar en el guion dónde cae cada razón; tramo > 10 s sin razón nueva = reescribir.
 - Frame 0: imagen de alto contraste que ya sea una pregunta (algo raro/imposible), nunca escena oscura vacía.
+
+## Reglas de producción (usuario, 1 dic.)
+1. Velocidad máxima SIN perder calidad (la calidad manda): guion aprobado → voz de una sola vez → escenas con tiempos fijos desde el json → render. Nada de pruebas intermedias innecesarias.
+2. CERO errores: antes de entregar revisar sonido (música cubre TODO el video sin loop ni corte ni marca de agua; nunca usar una canción más corta que el video), voz (palabras inventadas, cortes), subtítulos (ortografía) y escenas (nada tapa el subtítulo, nada quieto > 3 s).
+3. Sin CTA en ZK, aunque la referencia lo tenga.
