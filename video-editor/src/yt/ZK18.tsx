@@ -243,3 +243,5 @@ export const ZKPerla: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export { PDefs, PearlGate, Clouds, City, Wings, Camp, Soldiers, Big, Label };
