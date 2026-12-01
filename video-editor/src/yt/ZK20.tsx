@@ -227,69 +227,93 @@ export const ZKDiablo: React.FC = () => {
 };
 
 // ======================== 2 · ¿CÓMO SERÁ EL FIN DEL MUNDO? ========================
-const WF = merge(words(dfi, { seis: "6" }));
+const WF = merge(words(dfi, { seis: "6", apocalipsis: "Apocalipsis" })).reduce((o, w) => { const p = o[o.length - 1]; if (p && /^6+[.,]?$/.test(p.w) && /^6[.,]?$/.test(w.w) && p.w.replace(/[.,]/g, "").length < 3) { p.w = p.w.replace(/[.,]/g, "") + w.w; p.e = w.e; } else o.push({ ...w }); return o; }, [] as ReturnType<typeof words>);
 const F = finder(WF);
 export const ZKFIN_TOTAL = Math.round((WF[WF.length - 1].e + 0.4) * FPS);
-const town = (t: number, lit = 0.5) => (<g><Houses y={1450} lit={lit} /><rect x={-100} y={1450} width={1300} height={500} fill="#0A0808" /><People y={1700} n={10} s={0.42} t={t} /></g>);
+// ---- piezas del fin del mundo (fieles a la referencia) ----
+const Hooded: React.FC<{ x: number; y: number; s: number; c?: string; mark?: number }> = ({ x, y, s, c = "#2A3A6A", mark = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-60 0 Q -70 -120 -50 -200 Q -46 -250 0 -262 Q 46 -250 50 -200 Q 70 -120 60 0 Z" fill={c} stroke="#FFE6A8" strokeWidth={3} strokeOpacity={0.6} />
+    <circle cx={0} cy={-232} r={10} fill={RED} opacity={mark} /><circle cx={0} cy={-232} r={30} fill="url(#rglow)" opacity={mark} />
+  </g>
+);
+const Crowd: React.FC<{ y: number; c?: string; mark?: number; n?: number }> = ({ y, c, mark = 0, n = 9 }) => (
+  <g>{Array.from({ length: n }, (_, i) => <Hooded key={i} x={60 + i * (960 / (n - 1))} y={y + (i % 2) * 24} s={0.9 + (i % 3) * 0.08} c={c} mark={mark * io(mark * 10, i * 0.6, i * 0.6 + 1)} />)}</g>
+);
+const Town: React.FC<{ y: number; lit?: number; gold?: number; mark?: number }> = ({ y, lit = 0.8, gold = 0, mark = 0 }) => (
+  <g><Houses y={y} lit={lit} /><rect x={-100} y={y + 20} width={1300} height={700} fill={gold > 0.5 ? "#3A2414" : "#121628"} /><path d={`M-100 ${y + 20} L 1200 ${y + 20}`} stroke="#FFE6A8" strokeWidth={2} opacity={0.5} /><Crowd y={y + 330} c={gold > 0.5 ? "#8A6A3A" : "#2A3A6A"} mark={mark} /></g>
+);
+const Meteor: React.FC<{ x0: number; p: number; y1: number }> = ({ x0, p, y1 }) => p <= 0 ? null : p < 1 ? (
+  <g><path d={`M${x0 - p * 260} ${-80 + p * (y1 + 80)} l 200 -300`} stroke="url(#beam)" strokeWidth={50} opacity={0.7} /><circle cx={x0 - p * 260} cy={-80 + p * (y1 + 80)} r={26} fill="#FFE0A0" /><circle cx={x0 - p * 260} cy={-80 + p * (y1 + 80)} r={70} fill="url(#lglow)" /></g>
+) : <circle cx={x0 - 260} cy={y1} r={60 + (p - 1) * 500} fill="none" stroke="#FFD08A" strokeWidth={6} opacity={Math.max(0, 1 - (p - 1) * 2.5)} />;
+const Cone: React.FC<{ o?: number }> = ({ o = 1 }) => <path d="M380 -40 L 700 -40 L 1000 1700 L 80 1700 Z" fill="url(#beam)" opacity={0.35 * o} />;
+const Kings: React.FC<{ t: number; cross: number }> = ({ t, cross }) => (
+  <g>{[-1, 1].map((sd) => <g key={sd}><Fig x={540 + sd * 230} y={1600} s={1.2} crown t={t} face={sd > 0 ? -1 : 1} fill="#3A0A10" rim="#FFC08A" /><path d={`M${540 + sd * 150} 1250 L ${540 + sd * (150 - 120 * cross) - sd * 20} ${1250 - 260}`} stroke="#FFD8C8" strokeWidth={10} strokeLinecap="round" /><path d={`M${540 + sd * 150} 1250 L ${540 + sd * (150 - 120 * cross) - sd * 20} ${1250 - 260}`} stroke={RED} strokeWidth={26} opacity={0.35} strokeLinecap="round" /></g>)}</g>
+);
+const Earth: React.FC<{ y: number }> = ({ y }) => (
+  <g><circle cx={320} cy={y} r={300} fill="url(#lglow)" opacity={0.5} /><circle cx={320} cy={y} r={230} fill="#2A5A9A" /><path d={`M200 ${y - 120} q 60 -40 120 10 q 40 60 -20 90 q -80 20 -100 -100 Z M 380 ${y + 20} q 80 -10 90 60 q -40 80 -110 30 Z`} fill="#3A8A4A" /><circle cx={320} cy={y} r={230} fill="none" stroke="#BFE0FF" strokeWidth={8} opacity={0.6} /></g>
+);
+const Rock: React.FC<{ y: number }> = ({ y }) => <path d={`M560 ${y} Q 700 ${y - 120} 860 ${y - 60} Q 1000 ${y} 1080 ${y + 60} L 1080 1920 L 520 1920 Z`} fill="#10121E" stroke="#FFE6A8" strokeWidth={3} strokeOpacity={0.4} />;
 const SF: Sc[] = [
-  // 0 · sol, luna y meteoro sobre la gente (portada)
-  { at: 0, cam: [1.0, 1.1, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} /><Sun x={260} y={700} r={150} /><Moon x={820} y={560} r={80} /><path d={`M${700 - lt * 120} ${300 + lt * 260} l 80 -140`} stroke="#FFF4D8" strokeWidth={6} opacity={0.8} /><circle cx={700 - lt * 120} cy={300 + lt * 260} r={14} fill="#FFF4D8" />{town(t)}</g>) },
+  // 0 · sol, luna gris, meteoros que impactan el pueblo (portada)
+  { at: 0, cam: [1.0, 1.1, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} /><Sun x={270} y={620} r={170} /><Moon x={850} y={480} r={80} /><Meteor x0={900} p={io(lt, 0, 0.9) + Math.max(0, lt - 0.9) * 1.2} y1={1250} /><Meteor x0={1100} p={io(lt, 0.8, 1.7) + Math.max(0, lt - 1.7) * 1.2} y1={1250} /><Meteor x0={700} p={io(lt, 1.9, 2.6) + Math.max(0, lt - 2.6) * 1.2} y1={1250} /><Town y={1250} /></g>) },
   // 1 · el sol se vuelve negro
-  { at: F("sol", 0, 3.5), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} /><Sun x={420} y={720} r={170} black={io(lt, 0, 0.8)} /><Moon x={850} y={560} r={70} />{town(t, 0.3)}</g>) },
+  { at: F("sol", 0, 3.5), cam: [1.12, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect width={1080} height={1920} fill="#5A0A12" opacity={0.35 * io(lt, 0.3, 1.2)} /><Stars t={t} /><Sun x={300} y={640} r={180} black={io(lt, 0.3, 1.0)} /><Moon x={850} y={480} r={80} /><Town y={1250} lit={0.6} /></g>) },
   // 2 · la luna roja como sangre
-  { at: F("luna", 0, 5), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={420} y={720} r={170} black={1} /><Moon x={850} y={560} r={80} red={io(lt, 0, 0.8)} />{town(t, 0.2)}</g>) },
-  // 3 · las estrellas caen del cielo
-  { at: F("estrellas", 0, 7), cam: [1.0, 1.15, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Sun x={420} y={720} r={170} black={1} /><Moon x={850} y={560} r={80} red={1} />{Array.from({ length: 12 }, (_, i) => { const p = ((lt * 0.6 + rnd(i)) % 1); const x = rnd(i + 3) * 1080 - p * 200, y = p * 1400; return <g key={i}><path d={`M${x} ${y} l 90 -160`} stroke="#FFF4D8" strokeWidth={4} opacity={0.7} /><circle cx={x} cy={y} r={10} fill="#FFF4D8" /></g>; })}{town(t, 0.2)}</g>) },
-  // 4 · un libro sellado con siete sellos
-  { at: F("todo", 0, 10), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Beams t={t} n={3} o={0.6} /><Seals y={1100} broken={0} t={t} /><Big txt="7" y={820} on={io(lt, 0.4, 0.8)} size={160} /></g>) },
-  // 5 · que solo Jesús puede abrir
-  { at: F("solo", 0, 13), cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><rect x={420} y={0} width={240} height={1400} fill="url(#beam)" /><LightPerson x={540} y={1000} s={0.9} t={t} arms={0.3} /><Seals y={1200} broken={0} t={t} /></g>) },
-  // 6 · al romperlos
-  { at: F("al", 0, 15.4), cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><LightPerson x={540} y={950} s={0.8} t={t} arms={0.6} /><Seals y={1200} broken={Math.floor(io(lt, 0, 1) * 7)} t={t} /></g>) },
-  // 7 · cuatro jinetes: la conquista (caballo blanco, corona, arco)
-  { at: F("conquista", 0, 18), cam: [1.0, 1.1, -60, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#nsky)" /><Stars t={t} /><Ground y={1500} c="#0A0606" /><Horse x={300 + lt * 120} y={1500} s={1.1} t={t} c="#F0EEE8" crown prop="bow" /></g>) },
-  // 8 · la guerra (caballo rojo, espada)
-  { at: F("guerra", 0, 19.5), cam: [1.0, 1.1, -60, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Ground y={1500} c="#0A0606" /><Horse x={300 + lt * 120} y={1500} s={1.1} t={t} c="#A01016" prop="sword" /></g>) },
-  // 9 · el hambre (caballo negro, balanza)
-  { at: F("hambre", 0, 20.5), cam: [1.0, 1.1, -60, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#14141C" /><Ground y={1500} c="#0A0606" /><Horse x={300 + lt * 120} y={1500} s={1.1} t={t} c="#1A1A1E" rider="#0A0A0A" prop="scale" /><path d="M-100 1500 Q 540 1460 1200 1500" stroke={GOLD} strokeWidth={3} opacity={0.6} /></g>) },
-  // 10 · la muerte (caballo pálido)
-  { at: F("muerte", 0, 21.5), cam: [1.0, 1.1, -60, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0E1410" /><Ground y={1500} c="#0A0606" /><Horse x={300 + lt * 120} y={1500} s={1.1} t={t} c="#8AA090" rider="#1A1A1A" /></g>) },
-  // 11 · suenan siete trompetas
-  { at: F("despues", 0, 23), cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Stars t={t} /><Trumpets y={800} t={t} n={Math.ceil(io(lt, 0, 1.2) * 7)} />{sea(1450)}</g>) },
-  // 12 · una montaña de fuego cae al mar
-  { at: F("montana", 0, 25), cam: [1.0, 1.15, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Stars t={t} />{sea(1450)}<Mountain p={io(lt, 0, 1.5)} t={t} /><circle cx={500} cy={1450} r={400 * io(lt, 1.3, 2)} fill="url(#fglow)" opacity={1 - io(lt, 1.8, 2.6)} /></g>) },
-  // 13 · aparece la bestia
-  { at: F("aparece", 0, 27), cam: [1.0, 1.15, 0, 80], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Beast y={1200} t={t} rise={io(lt, 0, 1.2)} /><People y={1750} n={10} s={0.42} t={t} /></g>) },
-  // 14 · a todos les ponen su marca
-  { at: F("todos", 0, 29), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A0408" /><Beast y={900} t={t} rise={1} />{Array.from({ length: 10 }, (_, i) => <g key={i}><Fig x={70 + i * 105} y={1700 + (i % 2) * 30} s={0.5} t={t + i} fill="#2A3A5A" rim="#FFF4D8" /><circle cx={70 + i * 105} cy={1700 + (i % 2) * 30 - 176} r={8} fill={RED} opacity={io(lt, i * 0.08, i * 0.08 + 0.2)} /></g>)}</g>) },
-  // 15 · el 666
-  { at: F("6", 0, 31), cam: [1.0, 1.2, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A0408" /><Beast y={900} t={t} rise={1} /><Big txt="666" y={1200} on={io(lt, 0, 0.3)} size={260} c="#FFE0D8" /></g>) },
-  // 16 · los reyes se reúnen: Armagedón
-  { at: F("reyes", 0, 33), cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Armies y={1500} t={t} /><Ground y={1550} c="#140406" /></g>) },
-  // 17 · un lugar llamado Armagedón
-  { at: F("armagedon", 0, 36), cam: [1.2, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Armies y={1500} t={t} /><Ground y={1550} c="#140406" /><Big txt="ARMAGEDÓN" y={800} on={io(lt, 0, 0.4)} size={120} /></g>) },
-  // 18 · el cielo se abre
-  { at: F("pero", 0, 38), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A0408" /><Beast y={1500} t={t} rise={1} /><rect x={540 - 400 * io(lt, 0, 1)} y={0} width={800 * io(lt, 0, 1)} height={1100} fill="url(#beam)" /></g>) },
-  // 19 · Jesús regresa en un caballo blanco
-  { at: F("jesus", 1, 40), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#14080C" /><circle cx={540} cy={700} r={520} fill="url(#lglow)" /><Horse x={480} y={1000 - Math.sin(lt * 2) * 20} s={0.95} t={t} c="#FFFFFF" rider="#FFF4D8" crown /><Beast y={1650} t={t} rise={1} /></g>) },
-  // 20 · la bestia es derrotada
-  { at: F("bestia", 1, 42), cam: [1.0, 1.15, 0, 120], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#14080C" /><circle cx={540} cy={500} r={600} fill="url(#lglow)" opacity={0.8} /><Beast y={1500} t={t} rise={1 - io(lt, 0.2, 1.6)} /><rect width={1080} height={1920} fill="#FFF4D8" opacity={0.3 * (1 - io(lt, 0, 0.4))} /></g>) },
-  // 21 · lo que casi nadie cuenta: «un cielo nuevo y una tierra nueva»
-  { at: F("y", -1, 44.5), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Scroll txt={["«Vi un cielo nuevo", "y una tierra nueva»"]} ref_="APOCALIPSIS 21:1" on={io(lt, 0, 0.35)} /></g>) },
-  // 22 · amanecer sobre el mar, alguien mira
-  { at: F("tierra", 1, 48), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><Morning t={t} rise={io(lt, 0, 2.5)} />{sea(1350)}<Fig x={540} y={1500} s={0.8} t={t} fill="#1A2A4A" rim="#FFF4D8" /></g>) },
-  // 23 · una ciudad de oro baja del cielo
-  { at: F("ciudad", 0, 50), cam: [1.0, 1.15, 0, -60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><City x={540} y={500 + io(lt, 0, 2.5) * 250} s={0.8} t={t} /><Clouds y={1200} t={t} c="#FFF4E8" /><Fig x={540} y={1700} s={0.9} t={t} fill="#1A2A4A" rim="#FFF4D8" /></g>) },
-  // 24 · Dios seca toda lágrima
-  { at: F("dios", 0, 53), cam: [1.15, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><City x={540} y={650} s={0.6} t={t} /><Clouds y={1250} t={t} c="#FFF4E8" /><Fig x={540} y={1700} s={1.0} t={t} fill="#1A2A4A" rim="#FFF4D8" /><circle cx={560} cy={1290} r={10} fill="#BFE0FF" opacity={1 - io(lt, 0.6, 1.2)} /></g>) },
-  // 25 · ya no habrá muerte ni dolor: brazos alzados en la luz
-  { at: F("ya", 0, 55), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#heaven)" /><Beams t={t} n={5} /><LightPerson x={540} y={1500} s={1.1} t={t} arms={io(lt, 0, 0.8)} /></g>) },
-  // 26 · así que según el Apocalipsis: sol negro, luna roja (recuerda)
-  { at: F("asi", 0, 58), cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={400} y={800} r={170} black={1} /><Moon x={850} y={600} r={80} red={1} /></g>) },
-  // 27 · no es el final: el sol vuelve
-  { at: F("final", 0, 60), cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={540} y={800} r={190} black={1 - io(lt, 0, 1.2)} /></g>) },
-  // 28 · es un nuevo comienzo: pueblo iluminado bajo el sol
-  { at: F("comienzo", 0, 62), cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><Sun x={540} y={760} r={190} />{town(t, 1)}</g>) },
+  { at: F("luna", 0, 5), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={300} y={640} r={180} black={1} /><Moon x={850} y={480} r={80} red={io(lt, 0.1, 0.8)} /><Town y={1250} lit={0.5} /></g>) },
+  // 3 · las estrellas caen del cielo e impactan
+  { at: F("estrellas", 0, 7), cam: [1.0, 1.12, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Sun x={300} y={640} r={180} black={1} /><Moon x={850} y={480} r={80} red={1} />{Array.from({ length: 6 }, (_, i) => { const st = i * 0.35; return <Meteor key={i} x0={500 + rnd(i) * 650} p={io(lt, st, st + 0.8) + Math.max(0, lt - st - 0.8) * 1.2} y1={1250} />; })}<Town y={1250} lit={0.5} /></g>) },
+  // 4 · un libro sellado con siete sellos: entra inclinado bajo un foco
+  { at: F("todo", 0, 10), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => { const k = io(lt, 0, 0.8); return (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} n={60} /><Cone /><g transform={`translate(${(1 - k) * -200} ${(1 - k) * -400}) rotate(${(1 - k) * -14} 540 1150)`}><Seals y={1150} broken={0} t={t} /></g></g>); } },
+  // 5 · que solo Jesús puede abrir: aparece detrás, de luz
+  { at: F("solo", 0, 13), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} n={60} /><Cone /><g opacity={io(lt, 0, 0.6)}><LightPerson x={540} y={1100} s={0.95} t={t} arms={0.2} /></g><Seals y={1150} broken={0} t={t} /></g>) },
+  // 6 · al romperlos: los sellos se rompen y el rollo queda limpio
+  { at: F("romperlos", 0, 15.4), cam: [1.08, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Cone /><LightPerson x={540} y={1100} s={0.95} t={t} arms={0.2} /><Seals y={1150} broken={Math.floor(io(lt, 0, 0.6) * 8)} t={t} /></g>) },
+  // 7 · salen cuatro jinetes: los cuatro en fila galopando
+  { at: F("cuatro", 0, 16.5), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} />{sea(1100)}{[["#F0EEE8", "bow"], ["#A01016", "sword"], ["#1A1A1E", "scale"], ["#8AA090", "none"]].map(([c, pr], i) => <Horse key={i} x={-120 + i * 280 + lt * 140} y={1100} s={0.42} t={t + i} c={c} rider={i === 0 ? "#F0EEE8" : "#1A1A1A"} prop={pr as "bow"} crown={i === 0} />)}</g>) },
+  // 8–11 · cada jinete entra galopando de cerca
+  { at: F("conquista", 0, 18), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><circle cx={540} cy={1000} r={600} fill="url(#lglow)" opacity={0.35} />{sea(1350)}<Horse x={-200 + io(lt, 0, 0.5) * 680} y={1350} s={1.15} t={t} c="#F0EEE8" rider="#F0EEE8" crown prop="bow" /></g>) },
+  { at: F("guerra", 0, 19.5), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#1A0A12" /><circle cx={540} cy={1000} r={600} fill="url(#rglow)" opacity={0.6} />{sea(1350)}<Horse x={-200 + io(lt, 0, 0.5) * 680} y={1350} s={1.15} t={t} c="#A01016" prop="sword" /></g>) },
+  { at: F("hambre", 0, 20.5), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#2A2A3A" /><circle cx={540} cy={1000} r={600} fill="url(#lglow)" opacity={0.25} />{sea(1350)}<Horse x={-200 + io(lt, 0, 0.5) * 680} y={1350} s={1.15} t={t} c="#1A1A1E" rider="#0A0A0A" prop="scale" /></g>) },
+  { at: F("muerte", 0, 21.5), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#14221C" /><circle cx={540} cy={1000} r={600} fill="url(#lglow)" opacity={0.2} />{sea(1350)}<Horse x={-200 + io(lt, 0, 0.5) * 680} y={1350} s={1.15} t={t} c="#6A8A70" rider="#1A1A1A" /></g>) },
+  // 12 · suenan siete trompetas: ángeles en arco con ondas de sonido, mar abajo
+  { at: F("despues", 0, 23), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} /><Trumpets y={900} t={t} n={Math.ceil(io(lt, 0, 0.8) * 7)} />{[0, 1, 2].map((k) => <path key={k} d={`M${140 - k * 40} ${700 - k * 40} Q 540 ${420 - k * 60} ${940 + k * 40} ${700 - k * 40}`} stroke="#FFF4D8" strokeWidth={3} fill="none" opacity={0.4 * (0.5 + 0.5 * Math.sin(t * 6 - k))} />)}{sea(1400)}</g>) },
+  // 13 · una montaña de fuego cae al mar: salpicadura roja
+  { at: F("montana", 0, 25), cam: [1.0, 1.12, 0, 40], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} /><g opacity={1 - io(lt, 0.2, 0.8)}><Trumpets y={700} t={t} n={7} /></g>{sea(1400)}<Mountain p={io(lt, 0, 1.4)} t={t} /><circle cx={500} cy={1420} r={500 * io(lt, 1.3, 1.9)} fill="url(#rglow)" opacity={1 - io(lt, 1.9, 2.8)} /></g>) },
+  // 14 · aparece la bestia: sube detrás del horizonte, sobre la fila de gente
+  { at: F("aparece", 0, 27), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Beast y={1050} t={t} rise={io(lt, 0, 1.0)} /><rect x={-100} y={1150} width={1300} height={900} fill="#3A0A10" /><Crowd y={1650} /></g>) },
+  // 15 · a todos les ponen su marca: puntos rojos en la frente
+  { at: F("todos", 0, 29), cam: [1.06, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Beast y={1000} t={t} rise={1} /><rect x={-100} y={1100} width={1300} height={900} fill="#3A0A10" /><Crowd y={1600} mark={io(lt, 0.2, 1.4)} /></g>) },
+  // 16 · el 666
+  { at: F("6", 0, 31), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Beast y={1000} t={t} rise={1} /><rect x={-100} y={1100} width={1300} height={900} fill="#3A0A10" /><Crowd y={1600} mark={1} /><Big txt="666" y={1270} on={io(lt, 0, 0.4)} size={220} c="#FFE0D8" /></g>) },
+  // 17 · los reyes se reúnen: dos reyes cruzan espadas delante de los ejércitos
+  { at: F("reyes", 0, 33), cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Armies y={1350} t={t} /><Kings t={t} cross={io(lt, 1.0, 1.8)} /></g>) },
+  // 18 · Armagedón
+  { at: F("armagedon", 0, 36), cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Armies y={1350} t={t} /><Kings t={t} cross={1} /><Big txt="ARMAGEDÓN" y={760} on={io(lt, 0, 0.5)} size={110} /></g>) },
+  // 19 · pero entonces el cielo se abre: la bestia abajo, una luz nace arriba
+  { at: F("pero", 0, 38), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#1A0408" /><Beast y={1820} t={t} rise={1} /><circle cx={540} cy={800} r={80 + io(lt, 0.6, 1.6) * 500} fill="url(#lglow)" opacity={io(lt, 0.5, 1.2)} /></g>) },
+  // 20 · Jesús regresa en un caballo blanco: baja dentro de la luz
+  { at: F("jesus", 1, 40), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#1A0408" /><circle cx={540} cy={900} r={620} fill="url(#lglow)" /><Horse x={440} y={900 + io(lt, 0, 1.5) * 260} s={0.9} t={t} c="#FFFFFF" rider="#FFF4D8" crown /><Beast y={1820} t={t} rise={1} /></g>) },
+  // 21 · la bestia es derrotada: anillos de luz y se hunde
+  { at: F("derrotada", 0, 42), cam: [1.0, 1.08, 0, 60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#1A0408" /><circle cx={540} cy={900} r={620} fill="url(#lglow)" /><Horse x={440} y={1160} s={0.9} t={t} c="#FFFFFF" rider="#FFF4D8" crown />{[0, 1].map((k) => <ellipse key={k} cx={540} cy={1700} rx={200 + io(lt, k * 0.3, k * 0.3 + 0.8) * 400} ry={50 + io(lt, k * 0.3, k * 0.3 + 0.8) * 90} fill="none" stroke="#FFF4D8" strokeWidth={8} opacity={1 - io(lt, k * 0.3 + 0.5, k * 0.3 + 1)} />)}<Beast y={1820} t={t} rise={1 - io(lt, 0.2, 1.2)} /></g>) },
+  // 22 · lo que casi nadie cuenta: rollo Apocalipsis 21:1
+  { at: F("casi", 0, 44.5), cam: [1.0, 1.15, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="#0A0A14" /><Stars t={t} n={60} /><Scroll txt={["«Vi un cielo nuevo", "y una tierra nueva»"]} ref_="APOCALIPSIS 21:1" on={io(lt, 0, 0.35)} /></g>) },
+  // 23 · Juan vio un cielo nuevo: Juan sobre una roca frente al mar, amanece
+  { at: F("juan", 0, 46), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect width={1080} height={1920} fill="url(#dsky)" opacity={io(lt, 0.4, 1.8)} /><circle cx={540} cy={1100} r={200 + io(lt, 0.4, 1.8) * 300} fill="url(#lglow)" opacity={io(lt, 0.3, 1.5)} />{sea(1120)}<Rock y={1500} /><Fig x={760} y={1460} s={1.0} t={t} fill="#1A2244" rim="#FFE6A8" /></g>) },
+  // 24 · y una tierra nueva: la Tierra sube y Juan la señala
+  { at: F("tierra", 1, 48), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#dsky)" /><Earth y={1120 - io(lt, 0, 1.2) * 200} />{sea(1120)}<Rock y={1500} /><Fig x={760} y={1460} s={1.0} t={t} fill="#1A2244" rim="#FFE6A8" /><path d={`M730 1170 L ${730 - io(lt, 0.5, 1) * 150} ${1170 - io(lt, 0.5, 1) * 120}`} stroke="#1A2244" strokeWidth={26} strokeLinecap="round" /></g>) },
+  // 25 · una ciudad de oro baja del cielo
+  { at: F("ciudad", 0, 50), cam: [1.0, 1.12, 0, -60], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><circle cx={540} cy={1250} r={400} fill="url(#lglow)" /><City x={540} y={300 + io(lt, 0, 2.2) * 350} s={0.85} t={t} /><Clouds y={1000} t={t} c="#FFF4E8" o={0.8} /><path d="M-100 1500 Q 540 1420 1180 1500 L 1180 1920 L -100 1920 Z" fill="#2A1E2A" /><Hooded x={540} y={1760} s={1.4} /></g>) },
+  // 26 · Dios seca toda lágrima: de cerca, la luz llena la escena
+  { at: F("dios", 0, 53), cam: [1.15, 1.25, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><City x={540} y={500} s={1.1} t={t} /><Clouds y={1050} t={t} c="#FFF4E8" /><circle cx={540} cy={1300} r={500} fill="url(#lglow)" opacity={0.6 + io(lt, 0, 1.5) * 0.4} /><path d="M-100 1550 Q 540 1480 1180 1550 L 1180 1920 L -100 1920 Z" fill="#2A1E2A" /><Hooded x={540} y={1880} s={2.0} /></g>) },
+  // 27 · ya no habrá muerte ni dolor: alza los brazos en la luz
+  { at: F("ya", 0, 55), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hsky)" /><Clouds y={700} t={t} c="#FFF4E8" o={0.7} /><circle cx={540} cy={1100} r={700} fill="url(#lglow)" /><LightPerson x={540} y={1700} s={1.25} t={t} arms={io(lt, 0, 0.6)} /></g>) },
+  // 28 · así que, según el Apocalipsis: sol negro y luna roja entre nubes
+  { at: F("asi", 0, 58), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={300} y={700} r={180} black={1} /><Moon x={860} y={520} r={80} red={1} /><g opacity={1 - io(lt, 0.4, 1.4)}><Clouds y={600} t={t * 3} c="#C8B4B0" /><Clouds y={1100} t={t * 3 + 4} c="#C8B4B0" /></g></g>) },
+  // 29 · el fin del mundo no es el final: vuelve el pueblo, bajo el sol negro
+  { at: F("fin", 1, 60), cam: [1.0, 1.06, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><Stars t={t} /><Sun x={300} y={640} r={180} black={1} /><Moon x={860} y={480} r={80} red={1} /><g transform={`translate(0 ${(1 - io(lt, 0, 0.8)) * 500})`}><Town y={1250} lit={0.5} /></g></g>) },
+  // 30 · es un nuevo comienzo: el sol vuelve a ser de oro y el pueblo se ilumina
+  { at: F("nuevo", 1, 62), cam: [1.0, 1.08, 0, 0], draw: (lt, t) => { const g = io(lt, 0, 0.8); return (<g><rect width={1080} height={1920} fill="url(#hellsky)" /><rect width={1080} height={1920} fill="url(#hsky)" opacity={g} /><Sun x={300} y={640} r={180} black={1 - g} /><Moon x={860} y={480} r={80} red={1} /><circle cx={540} cy={1250} r={600} fill="url(#lglow)" opacity={g * 0.7} /><Town y={1250} lit={1} gold={g} /></g>); } },
 ];
 const SFS = [...SF].sort((a, b) => a.at - b.at);
 export const ZKFin: React.FC = () => {
