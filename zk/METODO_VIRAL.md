@@ -149,3 +149,8 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Público: hombres 25–44, México 57 %, EE. UU. 10 %, Colombia 6 %.
 - FB sugiere descripciones de 100–200 caracteres (+201 %); usamos títulos cortos.
 - Próximo paso: personajes famosos con cara y emoción + dato escandaloso desconocido; descripción 100–200 car. con pregunta; más volumen de prueba.
+
+## 20. Corrección del usuario (1 dic.): la cara NO es la clave
+- Las referencias (curiosidades bíblicas épicas y las 8 de REFERENCIAS_V2) superan los 100k SIN personajes con cara. Descartado "faltan caras" como diagnóstico.
+- Diferencia real con lo nuestro: TEMA y GUION. Ellos responden preguntas enormes que todos se hacen ("¿cómo será el fin del mundo?", "la batalla final", "¿y si el diablo se arrepintiera?"); los nuestros fueron datos de nicho (Gehena, el nombre Lucifer, 185.000, puertas de perla) contados como lista de datos.
+- Regla: tema = pregunta universal con demanda (fin del mundo, cielo, infierno, morir, diablo, ángeles, juicio, anticristo). Guion = historia con escalada y giro a ~70 %, no lista de datos.
