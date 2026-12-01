@@ -210,3 +210,4 @@ REGLAS NUEVAS SL: anime solo de fuente original (episodios), nunca de edits ajen
 1. Velocidad máxima SIN perder calidad (la calidad manda): guion aprobado → voz de una sola vez → escenas con tiempos fijos desde el json → render. Nada de pruebas intermedias innecesarias.
 2. CERO errores: antes de entregar revisar sonido (música cubre TODO el video sin loop ni corte ni marca de agua; nunca usar una canción más corta que el video), voz (palabras inventadas, cortes), subtítulos (ortografía) y escenas (nada tapa el subtítulo, nada quieto > 3 s).
 3. Sin CTA en ZK, aunque la referencia lo tenga.
+- Música: medir la curva de volumen del tramo usado (ebur128). NUNCA arrancar en una intro silenciosa; el tramo debe sonar parejo (~-20 LUFS) de principio a fin. Volumen en Remotion ~0.32.

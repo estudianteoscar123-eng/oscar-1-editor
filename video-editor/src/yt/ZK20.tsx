@@ -19,6 +19,8 @@ const XDefs = () => (
     <linearGradient id="heaven" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A1A2E" /><stop offset="55%" stopColor="#6A5A6A" /><stop offset="100%" stopColor="#F4E0B8" /></linearGradient>
     <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFD06A" /><stop offset="40%" stopColor="#FF6A1A" /><stop offset="100%" stopColor="#8A0A0A" /></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFF4D8" stopOpacity={0} /><stop offset="50%" stopColor="#FFF4D8" stopOpacity={0.9} /><stop offset="100%" stopColor="#FFF4D8" stopOpacity={0} /></linearGradient>
+    <linearGradient id="dbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#5A0E14" /><stop offset="100%" stopColor="#1A0406" /></linearGradient>
+    <linearGradient id="dwing" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3A080C" /><stop offset="100%" stopColor="#120204" /></linearGradient>
     <radialGradient id="rglow"><stop offset="0%" stopColor="#FF3A20" stopOpacity={0.8} /><stop offset="100%" stopColor="#8A0A0A" stopOpacity={0} /></radialGradient>
     <radialGradient id="sun" cx="40%" cy="40%"><stop offset="0%" stopColor="#FFF4C0" /><stop offset="60%" stopColor="#F0B040" /><stop offset="100%" stopColor="#B86A10" /></radialGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A2A44" /><stop offset="100%" stopColor="#05080E" /></linearGradient>
@@ -28,16 +30,16 @@ const XDefs = () => (
 const Demon: React.FC<{ x: number; y: number; s: number; t: number; arms?: number; wing?: number; o?: number }> = ({ x, y, s, t, arms = 0, wing = 1, o = 1 }) => {
   const f = Math.sin(t * 3) * 6 * wing, a = arms;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} stroke="#FF2A1A" strokeWidth={5} strokeLinejoin="round">
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} stroke="#FF3A24" strokeWidth={6} strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 10px rgba(255,40,20,0.9))" }}>
       <circle cx={0} cy={-260} r={380} fill="url(#rglow)" stroke="none" opacity={0.6} />
-      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 40} -300 L ${sd * 220} ${-470 - f} L ${sd * 330} ${-380 - f} L ${sd * 300} -300 L ${sd * 360} -250 L ${sd * 260} -230 L ${sd * 280} -170 L ${sd * 150} -200 Z`} fill="#140406" />)}
-      <path d="M-60 0 Q -80 -150 -70 -300 Q -40 -340 0 -345 Q 40 -340 70 -300 Q 80 -150 60 0 Z" fill="#0A0204" />
-      <path d="M60 -20 Q 160 20 180 -60 L 196 -40 L 186 -76 Z" fill="#0A0204" />
-      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 60} -290 Q ${sd * (120 + a * 40)} ${-240 - a * 160} ${sd * (110 + a * 70)} ${-170 - a * 300}`} stroke="#FF2A1A" strokeWidth={26} fill="none" strokeLinecap="round" />)}
-      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 60} -290 Q ${sd * (120 + a * 40)} ${-240 - a * 160} ${sd * (110 + a * 70)} ${-170 - a * 300}`} stroke="#0A0204" strokeWidth={16} fill="none" strokeLinecap="round" />)}
-      <circle cx={0} cy={-390} r={46} fill="#0A0204" />
-      <path d="M-26 -418 C -78 -426 -98 -462 -76 -500 C -74 -468 -52 -448 -10 -436 Z M 26 -418 C 78 -426 98 -462 76 -500 C 74 -468 52 -448 10 -436 Z" fill="#0A0204" />
-      <circle cx={-16} cy={-394} r={6} fill="#FF6A3A" stroke="none" /><circle cx={16} cy={-394} r={6} fill="#FF6A3A" stroke="none" />
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 40} -300 L ${sd * 220} ${-470 - f} L ${sd * 330} ${-380 - f} L ${sd * 300} -300 L ${sd * 360} -250 L ${sd * 260} -230 L ${sd * 280} -170 L ${sd * 150} -200 Z`} fill="url(#dwing)" />)}
+      <path d="M-60 0 Q -80 -150 -70 -300 Q -40 -340 0 -345 Q 40 -340 70 -300 Q 80 -150 60 0 Z" fill="url(#dbody)" />
+      <path d="M60 -20 Q 160 20 180 -60 L 196 -40 L 186 -76 Z" fill="url(#dbody)" />
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 60} -290 Q ${sd * (120 + a * 40)} ${-240 - a * 160} ${sd * (110 + a * 70)} ${-170 - a * 300}`} stroke="#FF3A24" strokeWidth={34} fill="none" strokeLinecap="round" />)}
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 60} -290 Q ${sd * (120 + a * 40)} ${-240 - a * 160} ${sd * (110 + a * 70)} ${-170 - a * 300}`} stroke="#3A0A0E" strokeWidth={22} fill="none" strokeLinecap="round" />)}
+      <circle cx={0} cy={-390} r={48} fill="url(#dbody)" />
+      <path d="M-26 -418 C -78 -426 -98 -462 -76 -500 C -74 -468 -52 -448 -10 -436 Z M 26 -418 C 78 -426 98 -462 76 -500 C 74 -468 52 -448 10 -436 Z" fill="url(#dbody)" />
+      <circle cx={-17} cy={-394} r={8} fill="#FF2A1A" stroke="none" style={{ filter: "drop-shadow(0 0 8px #FF2A1A)" }} /><circle cx={17} cy={-394} r={8} fill="#FF2A1A" stroke="none" style={{ filter: "drop-shadow(0 0 8px #FF2A1A)" }} />
     </g>
   );
 };
@@ -221,7 +223,7 @@ export const ZKDiablo: React.FC = () => {
       <Finish f={f} />
       <Cap t={Math.max(t, WD[0].s)} W={WD} keys={new Set(["diablo", "perdon", "perdonaria", "perfecto", "luz", "dios", "satanas", "rayo", "raro", "tiemblan", "arrepienten", "mentira", "final", "fuego", "angeles", "nosotros", "abiertos"])} />
       <Audio src={staticFile("zk20/diablo.wav")} />
-      <Audio src={staticFile("zk/songs/short1_ah.mp3")} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} />
+      <Audio src={staticFile("zk/songs/zk1_ah.mp3")} volume={(fr) => 0.32 * (1 - io(fr / FPS, T - 0.4, T))} />
     </AbsoluteFill>
   );
 };
@@ -325,7 +327,7 @@ export const ZKFin: React.FC = () => {
       <Finish f={f} />
       <Cap t={Math.max(t, WF[0].s)} W={WF} keys={new Set(["fin", "apocalipsis", "negro", "sangre", "estrellas", "sellos", "jesus", "jinetes", "conquista", "guerra", "hambre", "muerte", "trompetas", "fuego", "bestia", "marca", "666", "armagedon", "blanco", "nuevo", "nueva", "oro", "lagrima", "dolor", "comienzo"])} />
       <Audio src={staticFile("zk20/fin.wav")} />
-      <Audio src={staticFile("zk/songs/short2_ah.mp3")} trimBefore={200 * FPS} volume={(fr) => 0.26 * (1 - io(fr / FPS, T - 0.4, T))} />
+      <Audio src={staticFile("zk/songs/short2_ah.mp3")} trimBefore={200 * FPS} volume={(fr) => 0.32 * (1 - io(fr / FPS, T - 0.4, T))} />
     </AbsoluteFill>
   );
 };
