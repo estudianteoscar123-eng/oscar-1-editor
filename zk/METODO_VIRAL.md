@@ -154,3 +154,7 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Las referencias (curiosidades bíblicas épicas y las 8 de REFERENCIAS_V2) superan los 100k SIN personajes con cara. Descartado "faltan caras" como diagnóstico.
 - Diferencia real con lo nuestro: TEMA y GUION. Ellos responden preguntas enormes que todos se hacen ("¿cómo será el fin del mundo?", "la batalla final", "¿y si el diablo se arrepintiera?"); los nuestros fueron datos de nicho (Gehena, el nombre Lucifer, 185.000, puertas de perla) contados como lista de datos.
 - Regla: tema = pregunta universal con demanda (fin del mundo, cielo, infierno, morir, diablo, ángeles, juicio, anticristo). Guion = historia con escalada y giro a ~70 %, no lista de datos.
+
+## 21. Regla del usuario (1 dic.): todo está en el guion y las escenas
+- Las referencias abren con 2 preguntas seguidas (la 1ª abre la curiosidad, la 2ª la vuelve personal o sube lo que está en juego) y meten preguntas nuevas más adelante para reabrir la curiosidad.
+- Nada genérico: antes de escribir, estudiar QUÉ funciona en las referencias y POR QUÉ (transcribir, medir, copiar el mecanismo, no el tema).
