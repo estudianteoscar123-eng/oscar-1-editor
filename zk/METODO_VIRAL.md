@@ -141,3 +141,11 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 - Tipos: curiosidad (pregunta/dato), promesa ("lo que pasó después…"), le toca a él, secreto ("lo que casi nadie sabe"), giro, final pendiente.
 - Control: antes de grabar, marcar en el guion dónde cae cada razón; tramo > 10 s sin razón nueva = reescribir.
 - Frame 0: imagen de alto contraste que ya sea una pregunta (algo raro/imposible), nunca escena oscura vacía.
+
+## 19. Datos Ángel y Perla (FB, 1 dic., ~14 h) — techo del estilo Dark
+- Ángel 1.918 (35 % pasa 3 s, texto en frame 0) · Perla 1.884 · Gehena 2.369 · Lucifer 2.332. Los 4 Dark quedan en 1,9–2,4k: es el lote de prueba de FB (99,3 % no seguidores) y ninguno salió de ahí.
+- Texto en frame 0 vs sin texto: sin diferencia real. El problema no es la portada sola.
+- Mejores de la cuenta en FB: cómico con personajes con cara (David2, cama) 8.841 y Gedeón 6.439. Las siluetas sin cara no conectan.
+- Público: hombres 25–44, México 57 %, EE. UU. 10 %, Colombia 6 %.
+- FB sugiere descripciones de 100–200 caracteres (+201 %); usamos títulos cortos.
+- Próximo paso: personajes famosos con cara y emoción + dato escandaloso desconocido; descripción 100–200 car. con pregunta; más volumen de prueba.
