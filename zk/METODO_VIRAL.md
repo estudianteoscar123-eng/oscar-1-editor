@@ -164,3 +164,13 @@ Referencias (Drive): "¿Cómo será el fin del mundo según el Apocalipsis?", "�
 2. CERO errores: antes de entregar revisar sonido (música cubre TODO el video sin loop ni corte ni marca de agua; nunca usar una canción más corta que el video), voz (palabras inventadas, cortes), subtítulos (ortografía) y escenas (nada tapa el subtítulo, nada quieto > 3 s).
 3. Sin CTA en ZK, aunque la referencia lo tenga.
 - Música: medir la curva de volumen del tramo usado (ebur128). NUNCA arrancar en una intro silenciosa; el tramo debe sonar parejo (~-20 LUFS) de principio a fin. Volumen en Remotion ~0.32.
+
+## PROCESO OBLIGATORIO (usuario, 2 dic.) — ZK y SL. Parte 1: tema y guion
+El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuenta.
+1. Buscar 10 PROBLEMAS que preocupen de verdad a la gente.
+2. Para cada uno, inventar una PREGUNTA potente que dé ganas de ver el video hasta el final.
+3. Elegir la pregunta más potente y escribir un guion de 30 SEGUNDOS:
+   - 1ª frase = gancho.
+   - Explicar con palabras sencillas.
+   - Terminar con una PREGUNTA para los comentarios (esto sustituye la regla de "sin CTA").
+4. Validar: comprobar que otros creadores ya consiguieron vistas con videos sobre ese tema. Si no hay, pasar a la siguiente pregunta de la lista.
