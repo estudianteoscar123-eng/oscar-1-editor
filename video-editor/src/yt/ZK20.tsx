@@ -332,3 +332,5 @@ export const ZKFin: React.FC = () => {
   );
 };
 void cl; void KFONT; void Label;
+
+export { XDefs, Demon, Cracks, Beams, People, Tree, Lava, LightPerson, LightAngel, Shatter, Hooded, Crowd, Rock, sea, nightSky, hell };
