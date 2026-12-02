@@ -49,7 +49,8 @@ const Arm: React.FC<{ t: number; tattoo?: number; glow?: number }> = ({ t, tatto
   <g>
     <path d="M-100 1500 Q 300 1180 640 1040 Q 760 990 860 1010 Q 980 1040 1000 1120 Q 960 1170 860 1170 Q 760 1170 680 1220 Q 360 1420 120 1920 L -100 1920 Z" fill="#B07850" />
     <path d="M-100 1500 Q 300 1180 640 1040 Q 760 990 860 1010" stroke="#FFC08A" strokeWidth={5} fill="none" opacity={0.6} />
-    <g opacity={tattoo} transform="translate(470 1230) rotate(-32)">
+    <g transform="translate(930 1085) rotate(-20)"><ellipse rx={130} ry={105} fill="#B07850" />{[0, 1, 2, 3].map((k) => <path key={k} d={`M${-80 + k * 50} -70 Q ${-70 + k * 50} -20 ${-80 + k * 50} 40`} stroke="#7A4E34" strokeWidth={8} fill="none" />)}<path d="M-120 -40 Q -170 10 -110 60" stroke="#7A4E34" strokeWidth={10} fill="none" /><path d="M60 -95 Q 120 -100 130 -40" stroke="#FFC08A" strokeWidth={5} fill="none" opacity={0.6} /></g>
+    <g opacity={tattoo} transform="translate(470 1230) rotate(-32) scale(1.3)">
       <path d="M0 -110 L 0 110 M -70 -40 L 70 -40" stroke="#1A1A24" strokeWidth={22} strokeLinecap="round" />
       <path d="M-120 80 Q -60 20 0 80 Q 60 20 120 80" stroke="#1A1A24" strokeWidth={8} fill="none" />
       {Array.from({ length: 5 }, (_, k) => <circle key={k} cx={-90 + k * 45} cy={-150} r={8} fill="#1A1A24" />)}
@@ -97,7 +98,7 @@ const Heart: React.FC<{ x: number; y: number; s: number; t: number; dark: number
 // ======================== 1 · EL PECADO QUE DIOS NO PERDONA ========================
 const WP = merge(words(dpc, { "Mateo": "Mateo" }));
 export const ZKPECADO_TOTAL = Math.round((WP[WP.length - 1].e + 0.5) * FPS);
-const T1: number[] = [];
+const T1: number[] = [0, 1.92, 4.92, 5.9, 7.7, 10.56, 11.48, 13.66, 14.86, 16.68, 17.68, 20.6, 23.28];
 const SP: Sc[] = [
   // 0 · hay un pecado que Dios no perdona: alguien de rodillas ante una puerta de luz encadenada (portada)
   { at: 0, cam: [1.0, 1.12, 0, 60], draw: (lt, t) => (<g>{nightSky(t)}<Gate t={t} open={0} chains={1} /><Ground y={1500} c="#0A0A14" /><Kneel x={540} y={1700} s={1.2} /></g>) },
@@ -114,7 +115,7 @@ const SP: Sc[] = [
   // 6 · no es una grosería que se te escapó: alguien se tapa la boca, el globo #$%! se tacha
   { at: 0, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<Ground y={1600} c="#0A0A14" /><Fig x={380} y={1600} s={1.3} t={t} arms={0.55} fill="#2C3E70" rim="#A8C8FF" /><Bubble x={700} y={780} on={io(lt, 0, 0.3)} cross={io(lt, 0.7, 1.2)} /></g>) },
   // 7 · es ver a Dios obrando: Jesús sana a un hombre de rodillas, la gente mira
-  { at: 0, cam: [1.0, 1.12, 0, 40], draw: (lt, t) => (<g>{nightSky(t)}<Ground y={1550} c="#10142A" /><LightPerson x={380} y={1550} s={0.9} t={t} arms={0.5} /><path d={`M470 1150 L 640 ${1260}`} stroke="#FFF4D8" strokeWidth={30 * io(lt, 0.2, 0.6)} opacity={0.7} strokeLinecap="round" /><circle cx={700} cy={1300} r={200} fill="url(#lglow)" opacity={io(lt, 0.4, 1)} /><Kneel x={700} y={1550} s={1.0} up={io(lt, 0.6, 1.2)} /><People y={1820} n={9} s={0.45} t={t} /></g>) },
+  { at: 0, cam: [1.0, 1.12, 0, 40], draw: (lt, t) => (<g>{nightSky(t)}<Ground y={1550} c="#10142A" /><LightPerson x={380} y={1550} s={0.9} t={t} arms={0.5} /><path d="M470 1150 L 650 1270" stroke="#FFF4D8" strokeWidth={70 * io(lt, 0.2, 0.6)} opacity={0.3} strokeLinecap="round" style={{ filter: "blur(10px)" }} /><circle cx={700} cy={1300} r={200} fill="url(#lglow)" opacity={io(lt, 0.4, 1)} /><Kneel x={700} y={1550} s={1.0} up={io(lt, 0.6, 1.2)} /><People y={1820} n={9} s={0.45} t={t} /></g>) },
   // 8 · y decir que es obra del diablo: un hombre señala y detrás de la luz aparece la sombra del diablo
   { at: 0, cam: [1.0, 1.12, 0, 0], draw: (lt, t) => (<g>{hell(t)}<g opacity={io(lt, 0.3, 1.0) * 0.8}><Demon x={420} y={1500} s={1.5} t={t} wing={io(lt, 0.3, 1.0)} /></g><LightPerson x={420} y={1550} s={0.8} t={t} arms={0.5} /><Ground y={1550} c="#140406" /><Fig x={860} y={1560} s={1.1} t={t} arms={0.4} face={-1} fill="#1A0A0C" rim={RED} /><path d={`M800 1180 L ${800 - io(lt, 0, 0.4) * 150} 1120`} stroke="#1A0A0C" strokeWidth={26} strokeLinecap="round" /></g>) },
   // 9 · hasta el final: se va a la oscuridad y la puerta se cierra
@@ -144,7 +145,7 @@ export const ZKPecado: React.FC = () => {
 // ======================== 2 · ¿TATUARTE ES PECADO? ========================
 const WT = merge(words(dta, {}));
 export const ZKTATUAJE_TOTAL = Math.round((WT[WT.length - 1].e + 0.5) * FPS);
-const T2: number[] = [];
+const T2: number[] = [0, 1.14, 3.98, 8.02, 10.76, 12.38, 14.74, 15.92, 18.28, 19.34, 21.68, 6.94, 23.56];
 const dark = (t: number) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} n={60} /></g>);
 const ST: Sc[] = [
   // 0 · ¿tatuarte es pecado?: brazo tatuado en primer plano y un signo rojo (portada)
@@ -169,6 +170,8 @@ const ST: Sc[] = [
   { at: 0, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g>{dark(t)}<Ground y={1650} c="#0A0A14" /><Hooded x={540} y={1650} s={2.4} c="#2C3E70" />{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${420 + (i % 3) * 90} ${1100 + Math.floor(i / 3) * 180} l 30 -30 m -30 0 l 30 30`} stroke="#1A1A24" strokeWidth={10} opacity={io(lt, i * 0.1, i * 0.1 + 0.3)} />)}<Label txt="MARCOS 7:15" y={1780} on={io(lt, 0.3, 0.6)} /></g>) },
   // 10 · sino lo que sale del corazón: el corazón, del que sale humo oscuro
   { at: 0, cam: [1.0, 1.2, 0, 0], draw: (lt, t) => (<g>{dark(t)}<Hooded x={540} y={1900} s={3.4} c="#1A2244" /><Heart x={540} y={1150} s={1.3} t={t} dark={io(lt, 0.5, 1.0)} /></g>) },
+  // 12 (va en 6,94 s) · «señal alguna»: el tatuaje se marca en rojo sobre el brazo
+  { at: 0, cam: [1.25, 1.4, 120, 60], draw: (lt, t) => (<g>{dark(t)}<Arm t={t} glow={0} /><circle cx={470} cy={1230} r={220} fill="url(#rglow)" opacity={io(lt, 0, 0.4)} /><circle cx={470} cy={1230} r={200} fill="none" stroke={RED} strokeWidth={10} opacity={io(lt, 0.1, 0.4)} /></g>) },
   // 11 · ¿tú te harías un tatuaje? te leo en los comentarios: vuelve el brazo → empalma con el cuadro 0
   { at: 0, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{dark(t)}<Arm t={t} glow={1} /><Big txt="?" y={700} on={io(lt, 0.3, 0.7)} size={300} c={RED} /></g>) },
 ];
