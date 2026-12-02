@@ -174,3 +174,10 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
    - Explicar con palabras sencillas.
    - Terminar con una PREGUNTA para los comentarios (esto sustituye la regla de "sin CTA").
 4. Validar: comprobar que otros creadores ya consiguieron vistas con videos sobre ese tema. Si no hay, pasar a la siguiente pregunta de la lista.
+
+## PROCESO Parte 2 (solo ZK, usuario 2 dic.): escenas
+- Aplicar la misma lógica a las escenas: dinamismo y composición basados en lo que YA probó funcionar (referencias 100k+ y nuestro mejor arranque: Diablo, 47 % pasa 3 s). Personaje fuerte desde el frame 0, escena nueva cada 1–2 s, acción concreta por frase, cita en rollo.
+- Validación de temas: TikTok MX (TikHub, ~$0,001 por búsqueda). La API de YouTube tiene cuota diaria.
+
+### Primera tanda (2 dic.)
+Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perros al cielo 7,9M · Muertos saben quién los visita 7,6M. Sin demanda clara: perder la salvación, oraciones sin respuesta.
