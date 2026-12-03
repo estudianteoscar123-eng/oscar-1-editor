@@ -102,9 +102,9 @@ const Animal: React.FC<{ k: "wolf" | "lamb" | "lion" | "ox"; x: number; y: numbe
 const Eye: React.FC<{ open: number; t: number; door?: number }> = ({ open, t, door = 1 }) => {
   const o = 0.05 + 0.95 * open;
   return (
-    <g transform="translate(540 1050)">
-      <rect x={-700} y={-700} width={1400} height={1400} fill="#3A1410" />
-      <rect x={-700} y={-700} width={1400} height={1400} fill="url(#rglow)" opacity={0.6} />
+    <g transform="translate(540 1050) scale(1.15)">
+      <rect x={-900} y={-1300} width={1800} height={2600} fill="#3A1410" />
+      <rect x={-900} y={-1300} width={1800} height={2600} fill="url(#rglow)" opacity={0.6} />
       <path d={`M-430 0 Q 0 ${-300 * o} 430 0 Q 0 ${300 * o} -430 0 Z`} fill="#F4EEE8" />
       <g style={{ clipPath: "none" }}>
         <clipPath id="eyeclip"><path d={`M-430 0 Q 0 ${-300 * o} 430 0 Q 0 ${300 * o} -430 0 Z`} /></clipPath>
@@ -214,7 +214,7 @@ const SMo: Sc[] = [
   // 6 · Pablo lo explicó así (2 Corintios 5:8) + pregunta en pantalla
   { at: 0, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<circle cx={540} cy={960} r={560} fill="url(#lglow)" opacity={0.3} /><Scroll txt={["«Ausentes del cuerpo,", "y presentes", "al Señor»"]} ref_="2 CORINTIOS 5:8" on={io(lt, 0, 0.3)} /><Dust t={t} n={25} /></g>) },
   // 7 · estar ausente del cuerpo: el alma de luz sale del cuerpo y sube
-  { at: 0, cam: [1.0, 1.15, 0, -80], draw: (lt, t) => (<g>{nightSky(t)}<rect x={200} y={1500} width={680} height={60} rx={20} fill="#2A2A3A" /><g transform="translate(540 1490) rotate(-90)"><Hooded x={0} y={260} s={1.0} c="#1A2244" /></g><g transform={`translate(0 ${-io(lt, 0.1, 1.4) * 520})`} opacity={io(lt, 0, 0.4)}><circle cx={540} cy={1380} r={200} fill="url(#lglow)" /><Fig x={540} y={1500} s={0.75} t={t} fill="#FFF4D8" rim="#FFFFFF" /></g><Rays t={t} o={0.5} /></g>) },
+  { at: 0, cam: [1.0, 1.15, 0, -80], draw: (lt, t) => (<g>{nightSky(t)}<rect x={200} y={1500} width={680} height={60} rx={20} fill="#2A2A3A" /><g transform="translate(240 1470) rotate(-90)"><Fig x={0} y={0} s={0.75} t={0} fill="#1A2244" rim="#8AB0E8" /></g><g transform={`translate(0 ${-io(lt, 0.1, 1.4) * 520})`} opacity={io(lt, 0, 0.4)}><circle cx={540} cy={1380} r={200} fill="url(#lglow)" /><Fig x={540} y={1500} s={0.75} t={t} fill="#FFF4D8" rim="#FFFFFF" /></g><Rays t={t} o={0.5} /></g>) },
   // 8 · es estar presente con el Señor: llega ante Jesús, que abre los brazos
   { at: 0, cam: [1.12, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect width={1080} height={1920} fill="url(#hellsky)" opacity={0.5} /><circle cx={540} cy={900} r={700} fill="url(#lglow)" opacity={0.75} /><Rays t={t} /><LightPerson x={620} y={1500} s={1.2} t={t} arms={io(lt, 0, 0.6)} /><Fig x={300} y={1560} s={0.8} t={t} fill="#FFF4D8" rim="#FFFFFF" arms={io(lt, 0.4, 0.9) * 0.5} /><Dust t={t} /></g>) },
   // 9 · sin espera: el reloj se detiene
