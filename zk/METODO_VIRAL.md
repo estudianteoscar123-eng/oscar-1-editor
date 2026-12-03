@@ -229,3 +229,4 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 - La imagen va MÁS RÁPIDO que la voz: 2–3 golpes visuales por frase (algo aparece, se rompe, estalla, la cámara golpea).
 - Un golpe visual cada ~0,8–1,5 s: onda expansiva, chispas, destello, temblor, objeto que entra con rebote, transformación.
 - Todo con el KIT HQ (ZK24): volumen, textura, 3D, sombra de contacto y reflejo, partículas en profundidad, rayos de luz.
+- REGLA DURA (usuario, 3 dic.): cada escena dura como MÁXIMO 2 s y SIEMPRE ocurre algo dentro. Si una frase dura más, se parte en varios planos (otro ángulo, primer plano, detalle, efecto).
