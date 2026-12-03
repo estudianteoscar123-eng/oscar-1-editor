@@ -83,6 +83,7 @@ import { ZKDiablo, ZKDIABLO_TOTAL, ZKFin, ZKFIN_TOTAL } from "./yt/ZK20";
 import { ZKPecado, ZKPECADO_TOTAL, ZKTatuaje, ZKTATUAJE_TOTAL } from "./yt/ZK21";
 import { ZKPerro, ZKPERRO_TOTAL, ZKMorir, ZKMORIR_TOTAL } from "./yt/ZK22";
 import { ZKArco, ZKARCO_TOTAL, ZKCorona, ZKCORONA_TOTAL } from "./yt/ZK23";
+import { ZKCoronaHQ, ZKCORONA_HQ_TOTAL } from "./yt/ZK24";
 import { SubsA, SubsB, SUBS_TOTAL } from "./sl/SubsTest";
 import { SL15, SL15_TOTAL } from "./sl/SL15";
 import { SLV1, SLV1_TOTAL, SLV2, SLV2_TOTAL, SLStoic, SLST_TOTAL } from "./sl/SLVideo";
@@ -206,6 +207,7 @@ export const Main = () => {
       <Composition id="ZKMorir" component={ZKMorir} durationInFrames={ZKMORIR_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKArco" component={ZKArco} durationInFrames={ZKARCO_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKCorona" component={ZKCorona} durationInFrames={ZKCORONA_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKCoronaHQ" component={ZKCoronaHQ} durationInFrames={ZKCORONA_HQ_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZK16A" component={ZK16A} durationInFrames={ZK16_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZK16B" component={ZK16B} durationInFrames={ZK16_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKJuan2" component={ZKJuan2} durationInFrames={ZKJUAN2_TOTAL} fps={30} width={1080} height={1920} />
