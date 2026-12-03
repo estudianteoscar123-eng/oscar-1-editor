@@ -181,3 +181,10 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 
 ### Primera tanda (2 dic.)
 Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perros al cielo 7,9M · Muertos saben quién los visita 7,6M. Sin demanda clara: perder la salvación, oraciones sin respuesta.
+
+## 22. Datos proceso nuevo (FB, 3 dic., ~12 h) — Pecado y Tatuaje (25–28 s)
+- Pecado: 928 vistas, 391 pasan 3 s (42 %), IG 158. Retención ~80 % tras el gancho, ~45 % al final.
+- Tatuaje: 1.404 vistas, 568 pasan 3 s (40 %), IG 1.500. Retención ~75 % tras el gancho y ~60 % hasta el final: la MEJOR curva hasta hoy. FB: los reels de 15–30 s rinden un 37 % más.
+- El cuerpo ya retiene; la fuga sigue en los 2 primeros segundos (~58–60 % se va).
+- Patrón IG: los que explotaron en IG (Diablo 1,6k, Tatuaje 1,5k) abren con UN sujeto en primer plano que llena la pantalla (cara del demonio, brazo). Los de sujeto pequeño o lejano (Pecado, Ángel, Perla) se quedan en ~150.
+- Regla: portada = primer plano que llena el cuadro, con movimiento desde el cuadro 0, y la palabra clave dicha en el primer segundo. Duración 15–30 s.
