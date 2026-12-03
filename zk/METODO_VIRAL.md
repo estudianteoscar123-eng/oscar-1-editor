@@ -202,3 +202,16 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
   - portada que detenga el dedo, con un sujeto en primer plano, ojos o cara si aplica, y algo que no encaje;
   - psicología del color (rojo = peligro o pecado, oro = cielo);
   - hueco de curiosidad visual.
+
+## 23. Curva objetivo (usuario, 3 dic.)
+- Referencia: 90.369 vistas, 21 s, 38 % pasa 3 s, y la retención se queda PLANA en ~72 % hasta el final, sin caída al cierre.
+- El gancho (38 %) es como el nuestro (40–47 %). La diferencia está en el CUERPO y en el FINAL: ellos no pierden a nadie y nosotros caemos hasta 45–60 % con un desplome al final.
+- Estructura "curva plana", 20–25 s:
+  - 0–1 s: pregunta grande + imagen en primer plano.
+  - 1–3 s: promesa de que la respuesta sorprende.
+  - 3–18 s: 3 golpes que suben la tensión; cada uno abre un mini-misterio que resuelve el siguiente; la pregunta principal NUNCA se responde antes de tiempo.
+  - Últimos 2 s: la respuesta, y la última palabra empalma con la primera (bucle).
+  - Nada de despedida ni CTA hablado al final, porque es la causa del desplome. La pregunta para comentarios va en pantalla, a mitad de video o en la descripción.
+- Guion bueno vs malo:
+  - Malo: contexto primero, responde pronto, frases largas y abstractas, avisa que termina.
+  - Bueno: concreto, "tú", tensión creciente, respuesta al final, sin aviso de cierre.
