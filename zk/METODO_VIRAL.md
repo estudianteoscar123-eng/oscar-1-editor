@@ -219,3 +219,8 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 ## CORRECCIÓN (usuario, 3 dic.)
 - PROHIBIDO cualquier CTA genérico: nada de "te leo en los comentarios", "escríbelo", "envíaselo", ni tarjetas pidiendo comentarios. Esto anula el paso 3 del proceso (terminar con pregunta para comentarios) y la tarjeta en pantalla.
 - ZK siempre en estilo Dark: negro, rojo #D30F17 y oro, grano y viñeta. La luz dorada es solo acento.
+
+## MÚSICA (usuario, 3 dic.) — reemplaza todas las reglas anteriores de canciones
+- ÚNICA canción permitida: "Stargazing" (Marcelo De Carvalho) → `public/zk/songs/stargazing_ah.mp3` (ahogada).
+- Solo cuando sea NECESARIA (historias emotivas o épicas). Si el video no la necesita, va SIN música.
+- Suena más fuerte que las anteriores: volumen en Remotion ~0,16, tramo parejo desde el segundo 5 (dura 143 s). Variar el tramo entre videos (5 s, 75 s…).
