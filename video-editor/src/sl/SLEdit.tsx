@@ -80,7 +80,7 @@ const EditComp: React.FC<{ e: Edit }> = ({ e }) => {
 // ======================== 1 · IPPO — EL QUE SE LEVANTA ========================
 const I = "sl-ippo2/";
 export const IPPO_EDIT: Edit = {
-  voice: "slx/voz1.wav", song: "slx/songA_ah.wav", dur: 13.9, songVol: 0.38,
+  voice: "slx/voz1_hi.wav", song: "slx/songA_ah.wav", dur: 13.9, songVol: 0.11,
   clips: [
     { at: 0, src: I + "s13.mp4", from: 1.03, zoom: [1.12, 1.0] },
     { at: 1.36, src: I + "s16.mp4", from: 1.68 },
@@ -112,7 +112,7 @@ export const IPPO_EDIT: Edit = {
 // ======================== 2 · ROCK LEE — DISCIPLINA ========================
 const L = "sl-lee/", L2 = "sl-lee2/";
 export const LEE_EDIT: Edit = {
-  voice: "slx/voz2.wav", song: "slx/songB_ah.wav", dur: 13.8, songVol: 0.34,
+  voice: "slx/voz2_hi.wav", song: "slx/songB_ah.wav", dur: 13.8, songVol: 0.19,
   clips: [
     { at: 0, src: L + "s13.mp4", from: 1.20, zoom: [1.12, 1.0] },
     { at: 1.96, src: L2 + "s28.mp4", from: 1.28 },
