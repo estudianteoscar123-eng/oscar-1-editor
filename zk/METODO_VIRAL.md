@@ -224,3 +224,8 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 - ÚNICA canción permitida: "Stargazing" (Marcelo De Carvalho) → `public/zk/songs/stargazing_ah.mp3` (ahogada).
 - Solo cuando sea NECESARIA (historias emotivas o épicas). Si el video no la necesita, va SIN música.
 - Suena más fuerte que las anteriores: volumen en Remotion ~0,16, tramo parejo desde el segundo 5 (dura 143 s). Variar el tramo entre videos (5 s, 75 s…).
+
+## Regla (usuario, 3 dic.): más escenas que diálogo, ritmo dopaminérgico
+- La imagen va MÁS RÁPIDO que la voz: 2–3 golpes visuales por frase (algo aparece, se rompe, estalla, la cámara golpea).
+- Un golpe visual cada ~0,8–1,5 s: onda expansiva, chispas, destello, temblor, objeto que entra con rebote, transformación.
+- Todo con el KIT HQ (ZK24): volumen, textura, 3D, sombra de contacto y reflejo, partículas en profundidad, rayos de luz.
