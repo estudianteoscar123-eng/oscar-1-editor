@@ -152,7 +152,7 @@ const meadow = (t: number, cityO = 0) => (
 // ======================== 1 · ¿TU PERRO VA A IR AL CIELO? ========================
 const WP = merge(words(dpe, {}));
 export const ZKPERRO_TOTAL = Math.round((WP[WP.length - 1].e + 0.45) * FPS);
-const TP: number[] = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20];
+const TP: number[] = [0, 1.28, 2.9, 5.38, 6.78, 9.94, 11.84, 13.52, 15.26, 17.6, 20.16];
 const night2 = (t: number) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><Stars t={t} n={70} /></g>);
 const SPr: Sc[] = [
   // 0 · ¿tu perro va a ir al cielo?: su cara en primer plano, mirando hacia la luz (portada)
@@ -197,7 +197,7 @@ export const ZKPerro: React.FC = () => {
 // ======================== 2 · ¿QUÉ VES EN EL PRIMER SEGUNDO DESPUÉS DE MORIR? ========================
 const WM = merge(words(dmo, {}));
 export const ZKMORIR_TOTAL = Math.round((WM[WM.length - 1].e + 0.45) * FPS);
-const TM: number[] = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];
+const TM: number[] = [0, 2.52, 5.04, 6.56, 8.8, 10.38, 12.82, 14.14, 15.3, 17.16, 17.9, 18.98, 21.68];
 const SMo: Sc[] = [
   // 0 · ¿qué ves en el primer segundo después de morir?: un ojo que se abre y refleja una puerta de luz (portada)
   { at: 0, cam: [1.0, 1.1, 0, 0], draw: (lt, t) => (<g><Eye open={0.35 + 0.65 * io(lt, 0.15, 1.2)} t={t} /><Dust t={t} n={30} /></g>) },
@@ -214,7 +214,7 @@ const SMo: Sc[] = [
   // 6 · Pablo lo explicó así (2 Corintios 5:8) + pregunta en pantalla
   { at: 0, cam: [1.1, 1.0, 0, 0], draw: (lt, t) => (<g>{nightSky(t)}<circle cx={540} cy={960} r={560} fill="url(#lglow)" opacity={0.3} /><Scroll txt={["«Ausentes del cuerpo,", "y presentes", "al Señor»"]} ref_="2 CORINTIOS 5:8" on={io(lt, 0, 0.3)} /><Dust t={t} n={25} /></g>) },
   // 7 · estar ausente del cuerpo: el alma de luz sale del cuerpo y sube
-  { at: 0, cam: [1.0, 1.15, 0, -80], draw: (lt, t) => (<g>{nightSky(t)}<rect x={200} y={1500} width={680} height={60} rx={20} fill="#2A2A3A" /><g transform="translate(240 1470) rotate(-90)"><Fig x={0} y={0} s={0.75} t={0} fill="#1A2244" rim="#8AB0E8" /></g><g transform={`translate(0 ${-io(lt, 0.1, 1.4) * 520})`} opacity={io(lt, 0, 0.4)}><circle cx={540} cy={1380} r={200} fill="url(#lglow)" /><Fig x={540} y={1500} s={0.75} t={t} fill="#FFF4D8" rim="#FFFFFF" /></g><Rays t={t} o={0.5} /></g>) },
+  { at: 0, cam: [1.0, 1.15, 0, -80], draw: (lt, t) => (<g>{nightSky(t)}<rect x={200} y={1500} width={680} height={60} rx={20} fill="#2A2A3A" /><g transform="translate(250 1480) rotate(-90)"><Fig x={0} y={0} s={0.8} t={0} fill="#3A4A8A" rim="#C8DCFF" /></g><g transform={`translate(0 ${-io(lt, 0.1, 1.4) * 520})`} opacity={io(lt, 0, 0.4)}><circle cx={540} cy={1380} r={200} fill="url(#lglow)" /><Fig x={540} y={1500} s={0.75} t={t} fill="#FFF4D8" rim="#FFFFFF" /></g><Rays t={t} o={0.5} /></g>) },
   // 8 · es estar presente con el Señor: llega ante Jesús, que abre los brazos
   { at: 0, cam: [1.12, 1.0, 0, 0], draw: (lt, t) => (<g><rect width={1080} height={1920} fill="url(#navy)" /><rect width={1080} height={1920} fill="url(#hellsky)" opacity={0.5} /><circle cx={540} cy={900} r={700} fill="url(#lglow)" opacity={0.75} /><Rays t={t} /><LightPerson x={620} y={1500} s={1.2} t={t} arms={io(lt, 0, 0.6)} /><Fig x={300} y={1560} s={0.8} t={t} fill="#FFF4D8" rim="#FFFFFF" arms={io(lt, 0.4, 0.9) * 0.5} /><Dust t={t} /></g>) },
   // 9 · sin espera: el reloj se detiene
