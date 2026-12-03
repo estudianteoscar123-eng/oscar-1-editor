@@ -49,3 +49,22 @@ Gancho: advertencia directa (formato distinto al video 1).
 - Graba solo las líneas TÚ, una por una, mirando a la lente (teleprompter). Si te equivocas, repite solo esa línea.
 - Set: fondo oscuro, luz cálida de lado, micrófono en cuadro, camiseta negra.
 - Tono: tranquilo y firme, como si se lo dijeras a un amigo. Pausa de 1 segundo entre líneas (yo las recorto).
+
+## Tanda 3 dic. — proceso nuevo (10 problemas → pregunta → 30 s → validado)
+Validación TikTok MX: sentirse atrasado 7,5M · soledad rodeado de gente 4,1M (Farid Dieck, a cámara) · mente no deja dormir 7,4M · procrastinación 16,3M (EN).
+
+### 1. Atrasado
+¿Por qué sientes que todos avanzan menos tú?
+Porque estás comparando tu capítulo uno con el capítulo veinte de otros.
+Ves la casa, el carro, la pareja. Pero no ves los años de fracaso que nadie publica.
+Cuentan que el bambú pasa años sin que se le vea crecer. Y de pronto, en semanas, sube metros. No estaba quieto. Estaba echando raíces.
+Tú no vas tarde. Vas en tu tiempo.
+Y lo que hoy parece que no avanza, es justo lo que mañana te va a sostener.
+
+### 2. Soledad
+¿Por qué te sientes solo aunque estés rodeado de gente?
+Porque la soledad no es falta de personas. Es falta de alguien que te vea de verdad.
+Puedes estar en una fiesta llena y sentirte invisible. Y estar con una sola persona y sentirte en casa.
+Es como tener mil contactos en el celular, y ninguno a quien llamar a las tres de la mañana.
+Pero lo que nadie te dice es esto: muchas veces no te ven, porque tú tampoco te muestras.
+Deja que alguien conozca al de verdad. No al que finge que está bien.
