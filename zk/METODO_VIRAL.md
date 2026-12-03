@@ -188,3 +188,17 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 - El cuerpo ya retiene; la fuga sigue en los 2 primeros segundos (~58–60 % se va).
 - Patrón IG: los que explotaron en IG (Diablo 1,6k, Tatuaje 1,5k) abren con UN sujeto en primer plano que llena la pantalla (cara del demonio, brazo). Los de sujeto pequeño o lejano (Pecado, Ángel, Perla) se quedan en ~150.
 - Regla: portada = primer plano que llena el cuadro, con movimiento desde el cuadro 0, y la palabra clave dicha en el primer segundo. Duración 15–30 s.
+
+## Regla (usuario, 3 dic.): estética de nivel profesional
+- Cada video debe verse estéticamente SUPER bien, con técnicas de diseño y marketing profesional:
+  - capas de profundidad (frente / medio / fondo con parallax);
+  - luz de cine (contraluz, rayos volumétricos, brillo en los bordes);
+  - gradación de color coherente y contraste alto para la portada;
+  - composición por tercios y un solo foco visual por escena;
+  - movimiento suave con easing y cámara viva;
+  - texturas, partículas y grano;
+  - tipografía con jerarquía clara.
+- Marketing:
+  - portada que detenga el dedo, con un sujeto en primer plano, ojos o cara si aplica, y algo que no encaje;
+  - psicología del color (rojo = peligro o pecado, oro = cielo);
+  - hueco de curiosidad visual.
