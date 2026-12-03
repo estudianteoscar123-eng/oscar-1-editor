@@ -223,7 +223,7 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 ## MÚSICA (usuario, 3 dic.) — reemplaza todas las reglas anteriores de canciones
 - ÚNICA canción permitida: "Stargazing" (Marcelo De Carvalho) → `public/zk/songs/stargazing_ah.mp3` (ahogada).
 - Solo cuando sea NECESARIA (historias emotivas o épicas). Si el video no la necesita, va SIN música.
-- Suena más fuerte que las anteriores: volumen en Remotion ~0,16, tramo parejo desde el segundo 5 (dura 143 s). Variar el tramo entre videos (5 s, 75 s…).
+- Volumen de mezcla ~0,42 (queda ~7 dB bajo la voz, audible). Antes se usó 0,16 y casi no se oía, tramo parejo desde el segundo 5 (dura 143 s). Variar el tramo entre videos (5 s, 75 s…).
 
 ## Regla (usuario, 3 dic.): más escenas que diálogo, ritmo dopaminérgico
 - La imagen va MÁS RÁPIDO que la voz: 2–3 golpes visuales por frase (algo aparece, se rompe, estalla, la cámara golpea).

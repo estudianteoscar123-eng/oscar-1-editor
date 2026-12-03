@@ -156,7 +156,7 @@ export const ZKArcoHQ: React.FC = () => {
       <Finish f={f} />
       <Cap t={Math.max(t, WA[0].s)} W={WA} keys={new Set(["arcoiris", "diluvio", "adorno", "hebreo", "arco", "guerra", "soldados", "matar", "genesis", "noe", "vacio", "nubes", "tierra", "arriba", "cielo", "guerrero", "pared", "mismo", "flecha", "yo", "conecta", "cayo", "hijo", "cruz", "tormenta", "arma", "ti"])} />
       <Audio src={staticFile("zk23/arco.wav")} />
-      <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={5 * FPS} volume={(fr) => 0.16 * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, ZKARCO_HQ_TOTAL / FPS - 0.6, ZKARCO_HQ_TOTAL / FPS))} />
+      <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={5 * FPS} volume={(fr) => 0.42 * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, ZKARCO_HQ_TOTAL / FPS - 0.6, ZKARCO_HQ_TOTAL / FPS))} />
     </AbsoluteFill>
   );
 };

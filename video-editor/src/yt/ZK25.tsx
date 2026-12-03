@@ -183,7 +183,7 @@ export const ZKCoronaFull: React.FC = () => {
       <Finish f={f} />
       <Cap t={Math.max(t, WC[0].s)} W={WC} keys={new Set(["corona", "espinas", "burla", "biblia", "genesis", "adan", "maldita", "espinos", "rompio", "cicatriz", "anos", "romanos", "rey", "puas", "cabeza", "humillarlo", "saberlo", "maldicion", "jesus", "deuda", "vean", "galatas", "cristo", "dolor", "herida", "coronada", "vencida"])} />
       <Audio src={staticFile("zk23/corona.wav")} />
-      <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={75 * FPS} volume={(fr) => 0.16 * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, ZKCORONA_FULL_TOTAL / FPS - 0.6, ZKCORONA_FULL_TOTAL / FPS))} />
+      <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={75 * FPS} volume={(fr) => 0.42 * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, ZKCORONA_FULL_TOTAL / FPS - 0.6, ZKCORONA_FULL_TOTAL / FPS))} />
     </AbsoluteFill>
   );
 };
