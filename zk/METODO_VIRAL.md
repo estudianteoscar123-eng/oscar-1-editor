@@ -215,3 +215,7 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 - Guion bueno vs malo:
   - Malo: contexto primero, responde pronto, frases largas y abstractas, avisa que termina.
   - Bueno: concreto, "tú", tensión creciente, respuesta al final, sin aviso de cierre.
+
+## CORRECCIÓN (usuario, 3 dic.)
+- PROHIBIDO cualquier CTA genérico: nada de "te leo en los comentarios", "escríbelo", "envíaselo", ni tarjetas pidiendo comentarios. Esto anula el paso 3 del proceso (terminar con pregunta para comentarios) y la tarjeta en pantalla.
+- ZK siempre en estilo Dark: negro, rojo #D30F17 y oro, grano y viñeta. La luz dorada es solo acento.

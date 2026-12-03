@@ -221,3 +221,7 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
    - Explicar con palabras sencillas.
    - Terminar con una PREGUNTA para los comentarios (esto sustituye la regla de "sin CTA").
 4. Validar: comprobar que otros creadores ya consiguieron vistas con videos sobre ese tema. Si no hay, pasar a la siguiente pregunta de la lista.
+
+## CORRECCIÓN (usuario, 3 dic.)
+- PROHIBIDO cualquier CTA genérico: nada de "te leo en los comentarios", "escríbelo", "envíaselo", ni tarjetas pidiendo comentarios. Esto anula el paso 3 del proceso (terminar con pregunta para comentarios) y la tarjeta en pantalla.
+- ZK siempre en estilo Dark: negro, rojo #D30F17 y oro, grano y viñeta. La luz dorada es solo acento.
