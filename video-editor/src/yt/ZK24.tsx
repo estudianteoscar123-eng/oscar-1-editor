@@ -158,3 +158,5 @@ export const ZKCoronaHQ: React.FC = () => {
   );
 };
 void KFONT; void RED;
+
+export { HDefs, Dust3D, Rays, Shock, Sparks, Flash, shake, Crown3D, Book3D, RomanSil, sp, crownPts };
