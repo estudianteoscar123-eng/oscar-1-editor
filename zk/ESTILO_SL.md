@@ -230,3 +230,8 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 - ÚNICA canción permitida: "Stargazing" (Marcelo De Carvalho) → `public/zk/songs/stargazing_ah.mp3` (ahogada).
 - Solo cuando sea NECESARIA (historias emotivas o épicas). Si el video no la necesita, va SIN música.
 - Volumen de mezcla ~0,42 (queda ~7 dB bajo la voz, audible). Antes se usó 0,16 y casi no se oía, tramo parejo desde el segundo 5 (dura 143 s). Variar el tramo entre videos (5 s, 75 s…).
+
+## Títulos (regla 4 dic.)
+- El título NUNCA repite literalmente lo que dice el video.
+- Debe tener alto CTR: abre una pregunta o tensión que solo se cierra viendo el video, le habla al espectador ("tú"/"te") o nombra su dolor concreto, máx. ~8 palabras, 1 emoji.
+- Ej. Ippo ("No gana el más fuerte…") → "Si hoy te tumbaron, mira esto antes de rendirte 🩸".
