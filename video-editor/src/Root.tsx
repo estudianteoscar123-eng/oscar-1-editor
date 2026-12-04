@@ -87,7 +87,7 @@ import { ZKCoronaHQ, ZKCORONA_HQ_TOTAL } from "./yt/ZK24";
 import { ZKCoronaFull, ZKCORONA_FULL_TOTAL } from "./yt/ZK25";
 import { ZKArcoHQ, ZKARCO_HQ_TOTAL } from "./yt/ZK26";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
-import { SLSubTest } from "./sl/SLSubs";
+import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
 import { SLFontOpt } from "./sl/SLFontOpt";
 import { SubsA, SubsB, SUBS_TOTAL } from "./sl/SubsTest";
@@ -219,6 +219,8 @@ export const Main = () => {
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
       <Composition id="SLEditLee" component={SLEditLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubTest" component={SLSubTest} durationInFrames={162} fps={30} width={1080} height={1920} />
+      <Composition id="SLFinalIppo" component={SLFinalIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
+      <Composition id="SLFinalLee" component={SLFinalLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubOpt" component={SLSubOpt} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ v: 1 }} />
       <Composition id="SLFontOpt" component={SLFontOpt} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ v: 1 }} />
       <Composition id="ZK16A" component={ZK16A} durationInFrames={ZK16_TOTAL} fps={30} width={1080} height={1920} />

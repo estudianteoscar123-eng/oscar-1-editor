@@ -117,7 +117,7 @@ export const LEE_EDIT: Edit = {
     { at: 0, src: L + "s13.mp4", from: 1.20, zoom: [1.12, 1.0] },
     { at: 1.96, src: L2 + "s28.mp4", from: 1.28 },
     { at: 2.9, src: L + "s08.mp4", from: 1.40, zoom: [1.0, 1.15] },
-    { at: 3.8, src: L2 + "s03.mp4", from: 1.30 },
+    { at: 3.8, src: L2 + "s03.mp4", from: 1.55 },
     { at: 4.7, src: L2 + "s15.mp4", from: 0.85, zoom: [1.1, 1.0] },
     { at: 5.58, src: L + "s10.mp4", from: 2.32 },
     { at: 6.22, src: L + "s11.mp4", from: 0.93 },
