@@ -18,7 +18,10 @@ loadFont({ family: "SI", url: staticFile("fonts/playfair-display-latin-600-itali
 
 const FPS = 30;
 export type W = { t: number; w: string };
-export type Group = { at: number; end: number; small: W[]; big: W[] };
+// Posición (Paso 3 de los tutoriales): los textos chicos se acomodan alrededor de la palabra grande, SIEMPRE
+// alineados a sus bordes. top/bot = filas arriba/abajo; cada fila es una lista de bloques: 1 bloque se alinea
+// según al (l/c/r); 2+ bloques se reparten de borde a borde (justificado).
+export type Group = { at: number; end: number; top?: W[][]; bot?: W[][]; al?: "l" | "c" | "r"; balign?: "l" | "c" | "r"; big: W[] };
 
 const ease = Easing.bezier(0.2, 0.8, 0.3, 1);
 const prog = (f: number, t: number, n: number) => interpolate(f - t * FPS, [0, n], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -36,14 +39,18 @@ const BigWord: React.FC<{ w: string; p: number }> = ({ w, p }) => {
   );
 };
 
+const SmallRow: React.FC<{ chunks: W[][]; al: "l" | "c" | "r"; f: number; t: number; reflect?: boolean }> = ({ chunks, al, f, t, reflect }) => (
+  <div style={{ display: "flex", justifyContent: chunks.length > 1 ? "space-between" : al === "l" ? "flex-start" : al === "r" ? "flex-end" : "center", padding: "0 0.25em", fontFamily: "SB", fontSize: 72, letterSpacing: -2.6, color: "#FFFFFF", whiteSpace: "nowrap", lineHeight: 1, textShadow: reflect ? undefined : "0 0 18px rgba(255,255,255,0.35), 0 2px 8px rgba(0,0,0,0.35)" }}>
+    {chunks.map((c, j) => <span key={j}>{c.map((w, i) => { const p = prog(f, w.t, 4); return <span key={i} style={{ display: "inline-block", margin: "0 0.11em", opacity: t >= w.t ? p : 0, filter: `blur(${(1 - p) * 6}px)` }}>{w.w}</span>; })}</span>)}
+  </div>
+);
 const Block: React.FC<{ g: Group; f: number; t: number; reflect?: boolean; bigSize: number }> = ({ g, f, t, reflect, bigSize }) => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-    <div style={{ fontFamily: "SB", fontSize: 72, letterSpacing: -2.6, color: "#FFFFFF", whiteSpace: "nowrap", lineHeight: 1, textShadow: reflect ? undefined : "0 0 18px rgba(255,255,255,0.35), 0 2px 8px rgba(0,0,0,0.35)" }}>
-      {g.small.map((w, i) => { const p = prog(f, w.t, 4); return <span key={i} style={{ display: "inline-block", margin: "0 0.11em", opacity: t >= w.t ? p : 0, filter: `blur(${(1 - p) * 6}px)` }}>{w.w}</span>; })}
-    </div>
-    <div style={{ fontFamily: "SI", fontSize: bigSize, lineHeight: 1, letterSpacing: -3, whiteSpace: "nowrap", marginTop: -bigSize * 0.36 }}>
+  <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "stretch" }}>
+    {g.top ? <SmallRow chunks={g.top} al={g.al ?? "c"} f={f} t={t} reflect={reflect} /> : null}
+    <div style={{ fontFamily: "SI", fontSize: bigSize, lineHeight: 1, letterSpacing: -3, whiteSpace: "nowrap", marginTop: g.top ? -bigSize * 0.27 : 0, marginBottom: g.bot ? -bigSize * 0.2 : 0, textAlign: "center" }}>
       {g.big.map((w, i) => <BigWord key={i} w={w.w} p={t >= w.t ? prog(f, w.t, 5) : 0} />)}
     </div>
+    {g.bot ? <SmallRow chunks={g.bot} al={g.balign ?? "c"} f={f} t={t} reflect={reflect} /> : null}
   </div>
 );
 
@@ -68,10 +75,14 @@ export const BlueSubs: React.FC<{ groups: Group[]; y?: number }> = ({ groups, y 
 
 // ======================== TEST 5 s · IPPO ========================
 const IPPO_SUBS: Group[] = [
-  { at: 0.5, end: 1.36, small: [{ t: 0.56, w: "no" }, { t: 0.72, w: "gana" }, { t: 0.86, w: "el" }], big: [{ t: 0.94, w: "más" }, { t: 1.06, w: "fuerte" }] },
-  { at: 1.36, end: 2.56, small: [{ t: 1.4, w: "gana" }, { t: 1.74, w: "el" }, { t: 1.8, w: "que" }, { t: 1.88, w: "se" }], big: [{ t: 2.0, w: "levanta" }] },
-  { at: 2.56, end: 4.02, small: [{ t: 2.62, w: "una" }, { t: 2.86, w: "vez," }, { t: 3.1, w: "y" }, { t: 3.16, w: "otra," }], big: [{ t: 3.4, w: "y" }, { t: 3.5, w: "otra" }, { t: 3.7, w: "más" }] },
-  { at: 4.02, end: 5.4, small: [{ t: 4.04, w: "cuando" }], big: [{ t: 4.84, w: "duele" }] },
+  // texto1 texto2 texto3 repartidos de borde a borde sobre la grande
+  { at: 0.5, end: 1.36, top: [[{ t: 0.56, w: "no" }], [{ t: 0.72, w: "gana" }], [{ t: 0.86, w: "el" }]], big: [{ t: 0.94, w: "más" }, { t: 1.06, w: "fuerte" }] },
+  // un bloque alineado al borde izquierdo
+  { at: 1.36, end: 2.56, top: [[{ t: 1.4, w: "gana" }, { t: 1.74, w: "el" }, { t: 1.8, w: "que" }, { t: 1.88, w: "se" }]], al: "l", big: [{ t: 2.0, w: "levanta" }] },
+  // arriba a la izquierda + abajo a la derecha
+  { at: 2.56, end: 4.02, top: [[{ t: 2.62, w: "una" }, { t: 2.86, w: "vez," }]], al: "l", big: [{ t: 3.1, w: "y" }, { t: 3.16, w: "otra," }], bot: [[{ t: 3.4, w: "y" }, { t: 3.5, w: "otra" }, { t: 3.7, w: "más" }]], balign: "r" },
+  // un bloque alineado al borde derecho
+  { at: 4.02, end: 5.4, top: [[{ t: 4.04, w: "cuando" }]], al: "r", big: [{ t: 4.84, w: "duele" }] },
 ];
 const DUR = 5.4;
 export const SLSubTest: React.FC = () => {
