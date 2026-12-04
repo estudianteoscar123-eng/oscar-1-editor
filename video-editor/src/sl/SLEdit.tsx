@@ -17,7 +17,7 @@ type Clip = { at: number; src: string; from?: number; zoom?: [number, number] };
 type Line = { at: number; end: number; small?: string; big: string; red?: boolean; pos?: "top" | "mid" | "low"; kind?: "card" | "end"; big2?: string };
 type Edit = { clips: Clip[]; lines: Line[]; voice: string; song: string; dur: number; songVol: number };
 
-const Scene: React.FC<{ c: Clip; dur: number }> = ({ c, dur }) => {
+export const Scene: React.FC<{ c: Clip; dur: number }> = ({ c, dur }) => {
   const f = useCurrentFrame();
   const [z0, z1] = c.zoom ?? [1.0, 1.08];
   const z = interpolate(f, [0, dur * FPS], [z0, z1], { extrapolateRight: "clamp" });
@@ -55,7 +55,7 @@ const CaptionLine: React.FC<{ l: Line; t: number; f: number }> = ({ l, t, f }) =
     </div>
   );
 };
-const Grain: React.FC<{ f: number }> = ({ f }) => (
+export const Grain: React.FC<{ f: number }> = ({ f }) => (
   <>
     <svg width={1080} height={1920} style={{ position: "absolute", mixBlendMode: "overlay", opacity: 0.16 }}><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 7} /><feColorMatrix type="saturate" values="0" /></filter><rect width={1080} height={1920} filter="url(#g)" /></svg>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 100%)" }} />
