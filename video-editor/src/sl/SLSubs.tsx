@@ -94,7 +94,7 @@ const Final: React.FC<{ e: typeof IPPO_EDIT; subs: Group[]; acc: string; songVol
     </AbsoluteFill>
   );
 };
-// Música ~8 dB debajo de la voz (voz −14 LUFS, canción ≈ −22 LUFS): se escucha bien sin tapar la voz.
-export const SLFinalIppo: React.FC = () => <Final e={IPPO_EDIT} subs={IPPO_SUBS} acc="#E8262F" songVol={0.22} />;
-export const SLFinalLee: React.FC = () => <Final e={LEE_EDIT} subs={LEE_SUBS} acc="#9D5CFF" songVol={0.37} />;
-export const SLSubTest: React.FC = () => <Final e={{ ...IPPO_EDIT, dur: 5.4, clips: IPPO_EDIT.clips.filter((c) => c.at < 5.4) }} subs={IPPO_SUBS} acc="#E8262F" songVol={0.22} />;
+// Música ~5 dB debajo de la voz (voz aislada −14 LUFS, canción ≈ −19 LUFS): se escucha bien sin tapar la voz.
+export const SLFinalIppo: React.FC = () => <Final e={IPPO_EDIT} subs={IPPO_SUBS} acc="#E8262F" songVol={0.31} />;
+export const SLFinalLee: React.FC = () => <Final e={LEE_EDIT} subs={LEE_SUBS} acc="#9D5CFF" songVol={0.52} />;
+export const SLSubTest: React.FC = () => <Final e={{ ...IPPO_EDIT, dur: 5.4, clips: IPPO_EDIT.clips.filter((c) => c.at < 5.4) }} subs={IPPO_SUBS} acc="#E8262F" songVol={0.31} />;
