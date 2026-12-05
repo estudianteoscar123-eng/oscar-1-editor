@@ -230,3 +230,21 @@ Pecado imperdonable 15,2M · Tatuajes 13,1M · Qué pasa al morir 10,5M · Perro
 - Un golpe visual cada ~0,8–1,5 s: onda expansiva, chispas, destello, temblor, objeto que entra con rebote, transformación.
 - Todo con el KIT HQ (ZK24): volumen, textura, 3D, sombra de contacto y reflejo, partículas en profundidad, rayos de luz.
 - REGLA DURA (usuario, 3 dic.): cada escena dura como MÁXIMO 2 s y SIEMPRE ocurre algo dentro. Si una frase dura más, se parte en varios planos (otro ángulo, primer plano, detalle, efecto).
+
+## §24 · Diagnóstico 5 dic. (9 reels FB + 6 Shorts YT)
+Datos: FB todos ≈1.4–2.4K (techo plano). YT: Diablo 17K, Pecado-puerta 15K, Fin 14K, Corona 10K, Tatuaje 6.1K, Arcoíris 1.2K (nuevo).
+FB reproducciones de 3 s / visualizaciones: Corona 537/1356 = 40 %, Arcoíris 956/2062 = 46 % → más de la mitad se va antes de 3 s.
+Curvas: caída fuerte 0–6 s (a ~50–65 %), luego bajada suave hasta ~25–30 % al final (el cuerpo retiene; el inicio no).
+Problemas:
+1. Gancho/primer cuadro: título chico, gris, arriba (zona tapada por la interfaz), objeto estático y oscuro → no frena el scroll.
+2. Tema: ganan miedo/pecado/fin/diablo (riesgo personal); pierden "¿por qué Dios eligió X?" (curiosidad de trivia, sin riesgo para el espectador).
+3. Subida en lote: 10 reels subidos el mismo minuto (3 dic., 4:07–4:08 p. m.) → se canibalizan, cada uno recibe solo el grupo de prueba (~2K).
+4. Duración ~56–60 s: demasiado larga para el nivel de gancho actual.
+5. Sin motivo para seguir (1–2 seguidores por video): no hay serie ni promesa de continuidad.
+Reglas nuevas:
+- Tema = riesgo personal del espectador (¿es pecado?, ¿te vas a ir al infierno?, ¿qué pasa cuando mueres?, fin, demonios). Prohibido el tema trivia.
+- Primer cuadro = portada: pregunta de 3–5 palabras GRANDE, centrada, alto contraste + algo moviéndose desde el cuadro 0.
+- Duración objetivo 25–35 s; final que enlaza con el inicio (loop).
+- Publicar 1–2 por día, espaciados, nunca en lote.
+- Series con nombre ("¿Es pecado…? Parte N") para dar motivo de seguir.
+- KPI: 3 s / visualizaciones ≥ 65 %; retención final ≥ 45 %.
