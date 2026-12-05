@@ -86,6 +86,7 @@ import { ZKArco, ZKARCO_TOTAL, ZKCorona, ZKCORONA_TOTAL } from "./yt/ZK23";
 import { ZKCoronaHQ, ZKCORONA_HQ_TOTAL } from "./yt/ZK24";
 import { ZKCoronaFull, ZKCORONA_FULL_TOTAL } from "./yt/ZK25";
 import { ZKArcoHQ, ZKARCO_HQ_TOTAL } from "./yt/ZK26";
+import { ZKMuertos, ZK27_TOTAL } from "./yt/ZK27";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -216,6 +217,7 @@ export const Main = () => {
       <Composition id="ZKCoronaHQ" component={ZKCoronaHQ} durationInFrames={ZKCORONA_HQ_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKCoronaFull" component={ZKCoronaFull} durationInFrames={ZKCORONA_FULL_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKArcoHQ" component={ZKArcoHQ} durationInFrames={ZKARCO_HQ_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKMuertos" component={ZKMuertos} durationInFrames={ZK27_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
       <Composition id="SLEditLee" component={SLEditLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubTest" component={SLSubTest} durationInFrames={162} fps={30} width={1080} height={1920} />
