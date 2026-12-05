@@ -248,3 +248,7 @@ Reglas nuevas:
 - Publicar 1–2 por día, espaciados, nunca en lote.
 - Series con nombre ("¿Es pecado…? Parte N") para dar motivo de seguir.
 - KPI: 3 s / visualizaciones ≥ 65 %; retención final ≥ 45 %.
+
+## REGLA PERMANENTE (usuario, 5 dic.)
+- Siempre se entregan 2 videos por pedido.
+- Entrega en máximo 15 minutos.

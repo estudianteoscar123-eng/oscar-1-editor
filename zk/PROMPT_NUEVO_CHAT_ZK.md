@@ -44,3 +44,7 @@ ffmpeg -i output/raw.mp4 -c:v copy -af "loudnorm=I=-9:TP=-1:LRA=7" -ar 48000 -c:
 Respuestas cortas, directas y en español. Entrégame el archivo con el título listo. Cuando te pase métricas, analízalas y anota el aprendizaje en `zk/METODO_VIRAL.md`.
 
 Primero lee todo, y después dime en 5 líneas qué entendiste y qué 2 videos propones hacer.
+
+## REGLA PERMANENTE (usuario, 5 dic.)
+- Siempre se entregan 2 videos por pedido.
+- Entrega en máximo 15 minutos.

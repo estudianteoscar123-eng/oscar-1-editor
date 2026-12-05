@@ -235,3 +235,7 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 - El título NUNCA repite literalmente lo que dice el video.
 - Debe tener alto CTR: abre una pregunta o tensión que solo se cierra viendo el video, le habla al espectador ("tú"/"te") o nombra su dolor concreto, máx. ~8 palabras, 1 emoji.
 - Ej. Ippo ("No gana el más fuerte…") → "Si hoy te tumbaron, mira esto antes de rendirte 🩸".
+
+## REGLA PERMANENTE (usuario, 5 dic.)
+- Siempre se entregan 2 videos por pedido.
+- Entrega en máximo 15 minutos.
