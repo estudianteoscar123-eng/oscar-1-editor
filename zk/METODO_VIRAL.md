@@ -252,3 +252,15 @@ Reglas nuevas:
 ## REGLA PERMANENTE (usuario, 5 dic.)
 - Siempre se entregan 2 videos por pedido.
 - Entrega en máximo 15 minutos.
+
+## §25 · Regla del gancho (usuario, 7 dic.) + datos Lot / Pedro / Muertos
+Un buen gancho tiene 3 elementos:
+1. PROMESA clara al inicio: un motivo real para quedarse hasta el final.
+2. DISRUPCIÓN en el primer segundo: algo que impacte visualmente.
+3. CURIOSIDAD (la más importante): si el espectador no siente curiosidad, se va en cualquier punto. Hay que mantenerla durante TODO el video.
+Datos (7 dic.):
+- FB: Pedro 330 (3 s: 114 = 35 %), Lot 351 (149 = 42 %), Muertos 386. Los anteriores ~1,4–2,4K.
+- IG: Pedro 515, Lot 535, Muertos 559. Anteriores: Tatuaje 3.767, Arcoíris 3.548, Corona 1.693.
+- YT: Muertos 21K (el mejor), Pecado 20K, Corona 19K, Diablo 18K, Fin 15K, Tatuaje 7,6K, Pedro 4,7K, Lot 3,3K, Arcoíris 1,2K.
+- Curvas: caen a ~35–40 % hasta el segundo 8 y luego quedan planas. Se pierde gente del 0 al 8, no solo del 0 al 3. El cuerpo retiene.
+- Lo que gana en IG: un objeto claro, brillante y de color (arcoíris, brazo tatuado). Pierden las siluetas negras sobre fondo oscuro (ilegibles en miniatura).
