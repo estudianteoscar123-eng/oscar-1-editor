@@ -204,3 +204,4 @@ export const ZKMuertos: React.FC = () => {
   );
 };
 void KFONT;
+export { AD as AD27, Stars, Clouds, Fig, LightOne, Big, Scroll, Tear, City, night as night27, heaven as heaven27 };
