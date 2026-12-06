@@ -264,3 +264,12 @@ Datos (7 dic.):
 - YT: Muertos 21K (el mejor), Pecado 20K, Corona 19K, Diablo 18K, Fin 15K, Tatuaje 7,6K, Pedro 4,7K, Lot 3,3K, Arcoíris 1,2K.
 - Curvas: caen a ~35–40 % hasta el segundo 8 y luego quedan planas. Se pierde gente del 0 al 8, no solo del 0 al 3. El cuerpo retiene.
 - Lo que gana en IG: un objeto claro, brillante y de color (arcoíris, brazo tatuado). Pierden las siluetas negras sobre fondo oscuro (ilegibles en miniatura).
+
+## §26 · Reglas del usuario (7 dic.)
+- DURACIÓN: cada video ZK dura MÍNIMO 1 minuto y MÁXIMO 2 minutos. Cero relleno: cada frase abre o cierra una curiosidad.
+- Meta: retención que se MANTIENE hasta el final (curva plana, no en caída), > 10M vistas por video.
+- Siempre: (1) ideas ganadoras validadas con datos + (2) guion ganador + (3) escenas y composición ganadoras. Todo es un mismo sistema.
+- Estudiar POR QUÉ cada referencia (> 100K) se viralizó y replicar/mejorar eso (ver REF_VIRALES_10.md):
+  frase 1 = paradoja concreta; frase 2 = golpe que no resuelve; historia con personajes y datos exactos; una analogía cotidiana;
+  giro "Pero…" a ~60 %; aplicación a "tú"; cierre citable que voltea el título; 60–100 s; ~2,9 pal/s; objeto-héroe que evoluciona; acción en el cuadro 0.
+- Investigar también fuera (mejores prácticas de retención) y complementar.
