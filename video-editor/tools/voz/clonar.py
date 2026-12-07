@@ -34,7 +34,10 @@ def main():
     txt, out = sys.argv[1], sys.argv[2]
     tries = int(sys.argv[3]) if len(sys.argv) > 3 else 4
     torch.set_num_threads(4)
-    m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32, allow_tokenizer_fallback=True)
+    try:
+        m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32, allow_tokenizer_fallback=True)
+    except TypeError:  # omnivoice de PyPI no acepta ese argumento
+        m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
     asr = WhisperModel('/tmp/claude-0/asrmodel/small', device='cpu', compute_type='int8')
     best = None
     for n in range(tries):
