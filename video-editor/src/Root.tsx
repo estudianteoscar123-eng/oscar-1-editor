@@ -91,6 +91,8 @@ import { ZKLot, ZK28_TOTAL } from "./yt/ZK28";
 import { ZKPedroAgua, ZK29_TOTAL } from "./yt/ZK29";
 import { ZKLadron, ZK30_TOTAL } from "./yt/ZK30";
 import { ZKRico, ZK31_TOTAL } from "./yt/ZK31";
+import { ZKCremados, ZK32_TOTAL } from "./yt/ZK32";
+import { ZKReconocer, ZK33_TOTAL } from "./yt/ZK33";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -226,6 +228,8 @@ export const Main = () => {
       <Composition id="ZKPedroAgua" component={ZKPedroAgua} durationInFrames={ZK29_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKLadron" component={ZKLadron} durationInFrames={ZK30_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKRico" component={ZKRico} durationInFrames={ZK31_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKCremados" component={ZKCremados} durationInFrames={ZK32_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKReconocer" component={ZKReconocer} durationInFrames={ZK33_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
       <Composition id="SLEditLee" component={SLEditLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubTest" component={SLSubTest} durationInFrames={162} fps={30} width={1080} height={1920} />
