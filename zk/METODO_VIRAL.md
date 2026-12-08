@@ -273,3 +273,16 @@ Datos (7 dic.):
   frase 1 = paradoja concreta; frase 2 = golpe que no resuelve; historia con personajes y datos exactos; una analogía cotidiana;
   giro "Pero…" a ~60 %; aplicación a "tú"; cierre citable que voltea el título; 60–100 s; ~2,9 pal/s; objeto-héroe que evoluciona; acción en el cuadro 0.
 - Investigar también fuera (mejores prácticas de retención) y complementar.
+
+## §27 · Cinema skill (usuario, 8 dic.) — aplica a ZK y SL (archivos en zk/skills/)
+Método: acordar una IMAGEN primero → construir hacia esa imagen → probarla con UN cuadro → recién renderizar.
+Reglas que adoptamos ya (en código o en Blender):
+- Antes del render completo, mandar al usuario 1 cuadro "héroe" por video para aprobar.
+- Una idea por toma; los elementos aparecen uno tras otro. La cámara SIEMPRE se mueve lento con paralaje.
+- Nunca fondo negro vacío: fondo iluminado + bruma/niebla + luz con dirección (clave, contraluz, relleno).
+- Nada de brillo plano alrededor de objetos: borde fino de luz + bruma. Grano casi nulo, viñeta suave.
+- Texturas reales (papel, madera, metal, polvo). Superficies limpias = falso.
+- Callouts: línea fina blanca + etiqueta (línea en negrita y sublínea más clara). Texto siempre dentro del cuadro.
+- Una paleta y un acabado por serie.
+- NUNCA dibujar a mano un humano/animal protagonista (se ve infantil): usar modelo/imagen real, o silueta/estatua facetada.
+- Tiempos: aparición 8–12 cuadros con sobrepaso 5–10 %, escalonado 3–6 cuadros, texto ~1 s legible, quietud al final.
