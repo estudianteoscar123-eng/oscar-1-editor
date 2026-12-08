@@ -63,3 +63,17 @@ El Buda dijo que cuando algo te duele te clavan dos flechas, y la segunda te la 
 ===== 10_kintsugi.wav 189 palabras 2.8 pal/s 1a palabra 0.0
 En Japón cuando se rompe una taza no la tiran, la arreglan con oro y después vale más que antes de romperse. Cuenta la leyenda que todo empezó con un shogun, el hombre más poderoso de Japón. Se le rompió su taza de té favorita y la mandó a arreglar a China, volvió cocida con grapas de metal, como una herida con puntos. Le pareció horrible y pidió algo mejor. Juntaron los pedazos con laca, la sabia de un árbol y sobre cada grieta pusieron oro. La taza ya no era la de antes, era otra, con un río de oro en cada golpe. Así nació el kintsugi, la grieta no se esconde, se ilumina. Es el guavisabi, la belleza de lo imperfecto, de lo que ha vivido. Ahora piense en ti, ese fracaso, esa pérdida, casi siempre intentamos taparla, pero cada grieta que tienes es parte de tu historia. No vales menos por haberte roto, vales más por cómo te reconstruiste. No te guardes el mensaje, mandale este video por privado a ese amigo que el mundo intentó quebrar, para advertirle que está a punto de volverse inquebrantable.
 ```
+
+## RE-ANÁLISIS 8 dic. (cuadro a cuadro, 10 refs de la carpeta V1) — por qué ellos se viralizan y nosotros no
+- CORTES: solo 3–7 cortes duros por video (60–100 s). Un "mundo" dura 5–15 s y DENTRO pasan cosas al decir cada palabra
+  (aparece el contrato, la cruz se ilumina, la puerta se abre, el pez se dibuja). Transiciones por fundido o transformación.
+  Nosotros: corte duro cada ≤ 2 s + destello + temblor + zoom golpe → caótico, barato, el ojo no se asienta.
+- INICIO (0–3 s): UN solo plano continuo con la cámara viajando (dolly entre árboles, vuelo por catacumba, nubes que se abren,
+  zoom-out del T-rex rugiendo, taza que se rompe a los 0,5 s). El objeto-héroe del título aparece/actúa justo en su palabra.
+- MUNDO: fondos ricos y llenos (cientos de árboles, cielo con degradado, piedra, estrellas, nubes con volumen), paleta cálida
+  y saturada (atardecer naranja/violeta, oro, azul noche + rojo). Nosotros: fondos oscuros vacíos.
+- PERSONAJE FIJO: un "hombre común" encapuchado azul con borde de luz aparece en casi todas las escenas (identificación).
+  Nunca manchas negras: siluetas con color, borde de luz y proporción correcta, tamaño medio dentro del escenario.
+- RECURSOS: rollos con la cita + referencia (Romanos 6:23, Isaías 53:5), palabra gigante dorada (MALDITO, TETELESTAI),
+  objetos simbólicos (contrato con sello rojo, libro de deudas, corazón de piedra que se rompe, puerta que se abre con luz).
+- SUBTÍTULOS: pequeños, blancos, arriba, palabra por palabra con la palabra actual en recuadro.
