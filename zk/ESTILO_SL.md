@@ -239,3 +239,20 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 ## REGLA PERMANENTE (usuario, 5 dic.)
 - Siempre se entregan 2 videos por pedido.
 - Entrega en máximo 15 minutos.
+
+## Estilo "Arthur Brooks premium minimal" (carpeta V2, analizado 8 dic.) — base para SL
+19 videos, 17–110 s (la mayoría 40–60 s), 720×1280. Persona a cámara (podcast) alternada con B-roll y tarjetas de diseño.
+- RITMO: un corte cada 1,5–2 s (p. ej. 30 cortes en 54 s, 72 en 110 s). Excepción: los "explicativos" (Tríada) con 16 cortes y diagramas largos.
+- B-ROLL LITERAL: cada idea tiene su imagen: clips de cine (American Psycho, Wolf of Wall Street, Gatsby), stock emocional
+  (mujer que pone los ojos en blanco, hombre con manos en la cara), cuadros clásicos, ilustraciones de línea, siluetas.
+- TARJETAS DE DISEÑO a pantalla completa con UNA paleta por video: negro + azul eléctrico, azul cobalto plano (#1A3FE0) con
+  dibujos de línea blancos, o blanco con texto azul. Diagramas simples: orbes azules brillantes, cerebro, números gigantes.
+- ESTRUCTURA NUMERADA: número enorme serif gris (1, 2, 3, 4, 5) detrás del orador en cada punto de una lista.
+- TIPOGRAFÍA (2 niveles): palabra chica en sans + palabra clave GRANDE en serif (redonda o itálica), blanco; a veces la clave en azul.
+  Subtítulo palabra por palabra a la altura del pecho, centrado; en tarjetas el texto se compone como titular editorial.
+- GANCHO: titular fijo arriba a la izquierda en los primeros segundos ("3 core traits of a dark triad personality") o una
+  tarjeta con objeto + número gigante en el segundo 0.
+- ANIMACIÓN: mínima y limpia — entradas cortas (aparece/escala suave), nada de temblores ni destellos.
+- Prompts del usuario (promps.txt): estudiar 1) dónde va cada animación respecto al guion, 2) composición del diseño,
+  3) lógica/duración de animaciones; luego: transcripción al milisegundo, cortar silencios dejando 30 ms y entregar un
+  documento guion (derecha) + diseño recomendado por escena (izquierda). Falta el video "Board for Cloude" (no está en V2).
