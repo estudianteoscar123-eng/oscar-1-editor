@@ -278,3 +278,8 @@ Vistas: 125 mil – 6,2 M (TikTok). Archivos 000–086 en el orden de la cuadrí
 - TEMAS que se repiten: pereza/excusas/"mañana", tu potencial y tu familia ("romper la cadena"), soledad y gente que se
   va, ex/relaciones, Dios en el sufrimiento, nunca rendirse.
 - Sin CTA. Termina con una frase fuerte.
+
+## Ganchos de emoción (ejemplo del usuario, 10 dic.)
+"El ganador se lo lleva todo… ¿y el perdedor?" — frase corta conocida + pregunta que la da vuelta. Toca una emoción
+(miedo a perder, orgullo, soledad, culpa), crea contraste (ganador/perdedor) y deja una pregunta que solo se responde
+viendo el video. Primero el gancho de emoción; el guion se construye después para responderlo al final.
