@@ -8,3 +8,6 @@
 3. Reglas de contenido y estilo: ver `zk/METODO_VIRAL.md` (ZK) y `zk/ESTILO_SL.md` (SL).
 4. **Diseño de sonido en cada video** (ZK y SL): skill `.claude/skills/diseno-sonoro` (Openverse + earshot + real-sfx).
    Al iniciar una sesión nueva: `bash tools/sfx/instalar.sh`.
+5. **Sin música de fondo** en los videos (decisión del usuario, 10 dic.). Solo voz + diseño de sonido.
+6. **Efectos siempre frescos**: en cada video se buscan sonidos nuevos (Openverse) para que nunca suene igual que el
+   anterior ni se repita nada dentro del mismo video; que suene profesional, nunca barato ni sintético.
