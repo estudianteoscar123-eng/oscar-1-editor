@@ -6,3 +6,5 @@
    - una sola pasada de revisión (hoja de contacto + loudness) antes de entregar;
    - si algo no alcanza, entregar a tiempo y decir qué falta.
 3. Reglas de contenido y estilo: ver `zk/METODO_VIRAL.md` (ZK) y `zk/ESTILO_SL.md` (SL).
+4. **Diseño de sonido en cada video** (ZK y SL): skill `.claude/skills/diseno-sonoro` (Openverse + earshot + real-sfx).
+   Al iniciar una sesión nueva: `bash tools/sfx/instalar.sh`.
