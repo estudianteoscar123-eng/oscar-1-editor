@@ -77,3 +77,28 @@ En Japón cuando se rompe una taza no la tiran, la arreglan con oro y después v
 - RECURSOS: rollos con la cita + referencia (Romanos 6:23, Isaías 53:5), palabra gigante dorada (MALDITO, TETELESTAI),
   objetos simbólicos (contrato con sello rojo, libro de deudas, corazón de piedra que se rompe, puerta que se abre con luz).
 - SUBTÍTULOS: pequeños, blancos, arriba, palabra por palabra con la palabra actual en recuadro.
+
+## ANÁLISIS ESCENA POR ESCENA 9 dic. (2 cuadros/s, 10 refs V1) — el motor de la retención
+1. PALABRA = EVENTO. Cada 0,5–1,5 s algo cambia en pantalla JUSTO en la palabra que se dice (pez se dibuja en "por todas
+   partes", brilla en "clave", aparecen ΙΧΘΥΣ en "ictus"; la manzana cae en una trampa de oso en "trampa"; jaula dorada
+   sobre el jardín en "jaula"; pilas en el perro de juguete en "pilas"; contrato se rompe en "nunca estuvo en venta").
+   No son cortes: son cambios DENTRO del mismo plano.
+2. UN PROTAGONISTA CUYO ESTADO CUENTA LA HISTORIA. El encapuchado azul pasa a rojo con cadenas en "pecado/deuda", gris en
+   "muerte", vuelve azul cuando el cordero lo reemplaza, se multiplica en multitud en "hacía falta alguien… por todos",
+   se ilumina en "curados". La flecha 1 es real, la 2 es morada brillante (la que te clavas tú). La taza: rota → oro → grapas.
+   El espectador sigue al personaje/objeto, no a escenas sueltas.
+3. INICIO = ACCIÓN YA EN MARCHA con el objeto del título, mientras se dice la pregunta: flecha volando que impacta en
+   "duele" (Buda), T-rex rugiendo a cámara (dino), taza estallando a 0,5 s (kintsugi), roca empujada (Sísifo), cámara
+   volando por la catacumba hasta el pez (pez), dolly entre árboles hasta el árbol prohibido (Adán), nubes que se abren
+   a la cruz (cruz), hombre frente al diablo que le saca el alma (alma).
+4. EMPALMES CONECTADOS, NUNCA "RECORTADOS": el objeto sale y entra (el pez nada fuera de cuadro → red de pescadores
+   llena de peces; un hombre → multitud; la flecha → se clava en el celular con "visto"; la roca rueda → el hombre baja).
+   Mismo personaje en el mundo siguiente. ~5–9 cortes en 60–100 s; cada mundo dura 5–20 s.
+5. METÁFORA LITERAL. Toda idea abstracta se vuelve un objeto físico que actúa: trampa, camino que se bifurca ("elegir"),
+   jaula, perrito de pilas, despertador empujado cuesta arriba por la ciudad ("rutina"), libro de DEUDA/PECADOS que se
+   llena de rayas rojas, cadenas, contrato "ALMA" con sello de sangre.
+6. LENGUAJE CORPORAL: el personaje actúa la emoción (se agarra el pecho, levanta los brazos desesperado, Sísifo baja).
+7. DATOS LITERALES en pantalla: "0 veces", "1842", rollo "Romanos 6:23", palabra gigante MALDITO, ΙΧΘΥΣ con su significado.
+8. ESTÉTICA: formas simples pero fondos iluminados (gran disco de sol/luna a contraluz, degradado atardecer, cortinas,
+   piedra), siluetas con borde de luz, 1 paleta por mundo, nada de negro vacío. Lo que retiene NO es el detalle del dibujo:
+   es que la imagen cambia con cada palabra y siempre significa lo que se dice.
