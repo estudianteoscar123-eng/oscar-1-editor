@@ -24,12 +24,12 @@
    "anchor": "start"
   },
   {
-   "t": 2.9,
+   "t": 3.05,
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/flatline_1.mp3",
    "role": "ui",
    "label": "línea plana",
-   "max_dur": 3.2,
-   "gain_db": -6,
+   "max_dur": 0.8,
+   "gain_db": -24,
    "anchor": "start"
   },
   {
@@ -60,7 +60,7 @@
    "role": "foley",
    "label": "último latido",
    "max_dur": 1.4,
-   "gain_db": -4
+   "gain_db": -15
   },
   {
    "t": 11.3,
@@ -124,8 +124,8 @@
    "role": "hit",
    "label": "se apagan",
    "max_dur": 2,
-   "gain_db": -6,
-   "highpass": 120
+   "gain_db": -9,
+   "highpass": 150
   },
   {
    "t": 26.9,
@@ -244,7 +244,7 @@
    "role": "hit",
    "label": "abismo",
    "max_dur": 2.5,
-   "gain_db": -4,
+   "gain_db": -19,
    "highpass": 120
   },
   {
