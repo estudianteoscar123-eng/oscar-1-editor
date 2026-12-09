@@ -18,3 +18,6 @@
    cuadros del video (0,07 s, imperceptible) para que la plataforma lo tome como portada sin dañar la retención.
 9. **Entrega mínima**: al terminar, mandar SOLO los 2 videos (miniatura incrustada) y sus 2 títulos. Nada más, salvo
    algo muy importante que el usuario deba saber.
+10. **SL = mismo proceso que ZK** (ideas validadas EE. UU./MX, guiones, sonido, entrega mínima). Diferencia: formato con
+    el usuario a cámara + B-roll y diseño (estilo Arthur Brooks, ver ESTILO_SL).
+11. **Comunicación**: siempre directa, extremadamente corta, sin tecnicismos, fácil de entender.
