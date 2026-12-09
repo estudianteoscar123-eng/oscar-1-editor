@@ -1,0 +1,294 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/zk37_raw.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_1.mp3",
+   "role": "ambience",
+   "label": "viento",
+   "loop_to": 5.3,
+   "gain_db": -18,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.15,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/knees_1.mp3",
+   "role": "foley",
+   "label": "cae de rodillas",
+   "gain_db": -2
+  },
+  {
+   "t": 0.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/scratch_1.mp3",
+   "role": "foley",
+   "label": "marcas",
+   "max_dur": 1.3,
+   "gain_db": -6
+  },
+  {
+   "t": 3.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/scratch_2.mp3",
+   "role": "foley",
+   "label": "quinta",
+   "max_dur": 0.8,
+   "gain_db": -4
+  },
+  {
+   "t": 5.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/water_1.mp3",
+   "role": "ambience",
+   "label": "orilla",
+   "loop_to": 14,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 5.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/footsteps_sand_1.mp3",
+   "role": "foley",
+   "label": "caminan",
+   "max_dur": 3.5,
+   "gain_db": -8
+  },
+  {
+   "t": 9.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/cloth_3.mp3",
+   "role": "foley",
+   "label": "pregunta",
+   "max_dur": 0.8,
+   "gain_db": -8
+  },
+  {
+   "t": 12.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sparkle_2.mp3",
+   "role": "chime",
+   "label": "siete",
+   "max_dur": 2,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 18.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thud_1.mp3",
+   "role": "hit",
+   "label": "tres",
+   "gain_db": -8,
+   "highpass": 120
+  },
+  {
+   "t": 19.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/swish_1.mp3",
+   "role": "whoosh",
+   "label": "a Jesús",
+   "gain_db": -8
+  },
+  {
+   "t": 21.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/riser_1.mp3",
+   "role": "riser",
+   "label": "setenta veces siete",
+   "max_dur": 2,
+   "gain_db": -6,
+   "anchor": "end"
+  },
+  {
+   "t": 27.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/impact_1.mp3",
+   "role": "hit",
+   "label": "deja de contar",
+   "max_dur": 2,
+   "gain_db": -6,
+   "highpass": 120
+  },
+  {
+   "t": 29,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/fire_1.mp3",
+   "role": "ambience",
+   "label": "fogata",
+   "loop_to": 10,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 29,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/crowd_3.mp3",
+   "role": "ambience",
+   "label": "patio",
+   "loop_to": 9.9,
+   "gain_db": -18,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 33.06,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hit_2.mp3",
+   "role": "hit",
+   "label": "negación 1",
+   "gain_db": -8
+  },
+  {
+   "t": 34.36,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hit_3.mp3",
+   "role": "hit",
+   "label": "negación 2",
+   "gain_db": -8
+  },
+  {
+   "t": 35.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hit_1.mp3",
+   "role": "hit",
+   "label": "negación 3",
+   "gain_db": -6
+  },
+  {
+   "t": 38.04,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/rooster_1.mp3",
+   "role": "foley",
+   "label": "gallo",
+   "max_dur": 2.5,
+   "gain_db": -4
+  },
+  {
+   "t": 39.44,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/breath_3.mp3",
+   "role": "foley",
+   "label": "llora",
+   "max_dur": 2.5,
+   "gain_db": -6
+  },
+  {
+   "t": 41.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/birds_dawn_1.mp3",
+   "role": "ambience",
+   "label": "alba",
+   "loop_to": 10.1,
+   "gain_db": -16,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 43.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/rope_creak_1.mp3",
+   "role": "foley",
+   "label": "barca",
+   "gain_db": -12
+  },
+  {
+   "t": 45.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/swish_3.mp3",
+   "role": "whoosh",
+   "label": "me amas",
+   "gain_db": -10
+  },
+  {
+   "t": 49.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/swish_2.mp3",
+   "role": "whoosh",
+   "label": "doradas",
+   "gain_db": -8
+  },
+  {
+   "t": 52.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/giggle_1.mp3",
+   "role": "foley",
+   "label": "risa",
+   "max_dur": 1.5,
+   "gain_db": -8
+  },
+  {
+   "t": 55.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/knees_2.mp3",
+   "role": "foley",
+   "label": "se cae",
+   "gain_db": -10
+  },
+  {
+   "t": 57.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/giggle_2.mp3",
+   "role": "foley",
+   "label": "se levanta",
+   "max_dur": 1.5,
+   "gain_db": -8
+  },
+  {
+   "t": 58.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_2.mp3",
+   "role": "ambience",
+   "label": "jardín",
+   "loop_to": 9.1,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 60.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/rope_creak_2.mp3",
+   "role": "foley",
+   "label": "rama",
+   "gain_db": -12
+  },
+  {
+   "t": 63.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/heartbeat_3.mp3",
+   "role": "foley",
+   "label": "escondido",
+   "max_dur": 2.5,
+   "gain_db": -8
+  },
+  {
+   "t": 66.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whoosh_1.mp3",
+   "role": "whoosh",
+   "label": "se da vuelta",
+   "gain_db": -8
+  },
+  {
+   "t": 67.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whoosh_3.mp3",
+   "role": "whoosh",
+   "label": "amanecer",
+   "max_dur": 2,
+   "gain_db": -10
+  },
+  {
+   "t": 72.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sub_1.mp3",
+   "role": "sub_drop",
+   "label": "la pared",
+   "gain_db": -6
+  },
+  {
+   "t": 74.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/cloth_1.mp3",
+   "role": "foley",
+   "label": "se borran",
+   "max_dur": 1.2,
+   "gain_db": -10
+  },
+  {
+   "t": 75.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/impact_2.mp3",
+   "role": "hit",
+   "label": "se levanta",
+   "max_dur": 2,
+   "gain_db": -6,
+   "highpass": 120
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/zk36_raw.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hospital_1.mp3",
+   "role": "ambience",
+   "label": "hospital",
+   "loop_to": 9.2,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/ecg_beep_1.mp3",
+   "role": "ui",
+   "label": "monitor",
+   "max_dur": 2.8,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 2.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/flatline_1.mp3",
+   "role": "ui",
+   "label": "línea plana",
+   "max_dur": 3.2,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 3.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/swell_1.mp3",
+   "role": "riser",
+   "label": "el alma sube",
+   "gain_db": -6
+  },
+  {
+   "t": 6.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sparkle_1.mp3",
+   "role": "chime",
+   "label": "la luz",
+   "max_dur": 2.5,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 9.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/soft_whoosh_1.mp3",
+   "role": "whoosh",
+   "label": "corte"
+  },
+  {
+   "t": 9.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/heartbeat_2.mp3",
+   "role": "foley",
+   "label": "último latido",
+   "max_dur": 1.4,
+   "gain_db": -4
+  },
+  {
+   "t": 11.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/clock_tick_1.mp3",
+   "role": "foley",
+   "label": "reloj",
+   "max_dur": 2.3,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 12.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/pen_scratch_1.mp3",
+   "role": "foley",
+   "label": "anota",
+   "max_dur": 0.9,
+   "gain_db": -8
+  },
+  {
+   "t": 13.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hospital_2.mp3",
+   "role": "ambience",
+   "label": "habitación",
+   "loop_to": 4.2,
+   "gain_db": -16,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 17.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_soft_1.mp3",
+   "role": "ambience",
+   "label": "campo",
+   "loop_to": 9.3,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 19.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/leaves_1.mp3",
+   "role": "foley",
+   "label": "polvo",
+   "max_dur": 1.5,
+   "gain_db": -8
+  },
+  {
+   "t": 21.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/swell_2.mp3",
+   "role": "riser",
+   "label": "el espíritu sube",
+   "gain_db": -6
+  },
+  {
+   "t": 23.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/deep_boom_1.mp3",
+   "role": "hit",
+   "label": "se apagan",
+   "max_dur": 2,
+   "gain_db": -6,
+   "highpass": 120
+  },
+  {
+   "t": 26.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/fire_2.mp3",
+   "role": "ambience",
+   "label": "vela",
+   "loop_to": 5.9,
+   "gain_db": -16,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 28.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/pen_scratch_2.mp3",
+   "role": "foley",
+   "label": "Pablo escribe",
+   "max_dur": 2,
+   "gain_db": -8
+  },
+  {
+   "t": 31.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/riser_2.mp3",
+   "role": "riser",
+   "label": "presentes",
+   "max_dur": 2,
+   "gain_db": -8,
+   "anchor": "end"
+  },
+  {
+   "t": 32.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/rain_2.mp3",
+   "role": "ambience",
+   "label": "carro",
+   "loop_to": 2.6,
+   "gain_db": -18,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 33.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/soft_whoosh_2.mp3",
+   "role": "whoosh",
+   "label": "luces pasan",
+   "gain_db": -8
+  },
+  {
+   "t": 36.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/door_close_1.mp3",
+   "role": "foley",
+   "label": "llegar a casa",
+   "gain_db": -8
+  },
+  {
+   "t": 39.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_3.mp3",
+   "role": "ambience",
+   "label": "Gólgota",
+   "loop_to": 10.7,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 46.54,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/deep_boom_2.mp3",
+   "role": "hit",
+   "label": "hoy",
+   "max_dur": 2.5,
+   "gain_db": -4,
+   "highpass": 120
+  },
+  {
+   "t": 49.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whoosh_2.mp3",
+   "role": "whoosh",
+   "label": "al abismo",
+   "max_dur": 2,
+   "gain_db": -6
+  },
+  {
+   "t": 49.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/rumble.mp3",
+   "role": "ambience",
+   "label": "tormento",
+   "loop_to": 17,
+   "gain_db": -18,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 54.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sub_2.mp3",
+   "role": "sub_drop",
+   "label": "despiertan",
+   "gain_db": -6
+  },
+  {
+   "t": 56.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/breath_2.mp3",
+   "role": "foley",
+   "label": "reconoce",
+   "max_dur": 1.5,
+   "gain_db": -8
+  },
+  {
+   "t": 64.56,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/impact_3.mp3",
+   "role": "hit",
+   "label": "abismo",
+   "max_dur": 2.5,
+   "gain_db": -4,
+   "highpass": 120
+  },
+  {
+   "t": 66.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_soft_2.mp3",
+   "role": "ambience",
+   "label": "noche",
+   "loop_to": 13.2,
+   "gain_db": -16,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 71.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/bell_1.mp3",
+   "role": "chime",
+   "label": "decisiones",
+   "max_dur": 2,
+   "gain_db": -12,
+   "anchor": "start"
+  },
+  {
+   "t": 72.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/clock_tick_2.mp3",
+   "role": "foley",
+   "label": "segundos",
+   "max_dur": 3.4,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 73.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/ecg_beep_2.mp3",
+   "role": "ui",
+   "label": "monitor",
+   "max_dur": 1.5,
+   "gain_db": -10,
+   "anchor": "start"
+  },
+  {
+   "t": 77.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thud_2.mp3",
+   "role": "hit",
+   "label": "y tú",
+   "gain_db": -8,
+   "highpass": 120
+  }
+ ]
+}

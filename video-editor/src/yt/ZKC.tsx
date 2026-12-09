@@ -222,9 +222,62 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
         {getInputProps().noCap ? null : <Cap t={t} W={o.W} keys={keys} />}
         <Audio src={staticFile(o.voice)} />
         {o.sfx ? <Audio src={staticFile(o.sfx)} /> : null}
-        <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={(o.songAt ?? 0) * FPS} volume={(fr) => (o.songVol ?? 0.3) * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, total / FPS - 0.8, total / FPS))} />
+        {(o.songVol ?? 0) > 0 ? <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={(o.songAt ?? 0) * FPS} volume={(fr) => (o.songVol ?? 0.3) * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, total / FPS - 0.8, total / FPS))} /> : null}
       </AbsoluteFill>
     );
   };
   return { C, total };
 };
+
+// ---------- primer plano: busto de perfil o de frente con borde de luz ----------
+export const Bust: React.FC<{ x: number; y: number; s?: number; rim?: string; side?: number; front?: boolean; hood?: boolean; hair?: boolean; beard?: boolean; eye?: number; tear?: number; tilt?: number; fill?: string; glow?: string; flip?: boolean }> = ({ x, y, s = 1, rim = "#FFD9A0", side = 1, front, hood, hair = true, beard, eye = 1, tear = 0, tilt = 0, fill = "#06070A", glow, flip }) => {
+  const head = front
+    ? "M-120 -40 C -130 -200 -70 -300 0 -300 C 70 -300 130 -200 120 -40 C 110 40 60 90 0 100 C -60 90 -110 40 -120 -40 Z"
+    : "M-110 -60 C -120 -220 -40 -300 40 -290 C 110 -280 140 -220 138 -150 L 150 -110 L 178 -52 L 150 -40 L 160 -12 L 146 0 L 152 20 C 150 50 120 70 90 80 L 40 100 C -40 110 -100 60 -110 -60 Z";
+  const sh = "M-60 80 C -60 130 -70 150 -90 170 C -200 200 -300 260 -320 420 L 320 420 C 300 260 200 200 90 170 C 70 150 60 130 60 80 Z";
+  const rimP = front ? "M120 -40 C 130 -200 70 -300 0 -300" : "M40 -290 C 110 -280 140 -220 138 -150 L 150 -110 L 178 -52 L 150 -40 L 160 -12 L 146 0 L 152 20 C 150 50 120 70 90 80";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${tilt})`}>
+      {glow && <ellipse cx={40} cy={-100} rx={260} ry={300} fill={glow} opacity={0.35} filter="url(#cb40)" />}
+      <path d={sh} fill={fill} />
+      <path d="M90 170 C 200 200 300 260 320 420" stroke={rim} strokeWidth={5} fill="none" opacity={0.8} />
+      <path d={head} fill={fill} />
+      {hair && !hood && <path d={front ? "M-125 -60 C -150 -260 -60 -330 0 -320 C 80 -330 150 -250 125 -60 C 110 -200 60 -250 0 -250 C -60 -250 -110 -200 -125 -60 Z" : "M-115 -40 C -150 -230 -60 -320 40 -305 C 120 -295 150 -240 140 -190 C 90 -250 0 -250 -40 -190 C -70 -140 -90 -80 -115 -40 Z"} fill={fill} />}
+      {hood && <path d="M-170 140 C -200 -120 -120 -340 30 -345 C 160 -345 210 -230 200 -120 C 180 -200 120 -270 30 -265 C -80 -260 -130 -120 -110 60 Z" fill={fill} />}
+      {beard && <path d={front ? "M-100 0 C -90 110 -30 150 0 150 C 30 150 90 110 100 0 C 70 60 -70 60 -100 0 Z" : "M20 40 C 40 120 110 120 140 40 C 120 70 60 70 20 40 Z"} fill={fill} />}
+      <path d={rimP} stroke={rim} strokeWidth={6} fill="none" opacity={0.95} />
+      {eye > 0 && (front ? <g><circle cx={-45} cy={-120} r={7} fill="#FFFFFF" opacity={0.85 * eye} /><circle cx={45} cy={-120} r={7} fill="#FFFFFF" opacity={0.85 * eye} /></g> : <ellipse cx={96} cy={-128} rx={9} ry={5} fill="#FFFFFF" opacity={0.85 * eye} />)}
+      {tear > 0 && !front && <path d={`M100 -118 Q 104 ${-118 + tear * 90} 98 ${-118 + tear * 120}`} stroke="#DDEBFF" strokeWidth={4} fill="none" opacity={0.9} />}
+    </g>
+  );
+};
+export const Tally: React.FC<{ x: number; y: number; n: number; s?: number; c?: string; glow?: boolean }> = ({ x, y, n, s = 1, c = "#F4EEE2", glow = true }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {Array.from({ length: Math.ceil(n) }, (_, i) => { const grp = Math.floor(i / 5), k = i % 5, a = Math.min(1, n - i); const gx = grp * 150; return k < 4
+      ? <path key={i} d={`M${gx + k * 26} 0 L ${gx + k * 26 + 4} ${100 * a}`} stroke={c} strokeWidth={10} strokeLinecap="round" />
+      : <path key={i} d={`M${gx - 14} 80 L ${gx - 14 + 120 * a} ${80 - 70 * a}`} stroke={c} strokeWidth={10} strokeLinecap="round" />; })}
+    {glow && <rect x={-40} y={-30} width={Math.ceil(n / 5) * 150 + 40} height={160} fill={c} opacity={0.12} filter="url(#cb16)" />}
+  </g>
+);
+export const Monitor: React.FC<{ x: number; y: number; s?: number; t: number; flat: number; c?: string }> = ({ x, y, s = 1, t, flat, c = "#5AFFA0" }) => {
+  const pts = Array.from({ length: 120 }, (_, i) => { const u = i / 119, ph = (u * 3 + t * 1.2) % 1; const beat = ph > 0.45 && ph < 0.55 ? Math.sin((ph - 0.45) * Math.PI * 20) * (ph < 0.5 ? -110 : 60) : 0; return `${-300 + u * 600},${beat * (1 - flat)}`; }).join(" L ");
+  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-340} y={-200} width={680} height={400} rx={30} fill="#050A0A" stroke="#1E2A2A" strokeWidth={10} />
+    {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-300 + i * 75} -170 L ${-300 + i * 75} 170`} stroke={c} strokeWidth={1} opacity={0.08} />)}
+    <path d={`M${pts}`} stroke={c} strokeWidth={14} fill="none" opacity={0.3} filter="url(#cb8)" />
+    <path d={`M${pts}`} stroke={c} strokeWidth={5} fill="none" />
+    <ellipse cx={0} cy={0} rx={420} ry={260} fill={c} opacity={0.08} filter="url(#cb40)" />
+  </g>);
+};
+export const Clock: React.FC<{ x: number; y: number; r?: number; t: number; speed?: number }> = ({ x, y, r = 160, t, speed = 1 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={r} fill="#E8DCC4" stroke="#1A1008" strokeWidth={r * 0.08} />
+    {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M0 ${-r * 0.82} L 0 ${-r * 0.7}`} stroke="#1A1008" strokeWidth={r * 0.04} transform={`rotate(${i * 30})`} />)}
+    <path d={`M0 0 L 0 ${-r * 0.5}`} stroke="#1A1008" strokeWidth={r * 0.06} strokeLinecap="round" transform={`rotate(${t * 6 * speed})`} />
+    <path d={`M0 0 L 0 ${-r * 0.75}`} stroke="#B02A1A" strokeWidth={r * 0.025} strokeLinecap="round" transform={`rotate(${Math.floor(t * speed) * 36})`} />
+    <circle r={r * 0.05} fill="#1A1008" />
+  </g>
+);
+export const Cross: React.FC<{ x: number; y: number; s?: number; rim?: string }> = ({ x, y, s = 1, rim = "#FFB070" }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><rect x={-18} y={-600} width={36} height={600} fill="#0A0605" /><rect x={-170} y={-500} width={340} height={32} fill="#0A0605" /><path d="M18 -600 L 18 0 M -170 -468 L 170 -468" stroke={rim} strokeWidth={3} opacity={0.7} /></g>
+);

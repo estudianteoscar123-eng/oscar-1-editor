@@ -648,5 +648,375 @@
   "creator": "uzerx",
   "source": "https://freesound.org/people/uzerx/sounds/81147",
   "duration_ms": 2308
+ },
+ {
+  "file": "ecg_beep_1.mp3",
+  "role": "ecg_beep",
+  "query": "heart monitor beep",
+  "title": "CHAMINADE_Charlotte_2019_2020_Heartbeat.wav",
+  "license": "cc0",
+  "creator": "univ_lyon3",
+  "source": "https://freesound.org/people/univ_lyon3/sounds/485786",
+  "duration_ms": 8856
+ },
+ {
+  "file": "ecg_beep_2.mp3",
+  "role": "ecg_beep",
+  "query": "heart monitor beep",
+  "title": "heart monitor beep.wav",
+  "license": "cc0",
+  "creator": "gustavo.hanke",
+  "source": "https://freesound.org/people/gustavo.hanke/sounds/517508",
+  "duration_ms": 9591
+ },
+ {
+  "file": "flatline_1.mp3",
+  "role": "flatline",
+  "query": "heart monitor flatline",
+  "title": "HL2 Style Flatline Tone",
+  "license": "cc0",
+  "creator": "NoonerBear",
+  "source": "https://freesound.org/people/NoonerBear/sounds/581549",
+  "duration_ms": 6924
+ },
+ {
+  "file": "clock_tick_1.mp3",
+  "role": "clock_tick",
+  "query": "clock ticking",
+  "title": "Clock ticking",
+  "license": "cc0",
+  "creator": "olver",
+  "source": "https://freesound.org/people/olver/sounds/130388",
+  "duration_ms": 5915
+ },
+ {
+  "file": "clock_tick_2.mp3",
+  "role": "clock_tick",
+  "query": "clock ticking",
+  "title": "Clock Tick",
+  "license": "cc0",
+  "creator": "FlashTrauma",
+  "source": "https://freesound.org/people/FlashTrauma/sounds/398275",
+  "duration_ms": 6626
+ },
+ {
+  "file": "rooster_1.mp3",
+  "role": "rooster",
+  "query": "rooster crow",
+  "title": "Rooster crow",
+  "license": "cc0",
+  "creator": "jsbarrett",
+  "source": "https://freesound.org/people/jsbarrett/sounds/200339",
+  "duration_ms": 4757
+ },
+ {
+  "file": "rooster_2.mp3",
+  "role": "rooster",
+  "query": "rooster crow",
+  "title": "Rooster Crow 2",
+  "license": "cc0",
+  "creator": "BenjaminNelan",
+  "source": "https://freesound.org/people/BenjaminNelan/sounds/435507",
+  "duration_ms": 2047
+ },
+ {
+  "file": "birds_dawn_1.mp3",
+  "role": "birds_dawn",
+  "query": "morning birds",
+  "title": "Morning birds",
+  "license": "cc0",
+  "creator": "fauzansensei",
+  "source": "https://freesound.org/people/fauzansensei/sounds/414710",
+  "duration_ms": 7244
+ },
+ {
+  "file": "scratch_1.mp3",
+  "role": "scratch",
+  "query": "scratching stone",
+  "title": "Tomb Door Open, Stone Scrape",
+  "license": "cc0",
+  "creator": "Kinoton",
+  "source": "https://freesound.org/people/Kinoton/sounds/352829",
+  "duration_ms": 7683
+ },
+ {
+  "file": "scratch_2.mp3",
+  "role": "scratch",
+  "query": "scratching stone",
+  "title": "Stone Scrape",
+  "license": "cc0",
+  "creator": "alegemaate",
+  "source": "https://freesound.org/people/alegemaate/sounds/667284",
+  "duration_ms": 1231
+ },
+ {
+  "file": "hospital_1.mp3",
+  "role": "hospital",
+  "query": "hospital room ambience",
+  "title": "X_Ray_scan.wav",
+  "license": "cc0",
+  "creator": "BeroundSound",
+  "source": "https://freesound.org/people/BeroundSound/sounds/696032",
+  "duration_ms": 2655
+ },
+ {
+  "file": "hospital_2.mp3",
+  "role": "hospital",
+  "query": "hospital room ambience",
+  "title": "S04-32 Doctor walla in operating room.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/675148",
+  "duration_ms": 15371
+ },
+ {
+  "file": "footsteps_sand_1.mp3",
+  "role": "footsteps_sand",
+  "query": "footsteps on sand",
+  "title": "Footsteps on sand and gravel",
+  "license": "cc0",
+  "creator": "fthgurdy",
+  "source": "https://freesound.org/people/fthgurdy/sounds/528948",
+  "duration_ms": 26424
+ },
+ {
+  "file": "footsteps_sand_2.mp3",
+  "role": "footsteps_sand",
+  "query": "footsteps on sand",
+  "title": "steps, sand, river, NY.wav",
+  "license": "cc0",
+  "creator": "labanca",
+  "source": "https://freesound.org/people/labanca/sounds/529153",
+  "duration_ms": 18546
+ },
+ {
+  "file": "giggle_1.mp3",
+  "role": "giggle",
+  "query": "baby giggle",
+  "title": "babygiggle.mp3",
+  "license": "cc0",
+  "creator": "jamesmbock",
+  "source": "https://freesound.org/people/jamesmbock/sounds/458645",
+  "duration_ms": 1874
+ },
+ {
+  "file": "giggle_2.mp3",
+  "role": "giggle",
+  "query": "baby giggle",
+  "title": "Baby Giggle.wav",
+  "license": "cc0",
+  "creator": "iccleste",
+  "source": "https://freesound.org/people/iccleste/sounds/260825",
+  "duration_ms": 4043
+ },
+ {
+  "file": "leaves_1.mp3",
+  "role": "leaves",
+  "query": "leaves rustle wind",
+  "title": "The Rustle of a Bush",
+  "license": "cc0",
+  "creator": "Montacue",
+  "source": "https://freesound.org/people/Montacue/sounds/178615",
+  "duration_ms": 1114
+ },
+ {
+  "file": "deep_boom_1.mp3",
+  "role": "deep_boom",
+  "query": "cinematic boom",
+  "title": "Bright Cinematic Boom (Fast Reverb)",
+  "license": "cc0",
+  "creator": "cookies+policy",
+  "source": "https://freesound.org/people/cookies+policy/sounds/555245",
+  "duration_ms": 6001
+ },
+ {
+  "file": "deep_boom_2.mp3",
+  "role": "deep_boom",
+  "query": "cinematic boom",
+  "title": "Bright Cinematic Boom (Slow Reverb)",
+  "license": "cc0",
+  "creator": "cookies+policy",
+  "source": "https://freesound.org/people/cookies+policy/sounds/555243",
+  "duration_ms": 11498
+ },
+ {
+  "file": "swell_1.mp3",
+  "role": "swell",
+  "query": "reverse swell",
+  "title": "Movie Short Swell",
+  "license": "cc0",
+  "creator": "jordivburgel",
+  "source": "https://freesound.org/people/jordivburgel/sounds/218354",
+  "duration_ms": 8000
+ },
+ {
+  "file": "swell_2.mp3",
+  "role": "swell",
+  "query": "reverse swell",
+  "title": "rise-crash.wav",
+  "license": "cc0",
+  "creator": "soneproject",
+  "source": "https://freesound.org/people/soneproject/sounds/334522",
+  "duration_ms": 8000
+ },
+ {
+  "file": "soft_whoosh_1.mp3",
+  "role": "soft_whoosh",
+  "query": "soft whoosh",
+  "title": "digital_whoosh_soft.wav",
+  "license": "cc0",
+  "creator": "ludvique",
+  "source": "https://freesound.org/people/ludvique/sounds/71852",
+  "duration_ms": 952
+ },
+ {
+  "file": "soft_whoosh_2.mp3",
+  "role": "soft_whoosh",
+  "query": "soft whoosh",
+  "title": "Whoosh_Simple_ER_SFX_1.wav",
+  "license": "cc0",
+  "creator": "Alex_hears_things",
+  "source": "https://freesound.org/people/Alex_hears_things/sounds/521044",
+  "duration_ms": 7066
+ },
+ {
+  "file": "knees_1.mp3",
+  "role": "knees",
+  "query": "body fall on ground",
+  "title": "body falling to ground",
+  "license": "cc0",
+  "creator": "MelvinJaepel",
+  "source": "https://freesound.org/people/MelvinJaepel/sounds/435504",
+  "duration_ms": 7560
+ },
+ {
+  "file": "knees_2.mp3",
+  "role": "knees",
+  "query": "body fall on ground",
+  "title": "Body fall_04.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346692",
+  "duration_ms": 1372
+ },
+ {
+  "file": "sparkle_1.mp3",
+  "role": "sparkle",
+  "query": "magic sparkle",
+  "title": "GLEAM-GLOW-SFX-CHIME.wav",
+  "license": "cc0",
+  "creator": "newagesoup",
+  "source": "https://freesound.org/people/newagesoup/sounds/351408",
+  "duration_ms": 5381
+ },
+ {
+  "file": "sparkle_2.mp3",
+  "role": "sparkle",
+  "query": "magic sparkle",
+  "title": "Sparkly.wav",
+  "license": "cc0",
+  "creator": "opticaillusions",
+  "source": "https://freesound.org/people/opticaillusions/sounds/554312",
+  "duration_ms": 19916
+ },
+ {
+  "file": "wind_soft_1.mp3",
+  "role": "wind_soft",
+  "query": "soft wind",
+  "title": "Soft Wind Blowing.mp3",
+  "license": "cc0",
+  "creator": "Aeonemi",
+  "source": "https://freesound.org/people/Aeonemi/sounds/180328",
+  "duration_ms": 8953
+ },
+ {
+  "file": "wind_soft_2.mp3",
+  "role": "wind_soft",
+  "query": "soft wind",
+  "title": "Soft Wind",
+  "license": "cc0",
+  "creator": "Animate_42",
+  "source": "https://freesound.org/people/Animate_42/sounds/502883",
+  "duration_ms": 4906
+ },
+ {
+  "file": "door_close_1.mp3",
+  "role": "door_close",
+  "query": "door close house",
+  "title": "door_close",
+  "license": "cc0",
+  "creator": "wjtaylor",
+  "source": "https://freesound.org/people/wjtaylor/sounds/266682",
+  "duration_ms": 693
+ },
+ {
+  "file": "door_close_2.mp3",
+  "role": "door_close",
+  "query": "door close house",
+  "title": "doorbell1.wav",
+  "license": "cc0",
+  "creator": "guitarguy1985",
+  "source": "https://freesound.org/people/guitarguy1985/sounds/69384",
+  "duration_ms": 5001
+ },
+ {
+  "file": "rope_creak_1.mp3",
+  "role": "rope_creak",
+  "query": "wood creak",
+  "title": "Wood Creak Single V1",
+  "license": "cc0",
+  "creator": "Rudmer_Rotteveel",
+  "source": "https://freesound.org/people/Rudmer_Rotteveel/sounds/502505",
+  "duration_ms": 986
+ },
+ {
+  "file": "rope_creak_2.mp3",
+  "role": "rope_creak",
+  "query": "wood creak",
+  "title": "wood creaks",
+  "license": "cc0",
+  "creator": "seth-m",
+  "source": "https://freesound.org/people/seth-m/sounds/269722",
+  "duration_ms": 5305
+ },
+ {
+  "file": "pen_scratch_1.mp3",
+  "role": "pen_scratch",
+  "query": "pencil on paper",
+  "title": "pencil on paper scribble 2.wav",
+  "license": "cc0",
+  "creator": "toddcircle",
+  "source": "https://freesound.org/people/toddcircle/sounds/451647",
+  "duration_ms": 29691
+ },
+ {
+  "file": "pen_scratch_2.mp3",
+  "role": "pen_scratch",
+  "query": "pencil on paper",
+  "title": "PENCIL ON PAPER - 1",
+  "license": "cc0",
+  "creator": "SamuelGremaud",
+  "source": "https://freesound.org/people/SamuelGremaud/sounds/455253",
+  "duration_ms": 12943
+ },
+ {
+  "file": "thud_1.mp3",
+  "role": "thud",
+  "query": "heavy thud",
+  "title": "One Heavy Thud",
+  "license": "cc0",
+  "creator": "AVstudent",
+  "source": "https://freesound.org/people/AVstudent/sounds/732783",
+  "duration_ms": 3586
+ },
+ {
+  "file": "thud_2.mp3",
+  "role": "thud",
+  "query": "heavy thud",
+  "title": "plastic gas container put down on counter full heavy thud slosh and slide dry room.wav",
+  "license": "cc0",
+  "creator": "kyles",
+  "source": "https://freesound.org/people/kyles/sounds/452657",
+  "duration_ms": 9801
  }
 ]
