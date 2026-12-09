@@ -256,3 +256,6 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 - Prompts del usuario (promps.txt): estudiar 1) dónde va cada animación respecto al guion, 2) composición del diseño,
   3) lógica/duración de animaciones; luego: transcripción al milisegundo, cortar silencios dejando 30 ms y entregar un
   documento guion (derecha) + diseño recomendado por escena (izquierda). Falta el video "Board for Cloude" (no está en V2).
+
+## Títulos y miniaturas
+Misma regla que ZK: ver zk/METODO_VIRAL.md §29.

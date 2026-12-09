@@ -61,6 +61,9 @@ $P scripts/mix.py work/cues.json --out result/video_sfx.mp4 --voice-safe --voice
 - Salida: MP4 nuevo + pista WAV de efectos aparte. Luego el master de siempre (−9 LUFS, TP −1).
 
 ## 4. Autocrítica obligatoria antes de entregar
+**Oídos** (`/home/user/tools/earsvenv/bin/earshot`, modelos CLAP + AST): `earshot describe ARCHIVO` (qué es, medidas),
+`earshot match ARCHIVO "coins dropping"` (cuánto encaja), `earshot timeline VIDEO.mp4` (qué suena segundo a segundo),
+`earshot realness ARCHIVO` (real o sintético). Úsalos para comprobar cada sonido elegido y la mezcla final.
 ```
 $P scripts/verify.py   result/video_sfx_resolved_cues.json result/video_sfx_sfx_track.wav
 $P scripts/critique.py result/video_sfx_resolved_cues.json result/video_sfx_sfx_track.wav

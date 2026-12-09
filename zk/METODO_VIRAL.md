@@ -297,3 +297,17 @@ Reglas que adoptamos ya (en código o en Blender):
 - Cámara solo se mueve motivada (sigue acción/emoción). Luz de 3 puntos + claroscuro. Estilo dark = tonalidades OSCURAS siempre, con la paleta que mejor sirva a cada historia (no siempre rojo/oro); una paleta por video, con
   contraste frío (azul) para separar.
 - Sonido = 50 %: ambiente + efectos (impacto, fuego, viento) + voz limpia + música ahogada. Corte en acción, raccord.
+
+## §29 Títulos y miniaturas (9 dic., del usuario) — ZK y SL
+Mentalidad: director creativo y estratega de retención. Título + miniatura = dos piezas del mismo rompecabezas.
+- PROHIBIDO: "Descubre", "El secreto", "Increíble", "Épico", "Definitivo", "Alucinante", "Cambia tu vida", "Lo que no
+  sabías", "La verdad sobre". Título y miniatura NO repiten palabras ni idea. Miniatura con más de 3 elementos, textos
+  largos, flechas baratas o estética plástica: prohibido. Nada abstracto: visual, humano, específico.
+- Paso 1: conflicto/apuesta central + brecha de curiosidad (qué damos, qué pieza exacta ocultamos).
+- Paso 2: título hablado y crudo, especificidad extrema (números, tiempos, condiciones), máx. 55 caracteres.
+- Paso 3: miniatura legible en 1 s (silueta y contraste), máx. 3 focos (sujeto con emoción + objeto/evidencia + fondo
+  limpio), luz de cine real (contraluz, textura, 35/50 mm, profundidad), miradas/geometría hacia el conflicto, texto
+  opcional de 2–3 palabras gruesas con un dato NUEVO que no está en el título.
+- Paso 4: la miniatura frena el scroll, el título abre la pregunta; juntos empiezan una historia que solo se cierra viendo.
+- Entrega estándar: 3 packs (miedo / ambición / curiosidad) con título, concepto visual (izq/centro/der, emoción, luz,
+  paleta), texto en miniatura y por qué funciona.
