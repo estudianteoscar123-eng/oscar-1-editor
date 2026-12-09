@@ -286,3 +286,14 @@ Reglas que adoptamos ya (en código o en Blender):
 - Una paleta y un acabado por serie.
 - NUNCA dibujar a mano un humano/animal protagonista (se ve infantil): usar modelo/imagen real, o silueta/estatua facetada.
 - Tiempos: aparición 8–12 cuadros con sobrepaso 5–10 %, escalonado 3–6 cuadros, texto ~1 s legible, quietud al final.
+
+## §28 Leyes de cine (9 dic., del usuario) — obligatorias en cada video ZK
+- Antes de construir: Sinopsis → Escaleta (3 actos) → Desglose de planos/ángulos → Propuesta visual/sonora.
+- Muestra, no cuentes. 3 actos en 60–120 s: I planteamiento + detonante (primer 10 %), II obstáculos + giro medio, III clímax + resolución.
+  Protagonista con deseo claro vs. obstáculo casi imposible.
+- Encuadre: tercios (centro solo para poder/tensión), aire hacia donde mira, 3 capas con bokeh, líneas guía al sujeto.
+- Planos con intención: gran general (soledad), entero (acción), medio, primer plano (emoción), detalle (pista).
+  Ángulos: normal empatía, picado vulnerabilidad, contrapicado poder/amenaza, holandés caos. Respetar el eje de 180°.
+- Cámara solo se mueve motivada (sigue acción/emoción). Luz de 3 puntos + claroscuro. Paleta dark negro/rojo/oro con
+  contraste frío (azul) para separar.
+- Sonido = 50 %: ambiente + efectos (impacto, fuego, viento) + voz limpia + música ahogada. Corte en acción, raccord.
