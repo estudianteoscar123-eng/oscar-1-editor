@@ -1,0 +1,412 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/zk34_raw.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "id": 1,
+   "role": "ambience",
+   "label": "lluvia",
+   "loop_to": 5.9,
+   "gain_db": -4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0,
+   "id": 62,
+   "role": "ambience",
+   "label": "viento",
+   "loop_to": 5.9,
+   "gain_db": -6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 5.7,
+   "id": 52,
+   "role": "ambience",
+   "label": "antorchas",
+   "loop_to": 12.3,
+   "gain_db": -8,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 8.9,
+   "id": 44,
+   "role": "ambience",
+   "label": "ciudad",
+   "loop_to": 9,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 17.8,
+   "id": 8,
+   "role": "ambience",
+   "label": "puerto",
+   "loop_to": 8,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 28.8,
+   "id": 60,
+   "role": "ambience",
+   "label": "lluvia tormenta",
+   "loop_to": 13.8,
+   "gain_db": -4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 28.8,
+   "id": 40,
+   "role": "ambience",
+   "label": "viento tormenta",
+   "loop_to": 13.8,
+   "gain_db": -6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 46.6,
+   "id": 18,
+   "role": "ambience",
+   "label": "latido vientre",
+   "loop_to": 3.4,
+   "gain_db": -6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 57.6,
+   "id": 41,
+   "role": "ambience",
+   "label": "multitud",
+   "loop_to": 10.8,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 82.6,
+   "id": 5,
+   "role": "ambience",
+   "label": "viento noche",
+   "loop_to": 13.8,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.0,
+   "id": 72,
+   "role": "whoosh",
+   "label": "caída"
+  },
+  {
+   "t": 0.15,
+   "id": 43,
+   "role": "hit",
+   "label": "trueno",
+   "max_dur": 2.5,
+   "gain_db": -3
+  },
+  {
+   "t": 1.96,
+   "id": 71,
+   "role": "water",
+   "label": "chapuzón",
+   "gain_db": 2,
+   "layers": [
+    {
+     "dt": 0,
+     "id": 13,
+     "role": "hit",
+     "gain_db": -6
+    }
+   ]
+  },
+  {
+   "t": 3.05,
+   "id": 6,
+   "role": "hit",
+   "label": "trueno 2",
+   "max_dur": 2.8,
+   "gain_db": -4
+  },
+  {
+   "t": 5.76,
+   "id": 67,
+   "role": "chime",
+   "label": "luz de Dios",
+   "max_dur": 3,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 8.98,
+   "id": 37,
+   "role": "whoosh",
+   "label": "paneo Nínive"
+  },
+  {
+   "t": 11.3,
+   "id": 59,
+   "role": "foley",
+   "label": "espadas",
+   "gain_db": -6
+  },
+  {
+   "t": 14.46,
+   "id": 46,
+   "role": "hit",
+   "label": "estacas",
+   "layers": [
+    {
+     "dt": 0.12,
+     "id": 84,
+     "role": "hit",
+     "gain_db": -4
+    }
+   ]
+  },
+  {
+   "t": 16.24,
+   "id": 31,
+   "role": "hit",
+   "label": "cabezas",
+   "gain_db": -4
+  },
+  {
+   "t": 21.2,
+   "id": 73,
+   "role": "foley",
+   "label": "pasos",
+   "max_dur": 2,
+   "gain_db": -6
+  },
+  {
+   "t": 23.3,
+   "id": 27,
+   "role": "coin",
+   "label": "moneda"
+  },
+  {
+   "t": 25.2,
+   "id": 30,
+   "role": "whoosh",
+   "label": "mapa",
+   "max_dur": 2.5,
+   "gain_db": -4
+  },
+  {
+   "t": 30.5,
+   "id": 75,
+   "role": "hit",
+   "label": "trueno 3",
+   "max_dur": 3,
+   "gain_db": -2
+  },
+  {
+   "t": 33.3,
+   "id": 10,
+   "role": "hit",
+   "label": "carga",
+   "max_dur": 1.5,
+   "gain_db": -4,
+   "layers": [
+    {
+     "dt": 0.5,
+     "id": 25,
+     "role": "water",
+     "gain_db": -4
+    }
+   ]
+  },
+  {
+   "t": 35.9,
+   "id": 14,
+   "role": "foley",
+   "label": "bajo cubierta",
+   "gain_db": -8
+  },
+  {
+   "t": 38.56,
+   "id": 17,
+   "role": "foley",
+   "label": "lo sacuden",
+   "max_dur": 1.5,
+   "gain_db": -6
+  },
+  {
+   "t": 41.1,
+   "id": 11,
+   "role": "hit",
+   "label": "trueno 4",
+   "max_dur": 3,
+   "gain_db": -3
+  },
+  {
+   "t": 42.6,
+   "id": 72,
+   "role": "whoosh",
+   "label": "lo tiran"
+  },
+  {
+   "t": 43.0,
+   "id": 71,
+   "role": "water",
+   "label": "al mar"
+  },
+  {
+   "t": 44.9,
+   "id": 36,
+   "role": "riser",
+   "label": "sube el pez",
+   "fit_dur": 1.0,
+   "anchor": "end"
+  },
+  {
+   "t": 45.9,
+   "id": 21,
+   "role": "hit",
+   "label": "traga",
+   "max_dur": 2.5,
+   "layers": [
+    {
+     "dt": 0,
+     "id": 51,
+     "role": "sub_drop",
+     "gain_db": -2
+    }
+   ]
+  },
+  {
+   "t": 53.1,
+   "id": 61,
+   "role": "sub_drop",
+   "label": "hundirte",
+   "gain_db": -2
+  },
+  {
+   "t": 55.34,
+   "id": 26,
+   "role": "water",
+   "label": "escupe",
+   "max_dur": 1.5,
+   "gain_db": -4
+  },
+  {
+   "t": 56.5,
+   "id": 16,
+   "role": "foley",
+   "label": "pasos playa",
+   "max_dur": 1.2,
+   "gain_db": -8
+  },
+  {
+   "t": 58.7,
+   "id": 86,
+   "role": "whoosh",
+   "label": "predica"
+  },
+  {
+   "t": 63.62,
+   "id": 47,
+   "role": "foley",
+   "label": "se arrodillan",
+   "max_dur": 2,
+   "gain_db": -6
+  },
+  {
+   "t": 65.84,
+   "id": 49,
+   "role": "foley",
+   "label": "corona",
+   "gain_db": -8
+  },
+  {
+   "t": 70.46,
+   "id": 13,
+   "role": "hit",
+   "label": "se enoja",
+   "gain_db": -4
+  },
+  {
+   "t": 75.88,
+   "id": 67,
+   "role": "chime",
+   "label": "misericordia",
+   "max_dur": 4,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 80.4,
+   "id": 23,
+   "role": "riser",
+   "label": "perdonara",
+   "fit_dur": 1.2,
+   "anchor": "end",
+   "gain_db": -4
+  },
+  {
+   "t": 81.6,
+   "id": 74,
+   "role": "chime",
+   "label": "ciudad dorada",
+   "max_dur": 3,
+   "gain_db": -10,
+   "anchor": "start"
+  },
+  {
+   "t": 90.18,
+   "id": 82,
+   "role": "sub_drop",
+   "label": "Jonás no huía",
+   "gain_db": -4
+  },
+  {
+   "t": 92.48,
+   "id": 67,
+   "role": "chime",
+   "label": "Dios que perdona",
+   "max_dur": 3.5,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 95.6,
+   "id": 43,
+   "role": "hit",
+   "label": "trueno empalme",
+   "max_dur": 1.2,
+   "gain_db": -6
+  }
+ ]
+}

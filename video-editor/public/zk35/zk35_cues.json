@@ -1,0 +1,356 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/zk35_raw.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "id": 52,
+   "role": "ambience",
+   "label": "fuego altar",
+   "loop_to": 5.8,
+   "gain_db": -8,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 5.6,
+   "id": 62,
+   "role": "ambience",
+   "label": "viento campo",
+   "loop_to": 9,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 14.4,
+   "id": 40,
+   "role": "ambience",
+   "label": "campo",
+   "loop_to": 12.3,
+   "gain_db": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 30.2,
+   "id": 66,
+   "role": "ambience",
+   "label": "fiesta",
+   "loop_to": 5.3,
+   "gain_db": -16,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 35.5,
+   "id": 33,
+   "role": "ambience",
+   "label": "fuego altares",
+   "loop_to": 8,
+   "gain_db": -10,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 43.4,
+   "id": 5,
+   "role": "ambience",
+   "label": "noche",
+   "loop_to": 15.6,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 64.8,
+   "id": 78,
+   "role": "ambience",
+   "label": "viento campo 2",
+   "loop_to": 10.2,
+   "gain_db": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 81.9,
+   "id": 52,
+   "role": "ambience",
+   "label": "fuego final",
+   "loop_to": 4.5,
+   "gain_db": -10,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.1,
+   "id": 17,
+   "role": "foley",
+   "label": "manos",
+   "max_dur": 0.8,
+   "gain_db": -8
+  },
+  {
+   "t": 0.75,
+   "id": 46,
+   "role": "hit",
+   "label": "fruta cae",
+   "gain_db": -10
+  },
+  {
+   "t": 0.9,
+   "id": 25,
+   "role": "water",
+   "label": "fuego se apaga",
+   "gain_db": -10
+  },
+  {
+   "t": 2.8,
+   "id": 37,
+   "role": "whoosh",
+   "label": "cámara atrás",
+   "gain_db": -2
+  },
+  {
+   "t": 9.56,
+   "id": 84,
+   "role": "hit",
+   "label": "azada",
+   "gain_db": -8
+  },
+  {
+   "t": 10.8,
+   "id": 30,
+   "role": "whoosh",
+   "label": "paneo Abel",
+   "max_dur": 2,
+   "gain_db": -4
+  },
+  {
+   "t": 17.4,
+   "id": 67,
+   "role": "chime",
+   "label": "cordero",
+   "max_dur": 2.5,
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 23.0,
+   "id": 54,
+   "role": "whoosh",
+   "label": "aparta",
+   "gain_db": -6
+  },
+  {
+   "t": 24.8,
+   "id": 31,
+   "role": "hit",
+   "label": "fruta mala",
+   "gain_db": -10
+  },
+  {
+   "t": 28.4,
+   "id": 34,
+   "role": "foley",
+   "label": "pasos",
+   "max_dur": 1.5,
+   "gain_db": -8
+  },
+  {
+   "t": 30.2,
+   "id": 22,
+   "role": "foley",
+   "label": "puerta fiesta",
+   "max_dur": 2,
+   "gain_db": -6
+  },
+  {
+   "t": 31.3,
+   "id": 28,
+   "role": "foley",
+   "label": "entrega",
+   "max_dur": 1,
+   "gain_db": -8
+  },
+  {
+   "t": 35.84,
+   "id": 67,
+   "role": "chime",
+   "label": "agrado",
+   "max_dur": 3,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 37.56,
+   "id": 25,
+   "role": "water",
+   "label": "fuego muere",
+   "gain_db": -6
+  },
+  {
+   "t": 39.78,
+   "id": 13,
+   "role": "hit",
+   "label": "enfurece",
+   "layers": [
+    {
+     "dt": 0,
+     "id": 9,
+     "role": "sub_drop",
+     "gain_db": -4
+    }
+   ]
+  },
+  {
+   "t": 41.0,
+   "id": 36,
+   "role": "riser",
+   "label": "pero",
+   "fit_dur": 2.2,
+   "anchor": "end",
+   "gain_db": -6
+  },
+  {
+   "t": 45.46,
+   "id": 67,
+   "role": "chime",
+   "label": "va a buscarlo",
+   "max_dur": 3,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 52.14,
+   "id": 61,
+   "role": "sub_drop",
+   "label": "puerta",
+   "gain_db": -4
+  },
+  {
+   "t": 54.0,
+   "id": 12,
+   "role": "foley",
+   "label": "fiera",
+   "max_dur": 2,
+   "gain_db": -6,
+   "pitch": -5
+  },
+  {
+   "t": 55.56,
+   "id": 72,
+   "role": "whoosh",
+   "label": "se estira"
+  },
+  {
+   "t": 57.64,
+   "id": 3,
+   "role": "hit",
+   "label": "dominarlo",
+   "max_dur": 2,
+   "gain_db": -6
+  },
+  {
+   "t": 63.2,
+   "id": 32,
+   "role": "foley",
+   "label": "abre la puerta",
+   "gain_db": -4
+  },
+  {
+   "t": 64.0,
+   "id": 51,
+   "role": "sub_drop",
+   "label": "cruza",
+   "gain_db": -4
+  },
+  {
+   "t": 66.7,
+   "id": 86,
+   "role": "whoosh",
+   "label": "golpe"
+  },
+  {
+   "t": 66.92,
+   "id": 21,
+   "role": "hit",
+   "label": "mata",
+   "max_dur": 2,
+   "gain_db": 2
+  },
+  {
+   "t": 68.0,
+   "id": 53,
+   "role": "foley",
+   "label": "latido",
+   "gain_db": -6
+  },
+  {
+   "t": 76.22,
+   "id": 74,
+   "role": "chime",
+   "label": "dónde está",
+   "max_dur": 3,
+   "gain_db": -10,
+   "anchor": "start"
+  },
+  {
+   "t": 78.6,
+   "id": 42,
+   "role": "foley",
+   "label": "le da la espalda",
+   "max_dur": 1,
+   "gain_db": -8
+  },
+  {
+   "t": 82.16,
+   "id": 67,
+   "role": "chime",
+   "label": "por fe",
+   "max_dur": 2.5,
+   "gain_db": -4,
+   "anchor": "start"
+  },
+  {
+   "t": 84.14,
+   "id": 25,
+   "role": "water",
+   "label": "por cumplir",
+   "gain_db": -8
+  },
+  {
+   "t": 89.16,
+   "id": 88,
+   "role": "foley",
+   "label": "corazón",
+   "max_dur": 3.4,
+   "gain_db": -4
+  },
+  {
+   "t": 91.74,
+   "id": 67,
+   "role": "chime",
+   "label": "aun así",
+   "max_dur": 3,
+   "gain_db": -4,
+   "anchor": "start"
+  }
+ ]
+}
