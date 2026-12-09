@@ -30,6 +30,13 @@ bash tools/sfx/instalar.sh          # earshot + real-sfx (commit fijado) + confi
    `scripts/search.py --role whoosh --says "dark heavy" --max-dur 1.5 --paths` (roles: whoosh, hit, riser, foley,
    ambience, coin, water, glass, sub_drop…). Los nombres de archivo mienten: mira etiquetas, duración audible y ataque.
 
+## Regla del usuario (10 dic.): nada repetido, nada barato
+- **Ningún archivo se repite dentro del mismo video** (ni con otro pitch o recorte). Si falta variedad, se buscan más
+  grabaciones en Openverse antes de mezclar.
+- **Los momentos importantes van con grabaciones REALES** (Openverse). earshot solo de relleno o capa, nunca como el
+  sonido protagonista. Si algo suena sintético, de "IA" o de banco barato, se cambia.
+- Verificar con los oídos (`earshot realness`) los sonidos protagonistas antes de mezclar.
+
 ## 2. Los eventos salen del código de la escena (no del análisis de cuadros)
 En Remotion sabemos en qué cuadro pasa cada cosa. Por cada escena escribe `work/events.json` con el tiempo en
 segundos del render final (cuadro / 30):

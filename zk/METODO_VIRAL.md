@@ -313,3 +313,11 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
   paleta), texto en miniatura y por qué funciona.
 - ACTUALIZACIÓN 9 dic.: la miniatura NO lleva texto y se saca del propio video: el cuadro más interesante que cumpla
   las reglas del Paso 3 (1 segundo, 3 focos, luz de cine, miradas al conflicto). El título sigue las reglas del Paso 2.
+
+## §30 Datos 10 dic. (Jonás y Caín, primer intento con kit de cine)
+- FB: Jonás 476 vistas (49 % pasa 3 s, 17 % llega al minuto), Caín 364 (43 % pasa 3 s, 22 % al minuto). IG: Jonás 2.045, Caín 504.
+- La curva se APLANA después de ~15 s: quien se queda, se queda hasta el final → guion y escenas del medio funcionan.
+- La pérdida está en los primeros 3 s (más de la mitad se va).
+- En el canal, los 5 mejores (Cielo 3.830, Tatuarte 3.777, Arcoíris 3.555, Ladrón 2.343, Jonás 2.045) hablan de TI
+  (tu cielo, tu pecado, tu muerte) o tienen un primer cuadro luminoso con un objeto claro. Las curiosidades de historias
+  bíblicas oscuras (Caín, Rico, Pedro, Lot) se quedan en ~500.
