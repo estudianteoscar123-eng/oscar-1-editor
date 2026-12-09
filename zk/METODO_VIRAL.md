@@ -311,3 +311,5 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
 - Paso 4: la miniatura frena el scroll, el título abre la pregunta; juntos empiezan una historia que solo se cierra viendo.
 - Entrega estándar: 3 packs (miedo / ambición / curiosidad) con título, concepto visual (izq/centro/der, emoción, luz,
   paleta), texto en miniatura y por qué funciona.
+- ACTUALIZACIÓN 9 dic.: la miniatura NO lleva texto y se saca del propio video: el cuadro más interesante que cumpla
+  las reglas del Paso 3 (1 segundo, 3 focos, luz de cine, miradas al conflicto). El título sigue las reglas del Paso 2.
