@@ -99,6 +99,9 @@ import { ZKCineDemo2 } from "./yt/ZKCine2";
 import { HookAbraham, HookJudas, HookSanson } from "./yt/ZKHooks";
 import { CineAbraham, CineJudas } from "./yt/ZKCine3";
 import { ThumbJonas } from "./yt/ThumbJonas";
+import { ZKCTest } from "./yt/ZKCTest";
+import { ZKJonasCine, ZK34_TOTAL } from "./yt/ZK34";
+import { ZKCainCine, ZK35_TOTAL } from "./yt/ZK35";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -245,6 +248,9 @@ export const Main = () => {
       <Composition id="CineAbraham" component={CineAbraham} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="CineJudas" component={CineJudas} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="ThumbJonas" component={ThumbJonas} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="ZKCTest" component={ZKCTest} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="ZKJonasCine" component={ZKJonasCine} durationInFrames={ZK34_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKCainCine" component={ZKCainCine} durationInFrames={ZK35_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
       <Composition id="SLEditLee" component={SLEditLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubTest" component={SLSubTest} durationInFrames={162} fps={30} width={1080} height={1920} />
