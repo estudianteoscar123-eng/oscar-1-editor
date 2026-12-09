@@ -264,3 +264,17 @@ Misma regla que ZK: ver zk/METODO_VIRAL.md §29.
 - Meta: que la gente se sienta inspirada, reflejada, entendida y sobre todo MOTIVADA a actuar. Sembrar una esencia, no
   dar órdenes ("llama hoy", "deja el celular" = no). La misma idea contada de otra forma rinde mucho más.
 - Referente que le gusta: @jaimehigueraes.
+
+## Análisis de los 87 videos virales de la cuenta vieja (carpeta V3, 10 dic.)
+Vistas: 125 mil – 6,2 M (TikTok). Archivos 000–086 en el orden de la cuadrícula (000 ≈ el más visto, 6,2 M).
+- FORMATO: edit de Hajime no Ippo (el boxeador que empieza perdiendo) en ventana cuadrada, ~1,1 cortes por segundo,
+  1–3 palabras grandes al centro palabra por palabra, música épica, voz desde el cuadro 0, −7 a −10 LUFS.
+- DURACIÓN: dos grupos: 15–30 s (golpe corto) y 60 s exactos. Mediana 44 s. ~3,5 palabras por segundo (rápido).
+- GANCHO = la primera frase, en segunda persona, que te pone un espejo con cosas concretas de tu día:
+  "¿Comes mal, duermes mal, piensas peor y esperas sentirte bien?" (6,2 M) · "Eres tú contra tu puta pereza" ·
+  "¿Qué pasó hoy, campeón?" · "Mírate, te estás pudriendo en vida" · o una pregunta universal: "¿Qué es lo que hace a un
+  hombre?" · o una conversación con Dios: "Le pregunté a Dios por qué tengo que sufrir tanto".
+- TONO: amor duro (te regaña, groserías, sin anestesia) que termina en esperanza/fuerza. Mucha fe (Dios, versículos).
+- TEMAS que se repiten: pereza/excusas/"mañana", tu potencial y tu familia ("romper la cadena"), soledad y gente que se
+  va, ex/relaciones, Dios en el sufrimiento, nunca rendirse.
+- Sin CTA. Termina con una frase fuerte.
