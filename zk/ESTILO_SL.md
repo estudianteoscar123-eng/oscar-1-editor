@@ -301,3 +301,19 @@ cierre que responde la pregunta del inicio.
 5. CIERRE: responde el gancho con una frase que dan ganas de guardar/enviar. Nada de órdenes vacías.
 Anti-genérico: cada frase aporta algo nuevo; cero frases hechas; un momento específico por video; prueba en voz alta;
 prueba final: "¿alguien se lo mandaría a un amigo?".
+
+## MANUAL OBLIGATORIO de guiones (usuario, 10 dic.) — zk/manuales/guiones_virales_manual.pdf (ZK y SL)
+- Ciclo Gancho → Retener → Recompensa. 5 leyes: tema + pregunta en s 1–2; promete y cumple; nunca "y luego", siempre
+  "pero"/"por eso"; emoción CON ENERGÍA (asombro, rabia, ansiedad, euforia, "eso me pasa a mí"; la tristeza tranquila
+  solo como contraste); lo más fuerte en el pico (último tercio, tras una bajada) y al final.
+- Gancho Kallaway: contexto → "pero" → giro contrario. 6 formatos: adivino, experimentador, profesor, mago,
+  investigador, contrario. Hormozi: 2–3 de novedad, relevancia, celebridad, cercanía, conflicto, inusual, continuo.
+- Anti-genérico: tema en s 1–2, nivel niño de 12 años, "tú" + su dolor, números concretos no redondos, un detalle que
+  solo tú tienes, empezar por el final.
+- Cuerpo: lista / pasos / historia (Story Spine: había una vez → todos los días → pero un día → por eso → hasta que →
+  desde entonces). Muestra, no cuentes. Re-gancho si es largo.
+- Antes de escribir, llenar los 8 espacios: persona, creencia actual, contraste, emoción, promesa, prueba, pico, acción.
+- Reel 15–30 s ≈ 75 palabras (1 idea). 45–90 s: gancho 0–3, promesa 3–8, cuerpo 1, giro 25–35, cuerpo 2, pico 60–75, cierre.
+- Checklist antes de publicar (16 puntos del manual) + "¿alguien se lo mandaría a un amigo?".
+Diagnóstico de mis guiones anteriores: tristeza tranquila (baja energía), sin número ni detalle concreto, sin
+"creencia → pero → giro", sin historia ni pico tras una bajada.
