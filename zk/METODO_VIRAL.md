@@ -294,6 +294,6 @@ Reglas que adoptamos ya (en código o en Blender):
 - Encuadre: tercios (centro solo para poder/tensión), aire hacia donde mira, 3 capas con bokeh, líneas guía al sujeto.
 - Planos con intención: gran general (soledad), entero (acción), medio, primer plano (emoción), detalle (pista).
   Ángulos: normal empatía, picado vulnerabilidad, contrapicado poder/amenaza, holandés caos. Respetar el eje de 180°.
-- Cámara solo se mueve motivada (sigue acción/emoción). Luz de 3 puntos + claroscuro. Paleta dark negro/rojo/oro con
+- Cámara solo se mueve motivada (sigue acción/emoción). Luz de 3 puntos + claroscuro. Estilo dark = tonalidades OSCURAS siempre, con la paleta que mejor sirva a cada historia (no siempre rojo/oro); una paleta por video, con
   contraste frío (azul) para separar.
 - Sonido = 50 %: ambiente + efectos (impacto, fuego, viento) + voz limpia + música ahogada. Corte en acción, raccord.
