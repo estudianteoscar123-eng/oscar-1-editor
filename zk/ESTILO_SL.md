@@ -290,3 +290,14 @@ sabe en 1 segundo de qué trata el contenido. Propuesta: "El que se levanta" —
 Firmas fijas: gancho de emoción (frase conocida dada vuelta), personaje propio que empieza perdiendo y se levanta,
 mundo visual propio (escenas de cine en código, una paleta), palabras grandes al centro, sonido diseñado sin música,
 cierre que responde la pregunta del inicio.
+
+## Estructura SL (10 dic.) — que funcione y que no se sienta genérica ni vacía; siempre emoción
+1. GANCHO (0–3 s) — tipos (rotar, estilo libre): pregunta-espejo · frase conocida dada vuelta · confesión ("Le pregunté a
+   Dios…") · escena concreta ("Son las 3 de la mañana y…") · verdad incómoda · contraste.
+2. HERIDA (3–15 s): el dolor con DETALLES concretos que la persona reconoce (el mensaje que no llega, la cama a las 11),
+   nunca palabras abstractas.
+3. GIRO (mitad): "Pero…" una verdad que no estaba viendo.
+4. FUEGO: frases en paralelo que suben de intensidad (amor duro o fe).
+5. CIERRE: responde el gancho con una frase que dan ganas de guardar/enviar. Nada de órdenes vacías.
+Anti-genérico: cada frase aporta algo nuevo; cero frases hechas; un momento específico por video; prueba en voz alta;
+prueba final: "¿alguien se lo mandaría a un amigo?".
