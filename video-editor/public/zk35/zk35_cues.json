@@ -111,14 +111,16 @@
    "id": 46,
    "role": "hit",
    "label": "fruta cae",
-   "gain_db": -10
+   "gain_db": -10,
+   "highpass": 150
   },
   {
    "t": 0.9,
    "id": 25,
    "role": "water",
    "label": "fuego se apaga",
-   "gain_db": -10
+   "gain_db": -10,
+   "highpass": 150
   },
   {
    "t": 2.8,
@@ -132,7 +134,8 @@
    "id": 84,
    "role": "hit",
    "label": "azada",
-   "gain_db": -8
+   "gain_db": -8,
+   "highpass": 150
   },
   {
    "t": 10.8,
@@ -163,7 +166,8 @@
    "id": 31,
    "role": "hit",
    "label": "fruta mala",
-   "gain_db": -10
+   "gain_db": -10,
+   "highpass": 150
   },
   {
    "t": 28.4,
@@ -203,7 +207,8 @@
    "id": 25,
    "role": "water",
    "label": "fuego muere",
-   "gain_db": -6
+   "gain_db": -6,
+   "highpass": 150
   },
   {
    "t": 39.78,
@@ -215,26 +220,27 @@
      "dt": 0,
      "id": 9,
      "role": "sub_drop",
-     "gain_db": -4
+     "gain_db": -4,
+     "highpass": 150
     }
-   ]
+   ],
+   "highpass": 150
   },
   {
    "t": 41.0,
    "id": 36,
    "role": "riser",
    "label": "pero",
-   "fit_dur": 2.2,
    "anchor": "end",
    "gain_db": -6
   },
   {
    "t": 45.46,
-   "id": 67,
+   "id": 55,
    "role": "chime",
    "label": "va a buscarlo",
-   "max_dur": 3,
-   "gain_db": -4,
+   "max_dur": 3.5,
+   "gain_db": -10,
    "anchor": "start"
   },
   {
@@ -265,7 +271,8 @@
    "role": "hit",
    "label": "dominarlo",
    "max_dur": 2,
-   "gain_db": -6
+   "gain_db": -6,
+   "highpass": 150
   },
   {
    "t": 63.2,
@@ -293,7 +300,8 @@
    "role": "hit",
    "label": "mata",
    "max_dur": 2,
-   "gain_db": 2
+   "gain_db": -6,
+   "highpass": 150
   },
   {
    "t": 68.0,
@@ -320,20 +328,20 @@
    "gain_db": -8
   },
   {
-   "t": 82.16,
-   "id": 67,
-   "role": "chime",
+   "t": 83.3,
+   "id": 87,
+   "role": "riser",
    "label": "por fe",
-   "max_dur": 2.5,
-   "gain_db": -4,
-   "anchor": "start"
+   "gain_db": -8,
+   "anchor": "end"
   },
   {
    "t": 84.14,
    "id": 25,
    "role": "water",
    "label": "por cumplir",
-   "gain_db": -8
+   "gain_db": -8,
+   "highpass": 150
   },
   {
    "t": 89.16,
@@ -351,6 +359,21 @@
    "max_dur": 3,
    "gain_db": -4,
    "anchor": "start"
+  },
+  {
+   "t": 70.2,
+   "id": 72,
+   "role": "whoosh",
+   "label": "cámara sube",
+   "gain_db": -8
+  },
+  {
+   "t": 72.6,
+   "id": 50,
+   "role": "foley",
+   "label": "latido lento",
+   "max_dur": 3.5,
+   "gain_db": -8
   }
  ]
 }

@@ -134,7 +134,8 @@
    "role": "hit",
    "label": "trueno",
    "max_dur": 2.5,
-   "gain_db": -3
+   "gain_db": -3,
+   "highpass": 150
   },
   {
    "t": 1.96,
@@ -147,17 +148,11 @@
      "dt": 0,
      "id": 13,
      "role": "hit",
-     "gain_db": -6
+     "gain_db": -6,
+     "highpass": 150
     }
-   ]
-  },
-  {
-   "t": 3.05,
-   "id": 6,
-   "role": "hit",
-   "label": "trueno 2",
-   "max_dur": 2.8,
-   "gain_db": -4
+   ],
+   "highpass": 150
   },
   {
    "t": 5.76,
@@ -191,16 +186,19 @@
      "dt": 0.12,
      "id": 84,
      "role": "hit",
-     "gain_db": -4
+     "gain_db": -4,
+     "highpass": 150
     }
-   ]
+   ],
+   "highpass": 150
   },
   {
    "t": 16.24,
    "id": 31,
    "role": "hit",
    "label": "cabezas",
-   "gain_db": -4
+   "gain_db": -10,
+   "highpass": 150
   },
   {
    "t": 21.2,
@@ -230,7 +228,8 @@
    "role": "hit",
    "label": "trueno 3",
    "max_dur": 3,
-   "gain_db": -2
+   "gain_db": -2,
+   "highpass": 150
   },
   {
    "t": 33.3,
@@ -244,9 +243,11 @@
      "dt": 0.5,
      "id": 25,
      "role": "water",
-     "gain_db": -4
+     "gain_db": -4,
+     "highpass": 150
     }
-   ]
+   ],
+   "highpass": 150
   },
   {
    "t": 35.9,
@@ -269,7 +270,8 @@
    "role": "hit",
    "label": "trueno 4",
    "max_dur": 3,
-   "gain_db": -3
+   "gain_db": -3,
+   "highpass": 150
   },
   {
    "t": 42.6,
@@ -281,14 +283,14 @@
    "t": 43.0,
    "id": 71,
    "role": "water",
-   "label": "al mar"
+   "label": "al mar",
+   "highpass": 150
   },
   {
    "t": 44.9,
    "id": 36,
    "role": "riser",
    "label": "sube el pez",
-   "fit_dur": 1.0,
    "anchor": "end"
   },
   {
@@ -302,9 +304,11 @@
      "dt": 0,
      "id": 51,
      "role": "sub_drop",
-     "gain_db": -2
+     "gain_db": -2,
+     "highpass": 150
     }
-   ]
+   ],
+   "highpass": 150
   },
   {
    "t": 53.1,
@@ -319,7 +323,8 @@
    "role": "water",
    "label": "escupe",
    "max_dur": 1.5,
-   "gain_db": -4
+   "gain_db": -4,
+   "highpass": 150
   },
   {
    "t": 56.5,
@@ -355,7 +360,8 @@
    "id": 13,
    "role": "hit",
    "label": "se enoja",
-   "gain_db": -4
+   "gain_db": -4,
+   "highpass": 150
   },
   {
    "t": 75.88,
@@ -371,7 +377,6 @@
    "id": 23,
    "role": "riser",
    "label": "perdonara",
-   "fit_dur": 1.2,
    "anchor": "end",
    "gain_db": -4
   },
@@ -399,14 +404,6 @@
    "max_dur": 3.5,
    "gain_db": -4,
    "anchor": "start"
-  },
-  {
-   "t": 95.6,
-   "id": 43,
-   "role": "hit",
-   "label": "trueno empalme",
-   "max_dur": 1.2,
-   "gain_db": -6
   }
  ]
 }
