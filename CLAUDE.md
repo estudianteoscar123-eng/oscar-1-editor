@@ -14,3 +14,5 @@
 7. **Público: EE. UU. primero, luego México** (10 dic.). Videos en ESPAÑOL (hispanos de EE. UU. + México). Validar ideas en TikTok US y MX; elegir solo las que ganan en
    ambos (o al menos en US). Lógica Hormozi: apilar todas las probabilidades a favor antes de producir — tema probado,
    gancho probado, primer cuadro probado, duración y hora de publicación pensadas para EE. UU.
+8. **Miniatura dentro del video**: no se entrega aparte. El cuadro elegido (sin texto ni subtítulos) va en los 2 primeros
+   cuadros del video (0,07 s, imperceptible) para que la plataforma lo tome como portada sin dañar la retención.
