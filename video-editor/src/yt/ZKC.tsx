@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, staticFile } from "remotion";
+import { AbsoluteFill, useCurrentFrame, staticFile, getInputProps } from "remotion";
 import { Audio } from "@remotion/media";
 import { Cap, Finish } from "./ZK17";
 import { rnd } from "./Kit";
@@ -219,7 +219,7 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
         </svg>
         <Vig />
         <Finish f={f} />
-        <Cap t={t} W={o.W} keys={keys} />
+        {getInputProps().noCap ? null : <Cap t={t} W={o.W} keys={keys} />}
         <Audio src={staticFile(o.voice)} />
         {o.sfx ? <Audio src={staticFile(o.sfx)} /> : null}
         <Audio src={staticFile("zk/songs/stargazing_ah.mp3")} trimBefore={(o.songAt ?? 0) * FPS} volume={(fr) => (o.songVol ?? 0.3) * io(fr / FPS, 0, 0.6) * (1 - io(fr / FPS, total / FPS - 0.8, total / FPS))} />
