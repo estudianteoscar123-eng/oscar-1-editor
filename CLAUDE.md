@@ -16,3 +16,5 @@
    gancho probado, primer cuadro probado, duración y hora de publicación pensadas para EE. UU.
 8. **Miniatura dentro del video**: no se entrega aparte. El cuadro elegido (sin texto ni subtítulos) va en los 2 primeros
    cuadros del video (0,07 s, imperceptible) para que la plataforma lo tome como portada sin dañar la retención.
+9. **Entrega mínima**: al terminar, mandar SOLO los 2 videos (miniatura incrustada) y sus 2 títulos. Nada más, salvo
+   algo muy importante que el usuario deba saber.
