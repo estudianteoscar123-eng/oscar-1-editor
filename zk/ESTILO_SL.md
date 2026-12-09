@@ -259,3 +259,8 @@ El problema es la RETENCIÓN y es responsabilidad mía. Nada de culpar a la cuen
 
 ## Títulos y miniaturas
 Misma regla que ZK: ver zk/METODO_VIRAL.md §29.
+
+## Esencia SL (usuario, 10 dic.)
+- Meta: que la gente se sienta inspirada, reflejada, entendida y sobre todo MOTIVADA a actuar. Sembrar una esencia, no
+  dar órdenes ("llama hoy", "deja el celular" = no). La misma idea contada de otra forma rinde mucho más.
+- Referente que le gusta: @jaimehigueraes.
