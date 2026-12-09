@@ -283,3 +283,10 @@ Vistas: 125 mil – 6,2 M (TikTok). Archivos 000–086 en el orden de la cuadrí
 "El ganador se lo lleva todo… ¿y el perdedor?" — frase corta conocida + pregunta que la da vuelta. Toca una emoción
 (miedo a perder, orgullo, soledad, culpa), crea contraste (ganador/perdedor) y deja una pregunta que solo se responde
 viendo el video. Primero el gancho de emoción; el guion se construye después para responderlo al final.
+
+## Dirección de marca SL (usuario, 10 dic.)
+Videos ULTRA pulidos y difíciles de copiar; ser los mejores del sector; cuenta con una dirección clara: el espectador
+sabe en 1 segundo de qué trata el contenido. Propuesta: "El que se levanta" — amor duro + fe para el que está cayendo.
+Firmas fijas: gancho de emoción (frase conocida dada vuelta), personaje propio que empieza perdiendo y se levanta,
+mundo visual propio (escenas de cine en código, una paleta), palabras grandes al centro, sonido diseñado sin música,
+cierre que responde la pregunta del inicio.
