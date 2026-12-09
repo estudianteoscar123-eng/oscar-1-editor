@@ -21,3 +21,6 @@
 10. **SL = mismo proceso que ZK** (ideas validadas EE. UU./MX, guiones, sonido, entrega mínima). Diferencia: formato con
     el usuario a cámara + B-roll y diseño (estilo Arthur Brooks, ver ESTILO_SL).
 11. **Comunicación**: siempre directa, extremadamente corta, sin tecnicismos, fácil de entender.
+12. **Filtro de ideas (ZK y SL)**: antes de elegir, 2 preguntas: (1) ¿un novato que no sabe nada del tema lo entiende?
+    (2) ¿esa persona vería el video completo, de principio a fin? Si alguna es "no", se descarta y se busca otra.
+    Partir de 5 referentes del nicho con resultados probados.
