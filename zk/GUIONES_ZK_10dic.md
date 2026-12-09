@@ -9,7 +9,7 @@ Pero Eclesiastés dice que el polvo vuelve a la tierra… y el espíritu vuelve 
 No dice "después". No habla de nueve días. Pablo lo escribió en una sola línea: ausentes del cuerpo, presentes con el Señor.
 Es como quedarte dormido en el carro y despertar ya en tu casa. No recuerdas el camino. Solo que llegaste.
 Y Jesús lo confirmó en la cruz. Al ladrón que moría a su lado no le dijo "en nueve días", ni "algún día". Le dijo: hoy estarás conmigo en el paraíso. Hoy.
-Pero hay algo que casi nadie lee. En la historia del rico y Lázaro, los dos despiertan de inmediato. Los dos recuerdan su nombre. Los dos saben quiénes fueron. Uno, consolado. El otro, en tormento. Y entre ellos, un abismo que nadie puede cruzar.
+Pero hay algo que casi nadie lee. En la historia del rico y Lázaro, los dos despiertan de inmediato. El rico reconoce a Lázaro por su nombre. Se acuerda de sus cinco hermanos. Uno, consolado. El otro, en tormento. Y entre ellos, un abismo que nadie puede cruzar.
 O sea, al morir no pierdes tu memoria. Ni tu nombre. Ni tus decisiones.
 Lo que va a pasar en ese primer segundo… se decide en todos los segundos de antes.
 Y tú, estás leyendo esto hoy.
