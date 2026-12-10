@@ -104,6 +104,7 @@ import { ZKJonasCine, ZK34_TOTAL } from "./yt/ZK34";
 import { ZKCainCine, ZK35_TOTAL } from "./yt/ZK35";
 import { ZKAlma, ZK36_TOTAL } from "./yt/ZK36";
 import { ZKPerdon, ZK37_TOTAL } from "./yt/ZK37";
+import { SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL } from "./sl/SLAnime";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -255,6 +256,8 @@ export const Main = () => {
       <Composition id="ZKCainCine" component={ZKCainCine} durationInFrames={ZK35_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKAlma" component={ZKAlma} durationInFrames={ZK36_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKPerdon" component={ZKPerdon} durationInFrames={ZK37_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="SLFactura" component={SLFactura} durationInFrames={SLFACT_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="SLCapitulo" component={SLCapitulo} durationInFrames={SLCAP_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
       <Composition id="SLEditLee" component={SLEditLee} durationInFrames={414} fps={30} width={1080} height={1920} />
       <Composition id="SLSubTest" component={SLSubTest} durationInFrames={162} fps={30} width={1080} height={1920} />
