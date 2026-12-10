@@ -44,8 +44,8 @@ El segundo fue un joven llamado Esteban. Una multitud lo sacó de la ciudad para
 Las piedras empezaron a caer.
 Y él levantó los ojos y dijo: "Veo los cielos abiertos… y al Hijo del Hombre de pie a la derecha de Dios."
 De pie.
-En toda la Biblia, cuando Jesús sube al cielo, se sienta a la derecha del Padre. Sentado. Su obra estaba terminada.
-Solo una vez aparece de pie.
+Cada vez que la Biblia lo muestra a la derecha del Padre, está sentado. Su obra estaba terminada.
+Solo una vez aparece de pie a la derecha de Dios.
 Cuando uno de los suyos estaba muriendo.
 No se levantó para juzgarlo.
 Se levantó para recibirlo.
