@@ -1,0 +1,328 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKGigantes.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/desert_wind_1.mp3",
+   "role": "ambience",
+   "label": "viento",
+   "gain_db": -20,
+   "loop_to": 8.3,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.25,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whoosh_deep_2.mp3",
+   "role": "whoosh",
+   "label": "mano sube",
+   "gain_db": -8
+  },
+  {
+   "t": 3.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whoosh_deep_1.mp3",
+   "role": "hit",
+   "label": "pie aplasta",
+   "gain_db": -2,
+   "max_dur": 2.5
+  },
+  {
+   "t": 3.95,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/quake_2.mp3",
+   "role": "hit",
+   "label": "temblor",
+   "gain_db": -8,
+   "max_dur": 2.5
+  },
+  {
+   "t": 4.05,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/body_fall_1.mp3",
+   "role": "foley",
+   "label": "aldeano cae",
+   "gain_db": -12
+  },
+  {
+   "t": 5.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/war_horn_2.mp3",
+   "role": "riser",
+   "label": "gigantes horizonte",
+   "gain_db": -12,
+   "max_dur": 3.0
+  },
+  {
+   "t": 8.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/rain_1.mp3",
+   "role": "ambience",
+   "label": "lluvia",
+   "gain_db": -14,
+   "loop_to": 13.4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 10.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thunder_crack_1.mp3",
+   "role": "hit",
+   "label": "rayo diluvio",
+   "gain_db": -4,
+   "max_dur": 3.5
+  },
+  {
+   "t": 11.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thunder_2.mp3",
+   "role": "hit",
+   "label": "rayo 2",
+   "gain_db": -10,
+   "max_dur": 2.5
+  },
+  {
+   "t": 10.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/flood_1.mp3",
+   "role": "water",
+   "label": "agua sube",
+   "gain_db": -10,
+   "max_dur": 3.2
+  },
+  {
+   "t": 13.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/quake_1.mp3",
+   "role": "hit",
+   "label": "volvieron",
+   "gain_db": -8,
+   "max_dur": 2.0
+  },
+  {
+   "t": 15.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/crickets_1.mp3",
+   "role": "ambience",
+   "label": "grillos",
+   "gain_db": -18,
+   "loop_to": 22.4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 17.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/leather_1.mp3",
+   "role": "foley",
+   "label": "tiemblan",
+   "gain_db": -10,
+   "max_dur": 1.2
+  },
+  {
+   "t": 19.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/iron_clang_2.mp3",
+   "role": "riser",
+   "label": "pierna enorme",
+   "gain_db": -12,
+   "max_dur": 3.0
+  },
+  {
+   "t": 22.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/steps_1.mp3",
+   "role": "foley",
+   "label": "pie gigante",
+   "gain_db": -8,
+   "max_dur": 1.2
+  },
+  {
+   "t": 24.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/campfire_1.mp3",
+   "role": "ambience",
+   "label": "antorchas",
+   "gain_db": -17,
+   "loop_to": 33.8,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 29.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hammer_nail_1.mp3",
+   "role": "foley",
+   "label": "regla",
+   "gain_db": -14,
+   "max_dur": 1.0
+  },
+  {
+   "t": 32.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/iron_clang_1.mp3",
+   "role": "hit",
+   "label": "hierro",
+   "gain_db": -6,
+   "max_dur": 2.0
+  },
+  {
+   "t": 33.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/war_horn_1.mp3",
+   "role": "riser",
+   "label": "goliat",
+   "gain_db": -9,
+   "max_dur": 3.0
+  },
+  {
+   "t": 38.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sword_draw_1.mp3",
+   "role": "foley",
+   "label": "armadura",
+   "gain_db": -10,
+   "max_dur": 1.2
+  },
+  {
+   "t": 43.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_scrape_1.mp3",
+   "role": "foley",
+   "label": "punta lanza",
+   "gain_db": -12,
+   "max_dur": 1.0
+  },
+  {
+   "t": 44.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/crowd_1.mp3",
+   "role": "ambience",
+   "label": "ejercitos",
+   "gain_db": -20,
+   "loop_to": 52.2,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 46.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/battle_cry_1.mp3",
+   "role": "foley",
+   "label": "grito",
+   "gain_db": -12,
+   "max_dur": 1.4
+  },
+  {
+   "t": 48.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/battle_cry_2.mp3",
+   "role": "foley",
+   "label": "grito eco",
+   "gain_db": -12,
+   "max_dur": 1.6
+  },
+  {
+   "t": 54.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sheep_1.mp3",
+   "role": "foley",
+   "label": "ovejas",
+   "gain_db": -16,
+   "max_dur": 1.5
+  },
+  {
+   "t": 56.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sheep_2.mp3",
+   "role": "foley",
+   "label": "oveja",
+   "gain_db": -18,
+   "max_dur": 1.2
+  },
+  {
+   "t": 58.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/gasp_1.mp3",
+   "role": "foley",
+   "label": "levanta la vista",
+   "gain_db": -14,
+   "max_dur": 1.0
+  },
+  {
+   "t": 64.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/steps_2.mp3",
+   "role": "foley",
+   "label": "corre",
+   "gain_db": -10,
+   "max_dur": 1.8
+  },
+  {
+   "t": 65.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/cloth_2.mp3",
+   "role": "foley",
+   "label": "honda",
+   "gain_db": -12,
+   "max_dur": 1.3
+  },
+  {
+   "t": 66.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sword_draw_2.mp3",
+   "role": "whoosh",
+   "label": "piedra vuela",
+   "gain_db": -10,
+   "max_dur": 1.2
+  },
+  {
+   "t": 67.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/stone_hit_2.mp3",
+   "role": "hit",
+   "label": "piedra frente",
+   "gain_db": -2,
+   "max_dur": 1.2
+  },
+  {
+   "t": 70.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/body_fall_2.mp3",
+   "role": "hit",
+   "label": "gigante cae",
+   "gain_db": -2,
+   "max_dur": 1.5
+  },
+  {
+   "t": 70.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sub_3.mp3",
+   "role": "sub_drop",
+   "label": "golpe grave",
+   "gain_db": -6,
+   "max_dur": 2.0
+  },
+  {
+   "t": 74.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/hammer_nail_2.mp3",
+   "role": "foley",
+   "label": "regla goliat",
+   "gain_db": -14,
+   "max_dur": 0.8
+  },
+  {
+   "t": 80.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/riser_3.mp3",
+   "role": "riser",
+   "label": "regla se deshace",
+   "gain_db": -14,
+   "max_dur": 1.8
+  },
+  {
+   "t": 82.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/church_bell_1.mp3",
+   "role": "chime",
+   "label": "dios eligio",
+   "gain_db": -16,
+   "max_dur": 2.5
+  },
+  {
+   "t": 87.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/heartbeat_1.mp3",
+   "role": "foley",
+   "label": "corazon",
+   "gain_db": -12,
+   "max_dur": 1.6
+  },
+  {
+   "t": 91.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/church_bell_2.mp3",
+   "role": "chime",
+   "label": "tu dios no",
+   "gain_db": -10,
+   "max_dur": 3.0
+  }
+ ]
+}

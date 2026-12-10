@@ -1,0 +1,302 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKMarca.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/market_1.mp3",
+   "role": "ambience",
+   "label": "mercado",
+   "gain_db": -15,
+   "loop_to": 6.9,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 1.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coins_wood_1.mp3",
+   "role": "coin",
+   "label": "monedas",
+   "gain_db": -6,
+   "max_dur": 1.2
+  },
+  {
+   "t": 2.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/door_1.mp3",
+   "role": "foley",
+   "label": "retira el pan",
+   "gain_db": -14,
+   "max_dur": 0.8
+  },
+  {
+   "t": 2.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/notif_1.mp3",
+   "role": "ui",
+   "label": "escaner",
+   "gain_db": -14,
+   "max_dur": 0.8
+  },
+  {
+   "t": 3.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/buzzer_1.mp3",
+   "role": "ui",
+   "label": "rechazada",
+   "gain_db": -8,
+   "max_dur": 0.8
+  },
+  {
+   "t": 7.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/stamp_1.mp3",
+   "role": "foley",
+   "label": "marca mano",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 8.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/stamp_2.mp3",
+   "role": "foley",
+   "label": "marca frente",
+   "gain_db": -8,
+   "max_dur": 0.8
+  },
+  {
+   "t": 10.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/tape_rewind_2.mp3",
+   "role": "whoosh",
+   "label": "tunel",
+   "gain_db": -10,
+   "max_dur": 2.5
+  },
+  {
+   "t": 13.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/door_2.mp3",
+   "role": "foley",
+   "label": "rollo",
+   "gain_db": -14,
+   "max_dur": 1.0
+  },
+  {
+   "t": 16.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/crowd_2.mp3",
+   "role": "ambience",
+   "label": "multitud",
+   "gain_db": -16,
+   "loop_to": 23.9,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 21.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/chains_1.mp3",
+   "role": "foley",
+   "label": "marca",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 22.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/chains_2.mp3",
+   "role": "foley",
+   "label": "nombre",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 23.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/chains_3.mp3",
+   "role": "foley",
+   "label": "numero",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 24.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thunder_1.mp3",
+   "role": "hit",
+   "label": "666",
+   "gain_db": -6,
+   "max_dur": 2.5
+  },
+  {
+   "t": 28.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wine_pour_1.mp3",
+   "role": "water",
+   "label": "copa",
+   "gain_db": -12,
+   "max_dur": 2.5
+  },
+  {
+   "t": 31.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thunder_crack_2.mp3",
+   "role": "hit",
+   "label": "ira de dios",
+   "gain_db": -4,
+   "max_dur": 3.0
+  },
+  {
+   "t": 31.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wine_pour_2.mp3",
+   "role": "water",
+   "label": "se vuelca",
+   "gain_db": -12,
+   "max_dur": 1.5
+  },
+  {
+   "t": 32.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/thunder_3.mp3",
+   "role": "ambience",
+   "label": "tormenta lejana",
+   "gain_db": -22,
+   "loop_to": 36.6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 36.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/tape_rewind_1.mp3",
+   "role": "whoosh",
+   "label": "rebobina",
+   "gain_db": -8,
+   "max_dur": 2.2
+  },
+  {
+   "t": 41.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/breath_1.mp3",
+   "role": "foley",
+   "label": "dios habla",
+   "gain_db": -16,
+   "max_dur": 1.5
+  },
+  {
+   "t": 45.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/leather_2.mp3",
+   "role": "foley",
+   "label": "ata la correa",
+   "gain_db": -10,
+   "max_dur": 1.4
+  },
+  {
+   "t": 48.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coin_single_1.mp3",
+   "role": "chime",
+   "label": "entre los ojos",
+   "gain_db": -16,
+   "max_dur": 1.0
+  },
+  {
+   "t": 53.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_scrape_2.mp3",
+   "role": "hit",
+   "label": "copio",
+   "gain_db": -6,
+   "max_dur": 1.0
+  },
+  {
+   "t": 55.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coins_2.mp3",
+   "role": "coin",
+   "label": "agarra monedas",
+   "gain_db": -10,
+   "max_dur": 1.0
+  },
+  {
+   "t": 56.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sword_draw_3.mp3",
+   "role": "whoosh",
+   "label": "pensamientos",
+   "gain_db": -14,
+   "max_dur": 1.0
+  },
+  {
+   "t": 60.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/notif_2.mp3",
+   "role": "ui",
+   "label": "celular",
+   "gain_db": -16,
+   "max_dur": 0.6
+  },
+  {
+   "t": 62.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coin_single_2.mp3",
+   "role": "ui",
+   "label": "toca",
+   "gain_db": -18,
+   "max_dur": 0.5
+  },
+  {
+   "t": 64.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/door_close_2.mp3",
+   "role": "foley",
+   "label": "noche",
+   "gain_db": -16,
+   "max_dur": 1.0
+  },
+  {
+   "t": 68.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/door_3.mp3",
+   "role": "foley",
+   "label": "cielo se abre",
+   "gain_db": -14,
+   "max_dur": 1.5
+  },
+  {
+   "t": 70.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coin_single_3.mp3",
+   "role": "chime",
+   "label": "dios marca",
+   "gain_db": -14,
+   "max_dur": 1.2
+  },
+  {
+   "t": 72.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/gasp_2.mp3",
+   "role": "foley",
+   "label": "frente",
+   "gain_db": -16,
+   "max_dur": 1.0
+  },
+  {
+   "t": 78.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_scrape_3.mp3",
+   "role": "foley",
+   "label": "de quien",
+   "gain_db": -18,
+   "max_dur": 0.8
+  },
+  {
+   "t": 80.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/coins_3.mp3",
+   "role": "ambience",
+   "label": "mercado vuelve",
+   "gain_db": -14,
+   "loop_to": 82.3,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 82.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/steps_3.mp3",
+   "role": "foley",
+   "label": "clavo",
+   "gain_db": -14,
+   "max_dur": 0.8
+  },
+  {
+   "t": 84.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/goblet_1.mp3",
+   "role": "chime",
+   "label": "ya pago",
+   "gain_db": -12,
+   "max_dur": 2.0
+  }
+ ]
+}

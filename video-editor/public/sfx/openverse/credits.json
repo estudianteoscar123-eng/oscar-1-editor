@@ -1018,5 +1018,465 @@
   "creator": "kyles",
   "source": "https://freesound.org/people/kyles/sounds/452657",
   "duration_ms": 9801
+ },
+ {
+  "file": "quake_1.mp3",
+  "role": "quake",
+  "query": "earthquake rumble",
+  "title": "Sounds For Earthquakes - Metal.wav",
+  "license": "cc0",
+  "creator": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/51106",
+  "duration_ms": 10621
+ },
+ {
+  "file": "quake_2.mp3",
+  "role": "quake",
+  "query": "earthquake rumble",
+  "title": "Earthquake in cave",
+  "license": "cc0",
+  "creator": "Bertsz",
+  "source": "https://freesound.org/people/Bertsz/sounds/524307",
+  "duration_ms": 22359
+ },
+ {
+  "file": "flood_1.mp3",
+  "role": "flood",
+  "query": "water rushing torrent",
+  "title": "Underwater Beneath Waterfall or Rain (Loopable).wav",
+  "license": "cc0",
+  "creator": "Osiruswaltz",
+  "source": "https://freesound.org/people/Osiruswaltz/sounds/530167",
+  "duration_ms": 16114
+ },
+ {
+  "file": "flood_2.mp3",
+  "role": "flood",
+  "query": "water rushing torrent",
+  "title": "Rapidly Flowing Water (loopable).wav",
+  "license": "cc0",
+  "creator": "Osiruswaltz",
+  "source": "https://freesound.org/people/Osiruswaltz/sounds/530168",
+  "duration_ms": 16114
+ },
+ {
+  "file": "crickets_1.mp3",
+  "role": "crickets",
+  "query": "crickets night",
+  "title": "crickets night short nice some skyline Montreal, Canada.flac",
+  "license": "cc0",
+  "creator": "kyles",
+  "source": "https://freesound.org/people/kyles/sounds/455685",
+  "duration_ms": 16870
+ },
+ {
+  "file": "iron_clang_1.mp3",
+  "role": "iron_clang",
+  "query": "iron metal clang",
+  "title": "metal-touch.wav",
+  "license": "cc0",
+  "creator": "newagesoup",
+  "source": "https://freesound.org/people/newagesoup/sounds/337853",
+  "duration_ms": 2499
+ },
+ {
+  "file": "iron_clang_2.mp3",
+  "role": "iron_clang",
+  "query": "iron metal clang",
+  "title": "Metal Machinery Rumbling in Large Basement 2.aif",
+  "license": "cc0",
+  "creator": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/104349",
+  "duration_ms": 5500
+ },
+ {
+  "file": "war_horn_1.mp3",
+  "role": "war_horn",
+  "query": "war horn",
+  "title": "War Horn Blast",
+  "license": "cc0",
+  "creator": "jocmusic",
+  "source": "https://freesound.org/people/jocmusic/sounds/482686",
+  "duration_ms": 11311
+ },
+ {
+  "file": "war_horn_2.mp3",
+  "role": "war_horn",
+  "query": "war horn",
+  "title": "War Horn Dark Cinematic Sound Effect",
+  "license": "cc0",
+  "creator": "anderson91santos",
+  "source": "https://freesound.org/people/anderson91santos/sounds/714562",
+  "duration_ms": 12445
+ },
+ {
+  "file": "battle_cry_1.mp3",
+  "role": "battle_cry",
+  "query": "man shouting angry",
+  "title": "man scream.ogg",
+  "license": "cc0",
+  "creator": "insanity54",
+  "source": "https://freesound.org/people/insanity54/sounds/203594",
+  "duration_ms": 963
+ },
+ {
+  "file": "battle_cry_2.mp3",
+  "role": "battle_cry",
+  "query": "man shouting angry",
+  "title": "Screaming No - WITH reverb.wav",
+  "license": "cc0",
+  "creator": "WelvynZPorterSamples",
+  "source": "https://freesound.org/people/WelvynZPorterSamples/sounds/621386",
+  "duration_ms": 9753
+ },
+ {
+  "file": "stone_hit_1.mp3",
+  "role": "stone_hit",
+  "query": "rock impact hit",
+  "title": "Gravel Impacts and Falls.wav",
+  "license": "cc0",
+  "creator": "lolamadeus",
+  "source": "https://freesound.org/people/lolamadeus/sounds/179341",
+  "duration_ms": 12754
+ },
+ {
+  "file": "stone_hit_2.mp3",
+  "role": "stone_hit",
+  "query": "rock impact hit",
+  "title": "Brick on soil.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/325268",
+  "duration_ms": 3869
+ },
+ {
+  "file": "body_fall_1.mp3",
+  "role": "body_fall",
+  "query": "body fall ground",
+  "title": "Body fall_04.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346692",
+  "duration_ms": 1372
+ },
+ {
+  "file": "body_fall_2.mp3",
+  "role": "body_fall",
+  "query": "body fall ground",
+  "title": "Body fall_01.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346695",
+  "duration_ms": 1569
+ },
+ {
+  "file": "sheep_1.mp3",
+  "role": "sheep",
+  "query": "sheep bleat",
+  "title": "Sheep bleating",
+  "license": "cc0",
+  "creator": "zachrau",
+  "source": "https://freesound.org/people/zachrau/sounds/362283",
+  "duration_ms": 15526
+ },
+ {
+  "file": "sheep_2.mp3",
+  "role": "sheep",
+  "query": "sheep bleat",
+  "title": "sheep bleat sound",
+  "license": "cc0",
+  "creator": "Garuda1982",
+  "source": "https://freesound.org/people/Garuda1982/sounds/428103",
+  "duration_ms": 18971
+ },
+ {
+  "file": "desert_wind_1.mp3",
+  "role": "desert_wind",
+  "query": "desert wind howling",
+  "title": "Mount Horeb",
+  "license": "cc0",
+  "creator": "InChristAlone",
+  "source": "https://freesound.org/people/InChristAlone/sounds/615440",
+  "duration_ms": 30000
+ },
+ {
+  "file": "drone_low_1.mp3",
+  "role": "drone_low",
+  "query": "dark ambient drone",
+  "title": "Action music loop with dark ambient drones",
+  "license": "cc0",
+  "creator": "burning-mir",
+  "source": "https://freesound.org/people/burning-mir/sounds/155139",
+  "duration_ms": 29142
+ },
+ {
+  "file": "market_1.mp3",
+  "role": "market",
+  "query": "market crowd ambience",
+  "title": "Market environment.wav",
+  "license": "cc0",
+  "creator": "Oscar de Ávila",
+  "source": "https://freesound.org/people/Oscar%20de%20%C3%81vila/sounds/139981",
+  "duration_ms": 23630
+ },
+ {
+  "file": "coins_wood_1.mp3",
+  "role": "coins_wood",
+  "query": "coins dropping table",
+  "title": "Pieces falling on wood table",
+  "license": "cc0",
+  "creator": "mateusboga",
+  "source": "https://freesound.org/people/mateusboga/sounds/264604",
+  "duration_ms": 12200
+ },
+ {
+  "file": "coins_wood_2.mp3",
+  "role": "coins_wood",
+  "query": "coins dropping table",
+  "title": "Coin dropped on table 3",
+  "license": "cc0",
+  "creator": "HoseNoseSounds",
+  "source": "https://freesound.org/people/HoseNoseSounds/sounds/510732",
+  "duration_ms": 1505
+ },
+ {
+  "file": "buzzer_1.mp3",
+  "role": "buzzer",
+  "query": "error buzzer",
+  "title": "error",
+  "license": "cc0",
+  "creator": "fisch12345",
+  "source": "https://freesound.org/people/fisch12345/sounds/325113",
+  "duration_ms": 3476
+ },
+ {
+  "file": "buzzer_2.mp3",
+  "role": "buzzer",
+  "query": "error buzzer",
+  "title": "buzzer.mp3",
+  "license": "cc0",
+  "creator": "Loyalty_Freak_Music",
+  "source": "https://freesound.org/people/Loyalty_Freak_Music/sounds/407466",
+  "duration_ms": 458
+ },
+ {
+  "file": "stamp_1.mp3",
+  "role": "stamp",
+  "query": "rubber stamp",
+  "title": "es-stamp.wav",
+  "license": "cc0",
+  "creator": "eddies2000",
+  "source": "https://freesound.org/people/eddies2000/sounds/448474",
+  "duration_ms": 5234
+ },
+ {
+  "file": "stamp_2.mp3",
+  "role": "stamp",
+  "query": "rubber stamp",
+  "title": "Thump.mp3",
+  "license": "cc0",
+  "creator": "mpuffenbarger",
+  "source": "https://freesound.org/people/mpuffenbarger/sounds/683031",
+  "duration_ms": 708
+ },
+ {
+  "file": "wine_pour_1.mp3",
+  "role": "wine_pour",
+  "query": "pouring liquid",
+  "title": "Can Beer Pour Liquid on glass mug setting empty can on table after_edlarez.wav",
+  "license": "cc0",
+  "creator": "visionear",
+  "source": "https://freesound.org/people/visionear/sounds/565502",
+  "duration_ms": 15407
+ },
+ {
+  "file": "wine_pour_2.mp3",
+  "role": "wine_pour",
+  "query": "pouring liquid",
+  "title": "Pouring liquid Mastered_mixdown.mp3",
+  "license": "cc0",
+  "creator": "12065137",
+  "source": "https://freesound.org/people/12065137/sounds/502458",
+  "duration_ms": 2292
+ },
+ {
+  "file": "goblet_1.mp3",
+  "role": "goblet",
+  "query": "glass clink goblet",
+  "title": "4.2) Glass clinking.WAV",
+  "license": "cc0",
+  "creator": "16FPanskaLipovska_Katerina",
+  "source": "https://freesound.org/people/16FPanskaLipovska_Katerina/sounds/497931",
+  "duration_ms": 13099
+ },
+ {
+  "file": "thunder_crack_1.mp3",
+  "role": "thunder_crack",
+  "query": "thunder crack close",
+  "title": "Thunder, Close",
+  "license": "cc0",
+  "creator": "Fission9",
+  "source": "https://freesound.org/people/Fission9/sounds/505113",
+  "duration_ms": 17282
+ },
+ {
+  "file": "thunder_crack_2.mp3",
+  "role": "thunder_crack",
+  "query": "thunder crack close",
+  "title": "Thunderclap",
+  "license": "cc0",
+  "creator": "Fission9",
+  "source": "https://freesound.org/people/Fission9/sounds/534023",
+  "duration_ms": 13465
+ },
+ {
+  "file": "gasp_1.mp3",
+  "role": "gasp",
+  "query": "crowd gasp",
+  "title": "Gasp.wav",
+  "license": "cc0",
+  "creator": "Dvideoguy",
+  "source": "https://freesound.org/people/Dvideoguy/sounds/207779",
+  "duration_ms": 1486
+ },
+ {
+  "file": "gasp_2.mp3",
+  "role": "gasp",
+  "query": "crowd gasp",
+  "title": "Gasp.mp3",
+  "license": "cc0",
+  "creator": "laft2k",
+  "source": "https://freesound.org/people/laft2k/sounds/437667",
+  "duration_ms": 932
+ },
+ {
+  "file": "tape_rewind_1.mp3",
+  "role": "tape_rewind",
+  "query": "tape rewind",
+  "title": "Cassette Tape Rewind",
+  "license": "cc0",
+  "creator": "albertomarun",
+  "source": "https://freesound.org/people/albertomarun/sounds/423874",
+  "duration_ms": 13441
+ },
+ {
+  "file": "tape_rewind_2.mp3",
+  "role": "tape_rewind",
+  "query": "tape rewind",
+  "title": "Rewind 2",
+  "license": "cc0",
+  "creator": "LuKaiX",
+  "source": "https://freesound.org/people/LuKaiX/sounds/539928",
+  "duration_ms": 16713
+ },
+ {
+  "file": "campfire_1.mp3",
+  "role": "campfire",
+  "query": "campfire night",
+  "title": "campfire on summer night",
+  "license": "cc0",
+  "creator": "roumahum",
+  "source": "https://freesound.org/people/roumahum/sounds/454745",
+  "duration_ms": 20364
+ },
+ {
+  "file": "leather_1.mp3",
+  "role": "leather",
+  "query": "leather creak",
+  "title": "Leather Creak / Stretching",
+  "license": "cc0",
+  "creator": "IENBA",
+  "source": "https://freesound.org/people/IENBA/sounds/536187",
+  "duration_ms": 9216
+ },
+ {
+  "file": "leather_2.mp3",
+  "role": "leather",
+  "query": "leather creak",
+  "title": "leather creaking 2.wav",
+  "license": "cc0",
+  "creator": "unreadpages",
+  "source": "https://freesound.org/people/unreadpages/sounds/338213",
+  "duration_ms": 25438
+ },
+ {
+  "file": "notif_1.mp3",
+  "role": "notif",
+  "query": "phone notification",
+  "title": "Phone Notification",
+  "license": "cc0",
+  "creator": "PearceWilsonKing",
+  "source": "https://freesound.org/people/PearceWilsonKing/sounds/413691",
+  "duration_ms": 1894
+ },
+ {
+  "file": "notif_2.mp3",
+  "role": "notif",
+  "query": "phone notification",
+  "title": "Chime Notification",
+  "license": "cc0",
+  "creator": "Jofae",
+  "source": "https://freesound.org/people/Jofae/sounds/380482",
+  "duration_ms": 323
+ },
+ {
+  "file": "hammer_nail_1.mp3",
+  "role": "hammer_nail",
+  "query": "hammer nail wood",
+  "title": "hammer v2.wav",
+  "license": "cc0",
+  "creator": "blukotek",
+  "source": "https://freesound.org/people/blukotek/sounds/337815",
+  "duration_ms": 5973
+ },
+ {
+  "file": "hammer_nail_2.mp3",
+  "role": "hammer_nail",
+  "query": "hammer nail wood",
+  "title": "hammer v1.wav",
+  "license": "cc0",
+  "creator": "blukotek",
+  "source": "https://freesound.org/people/blukotek/sounds/337816",
+  "duration_ms": 4277
+ },
+ {
+  "file": "church_bell_1.mp3",
+  "role": "church_bell",
+  "query": "church bell toll",
+  "title": "Church Bell.wav",
+  "license": "cc0",
+  "creator": "MVMTech",
+  "source": "https://freesound.org/people/MVMTech/sounds/569356",
+  "duration_ms": 7366
+ },
+ {
+  "file": "church_bell_2.mp3",
+  "role": "church_bell",
+  "query": "church bell toll",
+  "title": "R04-59-Short Bell Tolls.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/479985",
+  "duration_ms": 23468
+ },
+ {
+  "file": "whoosh_deep_1.mp3",
+  "role": "whoosh_deep",
+  "query": "deep whoosh cinematic",
+  "title": "Massive Hit 1.wav",
+  "license": "cc0",
+  "creator": "Reg1n0ld",
+  "source": "https://freesound.org/people/Reg1n0ld/sounds/500654",
+  "duration_ms": 8322
+ },
+ {
+  "file": "whoosh_deep_2.mp3",
+  "role": "whoosh_deep",
+  "query": "deep whoosh cinematic",
+  "title": "Whoosh.wav",
+  "license": "cc0",
+  "creator": "Reg1n0ld",
+  "source": "https://freesound.org/people/Reg1n0ld/sounds/500660",
+  "duration_ms": 13808
  }
 ]
