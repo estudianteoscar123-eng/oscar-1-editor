@@ -326,3 +326,7 @@ Reglas: hooks poderosos, poco comunes, directos al alma · simple pero profundo 
 cinematográfico, reflexivo, humano · si es historia real, NO nombrar famosos (que el espectador se refleje) ·
 dolor → proceso → revelación · cada frase con intención emocional · nada superficial ni genérico.
 Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, mensaje universal y conmovedor.
+
+## Gradación de color SL (10 dic.)
+- Épico/cálido (teal & orange): `eq=contrast=1.14:saturation=1.18:gamma=0.96,colorbalance=rs=-0.07:gs=-0.01:bs=0.07:rm=0.02:bm=-0.02:rh=0.06:gh=0.01:bh=-0.05,curves=all='0/0 0.18/0.12 0.5/0.5 0.82/0.88 1/1',vignette=PI/5,noise=alls=6:allf=t`
+- Melancólico/frío: `eq=contrast=1.12:saturation=0.92:gamma=0.97,colorbalance=rs=-0.05:gs=0.0:bs=0.09:rm=-0.03:gm=0.0:bm=0.04:rh=0.03:bh=-0.01,curves=all='0/0 0.2/0.13 0.5/0.48 0.85/0.88 1/0.97',vignette=PI/4.5,noise=alls=6:allf=t`
