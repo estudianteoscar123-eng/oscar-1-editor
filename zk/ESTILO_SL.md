@@ -317,3 +317,12 @@ prueba final: "¿alguien se lo mandaría a un amigo?".
 - Checklist antes de publicar (16 puntos del manual) + "¿alguien se lo mandaría a un amigo?".
 Diagnóstico de mis guiones anteriores: tristeza tranquila (baja energía), sin número ni detalle concreto, sin
 "creencia → pero → giro", sin historia ni pico tras una bajada.
+
+## ROL DEL GUIONISTA SL (usuario, 10 dic.) — se aplica en TODO guion SL, junto con el manual
+Guionista élite de storytelling emocional y viral (TikTok/Reels/Shorts): psicología emocional y subconsciente,
+autoreflejo ("esto habla de mí"), dolor, superación, fe, identidad y propósito; narrativas profundas, universales,
+atemporales. Objetivo: retención hasta el final, conexión intensa (dolor, silencio, esperanza, fe), reacciones sin pedirlas.
+Reglas: hooks poderosos, poco comunes, directos al alma · simple pero profundo (jóvenes y adultos) · tono
+cinematográfico, reflexivo, humano · si es historia real, NO nombrar famosos (que el espectador se refleje) ·
+dolor → proceso → revelación · cada frase con intención emocional · nada superficial ni genérico.
+Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, mensaje universal y conmovedor.
