@@ -43,7 +43,7 @@
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/buzzer_1.mp3",
    "role": "ui",
    "label": "rechazada",
-   "gain_db": -8,
+   "gain_db": -17,
    "max_dur": 0.8
   },
   {
@@ -63,7 +63,7 @@
    "max_dur": 0.8
   },
   {
-   "t": 10.0,
+   "t": 9.78,
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/tape_rewind_2.mp3",
    "role": "whoosh",
    "label": "tunel",
@@ -91,7 +91,7 @@
    "anchor": "start"
   },
   {
-   "t": 21.0,
+   "t": 21.18,
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/chains_1.mp3",
    "role": "foley",
    "label": "marca",
@@ -167,7 +167,7 @@
    "max_dur": 2.2
   },
   {
-   "t": 41.2,
+   "t": 41.4,
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/breath_1.mp3",
    "role": "foley",
    "label": "dios habla",
@@ -191,11 +191,11 @@
    "max_dur": 1.0
   },
   {
-   "t": 53.4,
+   "t": 53.16,
    "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_scrape_2.mp3",
    "role": "hit",
    "label": "copio",
-   "gain_db": -6,
+   "gain_db": -8,
    "max_dur": 1.0
   },
   {
