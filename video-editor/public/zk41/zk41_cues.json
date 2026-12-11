@@ -1,0 +1,178 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKLeviatan.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sea_waves_1.mp3",
+   "role": "ambience",
+   "label": "olas",
+   "gain_db": -12,
+   "loop_to": 4.9,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_howl_2.mp3",
+   "role": "ambience",
+   "label": "viento",
+   "gain_db": -18,
+   "loop_to": 4.9,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.05,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/thunder.mp3",
+   "role": "hit",
+   "label": "relampago",
+   "gain_db": -6,
+   "max_dur": 2
+  },
+  {
+   "t": 3.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whale_song_1.mp3",
+   "role": "riser",
+   "label": "ojo",
+   "gain_db": -10,
+   "max_dur": 2.5
+  },
+  {
+   "t": 3.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/deep_rumble_1.mp3",
+   "role": "hit",
+   "label": "vencer",
+   "gain_db": -6,
+   "max_dur": 2.5
+  },
+  {
+   "t": 5.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/march_army_1.mp3",
+   "role": "foley",
+   "label": "ejercito",
+   "gain_db": -12,
+   "max_dur": 1.4
+  },
+  {
+   "t": 6.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_bend_2.mp3",
+   "role": "foley",
+   "label": "corona cae",
+   "gain_db": -10
+  },
+  {
+   "t": 8.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/splash_big_1.mp3",
+   "role": "water",
+   "label": "sale del mar",
+   "gain_db": -8,
+   "max_dur": 3
+  },
+  {
+   "t": 13.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/fire_breath_1.mp3",
+   "role": "hit",
+   "label": "llamas",
+   "gain_db": -4
+  },
+  {
+   "t": 14.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/steam_hiss_1.mp3",
+   "role": "foley",
+   "label": "humo",
+   "gain_db": -8
+  },
+  {
+   "t": 18.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/steam_hiss_2.mp3",
+   "role": "foley",
+   "label": "escamas",
+   "gain_db": -16,
+   "max_dur": 2
+  },
+  {
+   "t": 22.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/metal_bend_1.mp3",
+   "role": "foley",
+   "label": "hierro paja",
+   "gain_db": -8
+  },
+  {
+   "t": 25.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/riser.mp3",
+   "role": "riser",
+   "label": "espada",
+   "gain_db": -12,
+   "max_dur": 1.2,
+   "anchor": "end"
+  },
+  {
+   "t": 26.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/whale_song_2.mp3",
+   "role": "ambience",
+   "label": "oceano",
+   "gain_db": -16,
+   "loop_to": 31.2,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 31.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/calm_sea_1.mp3",
+   "role": "ambience",
+   "label": "mar en calma",
+   "gain_db": -16,
+   "loop_to": 38.4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 37.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/splash_big_2.mp3",
+   "role": "water",
+   "label": "salto",
+   "gain_db": -8
+  },
+  {
+   "t": 39.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/heartbeat_slow_2.mp3",
+   "role": "foley",
+   "label": "temblar",
+   "gain_db": -14,
+   "max_dur": 1.6
+  },
+  {
+   "t": 42.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/storm.mp3",
+   "role": "ambience",
+   "label": "tormenta job",
+   "gain_db": -20,
+   "loop_to": 50.6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 50.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/calm_sea_2.mp3",
+   "role": "ambience",
+   "label": "calma final",
+   "gain_db": -14,
+   "loop_to": 53.9,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  }
+ ]
+}

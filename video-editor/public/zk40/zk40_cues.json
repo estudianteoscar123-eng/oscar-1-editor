@@ -1,0 +1,202 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKAngeles.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/holy_drone_1.mp3",
+   "role": "ambience",
+   "label": "drone sagrado",
+   "gain_db": -18,
+   "loop_to": 9.1,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/choir_ah_1.mp3",
+   "role": "riser",
+   "label": "ruedas aparecen",
+   "gain_db": -14,
+   "max_dur": 4
+  },
+  {
+   "t": 4.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/heart.mp3",
+   "role": "hit",
+   "label": "no tengas miedo",
+   "gain_db": -10,
+   "max_dur": 1.5
+  },
+  {
+   "t": 7.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/glass.mp3",
+   "role": "glass",
+   "label": "angel se rompe",
+   "gain_db": -8,
+   "max_dur": 1.6
+  },
+  {
+   "t": 9.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/fire_breath_2.mp3",
+   "role": "ambience",
+   "label": "fuego serafin",
+   "gain_db": -17,
+   "loop_to": 18.0,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 10.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wings_flap_1.mp3",
+   "role": "foley",
+   "label": "alas",
+   "gain_db": -8,
+   "max_dur": 1.6
+  },
+  {
+   "t": 16.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wings_flap_2.mp3",
+   "role": "foley",
+   "label": "vuelan",
+   "gain_db": -8
+  },
+  {
+   "t": 18.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/wind_howl_1.mp3",
+   "role": "ambience",
+   "label": "viento ezequiel",
+   "gain_db": -20,
+   "loop_to": 29.4,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 20.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/face1.mp3",
+   "role": "hit",
+   "label": "hombre",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 21.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/face2.mp3",
+   "role": "hit",
+   "label": "leon",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 22.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/face3.mp3",
+   "role": "hit",
+   "label": "buey",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 23.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/face4.mp3",
+   "role": "hit",
+   "label": "aguila",
+   "gain_db": -11,
+   "max_dur": 1.0
+  },
+  {
+   "t": 27.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/bronze.mp3",
+   "role": "chime",
+   "label": "bronce",
+   "gain_db": -12,
+   "max_dur": 1.5
+  },
+  {
+   "t": 29.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/holy_drone_2.mp3",
+   "role": "ambience",
+   "label": "drone ruedas",
+   "gain_db": -18,
+   "loop_to": 35.6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 32.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/choir_ah_2.mp3",
+   "role": "riser",
+   "label": "ojos",
+   "gain_db": -14,
+   "max_dur": 3
+  },
+  {
+   "t": 35.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/swell2.mp3",
+   "role": "riser",
+   "label": "luz pastores",
+   "gain_db": -12,
+   "max_dur": 2
+  },
+  {
+   "t": 36.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/tremble.mp3",
+   "role": "hit",
+   "label": "temblaron",
+   "gain_db": -10,
+   "max_dur": 1.8
+  },
+  {
+   "t": 39.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/heartbeat_slow_1.mp3",
+   "role": "ambience",
+   "label": "latido",
+   "gain_db": -18,
+   "loop_to": 50.0,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 45.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/feather.mp3",
+   "role": "whoosh",
+   "label": "se tapan la cara",
+   "gain_db": -10,
+   "max_dur": 1.2
+  },
+  {
+   "t": 52.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/riser2_2.mp3",
+   "role": "riser",
+   "label": "como sera dios",
+   "gain_db": -12,
+   "max_dur": 1.6,
+   "anchor": "end"
+  },
+  {
+   "t": 53.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/boom.mp3",
+   "role": "hit",
+   "label": "dios",
+   "gain_db": -8,
+   "max_dur": 2
+  },
+  {
+   "t": 59.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk40/chime.mp3",
+   "role": "chime",
+   "label": "tu nombre",
+   "gain_db": -12,
+   "max_dur": 2
+  }
+ ]
+}

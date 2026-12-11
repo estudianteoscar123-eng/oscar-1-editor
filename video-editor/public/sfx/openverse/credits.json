@@ -1998,5 +1998,265 @@
   "creator": "cognito perceptu",
   "source": "https://freesound.org/people/cognito%20perceptu/sounds/98330",
   "duration_ms": 10645
+ },
+ {
+  "file": "wings_flap_1.mp3",
+  "role": "wings_flap",
+  "query": "wings flapping",
+  "title": "Light Wing Flap",
+  "license": "cc0",
+  "creator": "TurboFool",
+  "source": "https://freesound.org/people/TurboFool/sounds/561009",
+  "duration_ms": 2143
+ },
+ {
+  "file": "wings_flap_2.mp3",
+  "role": "wings_flap",
+  "query": "wings flapping",
+  "title": "short pigeon wing flap",
+  "license": "cc0",
+  "creator": "zouzmusic",
+  "source": "https://freesound.org/people/zouzmusic/sounds/414671",
+  "duration_ms": 1358
+ },
+ {
+  "file": "choir_ah_1.mp3",
+  "role": "choir_ah",
+  "query": "choir angelic",
+  "title": "Choir of Voices - Single Chord",
+  "license": "cc0",
+  "creator": "bone666138",
+  "source": "https://freesound.org/people/bone666138/sounds/274121",
+  "duration_ms": 6302
+ },
+ {
+  "file": "choir_ah_2.mp3",
+  "role": "choir_ah",
+  "query": "choir angelic",
+  "title": "AHHHH",
+  "license": "cc0",
+  "creator": "random_intruder",
+  "source": "https://freesound.org/people/random_intruder/sounds/392172",
+  "duration_ms": 7485
+ },
+ {
+  "file": "holy_drone_1.mp3",
+  "role": "holy_drone",
+  "query": "ethereal drone",
+  "title": "2023-04-10-some-ether-drone-movement.wav",
+  "license": "cc0",
+  "creator": "ilmari_freesound",
+  "source": "https://freesound.org/people/ilmari_freesound/sounds/683352",
+  "duration_ms": 7666
+ },
+ {
+  "file": "holy_drone_2.mp3",
+  "role": "holy_drone",
+  "query": "ethereal drone",
+  "title": "2023-04-10-some-ether-drone-soothing-003.wav",
+  "license": "cc0",
+  "creator": "ilmari_freesound",
+  "source": "https://freesound.org/people/ilmari_freesound/sounds/683355",
+  "duration_ms": 9000
+ },
+ {
+  "file": "sea_waves_1.mp3",
+  "role": "sea_waves",
+  "query": "ocean waves storm",
+  "title": "Beach/Ocean Ambience",
+  "license": "cc0",
+  "creator": "IanStarGem",
+  "source": "https://freesound.org/people/IanStarGem/sounds/271097",
+  "duration_ms": 9382
+ },
+ {
+  "file": "fire_breath_1.mp3",
+  "role": "fire_breath",
+  "query": "fire burst",
+  "title": "Fire Burst Flash",
+  "license": "cc0",
+  "creator": "Za-Games",
+  "source": "https://freesound.org/people/Za-Games/sounds/539972",
+  "duration_ms": 761
+ },
+ {
+  "file": "fire_breath_2.mp3",
+  "role": "fire_breath",
+  "query": "fire burst",
+  "title": "spray fire bursts 2.wav",
+  "license": "cc0",
+  "creator": "Nic3_one",
+  "source": "https://freesound.org/people/Nic3_one/sounds/166552",
+  "duration_ms": 21600
+ },
+ {
+  "file": "steam_hiss_1.mp3",
+  "role": "steam_hiss",
+  "query": "steam hiss",
+  "title": "Steam/hiss",
+  "license": "cc0",
+  "creator": "wubitog",
+  "source": "https://freesound.org/people/wubitog/sounds/234782",
+  "duration_ms": 1474
+ },
+ {
+  "file": "steam_hiss_2.mp3",
+  "role": "steam_hiss",
+  "query": "steam hiss",
+  "title": "Steam,Hiss,Air,Hydraulic.wav",
+  "license": "cc0",
+  "creator": "jaimage",
+  "source": "https://freesound.org/people/jaimage/sounds/269667",
+  "duration_ms": 8170
+ },
+ {
+  "file": "metal_bend_1.mp3",
+  "role": "metal_bend",
+  "query": "metal bend creak",
+  "title": "Metallic groan long.wav",
+  "license": "cc0",
+  "creator": "Crinkem",
+  "source": "https://freesound.org/people/Crinkem/sounds/481787",
+  "duration_ms": 1645
+ },
+ {
+  "file": "metal_bend_2.mp3",
+  "role": "metal_bend",
+  "query": "metal bend creak",
+  "title": "Metalic groan.wav",
+  "license": "cc0",
+  "creator": "Crinkem",
+  "source": "https://freesound.org/people/Crinkem/sounds/481788",
+  "duration_ms": 905
+ },
+ {
+  "file": "splash_big_1.mp3",
+  "role": "splash_big",
+  "query": "big splash water",
+  "title": "5 meters dive.wav",
+  "license": "cc0",
+  "creator": "bruno.auzet",
+  "source": "https://freesound.org/people/bruno.auzet/sounds/529794",
+  "duration_ms": 11135
+ },
+ {
+  "file": "splash_big_2.mp3",
+  "role": "splash_big",
+  "query": "big splash water",
+  "title": "Big Splash.wav",
+  "license": "cc0",
+  "creator": "Bird_man",
+  "source": "https://freesound.org/people/Bird_man/sounds/316744",
+  "duration_ms": 1726
+ },
+ {
+  "file": "whale_song_1.mp3",
+  "role": "whale_song",
+  "query": "whale call",
+  "title": "Weird whale 2.mp3",
+  "license": "cc0",
+  "creator": "J.R.Mythical",
+  "source": "https://freesound.org/people/J.R.Mythical/sounds/563693",
+  "duration_ms": 11377
+ },
+ {
+  "file": "whale_song_2.mp3",
+  "role": "whale_song",
+  "query": "whale call",
+  "title": "flying car taking off",
+  "license": "cc0",
+  "creator": "urrbano",
+  "source": "https://freesound.org/people/urrbano/sounds/594266",
+  "duration_ms": 22490
+ },
+ {
+  "file": "deep_rumble_1.mp3",
+  "role": "deep_rumble",
+  "query": "deep rumble earthquake",
+  "title": "FX - Earthquake",
+  "license": "cc0",
+  "creator": "bolkmar",
+  "source": "https://freesound.org/people/bolkmar/sounds/529244",
+  "duration_ms": 11500
+ },
+ {
+  "file": "wind_howl_1.mp3",
+  "role": "wind_howl",
+  "query": "wind howling storm",
+  "title": "Howling Wind",
+  "license": "cc0",
+  "creator": "Kodack",
+  "source": "https://freesound.org/people/Kodack/sounds/256862",
+  "duration_ms": 25473
+ },
+ {
+  "file": "wind_howl_2.mp3",
+  "role": "wind_howl",
+  "query": "wind howling storm",
+  "title": "Wind blowing",
+  "license": "cc0",
+  "creator": "ihitokage",
+  "source": "https://freesound.org/people/ihitokage/sounds/394964",
+  "duration_ms": 22877
+ },
+ {
+  "file": "heartbeat_slow_1.mp3",
+  "role": "heartbeat_slow",
+  "query": "heartbeat slow",
+  "title": "HEARTBEAT-FAST-SLOWDOWN.wav",
+  "license": "cc0",
+  "creator": "newagesoup",
+  "source": "https://freesound.org/people/newagesoup/sounds/347836",
+  "duration_ms": 16000
+ },
+ {
+  "file": "heartbeat_slow_2.mp3",
+  "role": "heartbeat_slow",
+  "query": "heartbeat slow",
+  "title": "ZERILLO_Alexandre_2015_2016_GiantHeartBeating.wav",
+  "license": "cc0",
+  "creator": "univ_lyon3",
+  "source": "https://freesound.org/people/univ_lyon3/sounds/324421",
+  "duration_ms": 9970
+ },
+ {
+  "file": "march_army_1.mp3",
+  "role": "march_army",
+  "query": "marching soldiers",
+  "title": "Marcha_suave_Completa.wav",
+  "license": "cc0",
+  "creator": "josecruz98",
+  "source": "https://freesound.org/people/josecruz98/sounds/393018",
+  "duration_ms": 7500
+ },
+ {
+  "file": "march_army_2.mp3",
+  "role": "march_army",
+  "query": "marching soldiers",
+  "title": "Marcha_se_acerca.wav",
+  "license": "cc0",
+  "creator": "josecruz98",
+  "source": "https://freesound.org/people/josecruz98/sounds/393019",
+  "duration_ms": 4000
+ },
+ {
+  "file": "calm_sea_1.mp3",
+  "role": "calm_sea",
+  "query": "calm sea waves shore",
+  "title": "Waves",
+  "license": "cc0",
+  "creator": "amccoy711",
+  "source": "https://freesound.org/people/amccoy711/sounds/388408",
+  "duration_ms": 20618
+ },
+ {
+  "file": "calm_sea_2.mp3",
+  "role": "calm_sea",
+  "query": "calm sea waves shore",
+  "title": "Ogg versus WAV 48kHz sample.wav",
+  "license": "cc0",
+  "creator": "klankbeeld",
+  "source": "https://freesound.org/people/klankbeeld/sounds/236695",
+  "duration_ms": 18931
  }
 ]
