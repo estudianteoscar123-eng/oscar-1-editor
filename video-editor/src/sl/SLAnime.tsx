@@ -35,7 +35,7 @@ const FaceCap: React.FC<{ t: number; W: Wd[] }> = ({ t, W }) => {
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "flex-end", paddingRight: 70, paddingTop: 260 }}>
       <div style={{ display: "flex", gap: 18, filter: `${ROUGH} drop-shadow(4px 5px 0 rgba(0,0,0,.55)) drop-shadow(0 4px 12px rgba(0,0,0,.6))` }}>
         {groups[gi].map((w, i) => { const p = pop(t, w.s, 0.1); return (
-          <span key={i} style={{ fontFamily: "BB", fontSize: 112, lineHeight: 1, color: "#F7C531", letterSpacing: 1, WebkitTextStroke: "2px #F7C531", opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>{clean(w.w)}</span>); })}
+          <span key={i} style={{ fontFamily: "BB", fontSize: 112, lineHeight: 1, color: "#FFFFFF", letterSpacing: 1, WebkitTextStroke: "2px #FFFFFF", opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>{clean(w.w)}</span>); })}
       </div>
     </AbsoluteFill>
   );
