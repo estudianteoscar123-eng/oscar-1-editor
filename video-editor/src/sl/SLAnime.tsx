@@ -76,14 +76,15 @@ const Card: React.FC<{ t: number; words: Wd[]; keys: Set<string>; glow: Set<stri
   );
 };
 
-const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = []) => {
+const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = [], cuts: number[] = []) => {
   const total = Math.round((W[W.length - 1].e + 1.0) * FPS);
   const ks = new Set(keys.map(nrm)); const gs = new Set(glowW.map(nrm));
   const C: React.FC = () => {
     const f = useCurrentFrame();
     return (
       <AbsoluteFill style={{ background: "#000" }}>
-        <OffthreadVideo src={staticFile(`sl-anime/${base}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.02 + 0.04 * ((f % 120) / 120)})` }} />
+        <OffthreadVideo src={staticFile(`sl-anime/${base}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 38%",
+          transform: cuts.length ? `scale(${cuts.filter((c) => f / FPS >= c).length % 2 ? 1.1 : 1.0})` : `scale(${1.02 + 0.04 * ((f % 120) / 120)})` }} />
         {shots.map(([at, clip, from], i) => {
           const end = shots[i + 1]?.[0] ?? total / FPS; if (clip === "face") return null;
           const d = Math.round((end - at) * FPS);
@@ -99,6 +100,15 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)" }} />
         {(() => { const k = shots.reduce((m, [at]) => { const d = f - Math.round(at * FPS); return d >= 0 && d < m ? d : m; }, 99); const w = k < 2 ? 1 : k < 7 ? 0.65 * (1 - (k - 2) / 5) : 0; return w > 0 && f > 3 ? <AbsoluteFill style={{ background: "#FFFFFF", opacity: w }} /> : null; })()}
         <Defs />
+        {getInputProps().thumb ? (
+          <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300, background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%)" }}>
+            <div style={{ filter: `${ROUGH} drop-shadow(8px 9px 0 rgba(0,0,0,.6)) drop-shadow(0 8px 24px rgba(0,0,0,.7))`, textAlign: "center" }}>
+              {String(getInputProps().thumb).split("|").map((l, i) => (
+                <div key={i} style={{ fontFamily: "BB", fontSize: i === 0 ? 140 : Math.min(300, 940 / (l.length * 0.36)), lineHeight: 0.88, letterSpacing: 4, color: i === 0 ? "#F1EFE2" : "#FFF6E8", WebkitTextStroke: `${i === 0 ? 3 : 6}px ${i === 0 ? "#F1EFE2" : "#FFF6E8"}`,
+                  textShadow: i === 0 ? undefined : `0 0 30px ${color}, 0 0 80px ${color}` }}>{l}</div>))}
+            </div>
+          </AbsoluteFill>
+        ) : null}
         {getInputProps().noCap ? null : (() => {
           const t = f / FPS; let si = 0; while (si < shots.length - 1 && t >= shots[si + 1][0]) si++;
           const [at, clip] = shots[si]; const end = shots[si + 1]?.[0] ?? 1e9;
@@ -129,19 +139,21 @@ export const { C: SLCapitulo, total: SLCAP_TOTAL } = make("capitulo", cW as Wd[]
   ["juzgar", "capitulo", "atravesar", "tarde", "mama", "callado", "romperte", "explicarte", "pequeno", "entienden", "solo", "llamo", "suelo", "mano", "salvarte", "pie", "cualquiera", "sigue"], "#4AA8FF", ["capitulo", "salvarte", "pie", "libro", "sigue"]);
 
 // 11 dic. · Rock Lee (no tener talento) y Ippo (los que se burlan de ti). Abre en anime con la tarjeta, como la referencia.
+const LEE_CUTS = [6.567, 7.4, 8.033, 8.867, 13.067, 14.767, 16.433, 20.0, 22.367, 24.033, 25.4, 27.833, 33.367, 36.3, 38.833, 41.6, 43.0, 44.833, 46.533, 50.567, 52.433, 55.3, 60.533, 62.633];
 const LEE: Shot[] = [
-  [0, "lee", 300], [3.0, "face", 0], [6.4, "lee", 207], [8.9, "face", 0], [10.9, "lee", 330], [13.2, "lee", 376], [14.9, "face", 0],
-  [20.2, "lee", 100], [24.1, "lee", 116], [25.4, "lee", 289], [27.7, "lee", 26], [29.6, "lee", 181], [33.4, "lee", 56], [36.4, "face", 0],
-  [38.9, "lee", 286], [40.7, "lee", 306], [42.7, "lee", 341], [44.9, "lee", 396], [46.7, "lee", 546], [48.6, "lee", 581], [50.7, "lee", 586],
-  [52.2, "face", 0], [55.2, "lee", 556], [58.0, "face", 0], [61.5, "lee", 526], [63.6, "lee", 576],
+  [0, "lee", 300], [3.0, "face", 0], [6.4, "lee", 207], [8.86, "face", 0], [10.8, "lee", 330], [13.12, "lee", 376], [14.82, "face", 0],
+  [20.1, "lee", 100], [23.96, "lee", 116], [25.32, "lee", 289], [27.58, "lee", 26], [29.52, "lee", 181], [33.32, "lee", 56], [36.3, "face", 0],
+  [38.8, "lee", 286], [40.64, "lee", 306], [42.6, "lee", 341], [44.8, "lee", 396], [46.58, "lee", 546], [48.5, "lee", 581], [50.6, "lee", 586],
+  [52.36, "face", 0], [55.1, "lee", 556], [57.92, "face", 0], [61.4, "lee", 526], [63.5, "lee", 576],
 ];
+const BUR_CUTS = [4.333, 9.033, 11.933, 14.833, 16.767, 18.0, 21.767, 23.233, 25.667, 27.667, 29.4, 31.467, 33.233, 38.2, 38.5, 43.233, 45.733, 46.833, 49.333, 50.7];
 const BUR: Shot[] = [
-  [0, "br03", 0.0], [1.9, "br28", 7.0], [4.2, "face", 0], [6.3, "br03", 2.0], [8.8, "face", 0], [11.8, "br25", 0.0], [14.7, "br28", 1.0],
-  [16.5, "face", 0], [18.9, "br23", 2.0], [21.6, "br26", 0.0], [23.0, "br03", 0.3], [25.4, "br26", 1.0], [27.5, "face", 0], [29.2, "br27", 10.0],
-  [31.5, "br05", 6.0], [33.1, "br14", 5.0], [34.0, "br05", 0.0], [35.6, "br11", 5.0], [38.2, "face", 0], [40.1, "br08", 6.0], [43.1, "face", 0], [46.7, "br27", 8.0],
-  [47.6, "br24", 0.0], [50.5, "br11", 1.0],
+  [0, "br03", 0.0], [1.9, "br28", 7.0], [4.2, "face", 0], [6.4, "br29", 3.0], [8.88, "face", 0], [12.02, "br25", 0.0], [14.62, "br28", 1.0],
+  [16.56, "face", 0], [18.96, "br23", 2.0], [21.64, "br26", 0.0], [23.04, "br03", 0.3], [25.44, "br26", 1.0], [27.5, "face", 0], [29.16, "br27", 10.0],
+  [31.44, "br05", 5.0], [33.1, "br14", 5.0], [33.98, "br05", 0.0], [35.56, "br11", 4.5], [38.16, "face", 0], [40.04, "br08", 6.0], [43.0, "face", 0], [46.6, "br27", 8.0],
+  [47.5, "br24", 0.0], [50.4, "br11", 1.0],
 ];
 export const { C: SLRockLee, total: SLLEE_TOTAL } = make("rocklee", rW as Wd[], LEE,
-  ["talento", "rinde", "duele", "gimnasio", "genetica", "flacos", "reconoce", "ninjutsu", "genjutsu", "ninja", "entrenar", "terminaba", "examenes", "gaara", "tocar", "ventaja", "disciplina", "final", "perdiendo", "subestimen"], "#B8FF3A", ["talento", "disciplina", "subestimen", "gaara"]);
+  ["talento", "rinde", "duele", "gimnasio", "genetica", "flacos", "reconoce", "ninjutsu", "genjutsu", "ninja", "entrenar", "terminaba", "examenes", "gaara", "tocar", "ventaja", "disciplina", "final", "perdiendo", "subestimen"], "#B8FF3A", ["talento", "disciplina", "subestimen", "gaara"], LEE_CUTS);
 export const { C: SLBurlas, total: SLBUR_TOTAL } = make("burlas", bW as Wd[], BUR,
-  ["burlan", "creyeron", "intentar", "gimnasio", "ponerte", "rie", "cuerpo", "ippo", "escuela", "pegaban", "nada", "boxeo", "silencio", "gradas", "detienen", "pueden", "entrena", "ano", "todos"], "#FF5A2A", ["burlan", "silencio", "gradas", "entrena"]);
+  ["burlan", "creyeron", "intentar", "gimnasio", "ponerte", "rie", "cuerpo", "ippo", "escuela", "pegaban", "nada", "boxeo", "silencio", "gradas", "detienen", "pueden", "entrena", "ano", "todos"], "#FF5A2A", ["burlan", "silencio", "gradas", "entrena"], BUR_CUTS);
