@@ -4,7 +4,7 @@ import { loadFont } from "@remotion/fonts";
 import fW from "../../public/sl-anime/factura.json";
 import cW from "../../public/sl-anime/capitulo.json";
 
-loadFont({ family: "BB", url: staticFile("fonts/bebas-neue-latin-400-normal.woff2"), weight: "400" });
+loadFont({ family: "BB", url: staticFile("fonts/just-another-hand-latin-400-normal.woff2"), weight: "400" });
 
 // SL estilo referencia (11 dic.): tu cara + anime. En tu cara: 1–3 palabras amarillas abajo, una a una.
 // En el anime: tipografía cinética que se va armando palabra por palabra (conectores pequeños, palabra fuerte gigante),
@@ -19,8 +19,8 @@ const ROUGH = "url(#slrough)";
 const Defs: React.FC = () => (
   <svg width={0} height={0} style={{ position: "absolute" }}>
     <filter id="slrough" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves={2} seed={4} result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale={5} xChannelSelector="R" yChannelSelector="G" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={4} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={3} xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
 );
@@ -32,10 +32,10 @@ const FaceCap: React.FC<{ t: number; W: Wd[] }> = ({ t, W }) => {
   const gi = groups.findIndex((x, i) => t >= x[0].s - 0.04 && t < (groups[i + 1]?.[0].s ?? x[x.length - 1].e + 0.6) - 0.04);
   if (gi < 0) return null;
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}>
-      <div style={{ display: "flex", gap: 18, filter: `${ROUGH} drop-shadow(0 6px 10px rgba(0,0,0,.75))` }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "flex-end", paddingRight: 70, paddingTop: 260 }}>
+      <div style={{ display: "flex", gap: 18, filter: `${ROUGH} drop-shadow(4px 5px 0 rgba(0,0,0,.55)) drop-shadow(0 4px 12px rgba(0,0,0,.6))` }}>
         {groups[gi].map((w, i) => { const p = pop(t, w.s, 0.1); return (
-          <span key={i} style={{ fontFamily: "BB", fontSize: 92, lineHeight: 1, color: "#F7C531", letterSpacing: 1, opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>{clean(w.w)}</span>); })}
+          <span key={i} style={{ fontFamily: "BB", fontSize: 112, lineHeight: 1, color: "#F7C531", letterSpacing: 1, WebkitTextStroke: "2px #F7C531", opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>{clean(w.w)}</span>); })}
       </div>
     </AbsoluteFill>
   );
@@ -55,14 +55,14 @@ const Card: React.FC<{ t: number; words: Wd[]; keys: Set<string>; glow: Set<stri
   page.forEach((w) => { if (isBig(w)) lines.push({ big: true, ws: [w] }); else { const l = lines[lines.length - 1]; if (l && !l.big && l.ws.length < 3) l.ws.push(w); else lines.push({ big: false, ws: [w] }); } });
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 160 }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", filter: `${ROUGH} drop-shadow(0 8px 14px rgba(0,0,0,.7))` }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", filter: `${ROUGH} drop-shadow(6px 7px 0 rgba(0,0,0,.5)) drop-shadow(0 6px 16px rgba(0,0,0,.55))` }}>
         {lines.map((l, li) => (
-          <div key={li} style={{ display: "flex", gap: 16, marginTop: l.big ? -10 : 2, marginBottom: l.big ? -18 : 0 }}>
+          <div key={li} style={{ display: "flex", gap: 16, marginTop: l.big ? 2 : 0, marginBottom: l.big ? -10 : 0 }}>
             {l.ws.map((w, i) => {
               const txt = clean(w.w), p = pop(t, w.s, l.big ? 0.16 : 0.11), g = glow.has(nrm(w.w));
-              const fs = l.big ? Math.min(250, 1000 / Math.max(3, txt.length * 0.42)) : 84;
+              const fs = l.big ? Math.min(330, 860 / Math.max(3, txt.length * 0.36)) : 104;
               return (
-                <span key={i} style={{ fontFamily: "BB", fontSize: fs, lineHeight: 0.95, letterSpacing: l.big ? 2 : 1.5, color: g ? "#FFF6E8" : "#F3F0E6", opacity: p,
+                <span key={i} style={{ fontFamily: "BB", fontSize: fs, lineHeight: 0.86, letterSpacing: l.big ? 3 : 2, color: g ? "#FFF6E8" : "#F1EFE2", WebkitTextStroke: `${l.big ? 4 : 2}px ${g ? "#FFF6E8" : "#F1EFE2"}`, opacity: p,
                   transform: l.big ? `scale(${1.22 - 0.22 * p})` : `translateY(${(1 - p) * 16}px)`,
                   textShadow: g ? `0 0 24px ${color}, 0 0 60px ${color}` : undefined }}>{txt}</span>
               );
@@ -88,13 +88,14 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
           return (
             <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={d}>
               <AbsoluteFill>
-                <OffthreadVideo src={staticFile(`sl-anime/${clip}.mp4`)} startFrom={Math.round(from * FPS)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.08)" }} />
+                <OffthreadVideo src={staticFile(`sl-anime/${clip}.mp4`)} startFrom={Math.round(from * FPS)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 30%", transform: `scale(${1.14 + 0.14 * Math.pow(1 - Math.min(1, (f - Math.round(at * FPS)) / 10), 3)})` }} />
                 <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
               </AbsoluteFill>
             </Sequence>
           );
         })}
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)" }} />
+        {(() => { const k = shots.reduce((m, [at]) => { const d = f - Math.round(at * FPS); return d >= 0 && d < m ? d : m; }, 99); const w = k < 2 ? 1 : k < 7 ? 0.65 * (1 - (k - 2) / 5) : 0; return w > 0 && f > 3 ? <AbsoluteFill style={{ background: "#FFFFFF", opacity: w }} /> : null; })()}
         <Defs />
         {getInputProps().noCap ? null : (() => {
           const t = f / FPS; let si = 0; while (si < shots.length - 1 && t >= shots[si + 1][0]) si++;
