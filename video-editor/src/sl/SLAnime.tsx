@@ -3,6 +3,8 @@ import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, in
 import { loadFont } from "@remotion/fonts";
 import fW from "../../public/sl-anime/factura.json";
 import cW from "../../public/sl-anime/capitulo.json";
+import rW from "../../public/sl-anime/rocklee.json";
+import bW from "../../public/sl-anime/burlas.json";
 
 loadFont({ family: "BB", url: staticFile("fonts/just-another-hand-latin-400-normal.woff2"), weight: "400" });
 
@@ -125,3 +127,21 @@ export const { C: SLFactura, total: SLFACT_TOTAL } = make("factura", fW as Wd[],
   ["derrota", "factura", "facil", "descansar", "exigirte", "empujar", "incomodarte", "rompiendo", "lugar", "gimnasio", "peso", "cuerpo", "sirve", "levantar", "domina", "asusta", "fondo", "agradecele", "comodidad", "cargar"], "#FF7A1A", ["derrota", "factura", "comodidad", "asusta", "cargar"]);
 export const { C: SLCapitulo, total: SLCAP_TOTAL } = make("capitulo", cW as Wd[], CAP,
   ["juzgar", "capitulo", "atravesar", "tarde", "mama", "callado", "romperte", "explicarte", "pequeno", "entienden", "solo", "llamo", "suelo", "mano", "salvarte", "pie", "cualquiera", "sigue"], "#4AA8FF", ["capitulo", "salvarte", "pie", "libro", "sigue"]);
+
+// 11 dic. · Rock Lee (no tener talento) y Ippo (los que se burlan de ti). Abre en anime con la tarjeta, como la referencia.
+const LEE: Shot[] = [
+  [0, "lee", 300], [3.0, "face", 0], [6.4, "lee", 207], [8.9, "face", 0], [10.9, "lee", 330], [13.2, "lee", 376], [14.9, "face", 0],
+  [20.2, "lee", 100], [24.1, "lee", 116], [25.4, "lee", 289], [27.7, "lee", 26], [29.6, "lee", 181], [33.4, "lee", 56], [36.4, "face", 0],
+  [38.9, "lee", 286], [40.7, "lee", 306], [42.7, "lee", 341], [44.9, "lee", 396], [46.7, "lee", 546], [48.6, "lee", 581], [50.7, "lee", 586],
+  [52.2, "face", 0], [55.2, "lee", 556], [58.0, "face", 0], [61.5, "lee", 526], [63.6, "lee", 576],
+];
+const BUR: Shot[] = [
+  [0, "br03", 0.0], [1.9, "br28", 7.0], [4.2, "face", 0], [6.3, "br03", 2.0], [8.8, "face", 0], [11.8, "br25", 0.0], [14.7, "br28", 1.0],
+  [16.5, "face", 0], [18.9, "br23", 2.0], [21.6, "br26", 0.0], [23.0, "br03", 0.3], [25.4, "br26", 1.0], [27.5, "face", 0], [29.2, "br27", 10.0],
+  [31.5, "br05", 6.0], [33.1, "br14", 5.0], [34.0, "br05", 0.0], [35.6, "br11", 5.0], [38.2, "face", 0], [40.1, "br08", 6.0], [43.1, "face", 0], [46.7, "br27", 8.0],
+  [47.6, "br24", 0.0], [50.5, "br11", 1.0],
+];
+export const { C: SLRockLee, total: SLLEE_TOTAL } = make("rocklee", rW as Wd[], LEE,
+  ["talento", "rinde", "duele", "gimnasio", "genetica", "flacos", "reconoce", "ninjutsu", "genjutsu", "ninja", "entrenar", "terminaba", "examenes", "gaara", "tocar", "ventaja", "disciplina", "final", "perdiendo", "subestimen"], "#B8FF3A", ["talento", "disciplina", "subestimen", "gaara"]);
+export const { C: SLBurlas, total: SLBUR_TOTAL } = make("burlas", bW as Wd[], BUR,
+  ["burlan", "creyeron", "intentar", "gimnasio", "ponerte", "rie", "cuerpo", "ippo", "escuela", "pegaban", "nada", "boxeo", "silencio", "gradas", "detienen", "pueden", "entrena", "ano", "todos"], "#FF5A2A", ["burlan", "silencio", "gradas", "entrena"]);
