@@ -1,0 +1,247 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-SLRockLee.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 3.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh1.mp3",
+   "role": "whoosh",
+   "label": "corte 1",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 6.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh2.mp3",
+   "role": "whoosh",
+   "label": "corte 2",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 8.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh3.mp3",
+   "role": "whoosh",
+   "label": "corte 3",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 10.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh4.mp3",
+   "role": "whoosh",
+   "label": "corte 4",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 13.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh5.mp3",
+   "role": "whoosh",
+   "label": "corte 5",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 14.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh6.mp3",
+   "role": "whoosh",
+   "label": "corte 6",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 20.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh7.mp3",
+   "role": "whoosh",
+   "label": "corte 7",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 24.1,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh8.mp3",
+   "role": "whoosh",
+   "label": "corte 8",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 25.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh9.mp3",
+   "role": "whoosh",
+   "label": "corte 9",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 27.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh10.mp3",
+   "role": "whoosh",
+   "label": "corte 10",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 29.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh11.mp3",
+   "role": "whoosh",
+   "label": "corte 11",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 33.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh12.mp3",
+   "role": "whoosh",
+   "label": "corte 12",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 36.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh13.mp3",
+   "role": "whoosh",
+   "label": "corte 13",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 38.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh14.mp3",
+   "role": "whoosh",
+   "label": "corte 14",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 40.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh15.mp3",
+   "role": "whoosh",
+   "label": "corte 15",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 42.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh16.mp3",
+   "role": "whoosh",
+   "label": "corte 16",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 44.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh17.mp3",
+   "role": "whoosh",
+   "label": "corte 17",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 46.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh18.mp3",
+   "role": "whoosh",
+   "label": "corte 18",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 48.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh19.mp3",
+   "role": "whoosh",
+   "label": "corte 19",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 50.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh20.mp3",
+   "role": "whoosh",
+   "label": "corte 20",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 52.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh21.mp3",
+   "role": "whoosh",
+   "label": "corte 21",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 55.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh22.mp3",
+   "role": "whoosh",
+   "label": "corte 22",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 58.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh23.mp3",
+   "role": "whoosh",
+   "label": "corte 23",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 61.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh24.mp3",
+   "role": "whoosh",
+   "label": "corte 24",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 63.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl12/wh25.mp3",
+   "role": "whoosh",
+   "label": "corte 25",
+   "gain_db": -12,
+   "max_dur": 0.9
+  },
+  {
+   "t": 0.62,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/boom_3.mp3",
+   "role": "hit",
+   "label": "talento",
+   "gain_db": -9,
+   "max_dur": 1.6
+  },
+  {
+   "t": 50.12,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/punch_3.mp3",
+   "role": "hit",
+   "label": "gaara",
+   "gain_db": -9,
+   "max_dur": 1.6
+  },
+  {
+   "t": 55.66,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/sub_boom_3.mp3",
+   "role": "hit",
+   "label": "disciplina",
+   "gain_db": -9,
+   "max_dur": 1.6
+  },
+  {
+   "t": 64.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/braam_2.mp3",
+   "role": "hit",
+   "label": "subestimen",
+   "gain_db": -9,
+   "max_dur": 1.6
+  },
+  {
+   "t": 64.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/openverse/reverse_3.mp3",
+   "role": "riser",
+   "label": "sube al final",
+   "gain_db": -14,
+   "max_dur": 2.5,
+   "anchor": "end"
+  }
+ ]
+}
