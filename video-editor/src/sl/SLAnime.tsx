@@ -4,42 +4,79 @@ import { loadFont } from "@remotion/fonts";
 import fW from "../../public/sl-anime/factura.json";
 import cW from "../../public/sl-anime/capitulo.json";
 
-loadFont({ family: "BRb", url: staticFile("fonts/bricolage-grotesque-latin-800-normal.woff2"), weight: "800" });
+loadFont({ family: "BB", url: staticFile("fonts/bebas-neue-latin-400-normal.woff2"), weight: "400" });
 
-// SL con anime (10 dic.): tu cara a cámara + B-roll de anime a pantalla completa, un cambio por frase,
-// palabras grandes al centro (1–3 a la vez) con la palabra clave en color. El audio (voz limpia + canción) viene del video base.
+// SL estilo referencia (11 dic.): tu cara + anime. En tu cara: 1–3 palabras amarillas abajo, una a una.
+// En el anime: tipografía cinética que se va armando palabra por palabra (conectores pequeños, palabra fuerte gigante),
+// letra condensada con borde áspero tipo pincel, sombra suave y brillo de color solo en las palabras clave.
 const FPS = 30;
 type Wd = { w: string; s: number; e: number };
 type Shot = [number, string, number]; // [inicio en el video final (s), clip (o "face"), segundo de inicio dentro del clip]
-const nrm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const nrm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const clean = (w: string) => w.replace(/[.,;:¡!¿?…"]/g, "").toUpperCase();
+const pop = (t: number, s: number, d = 0.14) => interpolate(t, [s - 0.03, s - 0.03 + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+const ROUGH = "url(#slrough)";
+const Defs: React.FC = () => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    <filter id="slrough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves={2} seed={4} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={5} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+);
 
-const Caps: React.FC<{ W: Wd[]; keys: Set<string>; color: string }> = ({ W, keys, color }) => {
-  const f = useCurrentFrame(), t = f / FPS;
+// subtítulo de cara: 1–3 palabras amarillas, abajo al centro
+const FaceCap: React.FC<{ t: number; W: Wd[] }> = ({ t, W }) => {
   const groups: Wd[][] = [];
-  W.forEach((w) => { const g = groups[groups.length - 1]; if (!g || g.length >= 3 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.25) groups.push([w]); else g.push(w); });
-  const gi = groups.findIndex((x, i) => t >= x[0].s - 0.04 && t < (groups[i + 1]?.[0].s ?? 999) - 0.04);
-  if (gi < 0 || t > W[W.length - 1].e + 0.5) return null;
-  const g = groups[gi];
+  W.forEach((w) => { const g = groups[groups.length - 1]; if (!g || g.length >= 3 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.3) groups.push([w]); else g.push(w); });
+  const gi = groups.findIndex((x, i) => t >= x[0].s - 0.04 && t < (groups[i + 1]?.[0].s ?? x[x.length - 1].e + 0.6) - 0.04);
+  if (gi < 0) return null;
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", top: 260 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", width: 940, textAlign: "center" }}>
-        {g.map((w, i) => {
-          const on = t >= w.s - 0.04; const k = keys.has(nrm(w.w));
-          const p = interpolate(t, [w.s - 0.04, w.s + 0.12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.8)) });
-          return (
-            <span key={i} style={{ fontFamily: "BRb", fontWeight: 800, fontSize: k ? 128 : 96, lineHeight: 1.05, textTransform: "uppercase", letterSpacing: -2,
-              color: k ? color : "#FFFFFF", opacity: on ? 1 : 0, transform: `scale(${0.7 + 0.3 * p}) translateY(${(1 - p) * 20}px)`,
-              WebkitTextStroke: "6px #000", paintOrder: "stroke fill", textShadow: "0 10px 30px rgba(0,0,0,0.85)" }}>{w.w.replace(/[.,]$/, "")}</span>
-          );
-        })}
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}>
+      <div style={{ display: "flex", gap: 18, filter: `${ROUGH} drop-shadow(0 6px 10px rgba(0,0,0,.75))` }}>
+        {groups[gi].map((w, i) => { const p = pop(t, w.s, 0.1); return (
+          <span key={i} style={{ fontFamily: "BB", fontSize: 92, lineHeight: 1, color: "#F7C531", letterSpacing: 1, opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>{clean(w.w)}</span>); })}
       </div>
     </AbsoluteFill>
   );
 };
 
-const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string) => {
+// tarjeta cinética sobre el anime: se arma palabra por palabra durante el plano
+const Card: React.FC<{ t: number; words: Wd[]; keys: Set<string>; glow: Set<string>; color: string }> = ({ t, words, keys, glow, color }) => {
+  if (!words.length) return null;
+  // páginas de máximo 8 palabras
+  const pages: Wd[][] = []; words.forEach((w) => { const p = pages[pages.length - 1]; if (!p || p.length >= 8) pages.push([w]); else p.push(w); });
+  const pi = Math.max(0, pages.findIndex((p, i) => t < (pages[i + 1]?.[0].s ?? 1e9) - 0.03));
+  const page = pages[pi];
+  const hasKey = page.some((w) => keys.has(nrm(w.w)));
+  const longest = page.reduce((a, b) => (clean(b.w).length > clean(a.w).length ? b : a), page[0]);
+  const isBig = (w: Wd) => (hasKey ? keys.has(nrm(w.w)) : w === longest && clean(w.w).length >= 4);
+  const lines: { big: boolean; ws: Wd[] }[] = [];
+  page.forEach((w) => { if (isBig(w)) lines.push({ big: true, ws: [w] }); else { const l = lines[lines.length - 1]; if (l && !l.big && l.ws.length < 3) l.ws.push(w); else lines.push({ big: false, ws: [w] }); } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 160 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", filter: `${ROUGH} drop-shadow(0 8px 14px rgba(0,0,0,.7))` }}>
+        {lines.map((l, li) => (
+          <div key={li} style={{ display: "flex", gap: 16, marginTop: l.big ? -10 : 2, marginBottom: l.big ? -18 : 0 }}>
+            {l.ws.map((w, i) => {
+              const txt = clean(w.w), p = pop(t, w.s, l.big ? 0.16 : 0.11), g = glow.has(nrm(w.w));
+              const fs = l.big ? Math.min(250, 1000 / Math.max(3, txt.length * 0.42)) : 84;
+              return (
+                <span key={i} style={{ fontFamily: "BB", fontSize: fs, lineHeight: 0.95, letterSpacing: l.big ? 2 : 1.5, color: g ? "#FFF6E8" : "#F3F0E6", opacity: p,
+                  transform: l.big ? `scale(${1.22 - 0.22 * p})` : `translateY(${(1 - p) * 16}px)`,
+                  textShadow: g ? `0 0 24px ${color}, 0 0 60px ${color}` : undefined }}>{txt}</span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = []) => {
   const total = Math.round((W[W.length - 1].e + 1.0) * FPS);
-  const ks = new Set(keys.map(nrm));
+  const ks = new Set(keys.map(nrm)); const gs = new Set(glowW.map(nrm));
   const C: React.FC = () => {
     const f = useCurrentFrame();
     return (
@@ -57,8 +94,14 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
             </Sequence>
           );
         })}
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0) 90%)" }} />
-        {getInputProps().noCap ? null : <Caps W={W} keys={ks} color={color} />}
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)" }} />
+        <Defs />
+        {getInputProps().noCap ? null : (() => {
+          const t = f / FPS; let si = 0; while (si < shots.length - 1 && t >= shots[si + 1][0]) si++;
+          const [at, clip] = shots[si]; const end = shots[si + 1]?.[0] ?? 1e9;
+          if (clip === "face") return <FaceCap t={t} W={W.filter((w) => w.s >= at - 0.05 && w.s < end - 0.05)} />;
+          return <Card t={t} words={W.filter((w) => w.s >= at - 0.05 && w.s < end - 0.05)} keys={ks} glow={gs} color={color} />;
+        })()}
       </AbsoluteFill>
     );
   };
@@ -70,7 +113,7 @@ const FACT: Shot[] = [
   [9.0, "br17", 0.5], [10.6, "br23", 9.0], [12.6, "br16", 8.0], [14.2, "br14", 6.2], [16.2, "br04", 0.0], [17.8, "br25", 0.0],
   [19.9, "br26", 4.0], [21.7, "face", 0], [24.8, "br11", 3.0], [27.2, "face", 0], [29.1, "br27", 8.0], [31.0, "br09", 0.0],
   [32.4, "br26", 5.0], [34.5, "br06", 7.0], [36.0, "face", 0], [38.8, "br28", 5.0], [41.1, "br24", 1.0], [41.8, "br22", 3.0],
-  [45.0, "br19", 0.3], [47.4, "br15", 6.2],
+  [45.0, "br19", 0.3], [47.4, "br11", 6.0],
 ];
 const CAP: Shot[] = [
   [0, "face", 0], [2.9, "br21", 0.0], [5.9, "br12", 1.0], [7.9, "br29", 0.0], [11.5, "br27", 1.0], [13.0, "br14", 1.0], [15.0, "br17", 4.0],
@@ -78,6 +121,6 @@ const CAP: Shot[] = [
   [30.8, "br26", 4.6], [32.6, "br14", 6.0], [34.6, "face", 0], [37.6, "br16", 8.6], [41.0, "br24", 0.0], [42.8, "br20", 8.0], [45.0, "face", 0],
 ];
 export const { C: SLFactura, total: SLFACT_TOTAL } = make("factura", fW as Wd[], FACT,
-  ["derrota", "factura", "facil", "descansar", "exigirte", "empujar", "incomodarte", "rompiendo", "lugar", "gimnasio", "peso", "cuerpo", "sirve", "tu", "levantar", "domina", "asusta", "fondo", "agradecele", "comodidad", "cargar"], "#FF2A2A");
+  ["derrota", "factura", "facil", "descansar", "exigirte", "empujar", "incomodarte", "rompiendo", "lugar", "gimnasio", "peso", "cuerpo", "sirve", "levantar", "domina", "asusta", "fondo", "agradecele", "comodidad", "cargar"], "#FF7A1A", ["derrota", "factura", "comodidad", "asusta", "cargar"]);
 export const { C: SLCapitulo, total: SLCAP_TOTAL } = make("capitulo", cW as Wd[], CAP,
-  ["juzgar", "capitulo", "atravesar", "tarde", "mama", "callado", "romperte", "explicarte", "pequeno", "entienden", "solo", "llamo", "suelo", "mano", "salvarte", "pie", "cualquiera", "sigue"], "#5AA8FF");
+  ["juzgar", "capitulo", "atravesar", "tarde", "mama", "callado", "romperte", "explicarte", "pequeno", "entienden", "solo", "llamo", "suelo", "mano", "salvarte", "pie", "cualquiera", "sigue"], "#4AA8FF", ["capitulo", "salvarte", "pie", "libro", "sigue"]);

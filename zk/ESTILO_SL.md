@@ -330,3 +330,10 @@ Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, 
 ## Gradación de color SL (10 dic.)
 - Épico/cálido (teal & orange): `eq=contrast=1.14:saturation=1.18:gamma=0.96,colorbalance=rs=-0.07:gs=-0.01:bs=0.07:rm=0.02:bm=-0.02:rh=0.06:gh=0.01:bh=-0.05,curves=all='0/0 0.18/0.12 0.5/0.5 0.82/0.88 1/1',vignette=PI/5,noise=alls=6:allf=t`
 - Melancólico/frío: `eq=contrast=1.12:saturation=0.92:gamma=0.97,colorbalance=rs=-0.05:gs=0.0:bs=0.09:rm=-0.03:gm=0.0:bm=0.04:rh=0.03:bh=-0.01,curves=all='0/0 0.2/0.13 0.5/0.48 0.85/0.88 1/0.97',vignette=PI/4.5,noise=alls=6:allf=t`
+
+## Estilo SL "referencia anime" (11 dic., carpeta de Drive: 3 refs Luffy / Blue Lock / Solo sonríe)
+- Cara a cámara: 1–3 palabras AMARILLAS (#F7C531), Bebas Neue con borde áspero, abajo al centro, palabra por palabra.
+- Anime: tipografía cinética que se arma durante el plano: conectores pequeños (84 px) y la palabra fuerte GIGANTE
+  (hasta 250 px), blanco hueso, sombra suave, brillo de color solo en 4–5 palabras clave por video.
+- Cada corte lleva un whoosh distinto (nunca repetido); golpe real en las palabras clave; riser antes de la última.
+- Código: src/sl/SLAnime.tsx (FaceCap + Card). Cue sheets: public/sl-anime/sl_*_cues.json.
