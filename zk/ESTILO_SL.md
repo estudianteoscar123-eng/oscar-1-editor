@@ -337,3 +337,8 @@ Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, 
   (hasta 250 px), blanco hueso, sombra suave, brillo de color solo en 4–5 palabras clave por video.
 - Cada corte lleva un whoosh distinto (nunca repetido); golpe real en las palabras clave; riser antes de la última.
 - Código: src/sl/SLAnime.tsx (FaceCap + Card). Cue sheets: public/sl-anime/sl_*_cues.json.
+
+## Música SL (regla 11 dic.)
+- La música de fondo la decide SIEMPRE el usuario: él la sube al Drive y yo la implemento (debajo de la voz, que se oiga bien,
+  entrada suave, salida con fundido; si es más corta que el video, se extiende con un cruce del coro).
+- Títulos SL: en forma de pregunta, específicos, nada básico.
