@@ -187,7 +187,7 @@ export const { C: SLBurlas, total: SLBUR_TOTAL } = make("burlas", bW as Wd[], BU
 const PES_CUTS = [4.7, 8.9, 12.267, 14.1, 16.867, 19.767, 21.5, 25.0, 26.8, 28.667, 29.267, 30.9, 34.367, 36.5, 39.5, 41.933, 43.533, 45.467];
 const PES: Shot[] = [
   [0, "lee", 305], [2.6, "lee", 541], [4.7, "face", 0], [8.9, "lee", 435], [12.3, "lee", 340], [14.2, "lee", 396], [16.9, "face", 0],
-  [19.8, "lee", 26], [21.5, "lee", 142], [23.2, "lee", 376], [25.0, "face", 0], [26.8, "lee", 551], [28.7, "lee", 556], [30.9, "lee", 543],
+  [19.8, "lee", 26], [21.5, "lee", 142], [23.2, "lee", 376], [25.0, "face", 0], [26.8, "lee", 551], [28.7, "lee", 320], [30.9, "lee", 543],
   [33.3, "lee", 552.5], [34.3, "lee", 589], [36.5, "lee", 575], [38.0, "lee", 585], [39.5, "face", 0], [41.9, "lee", 578], [43.4, "lee", 290],
 ];
 export const { C: SLPesas, total: SLPES_TOTAL } = make("pesas", pW as Wd[], PES,
@@ -200,7 +200,7 @@ const SOL_CUTS = [6.7, 7.9, 10.367, 12.467, 13.967, 16.233, 18.833, 20.4, 24.0, 
 const SOL: Shot[] = [
   [0, "naruto", 49.3], [3.0, "face", 0], [8.0, "naruto", 57.2], [10.4, "face", 0], [14.0, "naruto", 26.2], [16.3, "face", 0],
   [18.9, "naruto", 5.2], [20.4, "naruto", 42.1], [22.5, "naruto", 8.1], [23.8, "naruto", 68.1], [26.1, "naruto", 21.1], [27.5, "naruto", 10.3],
-  [28.6, "naruto", 81.4], [30.1, "naruto", 48.0], [31.0, "naruto", 55.1], [34.0, "face", 0], [37.4, "naruto", 82.3], [40.2, "naruto", 84.0], [40.9, "naruto", 85.0],
+  [28.6, "naruto", 81.4], [30.1, "naruto", 48.0], [31.0, "naruto", 55.1], [32.6, "naruto", 13.1], [34.0, "face", 0], [37.4, "naruto", 82.3], [40.2, "naruto", 84.0], [40.9, "naruto", 85.0],
 ];
 export const { C: SLSolo, total: SLSOL_TOTAL } = make("solo", sW as Wd[], SOL,
   ["solo", "debil", "peligroso", "nadie", "impresionar", "cambiar", "viernes", "gimnasio", "invitarte", "escribirte", "naruto", "desprecio", "ninja", "entreno", "cayo", "levanto", "pueblo", "nombre", "soledad", "fuerza", "distracciones", "perfecto", "venir"], "#FF8A1E",
