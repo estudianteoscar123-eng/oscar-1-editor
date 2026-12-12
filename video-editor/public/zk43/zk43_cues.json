@@ -1,0 +1,110 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKAngelNoche.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/night.mp3",
+   "role": "ambience",
+   "label": "noche",
+   "gain_db": -16,
+   "loop_to": 3.7,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 0.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/wings.mp3",
+   "role": "whoosh",
+   "label": "alas",
+   "gain_db": -6,
+   "max_dur": 2
+  },
+  {
+   "t": 3.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/torch.mp3",
+   "role": "ambience",
+   "label": "antorchas",
+   "gain_db": -16,
+   "loop_to": 10.8,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 6.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh62.mp3",
+   "role": "whoosh",
+   "label": "cerco",
+   "gain_db": -10,
+   "max_dur": 1
+  },
+  {
+   "t": 11.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/paper.mp3",
+   "role": "foley",
+   "label": "carta",
+   "gain_db": -10,
+   "max_dur": 1.5
+  },
+  {
+   "t": 13.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/boom2.mp3",
+   "role": "hit",
+   "label": "ningun dios",
+   "gain_db": -8,
+   "max_dur": 2
+  },
+  {
+   "t": 21.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh63.mp3",
+   "role": "whoosh",
+   "label": "extiende",
+   "gain_db": -14,
+   "max_dur": 1
+  },
+  {
+   "t": 24.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/prayer.mp3",
+   "role": "foley",
+   "label": "oro",
+   "gain_db": -12,
+   "max_dur": 2.5
+  },
+  {
+   "t": 26.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/descend.mp3",
+   "role": "riser",
+   "label": "angel baja",
+   "gain_db": -8,
+   "max_dur": 2.5
+  },
+  {
+   "t": 29.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/hiss.mp3",
+   "role": "foley",
+   "label": "antorchas se apagan",
+   "gain_db": -10,
+   "max_dur": 2.5
+  },
+  {
+   "t": 30.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh64.mp3",
+   "role": "whoosh",
+   "label": "185000",
+   "gain_db": -8,
+   "max_dur": 1
+  },
+  {
+   "t": 37.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/dawn.mp3",
+   "role": "ambience",
+   "label": "amanecer",
+   "gain_db": -16,
+   "max_dur": 3
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKBehemot.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/hum.mp3",
+   "role": "ambience",
+   "label": "drone",
+   "gain_db": -18,
+   "loop_to": 10.6,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "fade_curve": "qsin",
+   "anchor": "start"
+  },
+  {
+   "t": 2.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/step1.mp3",
+   "role": "hit",
+   "label": "se levanta",
+   "gain_db": -4,
+   "max_dur": 2.5
+  },
+  {
+   "t": 7.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/step2.mp3",
+   "role": "hit",
+   "label": "mas grande",
+   "gain_db": -6,
+   "max_dur": 2
+  },
+  {
+   "t": 9.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/roar.mp3",
+   "role": "hit",
+   "label": "behemot",
+   "gain_db": -4,
+   "max_dur": 2.5
+  },
+  {
+   "t": 11.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/roar2.mp3",
+   "role": "foley",
+   "label": "fuerza",
+   "gain_db": -10,
+   "max_dur": 1.6
+  },
+  {
+   "t": 16.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/bones.mp3",
+   "role": "foley",
+   "label": "huesos",
+   "gain_db": -8,
+   "max_dur": 2
+  },
+  {
+   "t": 20.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/flood.mp3",
+   "role": "water",
+   "label": "rio",
+   "gain_db": -8,
+   "max_dur": 3.5
+  },
+  {
+   "t": 25.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/sword.mp3",
+   "role": "chime",
+   "label": "espada",
+   "gain_db": -8,
+   "max_dur": 2
+  },
+  {
+   "t": 27.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/scroll.mp3",
+   "role": "foley",
+   "label": "rollo",
+   "gain_db": -10,
+   "max_dur": 1.6
+  },
+  {
+   "t": 32.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk42/calm.mp3",
+   "role": "riser",
+   "label": "como a ti",
+   "gain_db": -12,
+   "max_dur": 3
+  },
+  {
+   "t": 42.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit78.mp3",
+   "role": "hit",
+   "label": "pequeno",
+   "gain_db": -5,
+   "max_dur": 2
+  },
+  {
+   "t": 46.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/rs97.mp3",
+   "role": "riser",
+   "label": "gigantes",
+   "gain_db": -10,
+   "max_dur": 2,
+   "anchor": "end"
+  }
+ ]
+}
