@@ -342,3 +342,5 @@ Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, 
 - La música de fondo la decide SIEMPRE el usuario: él la sube al Drive y yo la implemento (debajo de la voz, que se oiga bien,
   entrada suave, salida con fundido; si es más corta que el video, se extiende con un cruce del coro).
 - Títulos SL: en forma de pregunta, específicos, nada básico.
+
+- Sin destello blanco en los cortes (12 dic.). Cortes secos con whoosh, zoom de empuje y temblor en golpes.

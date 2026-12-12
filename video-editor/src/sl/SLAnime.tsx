@@ -98,7 +98,7 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
           );
         })}
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)" }} />
-        {(() => { const k = shots.reduce((m, [at]) => { const d = f - Math.round(at * FPS); return d >= 0 && d < m ? d : m; }, 99); const w = k < 2 ? 1 : k < 7 ? 0.65 * (1 - (k - 2) / 5) : 0; return w > 0 && f > 3 ? <AbsoluteFill style={{ background: "#FFFFFF", opacity: w }} /> : null; })()}
+        {/* sin destello blanco en los cortes (regla 12 dic.) */}
         <Defs />
         {getInputProps().thumb ? (
           <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300, background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%)" }}>
