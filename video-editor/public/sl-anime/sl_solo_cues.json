@@ -1,5 +1,5 @@
 {
- "video": "/home/user/oscar-1-editor/video-editor/output/raw-SLSolo.mp4",
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-SLSolo-a.mp4",
  "keep_audio": "yes",
  "cues": [
   {
@@ -315,6 +315,14 @@
    "gain_db": -8,
    "max_dur": 2.2,
    "anchor": "end"
+  },
+  {
+   "t": 32.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh61.mp3",
+   "role": "whoosh",
+   "label": "corte pueblo",
+   "gain_db": -6,
+   "max_dur": 0.8
   }
  ]
 }

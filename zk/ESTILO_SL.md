@@ -348,3 +348,6 @@ Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, 
 - Nunca repetir escenas dentro del video (12 dic.).
 - Color característico por video (máx. 2) según la identidad del personaje: Rock Lee = verde; Naruto = naranja; Ippo = rojo/azul.
 - Siempre 9:16, sin franjas negras.
+
+- La miniatura NUNCA muestra al usuario (12 dic.): solo cuadros de anime con su subtítulo.
+- Música SL: ahogada (paso bajo ~1.5 kHz) y por debajo de la voz; la voz siempre manda.
