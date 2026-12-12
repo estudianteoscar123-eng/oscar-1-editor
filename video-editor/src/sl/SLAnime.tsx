@@ -5,6 +5,7 @@ import fW from "../../public/sl-anime/factura.json";
 import cW from "../../public/sl-anime/capitulo.json";
 import rW from "../../public/sl-anime/rocklee.json";
 import bW from "../../public/sl-anime/burlas.json";
+import pW from "../../public/sl-anime/pesas.json";
 
 loadFont({ family: "BB", url: staticFile("fonts/just-another-hand-latin-400-normal.woff2"), weight: "400" });
 
@@ -76,28 +77,51 @@ const Card: React.FC<{ t: number; words: Wd[]; keys: Set<string>; glow: Set<stri
   );
 };
 
-const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = [], cuts: number[] = []) => {
+type Behind = { s: number; e: number; text: string };
+const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = [], cuts: number[] = [], pro = false, behind: Behind[] = []) => {
   const total = Math.round((W[W.length - 1].e + 1.0) * FPS);
   const ks = new Set(keys.map(nrm)); const gs = new Set(glowW.map(nrm));
   const C: React.FC = () => {
     const f = useCurrentFrame();
     return (
       <AbsoluteFill style={{ background: "#000" }}>
-        <OffthreadVideo src={staticFile(`sl-anime/${base}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 38%",
-          transform: cuts.length ? `scale(${cuts.filter((c) => f / FPS >= c).length % 2 ? 1.1 : 1.0})` : `scale(${1.02 + 0.04 * ((f % 120) / 120)})` }} />
+        {(() => {
+          const t = f / FPS;
+          const kw = pro ? W.filter((w) => ks.has(nrm(w.w)) && t >= w.s && t < w.s + 0.45).length : 0;
+          const lastK = pro ? W.filter((w) => ks.has(nrm(w.w)) && t >= w.s).slice(-1)[0] : undefined;
+          const punch = lastK ? 0.07 * Math.max(0, 1 - (t - lastK.s) / 0.45) * (kw ? 1 : 0) : 0;
+          const base0 = cuts.length ? (cuts.filter((c) => t >= c).length % 2 ? 1.1 : 1.0) : 1.02 + 0.04 * ((f % 120) / 120);
+          const tf = `scale(${base0 + punch})`, gr = pro ? "contrast(1.12) saturate(1.06) brightness(0.98) hue-rotate(-4deg)" : undefined;
+          const bi = pro ? behind.findIndex((x) => t >= x.s && t < x.e) : -1; const b = bi >= 0 ? behind[bi] : undefined;
+          return (<>
+            <OffthreadVideo src={staticFile(`sl-anime/${base}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 38%", transform: tf, filter: gr }} />
+            {b ? (<AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 230 }}>
+              <div style={{ fontFamily: "BB", fontSize: Math.min(430, 1040 / (b.text.length * 0.36)), lineHeight: 0.9, color: "#F1EFE2", WebkitTextStroke: "6px #F1EFE2", letterSpacing: 4,
+                opacity: interpolate(t, [b.s, b.s + 0.15], [0, 1], { extrapolateRight: "clamp" }), transform: `scale(${interpolate(t, [b.s, b.s + 0.25], [1.15, 1], { extrapolateRight: "clamp" })})`,
+                textShadow: `0 0 40px ${color}`, filter: ROUGH }}>{b.text}</div></AbsoluteFill>) : null}
+            {b ? (<Sequence from={Math.round(b.s * FPS)} durationInFrames={Math.round((b.e - b.s) * FPS)} layout="none">
+              <OffthreadVideo src={staticFile(`sl-anime/${base}_fg${bi}.webm`)} transparent muted style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 38%", transform: tf, filter: gr }} />
+            </Sequence>) : null}
+          </>);
+        })()}
         {shots.map(([at, clip, from], i) => {
           const end = shots[i + 1]?.[0] ?? total / FPS; if (clip === "face") return null;
           const d = Math.round((end - at) * FPS);
           return (
             <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={d}>
               <AbsoluteFill>
-                <OffthreadVideo src={staticFile(`sl-anime/${clip}.mp4`)} startFrom={Math.round(from * FPS)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 30%", transform: `scale(${1.14 + 0.14 * Math.pow(1 - Math.min(1, (f - Math.round(at * FPS)) / 10), 3)})` }} />
+                <OffthreadVideo src={staticFile(`sl-anime/${clip}.mp4`)} startFrom={Math.round(from * FPS)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 30%",
+                  transform: (() => { const k = f - Math.round(at * FPS); const t = f / FPS; const hit = pro ? W.find((w) => ks.has(nrm(w.w)) && t >= w.s && t < w.s + 0.18 && w.s >= at && w.s < end) : undefined;
+                    const sh = hit ? 14 * (1 - (t - hit.s) / 0.18) : 0; const wp = pro ? Math.pow(1 - Math.min(1, k / 5), 2) : 0;
+                    return `translate(${wp * 140 + (sh ? Math.sin(f * 7.3) * sh : 0)}px, ${sh ? Math.cos(f * 5.1) * sh : 0}px) scale(${1.14 + 0.14 * Math.pow(1 - Math.min(1, k / 10), 3)})`; })(),
+                  filter: pro ? `contrast(1.12) saturate(1.3) blur(${Math.max(0, 10 - (f - Math.round(at * FPS)) * 2.5)}px)` : undefined }} />
                 <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
               </AbsoluteFill>
             </Sequence>
           );
         })}
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)" }} />
+        {pro ? <AbsoluteFill style={{ opacity: 0.07, mixBlendMode: "overlay" }}><svg width={1080} height={1920}><filter id="slgrain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={f % 30} /></filter><rect width={1080} height={1920} filter="url(#slgrain)" /></svg></AbsoluteFill> : null}
         {/* sin destello blanco en los cortes (regla 12 dic.) */}
         <Defs />
         {getInputProps().thumb ? (
@@ -112,7 +136,7 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
         {getInputProps().noCap ? null : (() => {
           const t = f / FPS; let si = 0; while (si < shots.length - 1 && t >= shots[si + 1][0]) si++;
           const [at, clip] = shots[si]; const end = shots[si + 1]?.[0] ?? 1e9;
-          if (clip === "face") return <FaceCap t={t} W={W.filter((w) => w.s >= at - 0.05 && w.s < end - 0.05)} />;
+          if (clip === "face") return pro && behind.some((b) => t >= b.s && t < b.e) ? null : <FaceCap t={t} W={W.filter((w) => w.s >= at - 0.05 && w.s < end - 0.05)} />;
           return <Card t={t} words={W.filter((w) => w.s >= at - 0.05 && w.s < end - 0.05)} keys={ks} glow={gs} color={color} />;
         })()}
       </AbsoluteFill>
@@ -157,3 +181,15 @@ export const { C: SLRockLee, total: SLLEE_TOTAL } = make("rocklee", rW as Wd[], 
   ["talento", "rinde", "duele", "gimnasio", "genetica", "flacos", "reconoce", "ninjutsu", "genjutsu", "ninja", "entrenar", "terminaba", "examenes", "gaara", "tocar", "ventaja", "disciplina", "final", "perdiendo", "subestimen"], "#B8FF3A", ["talento", "disciplina", "subestimen", "gaara"], LEE_CUTS);
 export const { C: SLBurlas, total: SLBUR_TOTAL } = make("burlas", bW as Wd[], BUR,
   ["burlan", "creyeron", "intentar", "gimnasio", "ponerte", "rie", "cuerpo", "ippo", "escuela", "pegaban", "nada", "boxeo", "silencio", "gradas", "detienen", "pueden", "entrena", "ano", "todos"], "#FF5A2A", ["burlan", "silencio", "gradas", "entrena"], BUR_CUTS);
+
+// 12 dic. · Pesas que nadie ve (Rock Lee) — versión súper producida
+const PES_CUTS = [4.7, 8.9, 12.267, 14.1, 16.867, 19.767, 21.5, 25.0, 26.8, 28.667, 29.267, 30.9, 34.367, 36.5, 39.5, 41.933, 43.533, 45.467];
+const PES: Shot[] = [
+  [0, "lee", 305], [2.6, "lee", 541], [4.7, "face", 0], [8.9, "lee", 435], [12.3, "lee", 340], [14.2, "lee", 396], [16.9, "face", 0],
+  [19.8, "lee", 26], [21.5, "lee", 142], [23.2, "lee", 376], [25.0, "face", 0], [26.8, "lee", 551], [28.7, "lee", 556], [30.9, "lee", 543],
+  [33.3, "lee", 552.5], [34.3, "lee", 589], [36.5, "lee", 575], [38.0, "lee", 585], [39.5, "face", 0], [41.9, "lee", 578], [43.4, "lee", 590],
+];
+export const { C: SLPesas, total: SLPES_TOTAL } = make("pesas", pW as Wd[], PES,
+  ["rendir", "llegues", "batallas", "duras", "mirando", "duermen", "cansado", "ganas", "aplaude", "sabe", "noche", "manos", "vendas", "pesas", "dificil", "quito", "suelo", "tierra", "nadie", "paso", "alcanzar"], "#FF6A2A",
+  ["pesas", "tierra", "alcanzar", "llegues"], PES_CUTS, true,
+  [{ s: 5.05, e: 6.9, text: "BATALLAS" }, { s: 16.95, e: 19.7, text: "NADIE" }, { s: 25.7, e: 26.75, text: "NADIE SABÍA" }, { s: 40.45, e: 41.85, text: "PESAS" }]);
