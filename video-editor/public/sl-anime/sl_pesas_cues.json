@@ -1,0 +1,352 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-SLPesas.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 2.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh41.mp3",
+   "role": "whoosh",
+   "label": "corte 1",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 4.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh42.mp3",
+   "role": "whoosh",
+   "label": "corte 2",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 8.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh43.mp3",
+   "role": "whoosh",
+   "label": "corte 3",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 12.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh44.mp3",
+   "role": "whoosh",
+   "label": "corte 4",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 14.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh45.mp3",
+   "role": "whoosh",
+   "label": "corte 5",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 16.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh46.mp3",
+   "role": "whoosh",
+   "label": "corte 6",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 19.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh47.mp3",
+   "role": "whoosh",
+   "label": "corte 7",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 21.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh48.mp3",
+   "role": "whoosh",
+   "label": "corte 8",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 23.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh49.mp3",
+   "role": "whoosh",
+   "label": "corte 9",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 25.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh50.mp3",
+   "role": "whoosh",
+   "label": "corte 10",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 26.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh51.mp3",
+   "role": "whoosh",
+   "label": "corte 11",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 28.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh52.mp3",
+   "role": "whoosh",
+   "label": "corte 12",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 30.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh53.mp3",
+   "role": "whoosh",
+   "label": "corte 13",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 33.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh54.mp3",
+   "role": "whoosh",
+   "label": "corte 14",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 34.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh55.mp3",
+   "role": "whoosh",
+   "label": "corte 15",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 36.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh56.mp3",
+   "role": "whoosh",
+   "label": "corte 16",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 38.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh57.mp3",
+   "role": "whoosh",
+   "label": "corte 17",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 39.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh58.mp3",
+   "role": "whoosh",
+   "label": "corte 18",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 41.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh59.mp3",
+   "role": "whoosh",
+   "label": "corte 19",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 43.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/wh60.mp3",
+   "role": "whoosh",
+   "label": "corte 20",
+   "gain_db": -6,
+   "max_dur": 0.8
+  },
+  {
+   "t": 4.16,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit71.mp3",
+   "role": "hit",
+   "label": "llegues",
+   "gain_db": -3,
+   "max_dur": 1.8
+  },
+  {
+   "t": 28.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit72.mp3",
+   "role": "hit",
+   "label": "pesas",
+   "gain_db": -3,
+   "max_dur": 1.8
+  },
+  {
+   "t": 35.82,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit73.mp3",
+   "role": "hit",
+   "label": "tierra",
+   "gain_db": -3,
+   "max_dur": 1.8
+  },
+  {
+   "t": 44.42,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit74.mp3",
+   "role": "hit",
+   "label": "alcanzar",
+   "gain_db": -3,
+   "max_dur": 1.8
+  },
+  {
+   "t": 5.12,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit75.mp3",
+   "role": "hit",
+   "label": "batallas",
+   "gain_db": -5,
+   "max_dur": 1.4
+  },
+  {
+   "t": 34.82,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit76.mp3",
+   "role": "hit",
+   "label": "suelo",
+   "gain_db": -5,
+   "max_dur": 1.4
+  },
+  {
+   "t": 33.68,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/hit77.mp3",
+   "role": "hit",
+   "label": "quito",
+   "gain_db": -5,
+   "max_dur": 1.4
+  },
+  {
+   "t": 0.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk81.mp3",
+   "role": "ui",
+   "label": "palabra Nadie",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 2.56,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk82.mp3",
+   "role": "ui",
+   "label": "palabra pero",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 8.94,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk83.mp3",
+   "role": "ui",
+   "label": "palabra Son",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 12.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk84.mp3",
+   "role": "ui",
+   "label": "palabra Comes",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 14.22,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk85.mp3",
+   "role": "ui",
+   "label": "palabra entrenas",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 19.76,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk86.mp3",
+   "role": "ui",
+   "label": "palabra A",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 21.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk87.mp3",
+   "role": "ui",
+   "label": "palabra entrenaba",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 23.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk88.mp3",
+   "role": "ui",
+   "label": "palabra hasta",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 26.84,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk89.mp3",
+   "role": "ui",
+   "label": "palabra debajo",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 29.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk90.mp3",
+   "role": "ui",
+   "label": "palabra Todos",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 30.88,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk91.mp3",
+   "role": "ui",
+   "label": "palabra hasta",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 33.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk92.mp3",
+   "role": "ui",
+   "label": "palabra se",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 34.28,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk93.mp3",
+   "role": "ui",
+   "label": "palabra Cayeron",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 36.52,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/tk94.mp3",
+   "role": "ui",
+   "label": "palabra y",
+   "gain_db": -14,
+   "max_dur": 0.4
+  },
+  {
+   "t": 34.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/rs95.mp3",
+   "role": "riser",
+   "label": "riser",
+   "gain_db": -8,
+   "max_dur": 2.2,
+   "anchor": "end"
+  },
+  {
+   "t": 44.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/sl13/rs96.mp3",
+   "role": "riser",
+   "label": "riser",
+   "gain_db": -8,
+   "max_dur": 2.2,
+   "anchor": "end"
+  }
+ ]
+}
