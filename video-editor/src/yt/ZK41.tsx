@@ -9,7 +9,7 @@ const W = d as { w: string; s: number; e: number }[];
 const SEA1 = "#0E2A34", SEA2 = "#020A0E", TEAL = "#7FD0C8", FIRE = "#FF8A2A", GOLD = "#FFE2A0";
 
 // serpiente marina: cuerpo ondulado con escamas, cabeza con mandíbula y ojo
-const Serpent: React.FC<{ x: number; y: number; s?: number; t: number; rise?: number; jaw?: number; eye?: number; fire?: number; smoke?: number; c?: string; rim?: string; flip?: boolean }> = ({ x, y, s = 1, t, rise = 1, jaw = 0, eye = 1, fire = 0, smoke = 0, c = "#0A1A1E", rim = TEAL, flip }) => {
+export const Serpent: React.FC<{ x: number; y: number; s?: number; t: number; rise?: number; jaw?: number; eye?: number; fire?: number; smoke?: number; c?: string; rim?: string; flip?: boolean }> = ({ x, y, s = 1, t, rise = 1, jaw = 0, eye = 1, fire = 0, smoke = 0, c = "#0A1A1E", rim = TEAL, flip }) => {
   const pts = Array.from({ length: 40 }, (_, i) => { const u = i / 39; return [-700 + u * 820, 200 - Math.pow(u, 1.6) * 720 * rise + Math.sin(u * 7 - t * 2) * 60 * (1 - u)]; });
   const path = "M" + pts.map((p) => p.join(" ")).join(" L ");
   const [hx, hy] = pts[39];

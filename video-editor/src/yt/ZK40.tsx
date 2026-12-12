@@ -35,7 +35,7 @@ const Wheels: React.FC<{ x: number; y: number; r?: number; t: number; open?: num
   </g>
 );
 // ala de plumas (abanico)
-const Wing: React.FC<{ x: number; y: number; rot: number; s?: number; c?: string; o?: number }> = ({ x, y, rot, s = 1, c = GOLD, o = 1 }) => (
+export const Wing: React.FC<{ x: number; y: number; rot: number; s?: number; c?: string; o?: number }> = ({ x, y, rot, s = 1, c = GOLD, o = 1 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M0 0 Q ${40 + i * 6} ${-60 - i * 8} ${20 + i * 18} ${-300 + i * 22} Q ${-10 + i * 12} ${-160 + i * 4} 0 0 Z`} fill={i % 2 ? c : "#FFF6DC"} opacity={0.55 + i * 0.04} />)}
   </g>
