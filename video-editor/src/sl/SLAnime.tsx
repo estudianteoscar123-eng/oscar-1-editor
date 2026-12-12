@@ -187,9 +187,9 @@ const PES_CUTS = [4.7, 8.9, 12.267, 14.1, 16.867, 19.767, 21.5, 25.0, 26.8, 28.6
 const PES: Shot[] = [
   [0, "lee", 305], [2.6, "lee", 541], [4.7, "face", 0], [8.9, "lee", 435], [12.3, "lee", 340], [14.2, "lee", 396], [16.9, "face", 0],
   [19.8, "lee", 26], [21.5, "lee", 142], [23.2, "lee", 376], [25.0, "face", 0], [26.8, "lee", 551], [28.7, "lee", 556], [30.9, "lee", 543],
-  [33.3, "lee", 552.5], [34.3, "lee", 589], [36.5, "lee", 575], [38.0, "lee", 585], [39.5, "face", 0], [41.9, "lee", 578], [43.4, "lee", 590],
+  [33.3, "lee", 552.5], [34.3, "lee", 589], [36.5, "lee", 575], [38.0, "lee", 585], [39.5, "face", 0], [41.9, "lee", 578], [43.4, "lee", 290],
 ];
 export const { C: SLPesas, total: SLPES_TOTAL } = make("pesas", pW as Wd[], PES,
-  ["rendir", "llegues", "batallas", "duras", "mirando", "duermen", "cansado", "ganas", "aplaude", "sabe", "noche", "manos", "vendas", "pesas", "dificil", "quito", "suelo", "tierra", "nadie", "paso", "alcanzar"], "#FF6A2A",
+  ["rendir", "llegues", "batallas", "duras", "mirando", "duermen", "cansado", "ganas", "aplaude", "sabe", "noche", "manos", "vendas", "pesas", "dificil", "quito", "suelo", "tierra", "nadie", "paso", "alcanzar"], "#5BFF3A",
   ["pesas", "tierra", "alcanzar", "llegues"], PES_CUTS, true,
   [{ s: 5.05, e: 6.9, text: "BATALLAS" }, { s: 16.95, e: 19.7, text: "NADIE" }, { s: 25.7, e: 26.75, text: "NADIE SABÍA" }, { s: 40.45, e: 41.85, text: "PESAS" }]);
