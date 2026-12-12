@@ -6,6 +6,7 @@ import cW from "../../public/sl-anime/capitulo.json";
 import rW from "../../public/sl-anime/rocklee.json";
 import bW from "../../public/sl-anime/burlas.json";
 import pW from "../../public/sl-anime/pesas.json";
+import sW from "../../public/sl-anime/solo.json";
 
 loadFont({ family: "BB", url: staticFile("fonts/just-another-hand-latin-400-normal.woff2"), weight: "400" });
 
@@ -193,3 +194,15 @@ export const { C: SLPesas, total: SLPES_TOTAL } = make("pesas", pW as Wd[], PES,
   ["rendir", "llegues", "batallas", "duras", "mirando", "duermen", "cansado", "ganas", "aplaude", "sabe", "noche", "manos", "vendas", "pesas", "dificil", "quito", "suelo", "tierra", "nadie", "paso", "alcanzar"], "#5BFF3A",
   ["pesas", "tierra", "alcanzar", "llegues"], PES_CUTS, true,
   [{ s: 5.05, e: 6.9, text: "BATALLAS" }, { s: 16.95, e: 19.7, text: "NADIE" }, { s: 25.7, e: 26.75, text: "NADIE SABÍA" }, { s: 40.45, e: 41.85, text: "PESAS" }]);
+
+// 12 dic. · Solo (Naruto) — versión súper producida, naranja
+const SOL_CUTS = [6.7, 7.9, 10.367, 12.467, 13.967, 16.233, 18.833, 20.4, 24.0, 26.167, 30.067, 34.067, 37.467, 38.433, 41.0, 42.433, 42.667];
+const SOL: Shot[] = [
+  [0, "naruto", 49.3], [3.0, "face", 0], [8.0, "naruto", 57.2], [10.4, "face", 0], [14.0, "naruto", 26.2], [16.3, "face", 0],
+  [18.9, "naruto", 5.2], [20.4, "naruto", 42.1], [22.5, "naruto", 8.1], [23.8, "naruto", 68.1], [26.1, "naruto", 21.1], [27.5, "naruto", 10.3],
+  [28.6, "naruto", 81.4], [30.1, "naruto", 48.0], [31.0, "naruto", 55.1], [34.0, "face", 0], [37.4, "naruto", 82.3], [40.2, "naruto", 84.0], [40.9, "naruto", 85.0],
+];
+export const { C: SLSolo, total: SLSOL_TOTAL } = make("solo", sW as Wd[], SOL,
+  ["solo", "debil", "peligroso", "nadie", "impresionar", "cambiar", "viernes", "gimnasio", "invitarte", "escribirte", "naruto", "desprecio", "ninja", "entreno", "cayo", "levanto", "pueblo", "nombre", "soledad", "fuerza", "distracciones", "perfecto", "venir"], "#FF8A1E",
+  ["peligroso", "nombre", "perfecto", "venir"], SOL_CUTS, true,
+  [{ s: 3.3, e: 4.75, text: "NADIE" }, { s: 13.25, e: 13.95, text: "GIMNASIO" }, { s: 17.9, e: 18.8, text: "SOLO" }, { s: 34.4, e: 36.2, text: "SOLEDAD" }]);
