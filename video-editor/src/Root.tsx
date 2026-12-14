@@ -100,7 +100,7 @@ import { HookAbraham, HookJudas, HookSanson } from "./yt/ZKHooks";
 import { CineAbraham, CineJudas } from "./yt/ZKCine3";
 import { CineLeviatan } from "./yt/ZKCine4";
 import { CineJinete } from "./yt/ZKCine5";
-import { SLHookDemo } from "./sl/SLHookDemo";
+import { SLHookDemo, SLHookAnime } from "./sl/SLHookDemo";
 import { ThumbJonas } from "./yt/ThumbJonas";
 import { ZKCTest } from "./yt/ZKCTest";
 import { ZKJonasCine, ZK34_TOTAL } from "./yt/ZK34";
@@ -264,6 +264,7 @@ export const Main = () => {
       <Composition id="CineLeviatan" component={CineLeviatan} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="CineJinete" component={CineJinete} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="SLHookDemo" component={SLHookDemo} durationInFrames={30} fps={30} width={1080} height={1920} />
+      <Composition id="SLHookAnime" component={SLHookAnime} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Composition id="CineJineteAntes" component={CineJinete} defaultProps={{ cine: false }} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="ThumbJonas" component={ThumbJonas} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="ZKCTest" component={ZKCTest} durationInFrames={1} fps={30} width={1080} height={1920} />

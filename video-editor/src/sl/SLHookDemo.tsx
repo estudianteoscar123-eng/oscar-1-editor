@@ -28,3 +28,18 @@ export const SLHookDemo: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Variante anime-first (14 dic.): el anime es el protagonista. Primer cuadro = la acción del dolor
+// (alguien riéndose en primer plano), contada en 1 segundo por dos niveles de texto.
+export const SLHookAnime: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <svg width={0} height={0} style={{ position: "absolute" }}><filter id="rough"><feTurbulence baseFrequency={0.04} numOctaves={2} seed={3} /><feDisplacementMap in="SourceGraphic" scale={4} /></filter></svg>
+    <OffthreadVideo src={staticFile("sl-anime/br26.mp4")} startFrom={30} muted style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 40%", transform: "scale(1.22) translateX(-2%)", filter: "contrast(1.14) saturate(1.3) brightness(0.95)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.75) 100%)" }} />
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", padding: "0 70px 470px" }}>
+      <div style={{ fontFamily: "BB", fontSize: 96, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,0.9)", filter: ROUGH, marginBottom: -30 }}>dije que iba a cambiar…</div>
+      <div style={{ fontFamily: "BB", fontSize: 330, lineHeight: 0.9, color: "#FFF4EE", WebkitTextStroke: "5px #FFF4EE", letterSpacing: 3, textShadow: "0 0 30px #FF2A2A, 0 0 70px #C80000", filter: ROUGH }}>SE RIERON</div>
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />
+  </AbsoluteFill>
+);
