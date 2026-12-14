@@ -29,3 +29,6 @@
     (3) Escenas todavía mejores: dinámicas, llamativas, dopamina constante, técnica de cine (ángulos, planos, luz,
     movimiento). Cada detalle mínimo cuenta; nada genérico ni aburrido.
     Estándar aprobado (14 dic.): ejemplo "4 jinetes" (src/yt/ZKCine5.tsx) e idea→guion→escena antes/después. Aplicar en todo ZK.
+14. **Calidad siempre primero (14 dic.)**: render SIEMPRE a resolución completa (nunca `--scale` menor ni agrandar después),
+    subtítulos completos y sin recortes, nada que baje la calidad aunque sea mínimo. Si el tiempo no alcanza, se avisa,
+    pero nunca se sacrifica calidad. Para ganar tiempo: render por partes desde el inicio, sin reinicios.
