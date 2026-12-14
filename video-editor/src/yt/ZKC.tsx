@@ -209,12 +209,12 @@ const Lens: React.FC<{ t: number }> = ({ t }) => (
 // ---------- motor de mundos ----------
 export type World = { at: number; draw: (lt: number, t: number) => React.ReactNode };
 type Wd = { w: string; s: number; e: number };
-export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: string[]; songAt?: number; songVol?: number; sfx?: string; fade?: number; cine?: boolean }) => {
+export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: string[]; songAt?: number; songVol?: number; sfx?: string; fade?: number; cine?: boolean; hits?: number[] }) => {
   const END = o.W[o.W.length - 1].e;
   const total = Math.round((END + 1.0) * FPS);
   const keys = new Set(o.keys);
   const ws = [...o.worlds].sort((a, b) => a.at - b.at);
-  const FD = o.fade ?? 0.6;
+  const FD = o.fade ?? (o.cine ? 0.35 : 0.6);
   const C: React.FC = () => {
     const f = useCurrentFrame(), t = f / FPS;
     let i = 0; while (i < ws.length - 1 && t >= ws[i + 1].at) i++;
@@ -232,12 +232,13 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
             <feBlend in="SourceGraphic" in2="bl" mode="screen" result="a" />
             <feBlend in="a" in2="st" mode="screen" />
           </filter></defs> : null}
-          <g filter={o.cine ? "url(#cineBloom)" : undefined}>
+          <g filter={o.cine ? "url(#cineBloom)" : undefined} transform={(() => { const h = (o.hits ?? []).reduce((a, ht) => a + (t >= ht && t < ht + 0.4 ? 1 - (t - ht) / 0.4 : 0), 0); return h > 0 ? `translate(${Math.sin(f * 7.1) * 18 * h} ${Math.cos(f * 5.3) * 14 * h})` : undefined; })()}>
             {cur.draw(lt, t)}
             {prev && fade > 0 ? <g opacity={fade}>{prev.draw(t - prev.at, t)}</g> : null}
           </g>
         </svg>
         {o.cine ? <Lens t={t} /> : null}
+        {o.cine && i > 0 ? <AbsoluteFill style={{ background: "#FFF4E0", opacity: 0.28 * Math.max(0, 1 - lt / 0.22) }} /> : null}
         <Vig />
         <Finish f={f} />
         {getInputProps().noCap ? null : <Cap t={t} W={o.W} keys={keys} />}

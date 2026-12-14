@@ -2,7 +2,7 @@ import React from "react";
 import d from "../../public/zk46/voz.json";
 import { makeFilm, World, Cam, Bust, Clouds, Embers, io, io3, rnd, flashAt } from "./ZKC";
 import { Sky } from "./ZKC2";
-import { CineSky, GodRays, Haze, Motes, Glow } from "./CineFX";
+import { CineSky, GodRays, Haze, Motes, Glow, CineBust } from "./CineFX";
 
 // ZK46 · Lucifer antes de caer (Ez 28:12-17). Sin música. Fórmula Leviatán + estándar "4 jinetes":
 // el ser en pantalla en el segundo 0, contrapicado y contraluz, rasgos uno a uno (las piedras), "Pero…", caída, cierre personal.
@@ -230,10 +230,16 @@ const worlds: World[] = [
         </g>
       </Cam> : temp ? <Cam t={t} k={[[40.8, 540, 960, 1.1], [42.5, 540, 960, 1.3]]}>
         <g opacity={1 - io(t, 41.8, 42.4)}>
-          <path d="M-100 1300 C 100 1100 300 1400 500 1150 C 650 960 800 1100 860 960" stroke="#0E1A0C" strokeWidth={70} fill="none" strokeLinecap="round" />
-          <path d="M-100 1280 C 100 1080 300 1380 500 1130 C 650 940 800 1080 860 940" stroke="#7AA05A" strokeWidth={5} fill="none" opacity={0.7} />
-          <path d="M840 900 C 900 880 960 900 980 940 C 960 980 900 990 850 990 Z" fill="#0E1A0C" stroke="#7AA05A" strokeWidth={4} />
-          <ellipse cx={930} cy={930} rx={10} ry={6} fill="#E8D040" /><path d={`M980 945 l ${30 + Math.sin(t * 20) * 10} -6 M980 945 l ${30 + Math.sin(t * 20) * 10} 8`} stroke="#C81A1A" strokeWidth={4} />
+          <defs><linearGradient id="snk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4A6A2A" /><stop offset="50%" stopColor="#1A2A10" /><stop offset="100%" stopColor="#060A04" /></linearGradient></defs>
+          <path d="M-200 820 C 100 760 500 840 1300 700" stroke="#140C08" strokeWidth={70} fill="none" strokeLinecap="round" />
+          <path d="M-200 800 C 100 740 500 820 1300 680" stroke="#6A4A2A" strokeWidth={4} fill="none" opacity={0.6} />
+          {[[380, 860], [760, 800]].map(([fx, fy], i) => <g key={i}><path d={`M${fx} ${fy - 50} L ${fx} ${fy - 10}`} stroke="#2A1A0A" strokeWidth={6} /><circle cx={fx} cy={fy + 20} r={46} fill="#9A1010" /><circle cx={fx - 14} cy={fy + 4} r={12} fill="#FFFFFF" opacity={0.55} /><circle cx={fx} cy={fy + 20} r={90} fill="#FF3A2A" opacity={0.2} filter="url(#cb16)" /></g>)}
+          {[0, 1, 2].map((k) => <ellipse key={k} cx={560 + k * 30} cy={800 + k * 50} rx={150 - k * 20} ry={40} fill="none" stroke="url(#snk)" strokeWidth={46} />)}
+          {[0, 1, 2].map((k) => <ellipse key={`s${k}`} cx={560 + k * 30} cy={800 + k * 50} rx={150 - k * 20} ry={40} fill="none" stroke="#9AC070" strokeWidth={3} strokeDasharray="8 14" opacity={0.6} />)}
+          <path d={`M600 950 C 560 1060 640 1140 ${600 + Math.sin(t * 2) * 20} 1200 C 590 1260 640 1300 700 1290`} stroke="url(#snk)" strokeWidth={40} fill="none" strokeLinecap="round" />
+          <path d="M680 1270 C 720 1250 780 1260 800 1290 C 780 1320 720 1330 680 1310 Z" fill="#1A2A10" stroke="#9AC070" strokeWidth={3} />
+          <ellipse cx={760} cy={1284} rx={9} ry={6} fill="#F0D040" /><path d="M760 1284 l 0 0" stroke="#000" strokeWidth={4} />
+          <path d={`M800 1295 l ${26 + Math.sin(t * 20) * 10} -6 M800 1295 l ${26 + Math.sin(t * 20) * 10} 8`} stroke="#C81A1A" strokeWidth={4} />
         </g>
       </Cam> : <Cam t={t} k={[[42.5, 540, 1100, 0.9], [44.3, 540, 1250, 1.4]]}>
         <ellipse cx={540} cy={1350} rx={480} ry={140} fill="#3A2A10" />
@@ -283,12 +289,12 @@ const worlds: World[] = [
       <rect x={575} y={515} width={390} height={870} rx={14} fill="#2A2A3A" />
       <g opacity={0.7}><Bust x={770} y={1250} s={1.0} front rim={GOLD} side={-1} fill="#0A0A12" /></g>
       <circle cx={770} cy={940} r={130} fill="none" stroke={GOLD} strokeWidth={6} opacity={0.5 * io(t, 54.5, 55.5)} />
-      <Bust x={320} y={1500} s={1.5} rim="#9EC4FF" side={1} fill="#05060A" />
+      <CineBust x={320} y={1500} s={1.5} key="#FFD36A" rim="#9EC4FF" />
     </Cam>
   </g>) },
 ];
 
 export const { C: ZKLucifer, total: ZK46_TOTAL } = makeFilm({
-  worlds, W, voice: "zk46/voz.mp3", songVol: 0, cine: true,
+  worlds, W, voice: "zk46/voz.mp3", songVol: 0, cine: true, hits: [5.6, 36.4, 39.9, 52.4],
   keys: ["lucifer", "caer", "biblia", "nada", "ezequiel", "querubin", "eden", "dios", "sabiduria", "hermosura", "piedras", "rubi", "diamante", "zafiro", "onice", "esmeralda", "oro", "fuego", "perfecto", "maldad", "guerra", "tentacion", "mismo", "corazon", "hermoso", "cayo", "orgullo", "ruido", "necesitas"],
 });

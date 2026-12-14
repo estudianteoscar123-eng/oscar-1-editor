@@ -2,7 +2,7 @@ import React from "react";
 import d from "../../public/zk47/voz.json";
 import { makeFilm, World, Cam, Person, POSE, Bust, Embers, io, io3, rnd, flashAt } from "./ZKC";
 import { Sky } from "./ZKC2";
-import { CineSky, GodRays, Haze, Motes, Glow } from "./CineFX";
+import { CineSky, GodRays, Haze, Motes, Glow, CineBust } from "./CineFX";
 import { Wing } from "./ZK46";
 
 // ZK47 · Los 72.000 ángeles (Mt 26:47-54; 2 Re 19:35). Sin música. Fórmula Leviatán + estándar "4 jinetes".
@@ -52,7 +52,8 @@ const Host: React.FC<{ t: number; dens: number; y0?: number; y1?: number }> = ({
 const Kneel: React.FC<{ x: number; y: number; s?: number; rim?: string; flip?: boolean }> = ({ x, y, s = 1, rim = HALO, flip }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     <ellipse cx={0} cy={-200} rx={260} ry={300} fill={rim} opacity={0.12} filter="url(#cb40)" />
-    <path d="M-170 0 C -150 -80 -130 -170 -100 -250 C -80 -300 -50 -330 -10 -335 C 30 -330 50 -300 60 -260 C 70 -200 90 -120 120 -60 L 160 0 Z" fill="#05060A" />
+    <defs><linearGradient id="knG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#04050A" /><stop offset="65%" stopColor="#0E1220" /><stop offset="100%" stopColor="#3A4A6A" /></linearGradient></defs>
+    <path d="M-170 0 C -150 -80 -130 -170 -100 -250 C -80 -300 -50 -330 -10 -335 C 30 -330 50 -300 60 -260 C 70 -200 90 -120 120 -60 L 160 0 Z" fill="url(#knG)" />
     {[-120, -70, -20].map((fx, i) => <path key={i} d={`M${fx} -260 C ${fx - 10} -160 ${fx - 20} -80 ${fx - 30} 0`} stroke="#000" strokeWidth={8} opacity={0.5} />)}
     <path d="M30 -310 C 70 -300 100 -280 118 -250" stroke="#05060A" strokeWidth={34} strokeLinecap="round" fill="none" />
     <ellipse cx={128} cy={-248} rx={22} ry={18} fill="#05060A" />
@@ -78,10 +79,13 @@ const Torch: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y
 const Soldier: React.FC<{ x: number; y: number; s?: number; t: number; torch?: boolean; o?: number; flip?: boolean }> = ({ x, y, s = 1, t, torch, o = 1, flip }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} opacity={o}>
     {torch ? <Torch x={70} y={-250} t={t} s={1.1} /> : <><path d="M70 -470 L 70 40" stroke="#3A2A1C" strokeWidth={8} /><path d="M62 -470 L 70 -520 L 78 -470 Z" fill="#C8CCD8" /></>}
-    <path d="M-45 -300 C -70 -290 -80 -250 -82 -200 L -70 -110 L -60 0 L -20 0 L -10 -100 L 10 -100 L 20 0 L 60 0 L 70 -110 L 82 -200 C 80 -250 70 -290 45 -300 Z" fill="#07080C" />
+    <defs><linearGradient id="solG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#05060A" /><stop offset="60%" stopColor="#120E0E" /><stop offset="100%" stopColor="#5A3418" /></linearGradient></defs>
+    <path d="M-45 -300 C -70 -290 -80 -250 -82 -200 L -70 -110 L -60 0 L -20 0 L -10 -100 L 10 -100 L 20 0 L 60 0 L 70 -110 L 82 -200 C 80 -250 70 -290 45 -300 Z" fill="url(#solG)" />
+    <path d="M-60 -240 L 60 -240 M-62 -200 L 62 -200 M-60 -160 L 60 -160" stroke="#3A2A20" strokeWidth={5} opacity={0.7} />
+    <path d="M-64 -120 L -40 -60 M-20 -120 L -12 -60 M20 -120 L 12 -60 M64 -120 L 40 -60" stroke="#2A1E18" strokeWidth={8} />
     <path d="M-45 -300 C -90 -280 -120 -200 -110 -80 L -70 -110 Z" fill="#0C0A0C" />
     <path d="M45 -300 C 70 -290 80 -250 82 -200 L 70 -110 L 60 0" stroke={GOLD} strokeWidth={4} fill="none" opacity={0.85} />
-    <circle cx={0} cy={-338} r={36} fill="#07080C" /><path d="M-36 -338 L -30 -300 L -14 -310 M36 -338 L 30 -300 L 14 -310" stroke="#07080C" strokeWidth={10} />
+    <circle cx={0} cy={-338} r={36} fill="url(#solG)" /><path d="M-36 -346 L 36 -346" stroke="#8A6A3A" strokeWidth={4} /><path d="M-36 -338 L -30 -300 L -14 -310 M36 -338 L 30 -300 L 14 -310" stroke="#07080C" strokeWidth={10} />
     <path d="M-30 -372 Q 0 -425 36 -372" stroke="#6A1410" strokeWidth={16} fill="none" strokeLinecap="round" />
     <path d="M36 -338 C 38 -360 30 -370 22 -374" stroke={GOLD} strokeWidth={4} fill="none" />
     <rect x={-132} y={-270} width={70} height={160} rx={14} fill="#3A0E0A" stroke={GOLD} strokeWidth={4} /><circle cx={-97} cy={-190} r={12} fill={GOLD} />
@@ -169,7 +173,7 @@ const worlds: World[] = [
         <GodRays x={540} y={-400} t={t} dir={Math.PI / 2} spread={1.6} n={12} c="#DDE8FF" o={open} />
         <circle cx={540} cy={500} r={300 + 900 * open} fill="url(#cLight)" opacity={0.3 + 0.6 * open} />
         <Host t={t} dens={open * 1.2} y0={-300} y1={900} />
-        <Bust x={460} y={1500} s={1.7} rim={HALO} side={1} beard hair glow={open > 0 ? HALO : undefined} />
+        <CineBust x={460} y={1500} s={1.7} key="#E8C8A0" rim={HALO} beard longHair cloth="#1A1820" glow={open > 0 ? HALO : undefined} />
         <g transform={`translate(860 ${1420 - io(t, 16.8, 17.4) * 180})`}><path d="M-60 0 L -60 -150 C -60 -175 -40 -175 -38 -150 L -36 -210 C -36 -235 -12 -235 -12 -210 L -10 -230 C -10 -255 14 -255 14 -230 L 16 -205 C 16 -230 40 -230 40 -205 L 40 -60 C 60 -100 86 -90 76 -60 L 40 40 L -40 60 Z" fill="#06070C" stroke={HALO} strokeWidth={4} /></g>
       </Cam>
     </g>);
@@ -200,18 +204,25 @@ const worlds: World[] = [
         <CineSky t={t} top="#02040A" mid="#0C1428" low="#1A1A28" c1={[0.18, 0.2, 0.32]} c2={[0.35, 0.36, 0.5]} seed={48} />
         <Haze t={t} y={1250} c="#3A3A5A" o={0.5} />
         <path d="M-900 1250 L 2000 1250 L 2000 2600 L -900 2600 Z" fill="#08080C" />
-        {Array.from({ length: 160 }, (_, i) => { const x = -800 + (i % 20) * 140 + (Math.floor(i / 20) % 2) * 70; const y = 1280 + Math.floor(i / 20) * 80; const out = x < -800 + pass * 2700;
-          return <g key={i}><path d={`M${x - 30} ${y} L ${x} ${y - 50} L ${x + 30} ${y} Z`} fill="#141418" />{!out && <circle cx={x + 50} cy={y - 6} r={8} fill="#FFA040" />}{!out && <circle cx={x + 50} cy={y - 6} r={26} fill={GOLD} opacity={0.25} filter="url(#cb8)" />}</g>; })}
+        {Array.from({ length: 120 }, (_, i) => { const r = Math.floor(i / 20), c = i % 20; const k = 0.55 + r * 0.12; const x = -800 + c * 140 + (r % 2) * 70; const y = 1270 + r * 90; const out = x < -800 + pass * 2700;
+          return <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
+            <path d="M-60 0 L 0 -90 L 60 0 Z" fill="#1A1614" /><path d="M0 -90 L 60 0 L 10 0 Z" fill={out ? "#0E0C0C" : "#5A3A20"} opacity={0.9} /><path d="M-6 0 L 0 -30 L 6 0 Z" fill="#000" />
+            {!out && <><path d={`M70 -4 Q 80 ${-34 - Math.sin(t * 9 + i) * 6} 90 -4 Z`} fill="#FFB040" /><circle cx={80} cy={-8} r={44} fill={GOLD} opacity={0.3} filter="url(#cb8)" /><ellipse cx={80} cy={4} rx={70} ry={12} fill="#FF8A30" opacity={0.25} /></>}
+            {out && <path d={`M80 -10 C ${70 + Math.sin(t + i) * 10} -60 ${90 + Math.sin(t * 1.3 + i) * 10} -100 80 -140`} stroke="#5A5A64" strokeWidth={6} opacity={0.35} fill="none" />}
+          </g>; })}
         <Angel x={-800 + pass * 2700} y={1100} s={0.9} t={t} sword={1} />
       </Cam>
     </g>);
   } },
   // 9 · 37.1–43.1 · "haz la cuenta": PICADO sobre el puñado de hombres con antorchas → CONTRAPICADO al cielo: el ejército de 72.000 con espadas de luz.
   { at: 37.1, draw: (lt, t) => t < 40.0 ? (<g>
-    <Sky id="b9" stops={[[0, "#050A1E"], [100, "#0A1428"]]} />
-    <Cam t={t} k={[[37.1, 540, 960, 0.6], [40.0, 540, 960, 0.45]]}>
-      <Host t={t} dens={2} y0={-1400} y1={3200} />
-      {Array.from({ length: 60 }, (_, i) => <path key={i} d={`M${-600 + (i % 15) * 160} ${-200 + Math.floor(i / 15) * 700} l 0 -120`} stroke={HALO} strokeWidth={4} opacity={0.6} />)}
+    <Cam t={t} k={[[37.1, 540, 1100, 0.9], [40.0, 540, 900, 0.75]]}>
+      <CineSky t={t} top="#03061A" mid="#14244A" low="#3A4A7A" c1={[0.25, 0.32, 0.55]} c2={[0.55, 0.62, 0.85]} seed={53} />
+      <Glow x={540} y={100} r={800} c="#9EB4E8" o={0.45} />
+      <GodRays x={540} y={-300} t={t} dir={Math.PI / 2} spread={1.8} n={14} c="#C8D8FF" o={0.6} />
+      <Host t={t} dens={1.2} y0={-600} y1={400} />
+      {[[7, 140, 760, 0.17, 0.55], [5, 200, 1020, 0.3, 0.75], [3, 340, 1460, 0.52, 1]].map(([n, sp, yy, sc, op], row) => Array.from({ length: n }, (_, i) => <Angel key={`${row}-${i}`} x={540 + (i - (n - 1) / 2) * sp} y={yy + Math.sin(t + i) * 6} s={sc} t={t + i} sword={1} detail={row === 2} o={op} />))}
+      <Haze t={t} y={1600} c="#5A6A9A" o={0.4} />
     </Cam>
   </g>) : (<g>
     <Cam t={t} k={[[40.0, 540, 1100, 0.8], [43.1, 540, 1100, 1.2]]}>
@@ -259,7 +270,7 @@ const worlds: World[] = [
       <Haze t={t} y={950} c="#8A5A3A" o={0.35} />
       <g opacity={0.8}><rect x={830} y={600} width={18} height={260} fill="#14141C" /><rect x={770} y={660} width={140} height={16} fill="#14141C" /></g>
       <circle cx={840} cy={640} r={300} fill="url(#cLight)" opacity={0.35 + 0.2 * io(t, 52.4, 53.4)} />
-      <Bust x={360} y={1500} s={1.6} rim={HALO} side={1} glow={io(t, 52.4, 53.4) > 0.5 ? HALO : undefined} />
+      <CineBust x={360} y={1500} s={1.6} key="#FFB070" rim={HALO} glow={io(t, 52.4, 53.4) > 0.5 ? HALO : undefined} />
     </Cam>
   </g>) },
   // 12 · 54.1–fin · 72.000 ángeles esperando una sola palabra, espadas bajas, en silencio; vuelve al primer cuadro (Getsemaní) para empalmar.
@@ -278,6 +289,6 @@ const worlds: World[] = [
 ];
 
 export const { C: ZKAngeles72, total: ZK47_TOTAL } = makeFilm({
-  worlds, W, voice: "zk47/voz.mp3", songVol: 0, cine: true,
+  worlds, W, voice: "zk47/voz.mp3", songVol: 0, cine: true, hits: [15.2, 28.4, 46.0],
   keys: ["angeles", "jesus", "noche", "arrestaron", "numero", "aterrador", "getsemani", "multitud", "espadas", "antorchas", "judas", "pedro", "espada", "oreja", "detuvo", "padre", "legiones", "legion", "romana", "soldados", "angel", "noche", "cuenta", "punado", "llamo", "ataran", "golpearan", "cruz", "salvarse", "ti", "palabra", "callado"],
 });

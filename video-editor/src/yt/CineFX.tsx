@@ -50,3 +50,33 @@ export const Motes: React.FC<{ t: number; c?: string; n?: number; rise?: number;
 export const Glow: React.FC<{ x: number; y: number; r: number; c: string; o?: number }> = ({ x, y, r, c, o = 0.5 }) => (
   <g><circle cx={x} cy={y} r={r} fill={c} opacity={o * 0.35} filter="url(#cb40)" /><circle cx={x} cy={y} r={r * 0.45} fill={c} opacity={o * 0.35} filter="url(#cb40)" /></g>
 );
+
+// busto de perfil con volumen: luz principal en la cara (key), lado oscuro, borde de luz (rim), cabello,
+// oreja, ojo con brillo, barba opcional, hombros con pliegues de tela.
+export const CineBust: React.FC<{ x: number; y: number; s?: number; key?: string; rim?: string; beard?: boolean; longHair?: boolean; skin?: string; cloth?: string; flip?: boolean; glow?: string; tilt?: number }> = ({ x, y, s = 1, key = "#FFB070", rim = "#DDE8FF", beard, longHair, skin = "#3A2418", cloth = "#14121A", flip, glow, tilt = 0 }) => {
+  const id = useId("bu");
+  const head = "M-110 -60 C -120 -220 -40 -300 40 -290 C 110 -280 140 -220 138 -150 L 150 -110 L 178 -52 L 150 -40 L 160 -12 L 146 0 L 152 20 C 150 50 120 70 90 80 L 40 100 C -40 110 -100 60 -110 -60 Z";
+  const face = "M40 -290 C 110 -280 140 -220 138 -150 L 150 -110 L 178 -52 L 150 -40 L 160 -12 L 146 0 L 152 20 C 150 50 120 70 90 80";
+  const sh = "M-60 80 C -60 130 -70 150 -90 170 C -200 200 -300 260 -320 420 L 320 420 C 300 260 200 200 90 170 C 70 150 60 130 60 80 Z";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${tilt})`}>
+      <defs>
+        <linearGradient id={`${id}h`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#05050A" /><stop offset="55%" stopColor="#0C0A0E" /><stop offset="82%" stopColor={skin} /><stop offset="100%" stopColor={key} /></linearGradient>
+        <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#040406" /><stop offset="70%" stopColor={cloth} /><stop offset="100%" stopColor="#2A2230" /></linearGradient>
+      </defs>
+      {glow && <ellipse cx={40} cy={-100} rx={300} ry={340} fill={glow} opacity={0.35} filter="url(#cb40)" />}
+      <path d={sh} fill={`url(#${id}c)`} />
+      {[-200, -110, 120, 210].map((fx, i) => <path key={i} d={`M${fx * 0.5} 190 C ${fx * 0.7} 260 ${fx * 0.85} 340 ${fx} 420`} stroke="#000" strokeWidth={10} opacity={0.45} fill="none" />)}
+      <path d="M90 170 C 200 200 300 260 320 420" stroke={rim} strokeWidth={4} fill="none" opacity={0.7} />
+      {longHair && <path d="M-60 -270 C -170 -230 -190 -60 -150 120 C -120 200 -80 200 -40 160 C -80 40 -90 -80 -40 -180 Z" fill="#07060A" />}
+      <path d={head} fill={`url(#${id}h)`} />
+      <path d="M-110 -60 C -120 -220 -40 -300 40 -290 C 70 -286 96 -272 112 -250 C 60 -270 0 -262 -40 -230 C -70 -200 -80 -140 -70 -80 Z" fill="#07060A" />
+      <path d="M-20 -110 C -40 -130 -40 -70 -16 -60 C 0 -70 0 -100 -20 -110 Z" fill="#120C0C" stroke={key} strokeWidth={2} strokeOpacity={0.4} />
+      <ellipse cx={104} cy={-140} rx={9} ry={5} fill="#0A0606" /><circle cx={107} cy={-142} r={2.4} fill="#FFFFFF" opacity={0.9} />
+      <path d="M86 -170 C 100 -176 116 -174 126 -166" stroke="#0A0606" strokeWidth={6} fill="none" />
+      {beard && <path d="M150 20 C 150 60 120 90 80 110 C 30 125 -10 110 -30 80 C 10 90 60 80 90 50 C 110 30 130 20 150 20 Z" fill="#0A0808" />}
+      <path d={face} stroke={rim} strokeWidth={5} fill="none" opacity={0.95} />
+      <path d={face} stroke={rim} strokeWidth={18} fill="none" opacity={0.15} filter="url(#cb8)" />
+    </g>
+  );
+};
