@@ -24,3 +24,7 @@
 12. **Filtro de ideas (ZK y SL)**: antes de elegir, 2 preguntas: (1) ¿un novato que no sabe nada del tema lo entiende?
     (2) ¿esa persona vería el video completo, de principio a fin? Si alguna es "no", se descarta y se busca otra.
     Partir de 5 referentes del nicho con resultados probados.
+13. **Los 3 pilares (14 dic.)**: cada video es una obra maestra. (1) Idea ganadora: interesante, la entiende cualquiera,
+    nadie se aburre y vale la pena verla hasta el final. (2) Guion aún más fuerte que la idea (idea 10 → guion 11).
+    (3) Escenas todavía mejores: dinámicas, llamativas, dopamina constante, técnica de cine (ángulos, planos, luz,
+    movimiento). Cada detalle mínimo cuenta; nada genérico ni aburrido.
