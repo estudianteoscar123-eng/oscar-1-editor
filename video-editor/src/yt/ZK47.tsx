@@ -74,9 +74,24 @@ const Torch: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y
     <circle cx={0} cy={-180} r={90} fill={GOLD} opacity={0.3} filter="url(#cb16)" />
   </g>
 );
+// soldado / guardia del templo: casco con penacho, capa, escudo; lanza o antorcha. Borde de luz cálido.
+const Soldier: React.FC<{ x: number; y: number; s?: number; t: number; torch?: boolean; o?: number; flip?: boolean }> = ({ x, y, s = 1, t, torch, o = 1, flip }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} opacity={o}>
+    {torch ? <Torch x={70} y={-250} t={t} s={1.1} /> : <><path d="M70 -470 L 70 40" stroke="#3A2A1C" strokeWidth={8} /><path d="M62 -470 L 70 -520 L 78 -470 Z" fill="#C8CCD8" /></>}
+    <path d="M-45 -300 C -70 -290 -80 -250 -82 -200 L -70 -110 L -60 0 L -20 0 L -10 -100 L 10 -100 L 20 0 L 60 0 L 70 -110 L 82 -200 C 80 -250 70 -290 45 -300 Z" fill="#07080C" />
+    <path d="M-45 -300 C -90 -280 -120 -200 -110 -80 L -70 -110 Z" fill="#0C0A0C" />
+    <path d="M45 -300 C 70 -290 80 -250 82 -200 L 70 -110 L 60 0" stroke={GOLD} strokeWidth={4} fill="none" opacity={0.85} />
+    <circle cx={0} cy={-338} r={36} fill="#07080C" /><path d="M-36 -338 L -30 -300 L -14 -310 M36 -338 L 30 -300 L 14 -310" stroke="#07080C" strokeWidth={10} />
+    <path d="M-30 -372 Q 0 -425 36 -372" stroke="#6A1410" strokeWidth={16} fill="none" strokeLinecap="round" />
+    <path d="M36 -338 C 38 -360 30 -370 22 -374" stroke={GOLD} strokeWidth={4} fill="none" />
+    <rect x={-132} y={-270} width={70} height={160} rx={14} fill="#3A0E0A" stroke={GOLD} strokeWidth={4} /><circle cx={-97} cy={-190} r={12} fill={GOLD} />
+  </g>
+);
 const Mob: React.FC<{ t: number; x0: number; y: number; n: number; s?: number }> = ({ t, x0, y, n, s = 1 }) => (
-  <g>{Array.from({ length: n }, (_, i) => { const x = x0 + i * 90 * s + rnd(i) * 40; const yy = y + (i % 3) * 20 * s;
-    return <g key={i}><Person x={x} y={yy} s={0.55 * s} p={{ ...POSE.stand, ra: [-150, -170] }} rim={GOLD} side={-1} fill="#06070C" />{i % 2 === 0 ? <Torch x={x - 30 * s} y={yy - 230 * s} t={t} s={0.6 * s} /> : <path d={`M${x - 30 * s} ${yy - 230 * s} L ${x - 30 * s} ${yy - 420 * s}`} stroke="#9AA4B8" strokeWidth={6 * s} />}</g>; })}</g>
+  <g>{[2, 1, 0].map((row) => Array.from({ length: n - row * 2 }, (_, i) => {
+    const k = 1 - row * 0.22; const x = x0 + (i + row * 0.5) * 110 * s * k + rnd(i + row * 9) * 30; const yy = y - row * 70 * s;
+    return <Soldier key={`${row}-${i}`} x={x} y={yy} s={0.62 * s * k} t={t + i} torch={(i + row) % 3 === 0} o={1 - row * 0.25} flip={i % 4 === 1} />;
+  }))}<Haze t={t} y={y - 40} c="#8A5A30" o={0.3} /></g>
 );
 
 const worlds: World[] = [
@@ -140,7 +155,7 @@ const worlds: World[] = [
         <circle cx={540} cy={900} r={600} fill="url(#cFire)" opacity={0.45} />
         <g transform={`rotate(${-70 + swing * 140} 380 1300)`}><path d={`M380 1300 L 380 ${1300 - 600 * draw}`} stroke="#E8ECF4" strokeWidth={24} strokeLinecap="round" /><path d="M340 1300 L 420 1300" stroke="#5A3A1A" strokeWidth={30} /><ellipse cx={380} cy={1345} rx={52} ry={44} fill="#0A0806" stroke={GOLD} strokeWidth={4} /><path d="M380 1390 L 360 1700" stroke="#0A0806" strokeWidth={70} strokeLinecap="round" /></g>
         <path d={`M200 ${700} Q 540 ${600} 900 ${800}`} stroke={HALO} strokeWidth={14} fill="none" opacity={flashAt(t, 15.3, 0.3)} filter="url(#cb8)" />
-        <Person x={780} y={1500 + io(t, 15.6, 16.4) * 60} s={1.0} rot={io(t, 15.6, 16.4) * 35} p={POSE.stand} rim={GOLD} side={-1} />
+        <g transform={`rotate(${io(t, 15.6, 16.4) * 35} 780 1500)`}><Soldier x={780} y={1500} s={1.5} t={t} flip /></g>
       </Cam>
       <rect width={1080} height={1920} fill="#FFFFFF" opacity={flashAt(t, 14.5, 0.2) * 0.6} />
     </g>);
@@ -164,12 +179,13 @@ const worlds: World[] = [
     const mult = io(t, 26.8, 28.6), turn = io(t, 28.4, 29.6);
     const n = Math.round(240 + mult * 480);
     return (<g>
-      <Sky id="b7" stops={[[0, "#0E0A08"], [100, "#2A1C10"]]} />
-      <rect width={1080} height={1920} fill="#0A1430" opacity={turn} />
       <Cam t={t} k={[[24.1, 540, 960, 1.5], [26.8, 540, 960, 1.0], [30.7, 540, 960, 0.6]]}>
+        <CineSky t={t} top="#0A0604" mid="#3A1E10" low="#8A5A2A" c1={[0.35, 0.2, 0.12]} c2={[0.7, 0.45, 0.25]} seed={47} />
+        <rect x={-1400} y={-1400} width={3880} height={4800} fill="#0A1430" opacity={turn * 0.85} />
+        <GodRays x={540} y={-300} t={t} dir={Math.PI / 2} spread={1.4} n={10} c={turn > 0.5 ? "#DDE8FF" : "#FFC890"} />
         {Array.from({ length: n }, (_, i) => { const cols = 24; const rows = Math.ceil(n / cols); const r = Math.floor(i / cols), c = i % cols; const dd = rows > 1 ? r / (rows - 1) : 1; const sc = 0.4 + 0.8 * dd;
           const x = 540 + (c - cols / 2 + 0.5) * 92 * sc, y = 380 + Math.pow(dd, 1.3) * 1500;
-          return turn < 0.5 ? <g key={i} transform={`translate(${x} ${y}) scale(${sc})`}><rect x={-30} y={-35} width={60} height={70} rx={8} fill="#8A1A14" stroke={GOLD} strokeWidth={4} /><circle cx={0} cy={0} r={8} fill={GOLD} /><path d="M0 -35 L 0 -80" stroke="#C8C8D0" strokeWidth={4} /></g>
+          return turn < 0.5 ? <g key={i} transform={`translate(${x} ${y}) scale(${sc})`}><path d="M24 -90 L 24 40" stroke="#5A4A38" strokeWidth={4} /><path d="M20 -90 L 24 -108 L 28 -90 Z" fill="#D8DCE8" /><circle cx={0} cy={-52} r={16} fill="#1A1410" /><path d="M-14 -64 Q 0 -86 16 -64" stroke="#8A1A14" strokeWidth={7} fill="none" /><rect x={-30} y={-36} width={60} height={78} rx={10} fill="#8A1A14" stroke={GOLD} strokeWidth={4} /><circle cx={0} cy={3} r={8} fill={GOLD} /><path d="M-30 -36 Q 0 -44 30 -36" stroke="#FFE0A0" strokeWidth={3} fill="none" /></g>
             : <Angel key={i} x={x} y={y + 30 * sc} s={0.16 * sc} t={t} o={turn} />; })}
         <Haze t={t} y={300} c={turn > 0.5 ? "#9EB4E8" : "#5A3A20"} o={0.6} />
       </Cam>
@@ -213,8 +229,13 @@ const worlds: World[] = [
       <Glow x={540} y={900} r={500} c="#FF9A40" o={0.5} />
       <Motes t={t} c="#FFB060" n={25} rise={20} />
       <circle cx={540} cy={960} r={500} fill="url(#cFire)" opacity={0.35} />
-      <path d="M300 1050 C 400 980 500 990 540 1000 C 580 990 680 980 780 1050 L 780 1150 L 300 1150 Z" fill="#2A1A12" />
-      <path d="M430 990 L 450 1150 M500 985 L 515 1150 M570 985 L 560 1150 M640 990 L 620 1150" stroke="#C8A060" strokeWidth={12 * io(t, 44.8, 45.4)} />
+      {[-1, 1].map((sd) => <g key={sd}>
+        <path d={`M${540 + sd * 420} 1500 L ${540 - sd * 60} 950`} stroke="#120C0A" strokeWidth={110} strokeLinecap="round" />
+        <path d={`M${540 + sd * 470} 1480 L ${540 - sd * 10} 930`} stroke="#FFB070" strokeWidth={5} opacity={0.7} />
+        <g transform={`translate(${540 - sd * 70} 930)`}><path d="M-44 -10 C -44 -50 44 -50 44 -10 L 40 30 C 20 44 -20 44 -40 30 Z" fill="#120C0A" stroke="#FFB070" strokeWidth={3} />{[-24, -8, 8, 24].map((k) => <path key={k} d={`M${k} -34 L ${k} -8`} stroke="#2A1A12" strokeWidth={4} />)}</g>
+      </g>)}
+      {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={540} cy={1000 + i * 28 - (1 - io(t, 44.8, 45.6)) * 60 * i} rx={130} ry={22} fill="none" stroke="#C8A060" strokeWidth={14} opacity={io(t, 44.6 + i * 0.1, 45.0 + i * 0.1)} />)}
+      <path d="M560 1140 C 600 1260 580 1400 640 1520" stroke="#C8A060" strokeWidth={12} fill="none" opacity={io(t, 45.2, 45.6)} />
     </Cam>
     <rect width={1080} height={1920} fill="#FFFFFF" opacity={flashAt(t, 46.0, 0.2) * 0.7} />
   </g>) : (<g>
@@ -222,7 +243,12 @@ const worlds: World[] = [
       <CineSky t={t} top="#05060E" mid="#3A1A14" low="#8A3A1A" c1={[0.3, 0.15, 0.12]} c2={[0.7, 0.35, 0.2]} seed={50} />
       <GodRays x={540} y={950} t={t} dir={-Math.PI / 2} spread={2.4} n={12} c="#FFB070" />
       <path d="M-700 1500 Q 540 1100 1800 1500 L 1800 2600 L -700 2600 Z" fill="#06060A" />
-      <g opacity={io(t, 47.4, 48.0)}><rect x={526} y={780} width={28} height={420} fill="#06060A" /><rect x={430} y={880} width={220} height={26} fill="#06060A" /></g>
+      <g opacity={io(t, 47.4, 48.0)}>
+        {[[540, 1, 0], [260, 0.7, 1], [820, 0.7, 1]].map(([cx, k, side], i) => <g key={i} transform={`translate(${cx} ${1260 - (1 - k) * -60}) scale(${k})`}>
+          <rect x={-16} y={-520} width={32} height={520} fill="#06060A" /><rect x={-130} y={-420} width={260} height={28} fill="#06060A" />
+          {!side && <><path d="M16 -520 L 16 0 M-130 -392 L 130 -392" stroke="#FFB070" strokeWidth={4} opacity={0.8} /><circle cx={0} cy={-300} r={260} fill="#FFB070" opacity={0.18} filter="url(#cb40)" /></>}
+        </g>)}
+      </g>
       <Host t={t} dens={0.6} y0={-300} y1={600} />
     </Cam>
   </g>) },

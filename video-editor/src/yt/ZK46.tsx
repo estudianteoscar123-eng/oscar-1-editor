@@ -139,8 +139,8 @@ const worlds: World[] = [
       <circle cx={540} cy={900} r={260} fill={WHITE} opacity={0.9} /><circle cx={540} cy={900} r={700} fill="url(#cLight)" />
       <path d="M-700 1300 Q 540 1180 1800 1300 L 1800 2600 L -700 2600 Z" fill="#1E4A1A" />
       {[-400, -150, 180, 900, 1200, 1500].map((x, i) => <g key={i}><rect x={x - 16} y={1080 + (i % 2) * 40} width={32} height={260} fill="#2A1A0C" /><ellipse cx={x} cy={1060 + (i % 2) * 40} rx={170} ry={130} fill={i % 2 ? "#2E6A22" : "#3A7A2A"} /><ellipse cx={x + 40} cy={1020 + (i % 2) * 40} rx={90} ry={60} fill="#5A9A3A" opacity={0.6} />{Array.from({ length: 5 }, (_, k) => <circle key={k} cx={x - 80 + k * 40} cy={1040 + rnd(i * 5 + k) * 80} r={10} fill="#E8402A" />)}</g>)}
-      <path d={`M540 1320 Q 420 1600 300 2000 M540 1320 Q 680 1600 900 2000`} stroke="#9AD8FF" strokeWidth={34} fill="none" opacity={0.7} />
-      <path d={`M540 1320 Q 420 1600 300 2000`} stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5 + 0.3 * Math.sin(t * 3)} />
+      <path d="M560 1330 C 700 1450 300 1560 520 1700 C 720 1820 340 1950 460 2200" stroke="#7AB8E0" strokeWidth={90} fill="none" opacity={0.8} />
+      <path d="M560 1330 C 700 1450 300 1560 520 1700 C 720 1820 340 1950 460 2200" stroke="#E8F6FF" strokeWidth={10} fill="none" opacity={0.6} strokeDasharray="40 60" strokeDashoffset={-t * 60} />
       <Haze t={t} y={1340} c="#FFF0D0" o={0.5} />
       <Cherub x={540} y={1330} s={0.42} t={t} />
       <Motes t={t} c="#FFF4C0" n={50} rise={20} />
@@ -219,8 +219,15 @@ const worlds: World[] = [
       <CineSky t={t} top="#05050C" mid="#1A1626" low="#2A1A14" c1={[0.22, 0.2, 0.3]} c2={[0.4, 0.3, 0.25]} seed={91} />
       <Haze t={t} y={1500} c="#6A5A40" o={0.4} />
       {war ? <Cam t={t} k={[[38.5, 540, 960, 1.0], [40.8, 540, 960, 1.2]]}>
-        {[-1, 1].map((s) => <path key={s} d={`M${540 - s * 400} 1400 L ${540 + s * 300} 500`} stroke="#C8D0E0" strokeWidth={22} strokeLinecap="round" opacity={0.9 * (1 - io(t, 39.8, 40.6))} />)}
-        <circle cx={540} cy={960} r={120} fill={WHITE} opacity={0.5 * flashAt(t, 39.9, 0.3)} filter="url(#cb16)" />
+        <g opacity={1 - io(t, 40.2, 40.8)}>
+          {[-1, 1].map((sd) => { const sw = io3(t, 38.6, 39.9); return <g key={sd} transform={`rotate(${sd * (40 - 30 * sw)} ${540 + sd * 360} 1500)`}>
+            <path d={`M${540 + sd * 360} 1500 L ${540 + sd * 360} 700`} stroke="#E8ECF4" strokeWidth={26} strokeLinecap="round" />
+            <path d={`M${540 + sd * 372} 1500 L ${540 + sd * 372} 700`} stroke="#FFFFFF" strokeWidth={4} />
+            <rect x={540 + sd * 360 - 70} y={1500} width={140} height={22} rx={8} fill={GOLD} /><rect x={540 + sd * 360 - 14} y={1522} width={28} height={120} fill="#3A2210" />
+          </g>; })}
+          {Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, k = io(t, 39.9, 40.5); return <path key={i} d={`M540 880 l ${Math.cos(a) * 200 * k} ${Math.sin(a) * 200 * k}`} stroke="#FFE0A0" strokeWidth={4} opacity={(1 - k) * (t > 39.9 ? 1 : 0)} />; })}
+          <circle cx={540} cy={880} r={160} fill={WHITE} opacity={0.6 * flashAt(t, 39.9, 0.35)} filter="url(#cb16)" />
+        </g>
       </Cam> : temp ? <Cam t={t} k={[[40.8, 540, 960, 1.1], [42.5, 540, 960, 1.3]]}>
         <g opacity={1 - io(t, 41.8, 42.4)}>
           <path d="M-100 1300 C 100 1100 300 1400 500 1150 C 650 960 800 1100 860 960" stroke="#0E1A0C" strokeWidth={70} fill="none" strokeLinecap="round" />
@@ -253,9 +260,10 @@ const worlds: World[] = [
         <CineSky t={t} top="#040208" mid="#2A0808" low="#5A140A" c1={[0.35, 0.08, 0.06]} c2={[0.6, 0.15, 0.08]} seed={30} speed={30} />
         <path d="M-700 1700 Q 540 1600 1800 1700 L 1800 2600 L -700 2600 Z" fill="#0A0606" />
         <g transform={`translate(${180 + fall * 520} ${-100 + fall * 1650}) rotate(${150})`}>
-          <path d="M0 0 L -40 -900 L 40 -900 Z" fill="url(#cFire)" opacity={0.9} />
-          <path d="M0 0 L -14 -700 L 14 -700 Z" fill="#FFE0A0" opacity={0.7} />
-          <Cherub x={0} y={160} s={0.34} t={t} dark={1} />
+          <path d="M0 0 L -110 -1300 L 110 -1300 Z" fill="url(#cFire)" opacity={0.9} />
+          <path d="M0 0 L -30 -1000 L 30 -1000 Z" fill="#FFE0A0" opacity={0.75} />
+          {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={(rnd(i) - 0.5) * 160} cy={-200 - ((t * 900 + rnd(i + 2) * 1200) % 1200)} r={6 + rnd(i + 4) * 10} fill="#FFB060" opacity={0.7} />)}
+          <Cherub x={0} y={260} s={0.5} t={t} dark={1} />
           <circle cx={0} cy={-60} r={120} fill={EMBER} opacity={0.5} filter="url(#cb40)" />
         </g>
         <Embers t={t} n={50} c={EMBER} />
