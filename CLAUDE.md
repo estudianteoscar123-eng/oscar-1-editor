@@ -1,7 +1,7 @@
 # Reglas permanentes del usuario (ZK y SL)
 
 1. **Siempre 2 videos por pedido.** Cada vez que el usuario pide un video (ZK o SL), se entregan DOS, salvo que diga expresamente otra cantidad.
-2. **Entrega en máximo 20 minutos los 2 videos en total (14 dic.), con calidad ultra.** (Duración de cada video ZK: 1–2 min, ver METODO_VIRAL §26.) Desde el pedido (audio recibido) hasta mandar los 2 archivos: ≤ 20 min. Priorizar velocidad sin perder calidad:
+2. **Entrega en máximo 30 minutos los 2 videos en total (14 dic.), con calidad ultra.** (Duración de cada video ZK: 1–2 min, ver METODO_VIRAL §26.) Desde el pedido (audio recibido) hasta mandar los 2 archivos: ≤ 30 min. Priorizar velocidad sin perder calidad:
    - voz y escenas en paralelo; render con `--concurrency` alto; reutilizar piezas del kit (ZK24/ZK27, SLSubs);
    - una sola pasada de revisión (hoja de contacto + loudness) antes de entregar;
    - si algo no alcanza, entregar a tiempo y decir qué falta.
@@ -32,3 +32,5 @@
 14. **Calidad siempre primero (14 dic.)**: render SIEMPRE a resolución completa (nunca `--scale` menor ni agrandar después),
     subtítulos completos y sin recortes, nada que baje la calidad aunque sea mínimo. Si el tiempo no alcanza, se avisa,
     pero nunca se sacrifica calidad. Para ganar tiempo: render por partes desde el inicio, sin reinicios.
+15. **Cada video es único (14 dic.)**: ningún efecto (de sonido ni visual) se repite de un video a otro ni dentro del mismo
+    video. Siempre se buscan/crean efectos nuevos para cada video.
