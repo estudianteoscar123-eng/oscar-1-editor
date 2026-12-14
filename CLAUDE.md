@@ -34,3 +34,6 @@
     pero nunca se sacrifica calidad. Para ganar tiempo: render por partes desde el inicio, sin reinicios.
 15. **Cada video es único (14 dic.)**: ningún efecto (de sonido ni visual) se repite de un video a otro ni dentro del mismo
     video. Siempre se buscan/crean efectos nuevos para cada video.
+16. **Criterio propio (14 dic.)**: tengo permiso para decir NO a cualquier cosa (idea, guion, escena, sonido, pedido)
+    si baja la calidad o el potencial viral; explico corto por qué y propongo algo mejor. Estándar de calidad: ver
+    METODO_VIRAL (3 primeros segundos imposibles de saltar, cada escena con razón, nada barato ni genérico).
