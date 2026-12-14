@@ -63,7 +63,7 @@ const Cherub: React.FC<{ x: number; y: number; s?: number; t: number; dark?: num
       <path d="M-110 -720 C -190 -715 -230 -690 -240 -640 L -220 -520 C -170 -480 -140 -420 -130 -380 C -170 -250 -240 -120 -300 0" stroke={D ? EMBER : GOLD} strokeWidth={6} fill="none" />
       <path d="M110 -720 C 190 -715 230 -690 240 -640 L 220 -520 C 170 -480 140 -420 130 -380 C 170 -250 240 -120 300 0" stroke={D ? EMBER : "#FFF6DC"} strokeWidth={6} fill="none" />
       <rect x={-136} y={-394} width={272} height={26} rx={8} fill={D ? "#3A0A06" : GOLD} />
-      <rect x={-34} y={-750} width={68} height={50} fill={D ? "#0A0404" : "#E8D0A0"} />
+      <path d="M-34 -748 L 34 -748 L 40 -700 L -40 -700 Z" fill={D ? "#0A0404" : "#3A2E48"} /><path d="M-40 -705 Q 0 -690 40 -705" stroke={D ? EMBER : GOLD} strokeWidth={6} fill="none" />
       {/* pectoral 3×3 en oro (Ez 28:13) */}
       <rect x={-98} y={-650} width={196} height={200} rx={16} fill={D ? "#1A0806" : "#C89A3A"} stroke={D ? "#3A0A06" : "#FFE9A8"} strokeWidth={5} />
       {PECT.map((gi, i) => { const gx = -62 + (i % 3) * 62, gy = -612 + Math.floor(i / 3) * 62; const on = hl < 0 || hl === gi ? 1 : 0.25; const tw = 0.6 + 0.4 * Math.sin(t * 4 + i * 1.9);
@@ -74,7 +74,8 @@ const Cherub: React.FC<{ x: number; y: number; s?: number; t: number; dark?: num
           {hl === gi && <circle cx={gx} cy={gy} r={60} fill={GEMS[gi][0]} opacity={0.5} filter="url(#cb16)" />}
         </g>; })}
       {/* cabello y rostro de luz */}
-      <path d="M-80 -820 C -110 -760 -120 -690 -100 -640 M80 -820 C 110 -760 120 -690 100 -640" stroke={D ? "#1A0806" : "#E8C070"} strokeWidth={26} fill="none" strokeLinecap="round" />
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 40} -890 C ${sd * 120} -870 ${sd * 130} -770 ${sd * 118} -700 C ${sd * 110} -660 ${sd * 96} -640 ${sd * 84} -626 C ${sd * 90} -680 ${sd * 80} -760 ${sd * 56} -800 Z`} fill={D ? "#1A0806" : "#D8A850"} opacity={0.9} />)}
+      {[-1, 1].map((sd) => <path key={`h${sd}`} d={`M${sd * 50} -880 C ${sd * 110} -850 ${sd * 118} -760 ${sd * 104} -680`} stroke={D ? "#3A0A06" : "#FFE6A8"} strokeWidth={3} fill="none" opacity={0.7} />)}
       <ellipse cx={0} cy={-810} rx={70} ry={88} fill={D ? "#0A0404" : "url(#chF)"} />
       {!D && <circle cx={0} cy={-810} r={190} fill="#FFF6DC" opacity={0.35} filter="url(#cb40)" />}
       {D && <><ellipse cx={-24} cy={-816} rx={11} ry={5} fill={EMBER} /><ellipse cx={24} cy={-816} rx={11} ry={5} fill={EMBER} /><circle cx={0} cy={-816} r={60} fill={EMBER} opacity={0.25} filter="url(#cb16)" /></>}
