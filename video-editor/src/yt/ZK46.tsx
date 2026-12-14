@@ -2,6 +2,7 @@ import React from "react";
 import d from "../../public/zk46/voz.json";
 import { makeFilm, World, Cam, Bust, Clouds, Embers, io, io3, rnd, flashAt } from "./ZKC";
 import { Sky } from "./ZKC2";
+import { CineSky, GodRays, Haze, Motes, Glow } from "./CineFX";
 
 // ZK46 · Lucifer antes de caer (Ez 28:12-17). Sin música. Fórmula Leviatán + estándar "4 jinetes":
 // el ser en pantalla en el segundo 0, contrapicado y contraluz, rasgos uno a uno (las piedras), "Pero…", caída, cierre personal.
@@ -15,41 +16,69 @@ const Grain: React.FC<{ id: string }> = ({ id }) => (
   <g><filter id={id}><feTurbulence type="fractalNoise" baseFrequency="0.005 0.016" numOctaves={5} seed={7} /><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.75  0 0 0 1.5 -0.62" /></filter></g>
 );
 
-// Querubín: cuatro alas, manto cubierto de piedras engastadas en oro. dark 0→1 = la caída (oro se apaga, piedras a brasa, alas a negro).
+// Querubín (cine): alas de plumas en capas con degradado y borde de luz, manto con pliegues, pectoral de 9 piedras
+// en oro (Ez 28:13), rostro de luz pura. dark 0→1 = la caída (oro se apaga, piedras a brasa, alas a negro, ojos de brasa).
+const PECT = [0, 1, 2, 3, 4, 0, 2, 4, 1]; // posición → piedra (rubí, diamante, zafiro, ónice, esmeralda)
+export const Wing: React.FC<{ len: number; dark: number; t: number }> = ({ len, dark, t }) => {
+  const rows = [0, 1, 2].map((r) => {
+    const N = 13 - r * 3;
+    return Array.from({ length: N }, (_, k) => {
+      const tt = k / (N - 1);
+      const x = 30 + tt * 560 * len, y = -600 - Math.sin(tt * Math.PI * 0.85) * 320 * len + r * 46;
+      const L = (r === 0 ? 170 + 300 * tt : r === 1 ? 120 + 150 * tt : 80 + 70 * tt) * len, w = (r === 0 ? 30 : r === 1 ? 26 : 22) * len;
+      const ang = 100 - 82 * tt + Math.sin(t * 2 + k) * 1.5;
+      return <g key={`${r}-${k}`} transform={`translate(${x} ${y}) rotate(${ang})`}>
+        <path d={`M0 0 Q ${L * 0.5} ${-w} ${L} 0 Q ${L * 0.5} ${w} 0 0 Z`} fill={dark > 0.5 ? (r === 0 ? "#120606" : "#1C0A08") : r === 0 ? "url(#chW0)" : "url(#chW1)"} stroke={dark > 0.5 ? "#5A1408" : "#FFF6DC"} strokeWidth={1.6} strokeOpacity={0.6} />
+        <path d={`M2 0 L ${L * 0.92} 0`} stroke={dark > 0.5 ? "#3A0A06" : "#C8A050"} strokeWidth={1.4} opacity={0.6} />
+      </g>;
+    });
+  });
+  return <g>{rows[0]}{rows[1]}{rows[2]}</g>;
+};
 const Cherub: React.FC<{ x: number; y: number; s?: number; t: number; dark?: number; open?: number; hl?: number; o?: number }> = ({ x, y, s = 1, t, dark = 0, open = 1, hl = -1, o = 1 }) => {
-  const wc = dark > 0.5 ? "#140606" : "#FFF1C8", wr = dark > 0.5 ? EMBER : "#FFFFFF";
-  const flap = Math.sin(t * 1.6) * 4;
-  const wing = (side: number, up: number, len: number, k: number) => (
-    <g key={`${side}${k}`} transform={`scale(${side} 1) rotate(${(up + flap) * open - 60 * (1 - open)} 60 -640)`}>
-      <path d={`M60 -640 C ${200 * len} -${900 * len} ${520 * len} -${980 * len} ${700 * len} -${900 * len} C ${560 * len} -${780 * len} ${420 * len} -${700 * len} 70 -560 Z`} fill={wc} opacity={0.92 - dark * 0.2} />
-      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M${90 + i * 10} ${-600 - i * 6} C ${220 * len + i * 40} ${-820 * len + i * 20} ${420 * len + i * 30} ${-880 * len + i * 14} ${600 * len - i * 30} ${-880 * len + i * 26}`} stroke={dark > 0.5 ? "#3A0A06" : "#D8B870"} strokeWidth={3} fill="none" opacity={0.55} />)}
-      <path d={`M60 -640 C ${200 * len} -${900 * len} ${520 * len} -${980 * len} ${700 * len} -${900 * len}`} stroke={wr} strokeWidth={5} fill="none" opacity={0.9} />
-    </g>
+  const flap = Math.sin(t * 1.4) * 4;
+  const D = dark > 0.5;
+  const wing = (side: number, up: number, len: number) => (
+    <g transform={`scale(${side} 1) rotate(${(up + flap) * open - 50 * (1 - open)} 40 -620)`}><Wing len={len} dark={dark} t={t} /></g>
   );
-  const gemsOn = 1 - dark * 0.7;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-      <ellipse cx={0} cy={-700} rx={620} ry={760} fill={dark > 0.5 ? EMBER : GOLD} opacity={0.22 * (1 - dark * 0.4)} filter="url(#cb40)" />
-      {wing(1, 18, 1, 0)}{wing(-1, 18, 1, 0)}{wing(1, -38, 0.78, 1)}{wing(-1, -38, 0.78, 1)}
-      {/* manto */}
-      <path d="M-150 -700 C -170 -500 -230 -200 -270 0 L 270 0 C 230 -200 170 -500 150 -700 Z" fill={dark > 0.5 ? "#0C0404" : "#1A1830"} />
-      <path d="M-150 -700 C -170 -500 -230 -200 -270 0" stroke={dark > 0.5 ? EMBER : GOLD} strokeWidth={6} fill="none" />
-      <path d="M150 -700 C 170 -500 230 -200 270 0" stroke={dark > 0.5 ? EMBER : WHITE} strokeWidth={6} fill="none" opacity={0.9} />
-      {/* piedras engastadas en oro */}
-      {Array.from({ length: 30 }, (_, i) => {
-        const r = Math.floor(i / 5), c = i % 5; const gx = (c - 2) * (52 + r * 10), gy = -620 + r * 100; const gi = (i + r) % 5;
-        const on = hl < 0 || hl === gi ? 1 : 0.35; const tw = 0.7 + 0.3 * Math.sin(t * 5 + i * 1.7);
-        return (<g key={i} transform={`translate(${gx} ${gy}) rotate(45)`} opacity={on}>
-          <rect x={-17} y={-17} width={34} height={34} fill={dark > 0.5 ? "#2A0A06" : GOLD} />
-          <rect x={-11} y={-11} width={22} height={22} fill={dark > 0.5 ? (gi === 0 ? EMBER : "#1A0A08") : GEMS[gi][0]} />
-          <rect x={-8} y={-8} width={7} height={7} fill="#FFFFFF" opacity={0.8 * tw * gemsOn} />
-        </g>);
-      })}
-      {/* cabeza con halo */}
-      <circle cx={0} cy={-800} r={140} fill="none" stroke={dark > 0.5 ? "#5A1408" : GOLD} strokeWidth={8} opacity={0.8 * (1 - dark)} />
-      <ellipse cx={0} cy={-800} rx={66} ry={82} fill={dark > 0.5 ? "#0A0404" : "#2A2236"} />
-      <path d="M60 -830 C 66 -790 60 -760 40 -730" stroke={dark > 0.5 ? EMBER : WHITE} strokeWidth={5} fill="none" />
-      <ellipse cx={-22} cy={-806} rx={10} ry={5} fill={dark > 0.5 ? EMBER : "#FFF4C8"} /><ellipse cx={22} cy={-806} rx={10} ry={5} fill={dark > 0.5 ? EMBER : "#FFF4C8"} />
+      <defs>
+        <linearGradient id="chW0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFF4D8" /><stop offset="60%" stopColor="#F2D58A" /><stop offset="100%" stopColor="#B88A3A" /></linearGradient>
+        <linearGradient id="chW1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFFFFF" /><stop offset="100%" stopColor="#F4E2B0" /></linearGradient>
+        <linearGradient id="chR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor={D ? "#0A0404" : "#2A2448"} /><stop offset="45%" stopColor={D ? "#140606" : "#14122A"} /><stop offset="100%" stopColor={D ? "#2A0A06" : "#3A2E58"} /></linearGradient>
+        <radialGradient id="chF"><stop offset="0%" stopColor="#FFFFFF" /><stop offset="45%" stopColor="#FFF2CC" /><stop offset="100%" stopColor="#FFD36A" stopOpacity={0} /></radialGradient>
+      </defs>
+      <ellipse cx={0} cy={-700} rx={720} ry={820} fill={D ? EMBER : GOLD} opacity={0.2 * (1 - dark * 0.5)} filter="url(#cb40)" />
+      {wing(1, 40, 0.78)}{wing(-1, 40, 0.78)}{wing(1, -18, 1)}{wing(-1, -18, 1)}
+      {/* cuerpo: hombros anchos, brazos, cintura con cinto de oro, manto que se abre */}
+      <path d="M-110 -720 C -190 -715 -230 -690 -240 -640 L -220 -520 C -170 -480 -140 -420 -130 -380 C -170 -250 -240 -120 -300 0 L 300 0 C 240 -120 170 -250 130 -380 C 140 -420 170 -480 220 -520 L 240 -640 C 230 -690 190 -715 110 -720 Z" fill="url(#chR)" />
+      {[-200, -100, 0, 100, 200].map((fx, i) => <path key={i} d={`M${fx * 0.3} -360 C ${fx * 0.5} -260 ${fx * 0.8} -130 ${fx} 0`} stroke="#000" strokeWidth={12} opacity={0.3} fill="none" />)}
+      {[-1, 1].map((sd) => <g key={sd}>
+        <path d={`M${sd * 232} -630 C ${sd * 262} -540 ${sd * 268} -440 ${sd * 258} -330`} stroke={D ? "#0C0404" : "#221E3C"} strokeWidth={62} strokeLinecap="round" fill="none" />
+        <path d={`M${sd * 262} -630 C ${sd * 292} -540 ${sd * 296} -440 ${sd * 284} -330`} stroke={sd > 0 ? (D ? EMBER : "#FFF6DC") : D ? "#5A1408" : GOLD} strokeWidth={4} fill="none" opacity={0.85} />
+        <ellipse cx={sd * 258} cy={-310} rx={28} ry={34} fill={D ? "#1A0806" : "#F0D8A8"} />
+        <ellipse cx={sd * 236} cy={-650} rx={58} ry={42} fill={D ? "#2A0A06" : "#C89A3A"} stroke={D ? EMBER : "#FFE9A8"} strokeWidth={4} />
+      </g>)}
+      <path d="M-110 -720 C -190 -715 -230 -690 -240 -640 L -220 -520 C -170 -480 -140 -420 -130 -380 C -170 -250 -240 -120 -300 0" stroke={D ? EMBER : GOLD} strokeWidth={6} fill="none" />
+      <path d="M110 -720 C 190 -715 230 -690 240 -640 L 220 -520 C 170 -480 140 -420 130 -380 C 170 -250 240 -120 300 0" stroke={D ? EMBER : "#FFF6DC"} strokeWidth={6} fill="none" />
+      <rect x={-136} y={-394} width={272} height={26} rx={8} fill={D ? "#3A0A06" : GOLD} />
+      <rect x={-34} y={-750} width={68} height={50} fill={D ? "#0A0404" : "#E8D0A0"} />
+      {/* pectoral 3×3 en oro (Ez 28:13) */}
+      <rect x={-98} y={-650} width={196} height={200} rx={16} fill={D ? "#1A0806" : "#C89A3A"} stroke={D ? "#3A0A06" : "#FFE9A8"} strokeWidth={5} />
+      {PECT.map((gi, i) => { const gx = -62 + (i % 3) * 62, gy = -612 + Math.floor(i / 3) * 62; const on = hl < 0 || hl === gi ? 1 : 0.25; const tw = 0.6 + 0.4 * Math.sin(t * 4 + i * 1.9);
+        return <g key={i} opacity={on}>
+          <circle cx={gx} cy={gy} r={26} fill={D ? "#2A0A06" : "#8A6420"} />
+          <ellipse cx={gx} cy={gy} rx={19} ry={21} fill={D ? (gi === 0 ? EMBER : "#140606") : GEMS[gi][0]} />
+          <ellipse cx={gx - 6} cy={gy - 7} rx={6} ry={4} fill="#FFFFFF" opacity={0.85 * tw * (1 - dark)} />
+          {hl === gi && <circle cx={gx} cy={gy} r={60} fill={GEMS[gi][0]} opacity={0.5} filter="url(#cb16)" />}
+        </g>; })}
+      {/* cabello y rostro de luz */}
+      <path d="M-80 -820 C -110 -760 -120 -690 -100 -640 M80 -820 C 110 -760 120 -690 100 -640" stroke={D ? "#1A0806" : "#E8C070"} strokeWidth={26} fill="none" strokeLinecap="round" />
+      <ellipse cx={0} cy={-810} rx={70} ry={88} fill={D ? "#0A0404" : "url(#chF)"} />
+      {!D && <circle cx={0} cy={-810} r={190} fill="#FFF6DC" opacity={0.35} filter="url(#cb40)" />}
+      {D && <><ellipse cx={-24} cy={-816} rx={11} ry={5} fill={EMBER} /><ellipse cx={24} cy={-816} rx={11} ry={5} fill={EMBER} /><circle cx={0} cy={-816} r={60} fill={EMBER} opacity={0.25} filter="url(#cb16)" /></>}
+      <circle cx={0} cy={-810} r={150} fill="none" stroke={D ? "#5A1408" : GOLD} strokeWidth={6} opacity={0.7 * (1 - dark)} />
     </g>
   );
 };
@@ -78,13 +107,13 @@ const Rays: React.FC<{ cx: number; cy: number; o?: number; c?: string; t: number
 const worlds: World[] = [
   // 1 · 0–2.7 · CONTRAPICADO: el querubín de luz, alas abriéndose a contraluz, piedras centelleando. Se entiende en 1 segundo.
   { at: 0, draw: (lt, t) => (<g>
-    <Sky id="a1" stops={[[0, "#0A0E24"], [45, "#3A3A6A"], [75, "#D8A860"], [100, "#2A1C14"]]} />
-    <Rays cx={540} cy={1050} t={t} />
-    <Clouds t={t} o={0.45} />
     <Cam t={t} k={[[0, 540, 1150, 0.8], [2.7, 540, 1050, 0.95]]}>
-      <circle cx={540} cy={1000} r={420} fill="url(#cLight)" opacity={0.9} />
+      <CineSky t={t} top="#070A1E" mid="#3A3058" low="#E0A860" c1={[0.55, 0.5, 0.62]} c2={[0.95, 0.78, 0.5]} seed={4} />
+      <Glow x={540} y={1050} r={900} c="#FFE2A0" o={0.9} />
+      <GodRays x={540} y={1000} t={t} dir={-Math.PI / 2} spread={2.6} n={14} c="#FFF0C8" />
+      <Haze t={t} y={1700} c="#F0C890" o={0.45} />
       <Cherub x={540} y={1800} s={1.15} t={t} open={io3(t, 0, 1.4) * 0.6 + 0.4} />
-      <Embers t={t} n={30} c={GOLD} />
+      <Motes t={t} c="#FFE6B0" n={60} />
     </Cam>
   </g>) },
   // 2 · 2.7–7.8 · "no se parece en nada a lo que te enseñaron": el diablo rojo de caricatura se agrieta y estalla en luz.
@@ -102,15 +131,17 @@ const worlds: World[] = [
   } },
   // 3 · 7.8–13.0 · GENERAL: el Edén al amanecer, ríos de luz; el querubín protector de pie, alas extendidas sobre el huerto.
   { at: 7.8, draw: (lt, t) => (<g>
-    <Sky id="a3" stops={[[0, "#1A2A4A"], [50, "#E8B878"], [70, "#FFE8B8"], [100, "#1E3A18"]]} />
     <Cam t={t} k={[[7.8, 540, 1100, 0.6], [13.0, 540, 1000, 0.75]]}>
+      <CineSky t={t} top="#1A2A4A" mid="#D8A878" low="#FFE8B8" c1={[0.95, 0.85, 0.7]} c2={[1, 0.92, 0.78]} o2={0.6} seed={12} />
+      <GodRays x={540} y={900} t={t} dir={Math.PI / 2} spread={2.8} n={12} />
       <circle cx={540} cy={900} r={260} fill={WHITE} opacity={0.9} /><circle cx={540} cy={900} r={700} fill="url(#cLight)" />
       <path d="M-700 1300 Q 540 1180 1800 1300 L 1800 2600 L -700 2600 Z" fill="#1E4A1A" />
       {[-400, -150, 180, 900, 1200, 1500].map((x, i) => <g key={i}><rect x={x - 16} y={1080 + (i % 2) * 40} width={32} height={260} fill="#2A1A0C" /><ellipse cx={x} cy={1060 + (i % 2) * 40} rx={170} ry={130} fill={i % 2 ? "#2E6A22" : "#3A7A2A"} /><ellipse cx={x + 40} cy={1020 + (i % 2) * 40} rx={90} ry={60} fill="#5A9A3A" opacity={0.6} />{Array.from({ length: 5 }, (_, k) => <circle key={k} cx={x - 80 + k * 40} cy={1040 + rnd(i * 5 + k) * 80} r={10} fill="#E8402A" />)}</g>)}
       <path d={`M540 1320 Q 420 1600 300 2000 M540 1320 Q 680 1600 900 2000`} stroke="#9AD8FF" strokeWidth={34} fill="none" opacity={0.7} />
       <path d={`M540 1320 Q 420 1600 300 2000`} stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5 + 0.3 * Math.sin(t * 3)} />
+      <Haze t={t} y={1340} c="#FFF0D0" o={0.5} />
       <Cherub x={540} y={1330} s={0.42} t={t} />
-      <Embers t={t} n={20} c="#FFF4C0" />
+      <Motes t={t} c="#FFF4C0" n={50} rise={20} />
     </Cam>
   </g>) },
   // 4 · 13.0–17.7 · PRIMER PLANO del rostro con halo: "lleno de sabiduría, perfecto en hermosura". Acercamiento lento.
@@ -129,7 +160,7 @@ const worlds: World[] = [
     const col = hl >= 0 ? GEMS[hl][0] : GOLD;
     return (<g>
       <rect width={1080} height={1920} fill="#0A0814" />
-      <Cam t={t} k={[[17.7, 540, 1300, 1.6], [19.6, 420, 1230, 3.4], [21.0, 660, 1230, 3.4], [22.6, 520, 1330, 3.4], [24.3, 540, 1300, 2.0], [25.1, 540, 1250, 1.6]]}>
+      <Cam t={t} k={[[17.7, 540, 1300, 1.5], [19.6, 478, 1288, 4.2], [20.3, 540, 1288, 4.2], [21.1, 602, 1288, 4.2], [21.9, 478, 1350, 4.2], [22.6, 540, 1350, 4.2], [24.3, 540, 1320, 2.0], [25.1, 540, 1250, 1.5]]}>
         <circle cx={540} cy={1250} r={700} fill={col} opacity={0.18} filter="url(#cb40)" />
         <Cherub x={540} y={1900} s={1.0} t={t} hl={hl} />
       </Cam>
@@ -139,13 +170,14 @@ const worlds: World[] = [
   } },
   // 6 · 25.1–29.2 · GENERAL: camina en medio de piedras de fuego, en la cima del monte santo; cámara baja, contraluz dorado.
   { at: 25.1, draw: (lt, t) => (<g>
-    <Sky id="a6" stops={[[0, "#1A0A10"], [50, "#6A2A1A"], [80, "#E8883A"], [100, "#1A0804"]]} />
     <Cam t={t} k={[[25.1, 300, 1200, 0.75], [29.2, 760, 1150, 0.9]]}>
+      <CineSky t={t} top="#12060A" mid="#5A1E16" low="#F08A3A" c1={[0.5, 0.2, 0.15]} c2={[0.9, 0.45, 0.2]} seed={21} />
       <circle cx={540} cy={900} r={600} fill="url(#cFire)" opacity={0.6} />
       <path d="M-700 1400 L 200 700 L 540 600 L 900 720 L 1800 1400 L 1800 2600 L -700 2600 Z" fill="#1A0A06" />
       <FireStones t={t} y={1380} />
+      <Haze t={t} y={1300} c="#FF8A40" o={0.35} />
       <Cherub x={260 + (t - 25.1) * 90} y={1370} s={0.5} t={t} />
-      <Embers t={t} n={40} c="#FFB060" />
+      <Motes t={t} c="#FFB060" n={70} rise={90} />
     </Cam>
   </g>) },
   // 7 · 29.2–34.1 · la voz de Dios: un haz de luz desde arriba; el querubín de rodillas, pequeño, bañado en luz (picado).
@@ -206,13 +238,14 @@ const worlds: World[] = [
     </g>);
     const fall = io(t, 49.6, 52.7);
     return (<g>
-      <Sky id="a10b" stops={[[0, "#05030A"], [55, "#3A0A0A"], [100, "#140404"]]} />
       <Cam t={t} k={[[48.0, 540, 960, 0.9], [52.7, 540, 1100, 0.8]]}>
+        <CineSky t={t} top="#040208" mid="#2A0808" low="#5A140A" c1={[0.35, 0.08, 0.06]} c2={[0.6, 0.15, 0.08]} seed={30} speed={30} />
         <path d="M-700 1700 Q 540 1600 1800 1700 L 1800 2600 L -700 2600 Z" fill="#0A0606" />
         <g transform={`translate(${180 + fall * 520} ${-100 + fall * 1650}) rotate(${150})`}>
           <path d="M0 0 L -40 -900 L 40 -900 Z" fill="url(#cFire)" opacity={0.9} />
           <path d="M0 0 L -14 -700 L 14 -700 Z" fill="#FFE0A0" opacity={0.7} />
-          <Cherub x={0} y={120} s={0.22} t={t} dark={1} />
+          <Cherub x={0} y={160} s={0.34} t={t} dark={1} />
+          <circle cx={0} cy={-60} r={120} fill={EMBER} opacity={0.5} filter="url(#cb40)" />
         </g>
         <Embers t={t} n={50} c={EMBER} />
         <circle cx={700} cy={1650} r={400 * io(t, 52.3, 52.7)} fill={EMBER} opacity={io(t, 52.3, 52.7) * 0.6} filter="url(#cb40)" />
