@@ -58,3 +58,33 @@ Con la cara todavía hinchada.
 Y ese chico que lloró aquel día… terminó siendo campeón de Japón.
 Así que si hoy te tocó perder, llora. Llora todo lo que necesites.
 Pero mañana… vuelve.
+
+---
+# v4 (fórmula de las 3 referencias: idea que le da la vuelta → porque → tríada → gym → anime con revelación → "y quizás" → cierre)
+
+## 1. Nadie sabe lo que te costó (Ippo) ~55 s
+Validación: "nadie sabe lo que te costó" 52,9 M EE. UU. / 23,4 M MX.
+Todos van a ver lo que lograste… pero nadie va a saber lo que te costó.
+Porque la gente no ve las mañanas que te levantaste cansado. No ve las veces que comiste lo mismo. No ve las noches que pensaste en rendirte.
+Solo ve el resultado… y cree que fue suerte.
+Y lo mismo pasa en el gimnasio. Te dicen "qué buena genética"… y no saben que llevas dos años sin faltar un solo día.
+Y a Ippo le pasó igual. La primera vez que golpeó un saco, todo el gimnasio se quedó callado. Nadie entendía cómo un chico tan tímido pegaba tan fuerte.
+Hasta que lo supieron: desde niño, cada mañana antes de la escuela, cargaba las cajas del bote de pesca de su mamá.
+Años cargando peso… sin saber que estaba entrenando.
+Y quizás a ti te está pasando lo mismo. Eso que hoy cargas, eso que nadie ve, eso que te cansa…
+no te está rompiendo. Te está haciendo fuerte.
+Así que sigue. Que un día te van a preguntar cómo lo hiciste… y vas a sonreír, porque solo tú lo sabes.
+
+## 2. Si te cuesta (Goku) ~55 s
+Validación: "si te cuesta es porque estás creciendo" 37 M EE. UU. / 7,2 M MX.
+Si te está costando… es porque estás creciendo.
+Porque lo fácil no te cambia. Lo fácil te deja igual.
+Lo que te cambia es lo que te pesa, lo que te cansa, lo que te hace dudar.
+Y lo mismo pasa en el gimnasio. El peso que levantas fácil no te da músculo. Te lo da la última repetición, esa que te tiembla, esa que casi no sale.
+Y a Goku le pasó igual. Camino a Namek se encerró en una nave con cien veces la gravedad de la Tierra.
+Al principio no podía ni pararse. Se cayó. Se lastimó. Terminó en el suelo sin poder moverse.
+Pero cada día aguantaba un poco más.
+Y cuando por fin salió de esa nave… era más fuerte que nunca.
+Y quizás tú estás en tu propia nave ahora mismo. Todo te pesa. Todo te cuesta.
+No es que la vida esté contra ti. Es que te está subiendo la gravedad.
+Así que no pidas que pese menos. Pide ser más fuerte.
