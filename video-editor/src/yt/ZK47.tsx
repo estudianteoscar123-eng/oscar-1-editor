@@ -278,6 +278,6 @@ const worlds: World[] = [
 ];
 
 export const { C: ZKAngeles72, total: ZK47_TOTAL } = makeFilm({
-  worlds, W, voice: "zk47/voz.mp3", songVol: 0,
+  worlds, W, voice: "zk47/voz.mp3", songVol: 0, cine: true,
   keys: ["angeles", "jesus", "noche", "arrestaron", "numero", "aterrador", "getsemani", "multitud", "espadas", "antorchas", "judas", "pedro", "espada", "oreja", "detuvo", "padre", "legiones", "legion", "romana", "soldados", "angel", "noche", "cuenta", "punado", "llamo", "ataran", "golpearan", "cruz", "salvarse", "ti", "palabra", "callado"],
 });

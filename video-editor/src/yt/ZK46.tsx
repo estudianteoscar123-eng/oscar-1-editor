@@ -289,6 +289,6 @@ const worlds: World[] = [
 ];
 
 export const { C: ZKLucifer, total: ZK46_TOTAL } = makeFilm({
-  worlds, W, voice: "zk46/voz.mp3", songVol: 0,
+  worlds, W, voice: "zk46/voz.mp3", songVol: 0, cine: true,
   keys: ["lucifer", "caer", "biblia", "nada", "ezequiel", "querubin", "eden", "dios", "sabiduria", "hermosura", "piedras", "rubi", "diamante", "zafiro", "onice", "esmeralda", "oro", "fuego", "perfecto", "maldad", "guerra", "tentacion", "mismo", "corazon", "hermoso", "cayo", "orgullo", "ruido", "necesitas"],
 });

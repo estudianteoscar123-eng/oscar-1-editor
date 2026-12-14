@@ -196,10 +196,20 @@ export const Sheep: React.FC<{ x: number; y: number; s?: number; flip?: boolean;
 );
 export const Vig: React.FC<{ o?: number }> = ({ o = 0.75 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 48%, rgba(0,0,0,${o}) 100%)` }} />;
 
+// capa de lente (cine): bokeh cercano que flota + sombras desenfocadas en primer plano
+const Lens: React.FC<{ t: number }> = ({ t }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute" }}>
+    {Array.from({ length: 9 }, (_, i) => { const x = (rnd(i + 70) * 1300 + t * (8 + rnd(i) * 14)) % 1300 - 110; const y = 200 + rnd(i + 71) * 1500 + Math.sin(t * 0.4 + i) * 30; const r = 30 + rnd(i + 72) * 60;
+      return <circle key={i} cx={x} cy={y} r={r} fill="#FFF2D8" opacity={0.05 + rnd(i + 73) * 0.06} filter="url(#cb8)" />; })}
+    <ellipse cx={-60} cy={1960} rx={420} ry={260} fill="#000" opacity={0.55} filter="url(#cb40)" />
+    <ellipse cx={1140} cy={1980} rx={380} ry={240} fill="#000" opacity={0.5} filter="url(#cb40)" />
+  </svg>
+);
+
 // ---------- motor de mundos ----------
 export type World = { at: number; draw: (lt: number, t: number) => React.ReactNode };
 type Wd = { w: string; s: number; e: number };
-export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: string[]; songAt?: number; songVol?: number; sfx?: string; fade?: number }) => {
+export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: string[]; songAt?: number; songVol?: number; sfx?: string; fade?: number; cine?: boolean }) => {
   const END = o.W[o.W.length - 1].e;
   const total = Math.round((END + 1.0) * FPS);
   const keys = new Set(o.keys);
@@ -212,11 +222,22 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
     const lt = t - cur.at, fade = i > 0 ? 1 - io(lt, 0, FD) : 0;
     return (
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-        <svg width={1080} height={1920} style={{ position: "absolute" }}>
+        <svg width={1080} height={1920} style={{ position: "absolute", filter: o.cine ? "contrast(1.1) saturate(1.14)" : undefined }}>
           <CommonDefs />
-          {cur.draw(lt, t)}
-          {prev && fade > 0 ? <g opacity={fade}>{prev.draw(t - prev.at, t)}</g> : null}
+          {o.cine ? <defs><filter id="cineBloom" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="1.8 0 0 0 -1.0  0 1.8 0 0 -1.0  0 0 1.8 0 -1.0  0 0 0 1 0" result="hi" />
+            <feGaussianBlur in="hi" stdDeviation={26} result="bl" />
+            <feGaussianBlur in="hi" stdDeviation="110 2" result="st0" />
+            <feColorMatrix in="st0" type="matrix" values="0.5 0 0 0 0  0 0.7 0 0 0  0 0 1.2 0 0  0 0 0 1 0" result="st" />
+            <feBlend in="SourceGraphic" in2="bl" mode="screen" result="a" />
+            <feBlend in="a" in2="st" mode="screen" />
+          </filter></defs> : null}
+          <g filter={o.cine ? "url(#cineBloom)" : undefined}>
+            {cur.draw(lt, t)}
+            {prev && fade > 0 ? <g opacity={fade}>{prev.draw(t - prev.at, t)}</g> : null}
+          </g>
         </svg>
+        {o.cine ? <Lens t={t} /> : null}
         <Vig />
         <Finish f={f} />
         {getInputProps().noCap ? null : <Cap t={t} W={o.W} keys={keys} />}
