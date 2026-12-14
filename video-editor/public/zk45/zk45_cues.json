@@ -1,0 +1,132 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKBestia7.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/sea.mp3",
+   "role": "ambience",
+   "label": "mar",
+   "gain_db": -16,
+   "loop_to": 6.0,
+   "fade_in": 0.3,
+   "fade_out": 0.6,
+   "anchor": "start"
+  },
+  {
+   "t": 0.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/monster.mp3",
+   "role": "accent",
+   "label": "bestia",
+   "gain_db": -9,
+   "max_dur": 2.0
+  },
+  {
+   "t": 4.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/crowd.mp3",
+   "role": "ambience",
+   "label": "multitud",
+   "gain_db": -15,
+   "max_dur": 2.5,
+   "fade_out": 0.5
+  },
+  {
+   "t": 6.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/wh2.mp3",
+   "role": "whoosh",
+   "label": "corte",
+   "gain_db": -9,
+   "max_dur": 0.8
+  },
+  {
+   "t": 8.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/parch.mp3",
+   "role": "foley",
+   "label": "rollo",
+   "gain_db": -12,
+   "max_dur": 1.8
+  },
+  {
+   "t": 9.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/wh3.mp3",
+   "role": "whoosh",
+   "label": "sube del mar",
+   "gain_db": -9,
+   "max_dur": 1.2
+  },
+  {
+   "t": 14.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/chain.mp3",
+   "role": "impact",
+   "label": "corona",
+   "gain_db": -10,
+   "max_dur": 1.0
+  },
+  {
+   "t": 16.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/cat.mp3",
+   "role": "accent",
+   "label": "leopardo",
+   "gain_db": -10,
+   "max_dur": 1.4
+  },
+  {
+   "t": 18.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/bear.mp3",
+   "role": "accent",
+   "label": "oso",
+   "gain_db": -10,
+   "max_dur": 1.4
+  },
+  {
+   "t": 22.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/slash.mp3",
+   "role": "impact",
+   "label": "herida",
+   "gain_db": -8,
+   "max_dur": 1.2
+  },
+  {
+   "t": 24.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/heal.mp3",
+   "role": "accent",
+   "label": "sana",
+   "gain_db": -11,
+   "max_dur": 2.0
+  },
+  {
+   "t": 36.7,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/sub.mp3",
+   "role": "impact",
+   "label": "se le dio",
+   "gain_db": -8,
+   "max_dur": 2.0
+  },
+  {
+   "t": 41.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/sand.mp3",
+   "role": "foley",
+   "label": "42 meses",
+   "gain_db": -12,
+   "max_dur": 3.0
+  },
+  {
+   "t": 47.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/crack.mp3",
+   "role": "impact",
+   "label": "fecha",
+   "gain_db": -9,
+   "max_dur": 1.0
+  },
+  {
+   "t": 50.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/lava.mp3",
+   "role": "ambience",
+   "label": "lago de fuego",
+   "gain_db": -13,
+   "loop_to": 55.5,
+   "fade_in": 0.4,
+   "fade_out": 0.8
+  }
+ ]
+}

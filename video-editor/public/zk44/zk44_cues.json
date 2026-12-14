@@ -1,0 +1,142 @@
+{
+ "video": "/home/user/oscar-1-editor/video-editor/output/raw-ZKLangostas.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/drone.mp3",
+   "role": "ambience",
+   "label": "drone",
+   "gain_db": -18,
+   "loop_to": 6.4,
+   "fade_in": 0.3,
+   "fade_out": 0.6,
+   "anchor": "start"
+  },
+  {
+   "t": 0.15,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/horse.mp3",
+   "role": "accent",
+   "label": "bestia",
+   "gain_db": -10,
+   "max_dur": 1.6
+  },
+  {
+   "t": 5.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/sting.mp3",
+   "role": "impact",
+   "label": "aguijon",
+   "gain_db": -7,
+   "max_dur": 1.2
+  },
+  {
+   "t": 6.4,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/wh1.mp3",
+   "role": "whoosh",
+   "label": "corte",
+   "gain_db": -9,
+   "max_dur": 0.8
+  },
+  {
+   "t": 6.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/scroll.mp3",
+   "role": "foley",
+   "label": "rollo",
+   "gain_db": -12,
+   "max_dur": 2.0
+  },
+  {
+   "t": 10.9,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/trumpet.mp3",
+   "role": "accent",
+   "label": "trompeta",
+   "gain_db": -9,
+   "max_dur": 2.5
+  },
+  {
+   "t": 13.3,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/abyss.mp3",
+   "role": "impact",
+   "label": "abismo",
+   "gain_db": -8,
+   "max_dur": 3.0
+  },
+  {
+   "t": 15.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/smoke.mp3",
+   "role": "whoosh",
+   "label": "humo",
+   "gain_db": -10,
+   "max_dur": 2.0
+  },
+  {
+   "t": 18.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/swarm.mp3",
+   "role": "ambience",
+   "label": "enjambre",
+   "gain_db": -14,
+   "loop_to": 24.6,
+   "fade_in": 0.4,
+   "fade_out": 0.6
+  },
+  {
+   "t": 24.6,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/riser.mp3",
+   "role": "riser",
+   "label": "subida",
+   "gain_db": -12,
+   "max_dur": 1.4
+  },
+  {
+   "t": 30.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/lion.mp3",
+   "role": "accent",
+   "label": "leon",
+   "gain_db": -9,
+   "max_dur": 1.6
+  },
+  {
+   "t": 32.2,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/armor.mp3",
+   "role": "foley",
+   "label": "hierro",
+   "gain_db": -9,
+   "max_dur": 1.2
+  },
+  {
+   "t": 34.5,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/chariots.mp3",
+   "role": "ambience",
+   "label": "carros",
+   "gain_db": -12,
+   "max_dur": 4.0,
+   "fade_out": 0.6
+  },
+  {
+   "t": 42.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/boom.mp3",
+   "role": "impact",
+   "label": "abadon",
+   "gain_db": -7,
+   "max_dur": 2.5
+  },
+  {
+   "t": 47.0,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/grass.mp3",
+   "role": "ambience",
+   "label": "hierba",
+   "gain_db": -17,
+   "loop_to": 54.6,
+   "fade_in": 0.5,
+   "fade_out": 0.8
+  },
+  {
+   "t": 52.8,
+   "file": "/home/user/oscar-1-editor/video-editor/public/sfx/earshot/zk44/choir.mp3",
+   "role": "accent",
+   "label": "sello",
+   "gain_db": -11,
+   "max_dur": 3.0
+  }
+ ]
+}
