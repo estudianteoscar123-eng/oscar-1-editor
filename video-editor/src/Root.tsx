@@ -115,6 +115,8 @@ import { ZKBehemot, ZK42_TOTAL } from "./yt/ZK42";
 import { ZKAngelNoche, ZK43_TOTAL } from "./yt/ZK43";
 import { ZKLangostas, ZK44_TOTAL } from "./yt/ZK44";
 import { ZKBestia7, ZK45_TOTAL } from "./yt/ZK45";
+import { ZKLucifer as ZKLuciferCaida, ZK46_TOTAL } from "./yt/ZK46";
+import { ZKAngeles72, ZK47_TOTAL } from "./yt/ZK47";
 import { SLSolo, SLSOL_TOTAL, SLPesas, SLPES_TOTAL, SLRockLee, SLLEE_TOTAL as SLROCK_TOTAL, SLBurlas, SLBUR_TOTAL, SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL } from "./sl/SLAnime";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
@@ -280,6 +282,8 @@ export const Main = () => {
       <Composition id="ZKAngelNoche" component={ZKAngelNoche} durationInFrames={ZK43_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKLangostas" component={ZKLangostas} durationInFrames={ZK44_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKBestia7" component={ZKBestia7} durationInFrames={ZK45_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKLuciferCaida" component={ZKLuciferCaida} durationInFrames={ZK46_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKAngeles72" component={ZKAngeles72} durationInFrames={ZK47_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLFactura" component={SLFactura} durationInFrames={SLFACT_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLSolo" component={SLSolo} durationInFrames={SLSOL_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLPesas" component={SLPesas} durationInFrames={SLPES_TOTAL} fps={30} width={1080} height={1920} />
