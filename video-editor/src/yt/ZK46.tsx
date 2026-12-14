@@ -120,8 +120,10 @@ const worlds: World[] = [
   { at: 2.7, draw: (lt, t) => {
     const crack = io(t, 4.4, 5.4), burst = io(t, 5.6, 6.4);
     return (<g>
-      <rect width={1080} height={1920} fill="#100808" />
       <Cam t={t} k={[[2.7, 540, 1150, 1.0], [5.6, 540, 1100, 1.25], [7.8, 540, 1050, 0.9]]}>
+        <CineSky t={t} top="#0A0406" mid="#2A0C0C" low="#4A1A10" c1={[0.3, 0.08, 0.06]} c2={[0.5, 0.15, 0.1]} seed={51} />
+        <Glow x={540} y={1100} r={700} c="#FF3A1A" o={0.5 * (1 - burst)} />
+        <Haze t={t} y={1500} c="#5A1A10" o={0.5} />
         <Cartoon x={540} y={1450} o={1 - burst} crack={crack} />
         <circle cx={540} cy={1150} r={900 * burst} fill="url(#cLight)" opacity={burst} />
         <Cherub x={540} y={1800} s={1.0} t={t} o={io(t, 6.0, 7.0)} />
@@ -146,9 +148,10 @@ const worlds: World[] = [
   </g>) },
   // 4 · 13.0–17.7 · PRIMER PLANO del rostro con halo: "lleno de sabiduría, perfecto en hermosura". Acercamiento lento.
   { at: 13.0, draw: (lt, t) => (<g>
-    <Sky id="a4" stops={[[0, "#14122A"], [60, "#5A4A6A"], [100, "#1A1418"]]} />
-    <Rays cx={540} cy={760} t={t} o={0.9} />
     <Cam t={t} k={[[13.0, 540, 900, 1.6], [17.7, 540, 820, 2.2]]}>
+      <CineSky t={t} top="#0A0A20" mid="#3A3258" low="#C89A60" c1={[0.5, 0.45, 0.62]} c2={[0.9, 0.75, 0.5]} seed={61} />
+      <GodRays x={540} y={1090} t={t} dir={-Math.PI / 2} spread={3.0} n={16} />
+      <Motes t={t} c="#FFE6B0" n={40} rise={15} />
       <circle cx={540} cy={800} r={500} fill="url(#cLight)" />
       <Cherub x={540} y={1600} s={1.0} t={t} />
       <circle cx={540} cy={800} r={160} fill={GOLD} opacity={0.25 * io(t, 15.8, 16.6)} filter="url(#cb16)" />
@@ -182,8 +185,10 @@ const worlds: World[] = [
   </g>) },
   // 7 · 29.2–34.1 · la voz de Dios: un haz de luz desde arriba; el querubín de rodillas, pequeño, bañado en luz (picado).
   { at: 29.2, draw: (lt, t) => (<g>
-    <rect width={1080} height={1920} fill="#05060C" />
     <Cam t={t} k={[[29.2, 540, 900, 0.7], [34.1, 540, 1100, 0.9]]}>
+      <CineSky t={t} top="#020308" mid="#0C1020" low="#14182A" c1={[0.15, 0.17, 0.25]} c2={[0.3, 0.32, 0.42]} seed={71} />
+      <GodRays x={540} y={-300} t={t} dir={Math.PI / 2} spread={0.5} n={9} c="#FFFFFF" />
+      <Haze t={t} y={1560} c="#D8DCE8" o={0.35} />
       <path d="M380 -400 L 700 -400 L 980 1600 L 100 1600 Z" fill={WHITE} opacity={0.18 + 0.05 * Math.sin(t * 2)} filter="url(#cb16)" />
       <circle cx={540} cy={-200} r={500} fill="url(#cLight)" />
       <ellipse cx={540} cy={1560} rx={380} ry={60} fill={WHITE} opacity={0.3} filter="url(#cb16)" />
@@ -195,8 +200,8 @@ const worlds: World[] = [
   { at: 34.1, draw: (lt, t) => {
     const crack = io(t, 36.4, 37.4), dim = io(t, 36.6, 38.5) * 0.45;
     return (<g>
-      <rect width={1080} height={1920} fill="#08060A" />
       <g transform={`rotate(${-8 * io(t, 34.1, 35.0)} 540 960)`}>
+        <CineSky t={t} top="#06040A" mid="#2A1420" low="#5A2A18" c1={[0.3, 0.15, 0.15]} c2={[0.55, 0.25, 0.15]} seed={81} speed={20} />
         <Cam t={t} k={[[34.1, 540, 1100, 1.6], [36.4, 540, 1180, 2.6], [38.5, 540, 1180, 2.9]]}>
           <circle cx={540} cy={1100} r={600} fill={dim > 0.2 ? EMBER : GOLD} opacity={0.2} filter="url(#cb40)" />
           <Cherub x={540} y={1800} s={1.0} t={t} dark={dim} />
@@ -211,13 +216,18 @@ const worlds: World[] = [
   { at: 38.5, draw: (lt, t) => {
     const war = t < 40.8, temp = t >= 40.8 && t < 42.5;
     return (<g>
-      <Sky id="a9" stops={[[0, "#0A0A14"], [60, "#2A2030"], [100, "#0A0608"]]} />
+      <CineSky t={t} top="#05050C" mid="#1A1626" low="#2A1A14" c1={[0.22, 0.2, 0.3]} c2={[0.4, 0.3, 0.25]} seed={91} />
+      <Haze t={t} y={1500} c="#6A5A40" o={0.4} />
       {war ? <Cam t={t} k={[[38.5, 540, 960, 1.0], [40.8, 540, 960, 1.2]]}>
         {[-1, 1].map((s) => <path key={s} d={`M${540 - s * 400} 1400 L ${540 + s * 300} 500`} stroke="#C8D0E0" strokeWidth={22} strokeLinecap="round" opacity={0.9 * (1 - io(t, 39.8, 40.6))} />)}
         <circle cx={540} cy={960} r={120} fill={WHITE} opacity={0.5 * flashAt(t, 39.9, 0.3)} filter="url(#cb16)" />
       </Cam> : temp ? <Cam t={t} k={[[40.8, 540, 960, 1.1], [42.5, 540, 960, 1.3]]}>
-        <path d="M200 960 C 300 800 500 1100 620 920 C 720 780 820 1000 900 900" stroke="#3A5A2A" strokeWidth={40} fill="none" strokeLinecap="round" opacity={0.9 * (1 - io(t, 41.6, 42.3))} />
-        <circle cx={900} cy={900} r={14} fill="#E8D040" opacity={1 - io(t, 41.6, 42.3)} />
+        <g opacity={1 - io(t, 41.8, 42.4)}>
+          <path d="M-100 1300 C 100 1100 300 1400 500 1150 C 650 960 800 1100 860 960" stroke="#0E1A0C" strokeWidth={70} fill="none" strokeLinecap="round" />
+          <path d="M-100 1280 C 100 1080 300 1380 500 1130 C 650 940 800 1080 860 940" stroke="#7AA05A" strokeWidth={5} fill="none" opacity={0.7} />
+          <path d="M840 900 C 900 880 960 900 980 940 C 960 980 900 990 850 990 Z" fill="#0E1A0C" stroke="#7AA05A" strokeWidth={4} />
+          <ellipse cx={930} cy={930} rx={10} ry={6} fill="#E8D040" /><path d={`M980 945 l ${30 + Math.sin(t * 20) * 10} -6 M980 945 l ${30 + Math.sin(t * 20) * 10} 8`} stroke="#C81A1A" strokeWidth={4} />
+        </g>
       </Cam> : <Cam t={t} k={[[42.5, 540, 1100, 0.9], [44.3, 540, 1250, 1.4]]}>
         <ellipse cx={540} cy={1350} rx={480} ry={140} fill="#3A2A10" />
         <ellipse cx={540} cy={1350} rx={440} ry={120} fill={GOLD} opacity={0.55} />
@@ -230,9 +240,10 @@ const worlds: World[] = [
   // 10 · 44.3–52.7 · "se enalteció tu corazón": se eleva, gigante, contrapicado (44.3–48) → "cayó": se desploma como un meteoro de fuego hacia la tierra, alas en llamas.
   { at: 44.3, draw: (lt, t) => {
     if (t < 48.0) return (<g>
-      <Sky id="a10" stops={[[0, "#14081A"], [60, "#4A1A2A"], [100, "#0A0408"]]} />
-      <Rays cx={540} cy={900} t={t} c="#FFC890" />
       <Cam t={t} k={[[44.3, 540, 1300, 0.8], [48.0, 540, 1000, 1.05]]}>
+        <CineSky t={t} top="#0A0414" mid="#3A1430" low="#C86A3A" c1={[0.35, 0.15, 0.3]} c2={[0.85, 0.45, 0.3]} seed={101} />
+        <GodRays x={540} y={1150} t={t} dir={-Math.PI / 2} spread={2.8} n={14} c="#FFC890" />
+        <Motes t={t} c="#FFC890" n={50} rise={60} />
         <Cherub x={540} y={1900 - io3(t, 44.3, 47.0) * 300} s={1.2} t={t} dark={io(t, 46.5, 48.0) * 0.4} />
       </Cam>
     </g>);
@@ -255,8 +266,11 @@ const worlds: World[] = [
   } },
   // 11 · 52.7–fin · "El orgullo no hace ruido": primer plano de ti mirándote en un espejo; el reflejo tiene un brillo de oro… frío. Cierre en silencio.
   { at: 52.7, draw: (lt, t) => (<g>
-    <rect width={1080} height={1920} fill="#07060A" />
     <Cam t={t} k={[[52.7, 540, 1000, 1.0], [57.9, 540, 980, 1.18]]}>
+      <rect x={-600} y={-600} width={2300} height={3200} fill="#07060A" />
+      <Glow x={770} y={900} r={600} c="#FFD36A" o={0.35} />
+      <path d="M-200 300 L 60 300 L 260 2200 L -200 2200 Z" fill="#9EC4FF" opacity={0.06} filter="url(#cb16)" />
+      <Motes t={t} c="#C8D0E8" n={30} rise={10} />
       <rect x={560} y={500} width={420} height={900} rx={20} fill="#1A1A24" stroke="#5A5A6A" strokeWidth={10} />
       <rect x={575} y={515} width={390} height={870} rx={14} fill="#2A2A3A" />
       <g opacity={0.7}><Bust x={770} y={1250} s={1.0} front rim={GOLD} side={-1} fill="#0A0A12" /></g>

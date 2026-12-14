@@ -48,6 +48,19 @@ const Host: React.FC<{ t: number; dens: number; y0?: number; y1?: number }> = ({
       <g key={i}><circle cx={x} cy={y} r={2 + z * 5} fill={HALO} opacity={0.5 + 0.4 * Math.sin(t * 2 + i)} /><path d={`M${x - 10 - z * 20} ${y - 3} L ${x} ${y} L ${x + 10 + z * 20} ${y - 3}`} stroke={HALO} strokeWidth={1.5} opacity={0.6} /></g>;
   })}</g>
 );
+// Jesús orando de rodillas (perfil, túnica, cabello largo, borde de luz)
+const Kneel: React.FC<{ x: number; y: number; s?: number; rim?: string; flip?: boolean }> = ({ x, y, s = 1, rim = HALO, flip }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+    <ellipse cx={0} cy={-200} rx={260} ry={300} fill={rim} opacity={0.12} filter="url(#cb40)" />
+    <path d="M-170 0 C -150 -80 -130 -170 -100 -250 C -80 -300 -50 -330 -10 -335 C 30 -330 50 -300 60 -260 C 70 -200 90 -120 120 -60 L 160 0 Z" fill="#05060A" />
+    {[-120, -70, -20].map((fx, i) => <path key={i} d={`M${fx} -260 C ${fx - 10} -160 ${fx - 20} -80 ${fx - 30} 0`} stroke="#000" strokeWidth={8} opacity={0.5} />)}
+    <path d="M30 -310 C 70 -300 100 -280 118 -250" stroke="#05060A" strokeWidth={34} strokeLinecap="round" fill="none" />
+    <ellipse cx={128} cy={-248} rx={22} ry={18} fill="#05060A" />
+    <ellipse cx={8} cy={-382} rx={40} ry={48} fill="#05060A" transform="rotate(18 8 -382)" />
+    <path d="M-30 -410 C -60 -370 -70 -320 -58 -285 L -16 -300 C -28 -330 -18 -372 4 -428 Z" fill="#05060A" />
+    <path d="M40 -405 C 54 -380 52 -350 40 -330 M60 -260 C 70 -200 90 -120 120 -60 L 160 0 M118 -250 C 140 -246 150 -236 150 -226" stroke={rim} strokeWidth={4} fill="none" opacity={0.9} />
+  </g>
+);
 const Olive: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-20 0 C -40 -120 10 -200 -10 -320 M10 0 C 40 -110 0 -220 30 -320" stroke="#0A0C14" strokeWidth={34} fill="none" strokeLinecap="round" />
@@ -78,14 +91,15 @@ const worlds: World[] = [
       <Haze t={t} y={1380} c="#3A4A7A" o={0.6} />
       <path d="M-700 1500 Q 540 1420 1800 1500 L 1800 2600 L -700 2600 Z" fill="#05070C" />
       <Olive x={120} y={1520} s={1.2} /><Olive x={980} y={1520} s={1.1} />
-      <Person x={540} y={1500} s={1.4} p={POSE.kneel} rim={HALO} side={1} robe />
+      <Kneel x={540} y={1500} s={1.25} />
       {[0, 1, 2, 3, 4].map((i) => <Torch key={i} x={1000 + i * 80 - t * 40} y={1490 + (i % 2) * 20} t={t} s={0.5} />)}
     </Cam>
   </g>) },
   // 2 · 3.6–7.3 · "y el número es aterrador": las luces se multiplican y se encienden filas y filas hasta llenar todo; trueno sordo.
   { at: 3.6, draw: (lt, t) => (<g>
-    <Sky id="b2" stops={[[0, "#04081A"], [100, "#0C1834"]]} />
     <Cam t={t} k={[[3.6, 540, 960, 1.3], [7.3, 540, 960, 0.6]]}>
+      <CineSky t={t} top="#02040E" mid="#0C1834" low="#1A2A50" c1={[0.2, 0.26, 0.45]} c2={[0.4, 0.48, 0.7]} seed={42} />
+      <GodRays x={540} y={-600} t={t} dir={Math.PI / 2} spread={1.4} n={12} c="#DDE8FF" o={io(t, 5.4, 6.4)} />
       <Host t={t} dens={0.5 + io(t, 4.6, 6.6) * 1.5} y0={-900} y1={2800} />
       <circle cx={540} cy={960} r={900} fill="url(#cLight)" opacity={0.3 * io(t, 5.6, 6.4)} />
     </Cam>
@@ -93,13 +107,15 @@ const worlds: World[] = [
   </g>) },
   // 3 · 7.3–9.1 · GENERAL: el huerto de olivos bajo la luna; Jesús ora junto a una roca.
   { at: 7.3, draw: (lt, t) => (<g>
-    <Sky id="b3" stops={[[0, "#060C20"], [60, "#1A2A50"], [100, "#06080E"]]} />
     <Cam t={t} k={[[7.3, 540, 1100, 0.7], [9.1, 540, 1150, 0.8]]}>
+      <CineSky t={t} top="#03061A" mid="#14244A" low="#2A3A6A" c1={[0.22, 0.3, 0.5]} c2={[0.45, 0.52, 0.75]} seed={43} />
+      <GodRays x={820} y={420} t={t} dir={Math.PI * 0.62} spread={0.9} n={8} c="#DDE8FF" />
       <circle cx={820} cy={420} r={110} fill="#EAF0FF" /><circle cx={820} cy={420} r={420} fill="url(#cLight)" opacity={0.6} />
       <path d="M-700 1450 Q 540 1360 1800 1450 L 1800 2600 L -700 2600 Z" fill="#06080E" />
       {[-200, 150, 820, 1150].map((x, i) => <Olive key={i} x={x} y={1460} s={0.9 + (i % 2) * 0.3} />)}
-      <path d="M380 1460 Q 460 1330 620 1360 Q 700 1400 700 1460 Z" fill="#141A26" />
-      <Person x={560} y={1420} s={0.6} p={POSE.kneel} rim="#BFD4FF" side={1} robe />
+      <Haze t={t} y={1420} c="#3A4A7A" o={0.55} />
+      <path d="M560 1460 Q 640 1330 800 1360 Q 880 1400 880 1460 Z" fill="#141A26" /><path d="M640 1345 Q 720 1335 800 1362" stroke="#BFD4FF" strokeWidth={3} fill="none" opacity={0.6} />
+      <Kneel x={540} y={1420} s={0.55} rim="#BFD4FF" />
     </Cam>
   </g>) },
   // 4 · 9.1–13.9 · CONTRAPICADO: la multitud entre los árboles, espadas (10.1), palos (11.0), antorchas (11.5); Judas al frente (12.4) se adelanta.
@@ -118,10 +134,11 @@ const worlds: World[] = [
   { at: 13.9, draw: (lt, t) => {
     const draw = io(t, 14.0, 14.6), swing = io3(t, 15.0, 15.6);
     return (<g>
-      <rect width={1080} height={1920} fill="#0A0806" />
       <Cam t={t} k={[[13.9, 540, 960, 1.4], [15.0, 540, 960, 1.1], [16.8, 600, 1000, 1.2]]}>
+        <CineSky t={t} top="#060406" mid="#1A0E0A" low="#3A2010" c1={[0.25, 0.15, 0.1]} c2={[0.5, 0.3, 0.15]} seed={45} speed={25} />
+        <Motes t={t} c="#FFB060" n={40} rise={80} />
         <circle cx={540} cy={900} r={600} fill="url(#cFire)" opacity={0.45} />
-        <g transform={`rotate(${-70 + swing * 140} 380 1300)`}><path d={`M380 1300 L 380 ${1300 - 600 * draw}`} stroke="#E8ECF4" strokeWidth={24} strokeLinecap="round" /><path d="M340 1300 L 420 1300" stroke="#5A3A1A" strokeWidth={30} /></g>
+        <g transform={`rotate(${-70 + swing * 140} 380 1300)`}><path d={`M380 1300 L 380 ${1300 - 600 * draw}`} stroke="#E8ECF4" strokeWidth={24} strokeLinecap="round" /><path d="M340 1300 L 420 1300" stroke="#5A3A1A" strokeWidth={30} /><ellipse cx={380} cy={1345} rx={52} ry={44} fill="#0A0806" stroke={GOLD} strokeWidth={4} /><path d="M380 1390 L 360 1700" stroke="#0A0806" strokeWidth={70} strokeLinecap="round" /></g>
         <path d={`M200 ${700} Q 540 ${600} 900 ${800}`} stroke={HALO} strokeWidth={14} fill="none" opacity={flashAt(t, 15.3, 0.3)} filter="url(#cb8)" />
         <Person x={780} y={1500 + io(t, 15.6, 16.4) * 60} s={1.0} rot={io(t, 15.6, 16.4) * 35} p={POSE.stand} rim={GOLD} side={-1} />
       </Cam>
@@ -132,12 +149,13 @@ const worlds: World[] = [
   { at: 16.8, draw: (lt, t) => {
     const open = io(t, 22.0, 23.4);
     return (<g>
-      <Sky id="b6" stops={[[0, "#060A1C"], [100, "#10182E"]]} />
       <Cam t={t} k={[[16.8, 540, 1000, 1.0], [21.8, 540, 980, 1.2], [24.1, 540, 900, 0.9]]}>
+        <CineSky t={t} top="#03061A" mid="#10182E" low="#1A2440" c1={[0.2, 0.25, 0.42]} c2={[0.38, 0.45, 0.65]} seed={46} />
+        <GodRays x={540} y={-400} t={t} dir={Math.PI / 2} spread={1.6} n={12} c="#DDE8FF" o={open} />
         <circle cx={540} cy={500} r={300 + 900 * open} fill="url(#cLight)" opacity={0.3 + 0.6 * open} />
         <Host t={t} dens={open * 1.2} y0={-300} y1={900} />
         <Bust x={460} y={1500} s={1.7} rim={HALO} side={1} beard hair glow={open > 0 ? HALO : undefined} />
-        <g transform={`translate(${880} ${1300 - io(t, 16.8, 17.4) * 160})`}><ellipse cx={0} cy={0} rx={70} ry={90} fill="#06070C" stroke={HALO} strokeWidth={4} /><path d="M-40 90 L 40 90 L 60 400 L -60 400 Z" fill="#06070C" /></g>
+        <g transform={`translate(860 ${1420 - io(t, 16.8, 17.4) * 180})`}><path d="M-60 0 L -60 -150 C -60 -175 -40 -175 -38 -150 L -36 -210 C -36 -235 -12 -235 -12 -210 L -10 -230 C -10 -255 14 -255 14 -230 L 16 -205 C 16 -230 40 -230 40 -205 L 40 -60 C 60 -100 86 -90 76 -60 L 40 40 L -40 60 Z" fill="#06070C" stroke={HALO} strokeWidth={4} /></g>
       </Cam>
     </g>);
   } },
@@ -162,8 +180,9 @@ const worlds: World[] = [
   { at: 30.7, draw: (lt, t) => {
     const pass = io(t, 32.6, 36.2);
     return (<g>
-      <Sky id="b8" stops={[[0, "#04060E"], [60, "#101A30"], [100, "#06060A"]]} />
       <Cam t={t} k={[[30.7, 540, 1100, 0.8], [33.6, 540, 1150, 0.7], [37.1, 540, 1150, 0.65]]}>
+        <CineSky t={t} top="#02040A" mid="#0C1428" low="#1A1A28" c1={[0.18, 0.2, 0.32]} c2={[0.35, 0.36, 0.5]} seed={48} />
+        <Haze t={t} y={1250} c="#3A3A5A" o={0.5} />
         <path d="M-900 1250 L 2000 1250 L 2000 2600 L -900 2600 Z" fill="#08080C" />
         {Array.from({ length: 160 }, (_, i) => { const x = -800 + (i % 20) * 140 + (Math.floor(i / 20) % 2) * 70; const y = 1280 + Math.floor(i / 20) * 80; const out = x < -800 + pass * 2700;
           return <g key={i}><path d={`M${x - 30} ${y} L ${x} ${y - 50} L ${x + 30} ${y} Z`} fill="#141418" />{!out && <circle cx={x + 50} cy={y - 6} r={8} fill="#FFA040" />}{!out && <circle cx={x + 50} cy={y - 6} r={26} fill={GOLD} opacity={0.25} filter="url(#cb8)" />}</g>; })}
@@ -179,8 +198,9 @@ const worlds: World[] = [
       {Array.from({ length: 60 }, (_, i) => <path key={i} d={`M${-600 + (i % 15) * 160} ${-200 + Math.floor(i / 15) * 700} l 0 -120`} stroke={HALO} strokeWidth={4} opacity={0.6} />)}
     </Cam>
   </g>) : (<g>
-    <rect width={1080} height={1920} fill="#07080C" />
     <Cam t={t} k={[[40.0, 540, 1100, 0.8], [43.1, 540, 1100, 1.2]]}>
+      <CineSky t={t} top="#02040E" mid="#0A1020" low="#1A140E" c1={[0.18, 0.2, 0.3]} c2={[0.35, 0.3, 0.25]} seed={49} />
+      <GodRays x={540} y={-600} t={t} dir={Math.PI / 2} spread={1.2} n={10} c="#DDE8FF" />
       <circle cx={540} cy={1100} r={500} fill="url(#cFire)" opacity={0.4} />
       <Mob t={t} x0={160} y={1250} n={8} s={0.9} />
       <rect x={-600} y={-400} width={2300} height={700} fill={HALO} opacity={0.1} filter="url(#cb40)" />
@@ -188,16 +208,19 @@ const worlds: World[] = [
   </g>) },
   // 10 · 43.1–48.7 · "pero no los llamó": las luces del cielo se quedan quietas; DETALLE manos atadas con soga (45.0), golpe (46.0), una cruz sobre la colina (47.8).
   { at: 43.1, draw: (lt, t) => t < 46.6 ? (<g>
-    <rect width={1080} height={1920} fill="#08070A" />
     <Cam t={t} k={[[43.1, 540, 960, 1.6], [46.6, 540, 960, 2.0]]}>
+      <rect x={-600} y={-600} width={2300} height={3200} fill="#08070A" />
+      <Glow x={540} y={900} r={500} c="#FF9A40" o={0.5} />
+      <Motes t={t} c="#FFB060" n={25} rise={20} />
       <circle cx={540} cy={960} r={500} fill="url(#cFire)" opacity={0.35} />
       <path d="M300 1050 C 400 980 500 990 540 1000 C 580 990 680 980 780 1050 L 780 1150 L 300 1150 Z" fill="#2A1A12" />
       <path d="M430 990 L 450 1150 M500 985 L 515 1150 M570 985 L 560 1150 M640 990 L 620 1150" stroke="#C8A060" strokeWidth={12 * io(t, 44.8, 45.4)} />
     </Cam>
     <rect width={1080} height={1920} fill="#FFFFFF" opacity={flashAt(t, 46.0, 0.2) * 0.7} />
   </g>) : (<g>
-    <Sky id="b10" stops={[[0, "#0A0C1A"], [60, "#3A1A14"], [100, "#0A0606"]]} />
     <Cam t={t} k={[[46.6, 540, 1100, 0.8], [48.7, 540, 1000, 1.0]]}>
+      <CineSky t={t} top="#05060E" mid="#3A1A14" low="#8A3A1A" c1={[0.3, 0.15, 0.12]} c2={[0.7, 0.35, 0.2]} seed={50} />
+      <GodRays x={540} y={950} t={t} dir={-Math.PI / 2} spread={2.4} n={12} c="#FFB070" />
       <path d="M-700 1500 Q 540 1100 1800 1500 L 1800 2600 L -700 2600 Z" fill="#06060A" />
       <g opacity={io(t, 47.4, 48.0)}><rect x={526} y={780} width={28} height={420} fill="#06060A" /><rect x={430} y={880} width={220} height={26} fill="#06060A" /></g>
       <Host t={t} dens={0.6} y0={-300} y1={600} />
@@ -205,8 +228,9 @@ const worlds: World[] = [
   </g>) },
   // 11 · 48.7–54.1 · "no te salvaba a ti": PRIMER PLANO de ti mirando la cruz a lo lejos; la luz del cielo te toca la cara.
   { at: 48.7, draw: (lt, t) => (<g>
-    <Sky id="b11" stops={[[0, "#0A0C1A"], [60, "#2A1A20"], [100, "#06060A"]]} />
     <Cam t={t} k={[[48.7, 540, 1000, 1.0], [54.1, 540, 980, 1.2]]}>
+      <CineSky t={t} top="#05060E" mid="#2A1A24" low="#5A2A1A" c1={[0.25, 0.18, 0.22]} c2={[0.55, 0.32, 0.22]} seed={52} />
+      <Haze t={t} y={950} c="#8A5A3A" o={0.35} />
       <g opacity={0.8}><rect x={830} y={600} width={18} height={260} fill="#14141C" /><rect x={770} y={660} width={140} height={16} fill="#14141C" /></g>
       <circle cx={840} cy={640} r={300} fill="url(#cLight)" opacity={0.35 + 0.2 * io(t, 52.4, 53.4)} />
       <Bust x={360} y={1500} s={1.6} rim={HALO} side={1} glow={io(t, 52.4, 53.4) > 0.5 ? HALO : undefined} />
@@ -222,7 +246,7 @@ const worlds: World[] = [
       <Haze t={t} y={1380} c="#3A4A7A" o={0.6} />
       <path d="M-700 1500 Q 540 1420 1800 1500 L 1800 2600 L -700 2600 Z" fill="#05070C" />
       <Olive x={120} y={1520} s={1.2} /><Olive x={980} y={1520} s={1.1} />
-      <Person x={540} y={1500} s={0.9} p={POSE.kneel} rim={HALO} side={1} robe />
+      <Kneel x={540} y={1500} s={0.85} />
     </Cam>
   </g>) },
 ];
