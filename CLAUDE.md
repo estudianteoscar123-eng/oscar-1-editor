@@ -28,3 +28,4 @@
     nadie se aburre y vale la pena verla hasta el final. (2) Guion aún más fuerte que la idea (idea 10 → guion 11).
     (3) Escenas todavía mejores: dinámicas, llamativas, dopamina constante, técnica de cine (ángulos, planos, luz,
     movimiento). Cada detalle mínimo cuenta; nada genérico ni aburrido.
+    Estándar aprobado (14 dic.): ejemplo "4 jinetes" (src/yt/ZKCine5.tsx) e idea→guion→escena antes/después. Aplicar en todo ZK.
