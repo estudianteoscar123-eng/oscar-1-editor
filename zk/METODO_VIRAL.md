@@ -321,3 +321,8 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
 - En el canal, los 5 mejores (Cielo 3.830, Tatuarte 3.777, Arcoíris 3.555, Ladrón 2.343, Jonás 2.045) hablan de TI
   (tu cielo, tu pecado, tu muerte) o tienen un primer cuadro luminoso con un objeto claro. Las curiosidades de historias
   bíblicas oscuras (Caín, Rico, Pedro, Lot) se quedan en ~500.
+
+## Resultados 14 dic. (Lucifer / 72.000 ángeles)
+- Ángeles: 34,5 mil (+4.287 % vs. típico), 48 % pasa los 3 s. Lucifer: 19,6 mil (+2.364 %), 40 % pasa los 3 s.
+- Retención estable a la mitad; la caída fuerte está en los primeros 3–5 s → el inicio es lo que más hay que mejorar.
+- Siguiente paso: primeros 3 s "imposibles de saltar" (imagen intrigante + frase que abre pregunta + golpe de sonido + movimiento desde el cuadro 1).
