@@ -3578,5 +3578,235 @@
   "creator": "scarbelly25",
   "source": "https://freesound.org/people/scarbelly25/sounds/33943",
   "duration_ms": 11192
+ },
+ {
+  "file": "d2_dragon_1.mp3",
+  "role": "d2_dragon",
+  "query": "dragon roar",
+  "title": "Dragon Roar",
+  "license": "cc0",
+  "creator": "frasbr",
+  "source": "https://freesound.org/people/frasbr/sounds/145729",
+  "duration_ms": 7142
+ },
+ {
+  "file": "d2_dragon_2.mp3",
+  "role": "d2_dragon",
+  "query": "dragon roar",
+  "title": "Dragon Roar",
+  "license": "cc0",
+  "creator": "tambascot",
+  "source": "https://freesound.org/people/tambascot/sounds/203105",
+  "duration_ms": 5259
+ },
+ {
+  "file": "d2_dragon_3.mp3",
+  "role": "d2_dragon",
+  "query": "dragon roar",
+  "title": "Dragon roar 1.wav",
+  "license": "cc0",
+  "creator": "AMWD_Mortsel-Edegem-Kontich",
+  "source": "https://freesound.org/people/AMWD_Mortsel-Edegem-Kontich/sounds/651817",
+  "duration_ms": 5784
+ },
+ {
+  "file": "d2_dragon_4.mp3",
+  "role": "d2_dragon",
+  "query": "dragon roar",
+  "title": "Dragon Roar",
+  "license": "cc0",
+  "creator": "Herkules92",
+  "source": "https://freesound.org/people/Herkules92/sounds/504747",
+  "duration_ms": 6407
+ },
+ {
+  "file": "d2_demon_1.mp3",
+  "role": "d2_demon",
+  "query": "demonic growl",
+  "title": "Deep Monster Growl",
+  "license": "cc0",
+  "creator": "uagadugu",
+  "source": "https://freesound.org/people/uagadugu/sounds/222523",
+  "duration_ms": 5750
+ },
+ {
+  "file": "d2_demon_2.mp3",
+  "role": "d2_demon",
+  "query": "demonic growl",
+  "title": "zombie roar",
+  "license": "cc0",
+  "creator": "Thanra",
+  "source": "https://freesound.org/people/Thanra/sounds/245223",
+  "duration_ms": 4493
+ },
+ {
+  "file": "d2_demon_3.mp3",
+  "role": "d2_demon",
+  "query": "demonic growl",
+  "title": "Demon_Lion_Monster_Growl_Roar",
+  "license": "cc0",
+  "creator": "Manim8",
+  "source": "https://freesound.org/people/Manim8/sounds/469123",
+  "duration_ms": 8276
+ },
+ {
+  "file": "d2_demon_4.mp3",
+  "role": "d2_demon",
+  "query": "demonic growl",
+  "title": "growling zombie",
+  "license": "cc0",
+  "creator": "nigelnix",
+  "source": "https://freesound.org/people/nigelnix/sounds/221688",
+  "duration_ms": 5316
+ },
+ {
+  "file": "d2_lion_1.mp3",
+  "role": "d2_lion",
+  "query": "lion roar",
+  "title": "mgm (lion roar).mp3",
+  "license": "cc0",
+  "creator": "mrrap4food",
+  "source": "https://freesound.org/people/mrrap4food/sounds/618980",
+  "duration_ms": 6038
+ },
+ {
+  "file": "d2_lion_2.mp3",
+  "role": "d2_lion",
+  "query": "lion roar",
+  "title": "lion roar",
+  "license": "cc0",
+  "creator": "bkyte",
+  "source": "https://freesound.org/people/bkyte/sounds/510476",
+  "duration_ms": 3808
+ },
+ {
+  "file": "d2_lion_3.mp3",
+  "role": "d2_lion",
+  "query": "lion roar",
+  "title": "Big Lion Roar",
+  "license": "cc0",
+  "creator": "_justMonke_",
+  "source": "https://freesound.org/people/_justMonke_/sounds/611721",
+  "duration_ms": 6520
+ },
+ {
+  "file": "d2_lion_4.mp3",
+  "role": "d2_lion",
+  "query": "lion roar",
+  "title": "Lion roaring like Burping",
+  "license": "cc0",
+  "creator": "Alexadiaz12",
+  "source": "https://freesound.org/people/Alexadiaz12/sounds/547525",
+  "duration_ms": 2972
+ },
+ {
+  "file": "s1_gate_1.mp3",
+  "role": "s1_gate",
+  "query": "castle gate opening",
+  "title": "big wooden door open close.wav",
+  "license": "cc0",
+  "creator": "Denis Chapon",
+  "source": "https://freesound.org/people/Denis%20Chapon/sounds/191814",
+  "duration_ms": 15446
+ },
+ {
+  "file": "s1_gate_2.mp3",
+  "role": "s1_gate",
+  "query": "castle gate opening",
+  "title": "Door Gate Open In The Night With Courtyard Echo 96kHz.flac",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/159553",
+  "duration_ms": 1081
+ },
+ {
+  "file": "s1_gate_3.mp3",
+  "role": "s1_gate",
+  "query": "castle gate opening",
+  "title": "opening and closing of a squeaky door",
+  "license": "cc0",
+  "creator": "launemax",
+  "source": "https://freesound.org/people/launemax/sounds/250034",
+  "duration_ms": 26855
+ },
+ {
+  "file": "s1_heavydoor_1.mp3",
+  "role": "s1_heavydoor",
+  "query": "heavy door creaking open",
+  "title": "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre",
+  "license": "cc0",
+  "creator": "LampEight",
+  "source": "https://freesound.org/people/LampEight/sounds/402465",
+  "duration_ms": 3907
+ },
+ {
+  "file": "s1_heavydoor_2.mp3",
+  "role": "s1_heavydoor",
+  "query": "heavy door creaking open",
+  "title": "Squeaky Door Open / Close",
+  "license": "cc0",
+  "creator": "vmgraw",
+  "source": "https://freesound.org/people/vmgraw/sounds/235620",
+  "duration_ms": 7978
+ },
+ {
+  "file": "s1_heavydoor_3.mp3",
+  "role": "s1_heavydoor",
+  "query": "heavy door creaking open",
+  "title": "gate big rusty metal door garage open heavy creak rattle.flac",
+  "license": "cc0",
+  "creator": "kyles",
+  "source": "https://freesound.org/people/kyles/sounds/637583",
+  "duration_ms": 6339
+ },
+ {
+  "file": "s1_heavydoor_4.mp3",
+  "role": "s1_heavydoor",
+  "query": "heavy door creaking open",
+  "title": "Door Close Heavy Metal Glass Slow Creak Seal Theatre",
+  "license": "cc0",
+  "creator": "LampEight",
+  "source": "https://freesound.org/people/LampEight/sounds/402459",
+  "duration_ms": 19990
+ },
+ {
+  "file": "d2_bear_1.mp3",
+  "role": "d2_bear",
+  "query": "bear growl",
+  "title": "Angry Beast.wav",
+  "license": "cc0",
+  "creator": "husky70",
+  "source": "https://freesound.org/people/husky70/sounds/170454",
+  "duration_ms": 13061
+ },
+ {
+  "file": "d2_bear_2.mp3",
+  "role": "d2_bear",
+  "query": "bear growl",
+  "title": "Zombie gargles",
+  "license": "cc0",
+  "creator": "Breviceps",
+  "source": "https://freesound.org/people/Breviceps/sounds/445983",
+  "duration_ms": 866
+ },
+ {
+  "file": "d2_bear_3.mp3",
+  "role": "d2_bear",
+  "query": "bear growl",
+  "title": "Nemean Roar.wav",
+  "license": "cc0",
+  "creator": "rifthead",
+  "source": "https://freesound.org/people/rifthead/sounds/240311",
+  "duration_ms": 15560
+ },
+ {
+  "file": "d2_bear_4.mp3",
+  "role": "d2_bear",
+  "query": "bear growl",
+  "title": "spooky wind with creature noise - halloween?",
+  "license": "cc0",
+  "creator": "4wdcowboy",
+  "source": "https://freesound.org/people/4wdcowboy/sounds/250263",
+  "duration_ms": 27468
  }
 ]
