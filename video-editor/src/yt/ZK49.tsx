@@ -2,7 +2,7 @@ import React from "react";
 import d from "../../public/zk49/voz.json";
 import { makeFilm, World, Cam, Person, POSE, Bust, Smoke, City, Sea, Tally, Lightning, Embers, Stars, io, io3, rnd, flashAt, mix } from "./ZKC";
 import { Hand, Warrior, Shock } from "./ZKC2";
-import { CineSky, GodRays, Haze, Motes, Glow } from "./CineFX";
+import { CineSky, GodRays, Haze, Motes, Glow, Soft } from "./CineFX";
 
 // ZK49 · Los 21 días de Daniel (Dn 10:2-13; Ap 12:7-9). Sin música. 3 primeros segundos imposibles de saltar + corte cada ~2 s.
 // Paleta: azul noche (la tierra, la espera) + oro/blanco (el mensajero, Miguel) + rojo sangre en la sombra del "príncipe de Persia".
@@ -25,14 +25,14 @@ const Plume: React.FC<{ x: number; y: number; dir: number; spread: number; n: nu
 const PlumeDefs: React.FC = () => (
   <defs>
     <linearGradient id="mgF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFFFFF" /><stop offset="55%" stopColor="#F4E2B0" /><stop offset="100%" stopColor="#C89A4A" /></linearGradient>
-    <linearGradient id="lnR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#FFFFFF" /><stop offset="70%" stopColor="#E8EEF8" /><stop offset="100%" stopColor="#9EB0D0" /></linearGradient>
+    <linearGradient id="lnR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#F4F8FF" /><stop offset="55%" stopColor="#C8D4EA" /><stop offset="100%" stopColor="#5A6A90" /></linearGradient>
     <linearGradient id="prB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0A0406" /><stop offset="100%" stopColor="#2A0608" /></linearGradient>
   </defs>
 );
 // el hombre vestido de lino (Dn 10:5-6): túnica blanca, cinto de oro, rostro como relámpago, ojos como antorchas
 const Linen: React.FC<{ x: number; y: number; s?: number; t: number; o?: number; face?: number; wings?: number }> = ({ x, y, s = 1, t, o = 1, face = 1, wings = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-    <ellipse cx={0} cy={-600} rx={700} ry={900} fill={HALO} opacity={0.14} filter="url(#cb40)" />
+    <Soft cx={0} cy={-600} rx={(700) * 1.15} ry={(900) * 1.15} c={HALO} o={0.14} />
     {wings > 0 && <><Plume x={80} y={-650} dir={-35} spread={100} n={13} L={620 * wings} t={t} /><Plume x={-80} y={-650} dir={-35} spread={100} n={13} L={620 * wings} t={t} flip /></>}
     <path d="M-70 -720 C -150 -715 -210 -690 -230 -640 C -250 -560 -250 -460 -240 -360 C -250 -220 -270 -90 -290 0 L 290 0 C 270 -90 250 -220 240 -360 C 250 -460 250 -560 230 -640 C 210 -690 150 -715 70 -720 Z" fill="url(#lnR)" />
     {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 225} -620 C ${sd * 260} -520 ${sd * 270} -420 ${sd * 250} -300`} stroke="#B8C6E0" strokeWidth={70} strokeLinecap="round" fill="none" />)}
@@ -40,8 +40,9 @@ const Linen: React.FC<{ x: number; y: number; s?: number; t: number; o?: number;
     <path d="M-40 -720 L -34 -680 L 34 -680 L 40 -720" fill="#DCE4F4" />
     {[-160, -80, 0, 80, 160].map((fx, i) => <path key={i} d={`M${fx * 0.4} -460 C ${fx * 0.6} -300 ${fx * 0.85} -150 ${fx} 0`} stroke="#8A9AC0" strokeWidth={8} opacity={0.35} fill="none" />)}
     <rect x={-215} y={-470} width={430} height={34} rx={8} fill={GOLD} /><rect x={-215} y={-470} width={430} height={34} rx={8} fill="#FFFFFF" opacity={0.3} />
-    <circle cx={0} cy={-790} r={110 + 60 * face} fill={HALO} opacity={0.35} filter="url(#cb16)" />
-    <path d="M-78 -800 C -82 -880 -40 -905 0 -905 C 40 -905 82 -880 78 -800 C 76 -740 40 -700 0 -695 C -40 -700 -76 -740 -78 -800 Z" fill="#F4F8FF" />
+    <Soft cx={0} cy={-790} rx={(110 + 60 * face) * 1.15} ry={(110 + 60 * face) * 1.15} c={HALO} o={0.35} />
+    <defs><radialGradient id="lnFace" cx="0.62" cy="0.4" r="0.75"><stop offset="0%" stopColor="#FFFFFF" /><stop offset="55%" stopColor="#C8D6F0" /><stop offset="100%" stopColor="#5A6A90" /></radialGradient></defs>
+    <path d="M-78 -800 C -82 -880 -40 -905 0 -905 C 40 -905 82 -880 78 -800 C 76 -740 40 -700 0 -695 C -40 -700 -76 -740 -78 -800 Z" fill="url(#lnFace)" />
     <path d="M-92 -790 C -100 -900 -40 -935 0 -935 C 40 -935 100 -900 92 -790 C 86 -860 40 -890 0 -890 C -40 -890 -86 -860 -92 -790 Z" fill="#C8D4EC" />
     <path d="M78 -800 C 76 -740 40 -700 0 -695" stroke="#8A9AC0" strokeWidth={5} fill="none" />
     {face > 0 && [-34, 34].map((ex) => <g key={ex}><ellipse cx={ex} cy={-800} rx={14} ry={22} fill="#FF9A30" opacity={face} /><path d={`M${ex - 10} -800 Q ${ex} ${-850 - Math.sin(t * 12 + ex) * 8} ${ex + 10} -800 Z`} fill="#FFE070" opacity={face} /></g>)}
@@ -50,13 +51,13 @@ const Linen: React.FC<{ x: number; y: number; s?: number; t: number; o?: number;
 // el "príncipe de Persia": sombra colosal entre las nubes, corona de púas, ojos rojos
 const Prince: React.FC<{ x: number; y: number; s?: number; t: number; eyes?: number; o?: number }> = ({ x, y, s = 1, t, eyes = 1, o = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-    <ellipse cx={0} cy={-500} rx={900} ry={800} fill="#3A0406" opacity={0.4} filter="url(#cb40)" />
+    <Soft cx={0} cy={-500} rx={(900) * 1.15} ry={(800) * 1.15} c={"#3A0406"} o={0.4} />
     <path d="M-700 400 C -600 0 -420 -300 -300 -420 C -260 -560 -200 -640 -130 -680 L -150 -820 L -90 -760 L -60 -900 L -20 -780 L 0 -940 L 20 -780 L 60 -900 L 90 -760 L 150 -820 L 130 -680 C 200 -640 260 -560 300 -420 C 420 -300 600 0 700 400 Z" fill="url(#prB)" />
     <path d={`M-700 400 L -760 ${700 + Math.sin(t) * 30} L -600 620 L -560 ${900 + Math.sin(t * 1.3) * 40} L -380 700 L -300 ${1000 + Math.sin(t * 0.9) * 40} L -120 760 L 0 ${1050 + Math.sin(t * 1.1) * 30} L 120 760 L 300 ${1000 + Math.sin(t * 1.2) * 40} L 380 700 L 560 ${900 + Math.sin(t * 0.8) * 40} L 600 620 L 760 ${700 + Math.sin(t * 1.4) * 30} L 700 400 Z`} fill="#0E0406" />
     <path d="M-300 -420 C -420 -380 -520 -330 -560 -250 M300 -420 C 420 -380 520 -330 560 -250" stroke={BLOOD} strokeWidth={5} fill="none" opacity={0.6} />
     <path d="M-110 -700 C -200 -780 -260 -880 -230 -1000 C -200 -900 -150 -840 -80 -780 Z M110 -700 C 200 -780 260 -880 230 -1000 C 200 -900 150 -840 80 -780 Z" fill="#0A0406" stroke={BLOOD} strokeWidth={3} />
     <path d="M-130 -680 L -150 -820 L -90 -760 L -60 -900 L -20 -780 L 0 -940 L 20 -780 L 60 -900 L 90 -760 L 150 -820 L 130 -680" stroke={BLOOD} strokeWidth={4} fill="none" opacity={0.7} />
-    {[-50, 50].map((ex) => <g key={ex} opacity={eyes}><ellipse cx={ex} cy={-600} rx={26} ry={9} fill="#FF3A20" /><ellipse cx={ex} cy={-600} rx={90} ry={40} fill={BLOOD} opacity={0.6} filter="url(#cb16)" /></g>)}
+    {[-50, 50].map((ex) => <g key={ex} opacity={eyes}><ellipse cx={ex} cy={-600} rx={26} ry={9} fill="#FF3A20" /><Soft cx={ex} cy={-600} rx={(90) * 1.15} ry={(40) * 1.15} c={BLOOD} o={0.6} /></g>)}
   </g>
 );
 // Miguel: guerrero con armadura, alas doradas y espada de luz
@@ -64,10 +65,11 @@ const Michael: React.FC<{ x: number; y: number; s?: number; t: number; o?: numbe
   const hx = 200 + arm * 40, hy = -460 - arm * 300;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-      <ellipse cx={0} cy={-600} rx={800} ry={900} fill={GOLD} opacity={0.22} filter="url(#cb40)" />
+      <Soft cx={0} cy={-600} rx={(800) * 1.15} ry={(900) * 1.15} c={GOLD} o={0.22} />
       <Plume x={90} y={-640} dir={-45 - Math.sin(t * 2) * 6} spread={110} n={15} L={720} t={t} />
       <Plume x={-90} y={-640} dir={-45 - Math.sin(t * 2) * 6} spread={110} n={15} L={720} t={t} flip />
-      <Warrior x={0} y={0} s={1} rim={GOLD} fill="#0C0A10" armUp={arm} lean={lean} spear={false} glint={0.6} />
+      <path d={`M-130 -660 C -260 -500 ${-330 + Math.sin(t * 3) * 40} -200 ${-380 + Math.sin(t * 2.4) * 60} 60 L -60 0 Z`} fill="#3A0A08" stroke={GOLD} strokeWidth={4} />
+      <Warrior x={0} y={0} s={1} rim={GOLD} fill="#0C0A10" armUp={arm} lean={lean} spear={false} glint={0} />
       <path d={`M${hx} ${hy + 40} L ${hx + 30} ${hy - 760}`} stroke="#FFFFFF" strokeWidth={22} strokeLinecap="round" />
       <path d={`M${hx} ${hy + 40} L ${hx + 30} ${hy - 760}`} stroke={GOLD} strokeWidth={80} opacity={0.35} filter="url(#cb16)" />
       <path d={`M${hx - 70} ${hy + 20} L ${hx + 70} ${hy + 30}`} stroke={GOLD} strokeWidth={18} strokeLinecap="round" />
@@ -105,7 +107,7 @@ const Room: React.FC<{ t: number; sky?: number; lamp?: number }> = ({ t, sky = 1
 // figura de rodillas (perfil, manto con capucha, borde de luz) — misma calidad que Getsemaní
 const Kneel: React.FC<{ x: number; y: number; s?: number; rim?: string; flip?: boolean; bow?: number }> = ({ x, y, s = 1, rim = MOON, flip, bow = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${bow * 55} 120 0)`}>
-    <ellipse cx={0} cy={-200} rx={260} ry={300} fill={rim} opacity={0.12} filter="url(#cb40)" />
+    <Soft cx={0} cy={-200} rx={(260) * 1.15} ry={(300) * 1.15} c={rim} o={0.12} />
     <defs><linearGradient id="knD" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#04050A" /><stop offset="65%" stopColor="#0E1220" /><stop offset="100%" stopColor="#3A4A6A" /></linearGradient></defs>
     <path d="M-170 0 C -150 -80 -130 -170 -100 -250 C -80 -300 -50 -330 -10 -335 C 30 -330 50 -300 60 -260 C 70 -200 90 -120 120 -60 L 160 0 Z" fill="url(#knD)" />
     {[-120, -70, -20].map((fx, i) => <path key={i} d={`M${fx} -260 C ${fx - 10} -160 ${fx - 20} -80 ${fx - 30} 0`} stroke="#000" strokeWidth={8} opacity={0.5} />)}
@@ -123,7 +125,7 @@ const Cup: React.FC<{ x: number; y: number }> = ({ x, y }) => (<g transform={`tr
 const Cross: React.FC<{ x: number; y: number; on: number }> = ({ x, y, on }) => <g opacity={on}><path d={`M${x - 280} ${y - 280} L ${x + 280} ${y + 280} M${x + 280} ${y - 280} L ${x - 280} ${y + 280}`} stroke="#000" strokeWidth={90} strokeLinecap="round" opacity={0.65} /></g>;
 const Clash: React.FC<{ x: number; y: number; t: number; p: number }> = ({ x, y, t, p }) => (
   <g>{Array.from({ length: 40 }, (_, i) => { const a = rnd(i) * Math.PI * 2, r = 60 + rnd(i + 3) * 500 * p; return <path key={i} d={`M${x} ${y} L ${x + Math.cos(a) * r} ${y + Math.sin(a) * r}`} stroke={i % 3 ? GOLD : HALO} strokeWidth={4 + rnd(i) * 6} opacity={(1 - p) * (0.5 + 0.5 * Math.sin(t * 30 + i))} />; })}
-    <circle cx={x} cy={y} r={120 + 200 * p} fill={HALO} opacity={0.6 * (1 - p)} filter="url(#cb16)" /></g>
+    <Soft cx={x} cy={y} rx={(120 + 200 * p) * 1.15} ry={(120 + 200 * p) * 1.15} c={HALO} o={0.6 * (1 - p)} /></g>
 );
 const Night: React.FC<{ t: number; seed: number }> = ({ t, seed }) => <CineSky t={t} top="#02040E" mid="#0A1430" low="#1A2A50" c1={[0.2, 0.26, 0.45]} c2={[0.42, 0.5, 0.72]} seed={seed} />;
 const Storm: React.FC<{ t: number; seed: number }> = ({ t, seed }) => <CineSky t={t} top="#050206" mid="#1A0A10" low="#3A1418" c1={[0.25, 0.12, 0.14]} c2={[0.5, 0.25, 0.25]} seed={seed} speed={30} />;
@@ -286,7 +288,7 @@ const worlds: World[] = [
     <Cam t={t} k={[[27.3, 600, 1100, 1.3], [30.9, 600, 1080, 1.55]]}>
       <rect x={-1500} y={-1500} width={4080} height={4920} fill="#06070C" />
       <Bust x={460} y={1300} s={1.4} rim={HALO} beard hair hood eye={1} tilt={12} />
-      <g transform={`translate(${900 - io3(t, 27.5, 28.6) * 220} ${780 + io3(t, 27.5, 28.6) * 200})`}><Hand x={0} y={0} s={1.3} rot={-150} fill="#F4F8FF" rim={GOLD} curl={0.2} /><circle r={260} fill={HALO} opacity={0.35} filter="url(#cb40)" /></g>
+      <g transform={`translate(${900 - io3(t, 27.5, 28.6) * 220} ${780 + io3(t, 27.5, 28.6) * 200})`}><Hand x={0} y={0} s={1.3} rot={-150} fill="#F4F8FF" rim={GOLD} curl={0.2} /><Soft cx={0} cy={0} rx={(260) * 1.15} ry={(260) * 1.15} c={HALO} o={0.35} /></g>
     </Cam>
   </g>) },
   // 17 · 30.9–33.0 · "desde el primer día que oraste": RECUERDO, día 1, una lucecita sube de Daniel al cielo.
@@ -294,7 +296,7 @@ const worlds: World[] = [
     <Cam t={t} k={[[30.9, 540, 1200, 0.85], [33.0, 540, 700, 0.8]]}>
       <Room t={t} />
       <Kneel x={520} y={1640} s={1.3} />
-      <circle cx={540} cy={1250 - up * 1200} r={30} fill={HALO} /><circle cx={540} cy={1250 - up * 1200} r={120} fill={HALO} opacity={0.4} filter="url(#cb16)" />
+      <circle cx={540} cy={1250 - up * 1200} r={30} fill={HALO} /><Soft cx={540} cy={1250 - up * 1200} rx={(120) * 1.15} ry={(120) * 1.15} c={HALO} o={0.4} />
       <path d={`M540 1250 L 540 ${1250 - up * 1200}`} stroke={HALO} strokeWidth={6} opacity={0.4} />
     </Cam>
   </g>); } },
@@ -362,7 +364,7 @@ const worlds: World[] = [
       <PlumeDefs />
       <CineSky t={t} top="#2A1A08" mid="#6A4A1A" low="#3A1A10" c1={[0.5, 0.35, 0.15]} c2={[0.9, 0.7, 0.35]} seed={83} speed={70} />
       <GodRays x={540} y={-500} t={t} dir={Math.PI / 2} spread={1.4} n={14} c="#FFE8B0" />
-      <Michael x={540} y={-200 + p * 1700} s={0.9} t={t} />
+      <Michael x={540} y={-100 + p * 1900} s={1.25} t={t} lean={-6 + 6 * p} />
       <Shock x={540} y={1100} p={io3(t, 46.3, 47.3)} c={GOLD} r={1600} flat={0.3} />
     </Cam>
     <rect width={1080} height={1920} fill="#FFF0C8" opacity={flashAt(t, 46.05, 0.45) * 0.8} />
@@ -373,7 +375,7 @@ const worlds: World[] = [
       <PlumeDefs />
       <CineSky t={t} top="#1A1006" mid="#4A3010" low="#8A5A20" c1={[0.45, 0.3, 0.12]} c2={[0.95, 0.75, 0.4]} seed={84} />
       <GodRays x={540} y={300} t={t} dir={-Math.PI / 2} spread={2.4} n={12} c="#FFE8B0" o={0.6} />
-      <Michael x={540} y={2000} s={1.15} t={t} />
+      <Michael x={560} y={2250} s={1.55} t={t} arm={0.8 + 0.2 * Math.sin(t * 2)} lean={-4} />
       <Motes t={t} c="#FFE0A0" n={50} rise={80} />
     </Cam>
   </g>) },
@@ -383,7 +385,7 @@ const worlds: World[] = [
       <PlumeDefs />
       <Storm t={t} seed={85} />
       <Dragon x={-100} y={1300} s={0.9} t={t} />
-      <Michael x={1100} y={1200} s={0.55} t={t} arm={0.6 + 0.4 * Math.sin(t * 4)} lean={-10} />
+      <Michael x={1050} y={1450} s={0.85} t={t} arm={0.6 + 0.4 * Math.sin(t * 4)} lean={-12} />
       <Clash x={760} y={900} t={t} p={(t * 1.2) % 1} />
     </Cam>
   </g>) },
@@ -392,7 +394,7 @@ const worlds: World[] = [
     <Cam t={t} k={[[52.5, 540, 700, 0.6], [55.7, 540, 1500, 0.6]]}>
       <PlumeDefs />
       <Storm t={t} seed={86} />
-      <Michael x={540} y={700} s={0.5} t={t} arm={1} />
+      <Michael x={540} y={900} s={0.75} t={t} arm={1} lean={6} />
       <path d={`M540 ${900} L ${540 + f * 200} ${900 + f * 1500}`} stroke="#FF6A1A" strokeWidth={90} opacity={0.4 * f} filter="url(#cb16)" />
       <Dragon x={540 + f * 200} y={1000 + f * 1500} s={0.6} t={t} rot={70} />
       <Embers t={t} n={80} />
@@ -403,7 +405,7 @@ const worlds: World[] = [
   { at: 55.7, draw: (lt, t) => (<g>
     <Cam t={t} k={[[55.7, 540, 1100, 0.85], [57.6, 540, 1050, 0.95]]}>
       <Room t={t} />
-      <circle cx={420 + rnd(Math.floor(t * 3)) * 240} cy={600} r={120} fill={GOLD} opacity={0.25 * flashAt(t % 0.9 + 56, 56.2, 0.5)} filter="url(#cb16)" />
+      <Soft cx={420 + rnd(Math.floor(t * 3)) * 240} cy={600} rx={(120) * 1.15} ry={(120) * 1.15} c={GOLD} o={0.25 * flashAt(t % 0.9 + 56, 56.2, 0.5)} />
       <Kneel x={520} y={1640} s={1.3} />
     </Cam>
   </g>) },
@@ -433,7 +435,7 @@ const worlds: World[] = [
     <Cam t={t} k={[[64.8, 560, 1050, 1.3], [66.7, 560, 1000, 1.45]]}>
       <rect x={-1500} y={-1500} width={4080} height={4920} fill="#06070C" />
       <Bust x={480} y={1300} s={1.4} rim="#9EB4E8" hair eye={0} tilt={10} />
-      <circle cx={680} cy={1000 - io(t, 65.2, 66.7) * 700} r={22} fill={HALO} /><circle cx={680} cy={1000 - io(t, 65.2, 66.7) * 700} r={90} fill={HALO} opacity={0.4} filter="url(#cb16)" />
+      <circle cx={680} cy={1000 - io(t, 65.2, 66.7) * 700} r={22} fill={HALO} /><Soft cx={680} cy={1000 - io(t, 65.2, 66.7) * 700} rx={(90) * 1.15} ry={(90) * 1.15} c={HALO} o={0.4} />
     </Cam>
   </g>) },
   // 31 · 66.7–69.4 · "tal vez tu respuesta ya viene en camino": la cámara sube sobre la ciudad; una luz baja entre las nubes hacia tu ventana.
@@ -453,7 +455,7 @@ const worlds: World[] = [
       <PlumeDefs />
       <Storm t={t} seed={70} />
       <Prince x={900} y={1300} s={0.8} t={t} o={1 - io(t, 70.4, 71.6) * 0.7} />
-      <Michael x={300} y={1500} s={0.6} t={t} arm={0.5 + 0.5 * Math.sin(t * 5)} lean={8} />
+      <Michael x={320} y={1750} s={0.95} t={t} arm={0.5 + 0.5 * Math.sin(t * 5)} lean={8} />
       <Clash x={620} y={850} t={t} p={(t * 1.4) % 1} />
     </Cam>
     <rect width={1080} height={1920} fill="#000" opacity={io(t, 71.9, 72.5)} />

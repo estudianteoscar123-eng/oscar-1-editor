@@ -2,7 +2,7 @@ import React from "react";
 import d from "../../public/zk48/voz.json";
 import { makeFilm, World, Cam, Person, POSE, Bust, Smoke, Fire, Altar, Embers, io, io3, rnd, flashAt, mix } from "./ZKC";
 import { Hand } from "./ZKC2";
-import { CineSky, GodRays, Haze, Motes, Glow } from "./CineFX";
+import { CineSky, GodRays, Haze, Motes, Glow, Soft } from "./CineFX";
 
 // ZK48 · El serafín (Is 6:1-7). Sin música. 3 primeros segundos imposibles de saltar + corte cada ~2 s.
 // Paleta: negro + fuego (oro → naranja → brasa) + blanco incandescente del trono. Isaías en azul frío (humano) → se calienta al ser limpiado.
@@ -15,7 +15,7 @@ const Feather: React.FC<{ L: number; w: number; a: number; t: number; k: number 
   <g transform={`rotate(${a + Math.sin(t * 3 + k) * 1.4})`}>
     <path d={`M0 0 Q ${L * 0.5} ${-w} ${L} 0 Q ${L * 0.5} ${w} 0 0 Z`} fill="url(#srF)" stroke={HOT} strokeWidth={1.4} strokeOpacity={0.55} />
     <path d={`M2 0 L ${L * 0.94} 0`} stroke="#FFE6B0" strokeWidth={1.6} opacity={0.7} />
-    <circle cx={L * 0.98} cy={0} r={w * 0.9} fill={GOLD} opacity={0.35 + 0.25 * Math.sin(t * 8 + k)} filter="url(#cb8)" />
+    <Soft cx={L * 0.98} cy={0} rx={w * 1.5} ry={w * 1.5} c={GOLD} o={0.4 + 0.25 * Math.sin(t * 8 + k)} />
   </g>
 );
 // abanico de plumas que nace en (x,y), apunta a "dir" (grados, 0 = derecha) y se abre "open"
@@ -38,7 +38,7 @@ const Seraph: React.FC<{ x: number; y: number; s?: number; t: number; face?: num
         <linearGradient id="srB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FFC24A" /><stop offset="45%" stopColor="#E8500E" /><stop offset="100%" stopColor="#3A0802" /></linearGradient>
         <linearGradient id="srC" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#000" stopOpacity={0.55} /><stop offset="45%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#FFE0A0" stopOpacity={0.25} /></linearGradient>
       </defs>
-      <ellipse cx={0} cy={-520} rx={900} ry={900} fill={FIRE} opacity={0.13 * heat} filter="url(#cb40)" />
+      <Soft cx={0} cy={-520} rx={(900) * 1.15} ry={(900) * 1.15} c={FIRE} o={0.13 * heat} />
       <ellipse cx={0} cy={-560} rx={420} ry={560} fill="url(#cFire)" opacity={0.32 * heat} />
       {/* alas de vuelo (las grandes, atrás) */}
       <Fan x={90} y={-640} dir={-40 - flap} spread={110} n={15} L={640} t={t} open={fly} />
@@ -51,7 +51,7 @@ const Seraph: React.FC<{ x: number; y: number; s?: number; t: number; face?: num
       {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 150} -700 C ${sd * 190} -660 ${sd * 175} -560 ${sd * 130} -470 C ${sd * 110} -420 ${sd * 120} -380 ${sd * 140} -330 C ${sd * 190} -200 ${sd * 240} -90 ${sd * 280} 0`} stroke={sd > 0 ? HOT : GOLD} strokeWidth={sd > 0 ? 6 : 3} fill="none" opacity={0.85} />)}
       {/* cabeza: luz pura */}
       <circle cx={0} cy={-800} r={92} fill={HOT} />
-      <circle cx={0} cy={-800} r={170} fill={HOT} opacity={0.3} filter="url(#cb16)" />
+      <Soft cx={0} cy={-800} rx={(170) * 1.15} ry={(170) * 1.15} c={HOT} o={0.3} />
       {/* alas que cubren los pies (abajo, se cruzan) */}
       <Fan x={160} y={-340} dir={115 - 25 * (1 - feet)} spread={60} n={11} L={420} t={t} open={0.6 + 0.4 * feet} />
       <Fan x={-160} y={-340} dir={115 - 25 * (1 - feet)} spread={60} n={11} L={420} t={t} open={0.6 + 0.4 * feet} flip />
@@ -86,7 +86,7 @@ const Throne: React.FC<{ x: number; y: number; t: number; s?: number; o?: number
     <GodRays x={0} y={0} t={t} dir={Math.PI / 2} spread={Math.PI * 2} n={18} c="#FFF0C8" len={2600} />
     <circle r={1100} fill="url(#cLight)" opacity={0.9} />
     {Array.from({ length: 7 }, (_, i) => { const a = -0.9 + i * 0.3; return <path key={i} d={`M0 120 C ${Math.sin(a) * 300} 500 ${Math.sin(a) * 900} 900 ${Math.sin(a) * 1500} ${1500 + Math.sin(t * 0.8 + i) * 30}`} stroke="#FFE8B8" strokeWidth={120 - i * 8} fill="none" opacity={0.16} />; })}
-    <circle r={260} fill={HOT} /><circle r={520} fill={HOT} opacity={0.5} filter="url(#cb40)" />
+    <circle r={260} fill={HOT} /><Soft cx={0} cy={0} rx={(520) * 1.15} ry={(520) * 1.15} c={HOT} o={0.5} />
   </g>
 );
 const Coal: React.FC<{ x: number; y: number; s?: number; t: number; o?: number }> = ({ x, y, s = 1, t, o = 1 }) => (
@@ -140,7 +140,7 @@ const worlds: World[] = [
   </g>) },
   // 4 · 5.5–7.2 · "su nombre significa": cuerpo de llama de cuerpo entero, la llama crece.
   { at: 5.5, draw: (lt, t) => (<g>
-    <Cam t={t} k={[[5.5, 540, 1200, 1.3], [7.2, 540, 1000, 1.0]]}>
+    <Cam t={t} k={[[5.5, 400, 1250, 1.35, -7], [7.2, 600, 1000, 1.0, 3]]}>
       <Dark />
       <Glow x={540} y={900} r={1000} c={FIRE} o={0.45} />
       <Seraph x={540} y={1650} s={0.95} t={t} face={1} feet={1} fly={0.6 + 0.4 * io(t, 5.5, 7.2)} heat={0.7 + 0.3 * io(t, 5.5, 7.2)} />
@@ -169,7 +169,7 @@ const worlds: World[] = [
   </g>) },
   // 7 · 10.7–12.3 · "tenía seis alas": de frente, las alas se abren par por par (10.9 / 11.3 / 11.8).
   { at: 10.7, draw: (lt, t) => (<g>
-    <Cam t={t} k={[[10.7, 540, 1000, 0.85], [12.3, 540, 1000, 0.95]]}>
+    <Cam t={t} k={[[10.7, 540, 1050, 0.8, -5], [12.3, 540, 1000, 0.95, 4]]}>
       <Dark />
       <Glow x={540} y={800} r={1000} c={FIRE} o={0.4} />
       <Seraph x={540} y={1640} s={0.9} t={t} face={io3(t, 10.8, 11.2)} feet={io3(t, 11.2, 11.6)} fly={io3(t, 11.6, 12.1)} heat={0.85} />
@@ -237,7 +237,7 @@ const worlds: World[] = [
   </g>) },
   // 15 · 26.7–28.3 · "y gritaba ¡santo!": onda de sonido que sale del serafín (anillos de luz).
   { at: 26.7, draw: (lt, t) => (<g>
-    <Cam t={t} k={[[26.7, 540, 1100, 0.8], [28.3, 540, 1050, 0.9]]}>
+    <Cam t={t} k={[[26.7, 380, 1350, 0.95, -9], [28.3, 440, 1250, 1.05, -5]]}>
       <Dark />
       <Glow x={540} y={800} r={900} c={FIRE} o={0.4} />
       {[27.2, 27.5, 27.8].map((at, i) => { const p = io3(t, at, at + 0.9); return <ellipse key={i} cx={540} cy={760} rx={100 + 1400 * p} ry={60 + 900 * p} fill="none" stroke={HOT} strokeWidth={30 * (1 - p)} opacity={1 - p} />; })}
@@ -317,7 +317,7 @@ const worlds: World[] = [
   </g>) },
   // 24 · 41.9–44.5 · "el serafín voló hacia él": el serafín se lanza a cámara, las alas barren la pantalla.
   { at: 41.9, draw: (lt, t) => { const p = io(t, 41.9, 44.5); return (<g>
-    <Cam t={t} k={[[41.9, 540, 960, 0.5], [44.5, 540, 860, 1.6]]}>
+    <Cam t={t} k={[[41.9, 540, 960, 0.5, 8], [44.5, 540, 860, 1.6, -4]]}>
       <CineSky t={t} top="#0A0402" mid="#2A0E06" low="#4A1606" c1={[0.35, 0.15, 0.06]} c2={[0.7, 0.35, 0.12]} seed={62} speed={60} />
       <Seraph x={540} y={1500} s={0.6 + p * 0.5} t={t * 1.8} face={1} feet={1} fly={1} />
       <Embers t={t} n={80} />
@@ -412,7 +412,7 @@ const worlds: World[] = [
   </g>); } },
   // 34 · 64.5–67.5 · "si un serafín se cubre el rostro ante Dios": eco del primer cuadro, lento.
   { at: 64.5, draw: (lt, t) => (<g>
-    <Cam t={t} k={[[64.5, 540, 820, 1.4], [67.5, 540, 800, 1.6]]}>
+    <Cam t={t} k={[[64.5, 700, 900, 1.3, 7], [67.5, 600, 800, 1.7, 2]]}>
       <Dark />
       <Glow x={540} y={500} r={1000} c={FIRE} o={0.4} />
       <Seraph x={540} y={1500} s={1.15} t={t} face={1} feet={1} fly={1} />

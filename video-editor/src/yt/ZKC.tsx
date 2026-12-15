@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, staticFile, getInputProps } from "remoti
 import { Audio } from "@remotion/media";
 import { Cap, Finish } from "./ZK17";
 import { rnd } from "./Kit";
+import { Soft } from "./CineFX";
 
 // Kit de cine ZK (9 dic.): cámara con inercia, personas con pose articulada y borde de luz, cielo/mar/ciudad/barco,
 // partículas, rayos de luz. Mundos largos con fundido; cada cosa ocurre en su palabra (tiempos en segundos de la voz).
@@ -200,9 +201,9 @@ export const Vig: React.FC<{ o?: number }> = ({ o = 0.75 }) => <AbsoluteFill sty
 const Lens: React.FC<{ t: number }> = ({ t }) => (
   <svg width={1080} height={1920} style={{ position: "absolute" }}>
     {Array.from({ length: 9 }, (_, i) => { const x = (rnd(i + 70) * 1300 + t * (8 + rnd(i) * 14)) % 1300 - 110; const y = 200 + rnd(i + 71) * 1500 + Math.sin(t * 0.4 + i) * 30; const r = 30 + rnd(i + 72) * 60;
-      return <circle key={i} cx={x} cy={y} r={r} fill="#FFF2D8" opacity={0.05 + rnd(i + 73) * 0.06} filter="url(#cb8)" />; })}
-    <ellipse cx={-60} cy={1960} rx={420} ry={260} fill="#000" opacity={0.55} filter="url(#cb40)" />
-    <ellipse cx={1140} cy={1980} rx={380} ry={240} fill="#000" opacity={0.5} filter="url(#cb40)" />
+      return <Soft key={i} cx={x} cy={y} rx={r * 1.2} ry={r * 1.2} c="#FFF2D8" o={0.07 + rnd(i + 73) * 0.08} />; })}
+    <Soft cx={-60} cy={1960} rx={(420) * 1.15} ry={(260) * 1.15} c={"#000"} o={0.55} />
+    <Soft cx={1140} cy={1980} rx={(380) * 1.15} ry={(240) * 1.15} c={"#000"} o={0.5} />
   </svg>
 );
 
@@ -220,9 +221,10 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
     let i = 0; while (i < ws.length - 1 && t >= ws[i + 1].at) i++;
     const cur = ws[i], prev = ws[i - 1];
     const lt = t - cur.at, fade = i > 0 ? 1 - io(lt, 0, FD) : 0;
+    if (getInputProps().onlyCap) return <AbsoluteFill><Cap t={t} W={o.W} keys={keys} /></AbsoluteFill>;
     return (
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-        <svg width={1080} height={1920} style={{ position: "absolute", filter: o.cine ? "contrast(1.1) saturate(1.14)" : undefined }}>
+        <svg width={1080} height={1920} style={{ position: "absolute", filter: o.cine && !getInputProps().noBloom ? "contrast(1.1) saturate(1.14)" : undefined }}>
           <CommonDefs />
           {o.cine ? <defs><filter id="cineBloom" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
             <feColorMatrix in="SourceGraphic" type="matrix" values="1.8 0 0 0 -1.0  0 1.8 0 0 -1.0  0 0 1.8 0 -1.0  0 0 0 1 0" result="hi" />
@@ -232,7 +234,7 @@ export const makeFilm = (o: { worlds: World[]; W: Wd[]; voice: string; keys: str
             <feBlend in="SourceGraphic" in2="bl" mode="screen" result="a" />
             <feBlend in="a" in2="st" mode="screen" />
           </filter></defs> : null}
-          <g filter={o.cine ? "url(#cineBloom)" : undefined} transform={(() => { const h = (o.hits ?? []).reduce((a, ht) => a + (t >= ht && t < ht + 0.4 ? 1 - (t - ht) / 0.4 : 0), 0); return h > 0 ? `translate(${Math.sin(f * 7.1) * 18 * h} ${Math.cos(f * 5.3) * 14 * h})` : undefined; })()}>
+          <g filter={o.cine && !getInputProps().noBloom ? "url(#cineBloom)" : undefined} transform={(() => { const h = (o.hits ?? []).reduce((a, ht) => a + (t >= ht && t < ht + 0.4 ? 1 - (t - ht) / 0.4 : 0), 0); return h > 0 ? `translate(${Math.sin(f * 7.1) * 18 * h} ${Math.cos(f * 5.3) * 14 * h})` : undefined; })()}>
             {cur.draw(lt, t)}
             {prev && fade > 0 ? <g opacity={fade}>{prev.draw(t - prev.at, t)}</g> : null}
           </g>
@@ -260,7 +262,7 @@ export const Bust: React.FC<{ x: number; y: number; s?: number; rim?: string; si
   const rimP = front ? "M120 -40 C 130 -200 70 -300 0 -300" : "M40 -290 C 110 -280 140 -220 138 -150 L 150 -110 L 178 -52 L 150 -40 L 160 -12 L 146 0 L 152 20 C 150 50 120 70 90 80";
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${tilt})`}>
-      {glow && <ellipse cx={40} cy={-100} rx={260} ry={300} fill={glow} opacity={0.35} filter="url(#cb40)" />}
+      {glow && <Soft cx={40} cy={-100} rx={(260) * 1.15} ry={(300) * 1.15} c={glow} o={0.35} />}
       <path d={sh} fill={fill} />
       <path d="M90 170 C 200 200 300 260 320 420" stroke={rim} strokeWidth={5} fill="none" opacity={0.8} />
       <path d={head} fill={fill} />
@@ -288,7 +290,7 @@ export const Monitor: React.FC<{ x: number; y: number; s?: number; t: number; fl
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-300 + i * 75} -170 L ${-300 + i * 75} 170`} stroke={c} strokeWidth={1} opacity={0.08} />)}
     <path d={`M${pts}`} stroke={c} strokeWidth={14} fill="none" opacity={0.3} filter="url(#cb8)" />
     <path d={`M${pts}`} stroke={c} strokeWidth={5} fill="none" />
-    <ellipse cx={0} cy={0} rx={420} ry={260} fill={c} opacity={0.08} filter="url(#cb40)" />
+    <Soft cx={0} cy={0} rx={(420) * 1.15} ry={(260) * 1.15} c={c} o={0.08} />
   </g>);
 };
 export const Clock: React.FC<{ x: number; y: number; r?: number; t: number; speed?: number }> = ({ x, y, r = 160, t, speed = 1 }) => (

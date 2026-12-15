@@ -7,6 +7,22 @@ import { rnd } from "./ZKC";
 let uid = 0;
 const useId = (p: string) => React.useMemo(() => `${p}${uid++}`, []);
 
+// textura de nubes como imagen SVG estática: el navegador la rasteriza UNA vez y luego solo la mueve (mismo look, mucho más rápido)
+const noiseCache = new Map<string, string>();
+const noise = (seed: number, c: [number, number, number], bf: string, oct: number, k1: number, k2: number, w: number, h: number) => {
+  const key = [seed, c.join(","), bf, oct, k1, k2, w, h].join("|");
+  let v = noiseCache.get(key);
+  if (!v) {
+    v = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='-1400 -1400 ${w} ${h}'><filter id='f' filterUnits='userSpaceOnUse' x='-1400' y='-1400' width='${w}' height='${h}'><feTurbulence type='fractalNoise' baseFrequency='${bf}' numOctaves='${oct}' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${c[0]}  0 0 0 0 ${c[1]}  0 0 0 0 ${c[2]}  0 0 0 ${k1} ${k2}'/></filter><rect x='-1400' y='-1400' width='${w}' height='${h}' filter='url(#f)'/></svg>`);
+    noiseCache.set(key, v);
+  }
+  return v;
+};
+// mancha de luz suave: degradado radial (se ve como un círculo desenfocado pero cuesta casi nada al renderizar)
+export const Soft: React.FC<{ cx: number; cy: number; rx: number; ry: number; c: string; o?: number }> = ({ cx, cy, rx, ry, c, o = 1 }) => {
+  const id = `sf${c.replace(/[^0-9a-zA-Z]/g, "")}`;
+  return <g><defs><radialGradient id={id}><stop offset="0%" stopColor={c} /><stop offset="55%" stopColor={c} stopOpacity={0.8} /><stop offset="100%" stopColor={c} stopOpacity={0} /></radialGradient></defs><ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#${id})`} opacity={o} /></g>;
+};
 // cielo: degradado + dos capas de nubes con textura teñidas (c1 lejos, c2 cerca), con paralaje
 export const CineSky: React.FC<{ t: number; top: string; mid: string; low: string; c1: [number, number, number]; c2: [number, number, number]; o1?: number; o2?: number; seed?: number; speed?: number }> = ({ t, top, mid, low, c1, c2, o1 = 0.8, o2 = 0.9, seed = 3, speed = 8 }) => {
   const id = useId("cs");
@@ -18,17 +34,17 @@ export const CineSky: React.FC<{ t: number; top: string; mid: string; low: strin
         <filter id={`${id}b`}><feTurbulence type="fractalNoise" baseFrequency="0.005 0.016" numOctaves={4} seed={seed + 9} /><feColorMatrix type="matrix" values={`0 0 0 0 ${c2[0]}  0 0 0 0 ${c2[1]}  0 0 0 0 ${c2[2]}  0 0 0 1.9 -0.78`} /></filter>
       </defs>
       <rect x={-1400} y={-1400} width={3880} height={4800} fill={`url(#${id}g)`} />
-      <g transform={`translate(${(t * speed) % 400 - 200} 0)`}><rect x={-1400} y={-1400} width={3880} height={3000} filter={`url(#${id}a)`} opacity={o1} /></g>
-      <g transform={`translate(${-((t * speed * 1.8) % 400) + 200} 80)`}><rect x={-1400} y={-1400} width={3880} height={2800} filter={`url(#${id}b)`} opacity={o2} /></g>
+      <g transform={`translate(${(t * speed) % 400 - 200} 0)`}><image href={noise(seed, c1, "0.0032 0.010", 5, 1.6, -0.62, 3880, 3000)} x={-1400} y={-1400} width={3880} height={3000} opacity={o1} preserveAspectRatio="none" /></g>
+      <g transform={`translate(${-((t * speed * 1.8) % 400) + 200} 80)`}><image href={noise(seed + 9, c2, "0.005 0.016", 4, 1.9, -0.78, 3880, 2800)} x={-1400} y={-1400} width={3880} height={2800} opacity={o2} preserveAspectRatio="none" /></g>
     </g>
   );
 };
 
 // rayos de luz volumétricos desde (x,y) hacia abajo/afuera
 export const GodRays: React.FC<{ x: number; y: number; t: number; c?: string; o?: number; n?: number; spread?: number; dir?: number; len?: number }> = ({ x, y, t, c = "#FFF0C8", o = 1, n = 9, spread = 1.4, dir = Math.PI / 2, len = 2400 }) => (
-  <g opacity={o}>{Array.from({ length: n }, (_, i) => {
+  <g opacity={o} filter="url(#cb16)">{Array.from({ length: n }, (_, i) => {
     const a = dir - spread / 2 + (i / (n - 1)) * spread + Math.sin(t * 0.3 + i) * 0.015; const w = 0.025 + rnd(i + 3) * 0.05;
-    return <path key={i} d={`M${x} ${y} L ${x + Math.cos(a - w) * len} ${y + Math.sin(a - w) * len} L ${x + Math.cos(a + w) * len} ${y + Math.sin(a + w) * len} Z`} fill={c} opacity={0.05 + rnd(i) * 0.07} filter="url(#cb16)" />;
+    return <path key={i} d={`M${x} ${y} L ${x + Math.cos(a - w) * len} ${y + Math.sin(a - w) * len} L ${x + Math.cos(a + w) * len} ${y + Math.sin(a + w) * len} Z`} fill={c} opacity={0.05 + rnd(i) * 0.07} />;
   })}</g>
 );
 
@@ -48,7 +64,7 @@ export const Motes: React.FC<{ t: number; c?: string; n?: number; rise?: number;
 
 // viñeta de luz cálida/fría que "baña" una zona (luz motivada)
 export const Glow: React.FC<{ x: number; y: number; r: number; c: string; o?: number }> = ({ x, y, r, c, o = 0.5 }) => (
-  <g><circle cx={x} cy={y} r={r} fill={c} opacity={o * 0.35} filter="url(#cb40)" /><circle cx={x} cy={y} r={r * 0.45} fill={c} opacity={o * 0.35} filter="url(#cb40)" /></g>
+  <g><Soft cx={x} cy={y} rx={(r) * 1.15} ry={(r) * 1.15} c={c} o={o * 0.35} /><Soft cx={x} cy={y} rx={(r * 0.45) * 1.15} ry={(r * 0.45) * 1.15} c={c} o={o * 0.35} /></g>
 );
 
 // busto de perfil con volumen: luz principal en la cara (key), lado oscuro, borde de luz (rim), cabello,
@@ -64,7 +80,7 @@ export const CineBust: React.FC<{ x: number; y: number; s?: number; key?: string
         <linearGradient id={`${id}h`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#05050A" /><stop offset="55%" stopColor="#0C0A0E" /><stop offset="82%" stopColor={skin} /><stop offset="100%" stopColor={key} /></linearGradient>
         <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#040406" /><stop offset="70%" stopColor={cloth} /><stop offset="100%" stopColor="#2A2230" /></linearGradient>
       </defs>
-      {glow && <ellipse cx={40} cy={-100} rx={300} ry={340} fill={glow} opacity={0.35} filter="url(#cb40)" />}
+      {glow && <Soft cx={40} cy={-100} rx={(300) * 1.15} ry={(340) * 1.15} c={glow} o={0.35} />}
       <path d={sh} fill={`url(#${id}c)`} />
       {[-200, -110, 120, 210].map((fx, i) => <path key={i} d={`M${fx * 0.5} 190 C ${fx * 0.7} 260 ${fx * 0.85} 340 ${fx} 420`} stroke="#000" strokeWidth={10} opacity={0.45} fill="none" />)}
       <path d="M90 170 C 200 200 300 260 320 420" stroke={rim} strokeWidth={4} fill="none" opacity={0.7} />

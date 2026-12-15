@@ -2258,5 +2258,1325 @@
   "creator": "klankbeeld",
   "source": "https://freesound.org/people/klankbeeld/sounds/236695",
   "duration_ms": 18931
+ },
+ {
+  "file": "s1_wingflap_1.mp3",
+  "role": "s1_wingflap",
+  "query": "large bird wings flapping",
+  "title": "Large bird wing flutter.wav",
+  "license": "cc0",
+  "creator": "anebulafont",
+  "source": "https://freesound.org/people/anebulafont/sounds/651753",
+  "duration_ms": 4469
+ },
+ {
+  "file": "s1_firewhoosh_1.mp3",
+  "role": "s1_firewhoosh",
+  "query": "fire whoosh",
+  "title": "Dragon Roar",
+  "license": "cc0",
+  "creator": "frasbr",
+  "source": "https://freesound.org/people/frasbr/sounds/145729",
+  "duration_ms": 7142
+ },
+ {
+  "file": "s1_firewhoosh_2.mp3",
+  "role": "s1_firewhoosh",
+  "query": "fire whoosh",
+  "title": "fire-whoosh.wav",
+  "license": "cc0",
+  "creator": "hnhnh",
+  "source": "https://freesound.org/people/hnhnh/sounds/244926",
+  "duration_ms": 3857
+ },
+ {
+  "file": "s1_firewhoosh_3.mp3",
+  "role": "s1_firewhoosh",
+  "query": "fire whoosh",
+  "title": "Whoosh02.wav",
+  "license": "cc0",
+  "creator": "kingsrow",
+  "source": "https://freesound.org/people/kingsrow/sounds/181578",
+  "duration_ms": 10678
+ },
+ {
+  "file": "s1_firewhoosh_4.mp3",
+  "role": "s1_firewhoosh",
+  "query": "fire whoosh",
+  "title": "Whoosh.wav",
+  "license": "cc0",
+  "creator": "kingsrow",
+  "source": "https://freesound.org/people/kingsrow/sounds/181577",
+  "duration_ms": 9049
+ },
+ {
+  "file": "s1_ignite_1.mp3",
+  "role": "s1_ignite",
+  "query": "fire ignition burst flame",
+  "title": "Firework Candle",
+  "license": "cc0",
+  "creator": "unfa",
+  "source": "https://freesound.org/people/unfa/sounds/174493",
+  "duration_ms": 26134
+ },
+ {
+  "file": "s1_ignite_2.mp3",
+  "role": "s1_ignite",
+  "query": "fire ignition burst flame",
+  "title": "Firework Candle (raw)",
+  "license": "cc0",
+  "creator": "unfa",
+  "source": "https://freesound.org/people/unfa/sounds/174494",
+  "duration_ms": 26134
+ },
+ {
+  "file": "s1_doors_1.mp3",
+  "role": "s1_doors",
+  "query": "large wooden door creak heavy",
+  "title": "Lock Unlock Wooden Door",
+  "license": "cc0",
+  "creator": "plumaudio",
+  "source": "https://freesound.org/people/plumaudio/sounds/513819",
+  "duration_ms": 17798
+ },
+ {
+  "file": "s1_sizzle_1.mp3",
+  "role": "s1_sizzle",
+  "query": "sizzle hot metal water",
+  "title": "pan cooking.wav",
+  "license": "cc0",
+  "creator": "BeroundSound",
+  "source": "https://freesound.org/people/BeroundSound/sounds/693872",
+  "duration_ms": 28822
+ },
+ {
+  "file": "s1_embers_1.mp3",
+  "role": "s1_embers",
+  "query": "embers crackle close",
+  "title": "Bonfire CU with hiss.aif",
+  "license": "cc0",
+  "creator": "surrey_film",
+  "source": "https://freesound.org/people/surrey_film/sounds/86342",
+  "duration_ms": 23201
+ },
+ {
+  "file": "s1_boom_1.mp3",
+  "role": "s1_boom",
+  "query": "deep reverb boom",
+  "title": "whoosh+boom.wav",
+  "license": "cc0",
+  "creator": "Capashen",
+  "source": "https://freesound.org/people/Capashen/sounds/118934",
+  "duration_ms": 4153
+ },
+ {
+  "file": "s1_stone_1.mp3",
+  "role": "s1_stone",
+  "query": "stone grinding",
+  "title": "Stone,Block,Drag,Wood,Grind.wav",
+  "license": "cc0",
+  "creator": "Mediaman57",
+  "source": "https://freesound.org/people/Mediaman57/sounds/347149",
+  "duration_ms": 1115
+ },
+ {
+  "file": "s1_stone_2.mp3",
+  "role": "s1_stone",
+  "query": "stone grinding",
+  "title": "stone door close.wav",
+  "license": "cc0",
+  "creator": "patchytherat",
+  "source": "https://freesound.org/people/patchytherat/sounds/530987",
+  "duration_ms": 2551
+ },
+ {
+  "file": "s1_stone_3.mp3",
+  "role": "s1_stone",
+  "query": "stone grinding",
+  "title": "Two brics being grinding together .WAV",
+  "license": "cc0",
+  "creator": "crowjax",
+  "source": "https://freesound.org/people/crowjax/sounds/405122",
+  "duration_ms": 21062
+ },
+ {
+  "file": "s1_stone_4.mp3",
+  "role": "s1_stone",
+  "query": "stone grinding",
+  "title": "Thai_MorTar_Pestle.wav",
+  "license": "cc0",
+  "creator": "werapol",
+  "source": "https://freesound.org/people/werapol/sounds/337619",
+  "duration_ms": 10601
+ },
+ {
+  "file": "d2_thunder_1.mp3",
+  "role": "d2_thunder",
+  "query": "thunder crack close",
+  "title": "Thunder, Close",
+  "license": "cc0",
+  "creator": "Fission9",
+  "source": "https://freesound.org/people/Fission9/sounds/505113",
+  "duration_ms": 17282
+ },
+ {
+  "file": "d2_thunder_2.mp3",
+  "role": "d2_thunder",
+  "query": "thunder crack close",
+  "title": "Thunderclap",
+  "license": "cc0",
+  "creator": "Fission9",
+  "source": "https://freesound.org/people/Fission9/sounds/534023",
+  "duration_ms": 13465
+ },
+ {
+  "file": "d2_thunder_3.mp3",
+  "role": "d2_thunder",
+  "query": "thunder crack close",
+  "title": "Thunder big crack explosive close ms 77mel 190903.flac",
+  "license": "cc0",
+  "creator": "TRP",
+  "source": "https://freesound.org/people/TRP/sounds/574412",
+  "duration_ms": 18000
+ },
+ {
+  "file": "d2_thunder_4.mp3",
+  "role": "d2_thunder",
+  "query": "thunder crack close",
+  "title": "Thunder med crack roll 77mel 190414.flac",
+  "license": "cc0",
+  "creator": "TRP",
+  "source": "https://freesound.org/people/TRP/sounds/574416",
+  "duration_ms": 24667
+ },
+ {
+  "file": "d2_storm_1.mp3",
+  "role": "d2_storm",
+  "query": "storm wind howling",
+  "title": "Howling Wind",
+  "license": "cc0",
+  "creator": "Kodack",
+  "source": "https://freesound.org/people/Kodack/sounds/256862",
+  "duration_ms": 25473
+ },
+ {
+  "file": "d2_storm_2.mp3",
+  "role": "d2_storm",
+  "query": "storm wind howling",
+  "title": "Wind blowing",
+  "license": "cc0",
+  "creator": "ihitokage",
+  "source": "https://freesound.org/people/ihitokage/sounds/394964",
+  "duration_ms": 22877
+ },
+ {
+  "file": "d2_storm_3.mp3",
+  "role": "d2_storm",
+  "query": "storm wind howling",
+  "title": "Mount Horeb",
+  "license": "cc0",
+  "creator": "InChristAlone",
+  "source": "https://freesound.org/people/InChristAlone/sounds/615440",
+  "duration_ms": 30000
+ },
+ {
+  "file": "d2_storm_4.mp3",
+  "role": "d2_storm",
+  "query": "storm wind howling",
+  "title": "Ambiance_Wind_Strong_Warehouse_Loop.wav",
+  "license": "cc0",
+  "creator": "Nox_Sound",
+  "source": "https://freesound.org/people/Nox_Sound/sounds/591664",
+  "duration_ms": 24005
+ },
+ {
+  "file": "d2_growl_1.mp3",
+  "role": "d2_growl",
+  "query": "deep monster growl",
+  "title": "Deep Monster Growl",
+  "license": "cc0",
+  "creator": "uagadugu",
+  "source": "https://freesound.org/people/uagadugu/sounds/222523",
+  "duration_ms": 5750
+ },
+ {
+  "file": "d2_growl_2.mp3",
+  "role": "d2_growl",
+  "query": "deep monster growl",
+  "title": "Angry Beast.wav",
+  "license": "cc0",
+  "creator": "husky70",
+  "source": "https://freesound.org/people/husky70/sounds/170454",
+  "duration_ms": 13061
+ },
+ {
+  "file": "d2_growl_3.mp3",
+  "role": "d2_growl",
+  "query": "deep monster growl",
+  "title": "Demon_Lion_Monster_Growl_Roar",
+  "license": "cc0",
+  "creator": "Manim8",
+  "source": "https://freesound.org/people/Manim8/sounds/469123",
+  "duration_ms": 8276
+ },
+ {
+  "file": "d2_growl_4.mp3",
+  "role": "d2_growl",
+  "query": "deep monster growl",
+  "title": "Deep Growl 1.wav",
+  "license": "cc0",
+  "creator": "noahpardo",
+  "source": "https://freesound.org/people/noahpardo/sounds/345733",
+  "duration_ms": 2000
+ },
+ {
+  "file": "d2_chalk_1.mp3",
+  "role": "d2_chalk",
+  "query": "chalk scratch",
+  "title": "scraping black board.WAV",
+  "license": "cc0",
+  "creator": "deleted_user_958643",
+  "source": "https://freesound.org/people/deleted_user_958643/sounds/254978",
+  "duration_ms": 4954
+ },
+ {
+  "file": "d2_chalk_2.mp3",
+  "role": "d2_chalk",
+  "query": "chalk scratch",
+  "title": "hand scratching over chalk.mp3",
+  "license": "cc0",
+  "creator": "Cheney777",
+  "source": "https://freesound.org/people/Cheney777/sounds/544100",
+  "duration_ms": 11882
+ },
+ {
+  "file": "d2_chalk_3.mp3",
+  "role": "d2_chalk",
+  "query": "chalk scratch",
+  "title": "writing - chalk - set down 01.wav",
+  "license": "cc0",
+  "creator": "Anthousai",
+  "source": "https://freesound.org/people/Anthousai/sounds/398489",
+  "duration_ms": 437
+ },
+ {
+  "file": "d2_chalk_4.mp3",
+  "role": "d2_chalk",
+  "query": "chalk scratch",
+  "title": "Lizard Man",
+  "license": "cc0",
+  "creator": "Scpsea",
+  "source": "https://freesound.org/people/Scpsea/sounds/705163",
+  "duration_ms": 5480
+ },
+ {
+  "file": "d2_cup_1.mp3",
+  "role": "d2_cup",
+  "query": "metal cup fall",
+  "title": "Stainless steel clatter.wav",
+  "license": "cc0",
+  "creator": "EntoClash_YT",
+  "source": "https://freesound.org/people/EntoClash_YT/sounds/569286",
+  "duration_ms": 882
+ },
+ {
+  "file": "d2_cup_2.mp3",
+  "role": "d2_cup",
+  "query": "metal cup fall",
+  "title": "Falling Coins",
+  "license": "cc0",
+  "creator": "paulettl",
+  "source": "https://freesound.org/people/paulettl/sounds/718219",
+  "duration_ms": 12478
+ },
+ {
+  "file": "d2_crowdroar_1.mp3",
+  "role": "d2_crowdroar",
+  "query": "crowd roar",
+  "title": "S005_Crowd_Cheering_Clapping_Mono.wav",
+  "license": "cc0",
+  "creator": "Pól",
+  "source": "https://freesound.org/people/P%C3%B3l/sounds/385919",
+  "duration_ms": 20500
+ },
+ {
+  "file": "d2_crowdroar_2.mp3",
+  "role": "d2_crowdroar",
+  "query": "crowd roar",
+  "title": "crowd roar.WAV",
+  "license": "cc0",
+  "creator": "jonsept",
+  "source": "https://freesound.org/people/jonsept/sounds/449915",
+  "duration_ms": 21296
+ },
+ {
+  "file": "d2_crowdroar_3.mp3",
+  "role": "d2_crowdroar",
+  "query": "crowd roar",
+  "title": "S006_Crowd_Howl_Drum_Bang_Mono.wav",
+  "license": "cc0",
+  "creator": "Pól",
+  "source": "https://freesound.org/people/P%C3%B3l/sounds/385918",
+  "duration_ms": 21000
+ },
+ {
+  "file": "d2_crowdroar_4.mp3",
+  "role": "d2_crowdroar",
+  "query": "crowd roar",
+  "title": "S004_Crowd_Roar_Clapping_Mono.wav",
+  "license": "cc0",
+  "creator": "Pól",
+  "source": "https://freesound.org/people/P%C3%B3l/sounds/385920",
+  "duration_ms": 29250
+ },
+ {
+  "file": "d2_sword_1.mp3",
+  "role": "d2_sword",
+  "query": "sword unsheathe",
+  "title": "Sword Unsheath",
+  "license": "cc0",
+  "creator": "lucabia",
+  "source": "https://freesound.org/people/lucabia/sounds/276872",
+  "duration_ms": 2798
+ },
+ {
+  "file": "d2_sword_2.mp3",
+  "role": "d2_sword",
+  "query": "sword unsheathe",
+  "title": "unsheath_sword.wav",
+  "license": "cc0",
+  "creator": "Qat",
+  "source": "https://freesound.org/people/Qat/sounds/107589",
+  "duration_ms": 1013
+ },
+ {
+  "file": "d2_sword_3.mp3",
+  "role": "d2_sword",
+  "query": "sword unsheathe",
+  "title": "Sword slide.wav",
+  "license": "cc0",
+  "creator": "AuDRoger",
+  "source": "https://freesound.org/people/AuDRoger/sounds/471147",
+  "duration_ms": 1636
+ },
+ {
+  "file": "d2_sword_4.mp3",
+  "role": "d2_sword",
+  "query": "sword unsheathe",
+  "title": "Sword slide 2.wav",
+  "license": "cc0",
+  "creator": "AuDRoger",
+  "source": "https://freesound.org/people/AuDRoger/sounds/471148",
+  "duration_ms": 1680
+ },
+ {
+  "file": "d2_clash_1.mp3",
+  "role": "d2_clash",
+  "query": "sword clash metal",
+  "title": "Sword Clash",
+  "license": "cc0",
+  "creator": "loudernoises",
+  "source": "https://freesound.org/people/loudernoises/sounds/334169",
+  "duration_ms": 517
+ },
+ {
+  "file": "d2_clash_2.mp3",
+  "role": "d2_clash",
+  "query": "sword clash metal",
+  "title": "Sword_Clash (35).wav",
+  "license": "cc0",
+  "creator": "JohnBuhr",
+  "source": "https://freesound.org/people/JohnBuhr/sounds/326797",
+  "duration_ms": 1323
+ },
+ {
+  "file": "d2_clash_3.mp3",
+  "role": "d2_clash",
+  "query": "sword clash metal",
+  "title": "Sword_Clash (9).wav",
+  "license": "cc0",
+  "creator": "JohnBuhr",
+  "source": "https://freesound.org/people/JohnBuhr/sounds/326867",
+  "duration_ms": 1508
+ },
+ {
+  "file": "d2_clash_4.mp3",
+  "role": "d2_clash",
+  "query": "sword clash metal",
+  "title": "Sword_Clash (13).wav",
+  "license": "cc0",
+  "creator": "JohnBuhr",
+  "source": "https://freesound.org/people/JohnBuhr/sounds/326789",
+  "duration_ms": 1968
+ },
+ {
+  "file": "d2_roar_1.mp3",
+  "role": "d2_roar",
+  "query": "animal roar large",
+  "title": "Monster growl.mp3",
+  "license": "cc0",
+  "creator": "cylon8472",
+  "source": "https://freesound.org/people/cylon8472/sounds/366671",
+  "duration_ms": 8182
+ },
+ {
+  "file": "d2_roar_2.mp3",
+  "role": "d2_roar",
+  "query": "animal roar large",
+  "title": "Angry Ram",
+  "license": "cc0",
+  "creator": "ReadeOnly",
+  "source": "https://freesound.org/people/ReadeOnly/sounds/186921",
+  "duration_ms": 5749
+ },
+ {
+  "file": "d2_roar_3.mp3",
+  "role": "d2_roar",
+  "query": "animal roar large",
+  "title": "Large Creature or Machinery Sound.wav",
+  "license": "cc0",
+  "creator": "Arcadium1",
+  "source": "https://freesound.org/people/Arcadium1/sounds/316746",
+  "duration_ms": 4144
+ },
+ {
+  "file": "d2_roar_4.mp3",
+  "role": "d2_roar",
+  "query": "animal roar large",
+  "title": "G12-18-Elephant Roars.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/437950",
+  "duration_ms": 29630
+ },
+ {
+  "file": "d2_night_1.mp3",
+  "role": "d2_night",
+  "query": "night insects ambience",
+  "title": "Concrete Walking",
+  "license": "cc0",
+  "creator": "Cornwallis89",
+  "source": "https://freesound.org/people/Cornwallis89/sounds/244592",
+  "duration_ms": 15816
+ },
+ {
+  "file": "d2_night_2.mp3",
+  "role": "d2_night",
+  "query": "night insects ambience",
+  "title": "bat sounds",
+  "license": "cc0",
+  "creator": "pillonoise",
+  "source": "https://freesound.org/people/pillonoise/sounds/320721",
+  "duration_ms": 18382
+ },
+ {
+  "file": "d2_night_3.mp3",
+  "role": "d2_night",
+  "query": "night insects ambience",
+  "title": "Gravel/Sand Walking 2",
+  "license": "cc0",
+  "creator": "Cornwallis89",
+  "source": "https://freesound.org/people/Cornwallis89/sounds/244591",
+  "duration_ms": 24576
+ },
+ {
+  "file": "d2_city_1.mp3",
+  "role": "d2_city",
+  "query": "city night traffic distant",
+  "title": "TRUCK_BACKING_UP_04_14_2020_010.wav",
+  "license": "cc0",
+  "creator": "G_M_D_THREE",
+  "source": "https://freesound.org/people/G_M_D_THREE/sounds/513527",
+  "duration_ms": 22656
+ },
+ {
+  "file": "d2_shimmer_1.mp3",
+  "role": "d2_shimmer",
+  "query": "wind chimes",
+  "title": "Wind Chime (G-003) +.wav",
+  "license": "cc0",
+  "creator": "GnoteSoundz",
+  "source": "https://freesound.org/people/GnoteSoundz/sounds/169855",
+  "duration_ms": 3372
+ },
+ {
+  "file": "d2_shimmer_2.mp3",
+  "role": "d2_shimmer",
+  "query": "wind chimes",
+  "title": "Solfeggio Wind Chimes Mi 528 Hz single-cut",
+  "license": "cc0",
+  "creator": "the_very_Real_Horst",
+  "source": "https://freesound.org/people/the_very_Real_Horst/sounds/239040",
+  "duration_ms": 9633
+ },
+ {
+  "file": "d2_shimmer_3.mp3",
+  "role": "d2_shimmer",
+  "query": "wind chimes",
+  "title": "wind chimes - single 04.wav",
+  "license": "cc0",
+  "creator": "Anthousai",
+  "source": "https://freesound.org/people/Anthousai/sounds/398496",
+  "duration_ms": 4040
+ },
+ {
+  "file": "d2_shimmer_4.mp3",
+  "role": "d2_shimmer",
+  "query": "wind chimes",
+  "title": "wind chimes - single 02.wav",
+  "license": "cc0",
+  "creator": "Anthousai",
+  "source": "https://freesound.org/people/Anthousai/sounds/398493",
+  "duration_ms": 3159
+ },
+ {
+  "file": "d2_breath_1.mp3",
+  "role": "d2_breath",
+  "query": "breath exhale man",
+  "title": "sigh2.wav",
+  "license": "cc0",
+  "creator": "Topschool",
+  "source": "https://freesound.org/people/Topschool/sounds/443496",
+  "duration_ms": 4898
+ },
+ {
+  "file": "d2_breath_2.mp3",
+  "role": "d2_breath",
+  "query": "breath exhale man",
+  "title": "Sigh - man - voice - breath in nose - breath out mouth.wav",
+  "license": "cc0",
+  "creator": "ValentinPetiteau",
+  "source": "https://freesound.org/people/ValentinPetiteau/sounds/569568",
+  "duration_ms": 7685
+ },
+ {
+  "file": "d2_breath_3.mp3",
+  "role": "d2_breath",
+  "query": "breath exhale man",
+  "title": "Extreme Exhale",
+  "license": "cc0",
+  "creator": "unfa",
+  "source": "https://freesound.org/people/unfa/sounds/171080",
+  "duration_ms": 8842
+ },
+ {
+  "file": "d2_breath_4.mp3",
+  "role": "d2_breath",
+  "query": "breath exhale man",
+  "title": "wake-up-after-party-hard_2.wav",
+  "license": "cc0",
+  "creator": "Mickael_Leroi",
+  "source": "https://freesound.org/people/Mickael_Leroi/sounds/402164",
+  "duration_ms": 24512
+ },
+ {
+  "file": "s1_thud_1.mp3",
+  "role": "s1_thud",
+  "query": "heavy wooden thud",
+  "title": "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre",
+  "license": "cc0",
+  "creator": "LampEight",
+  "source": "https://freesound.org/people/LampEight/sounds/402465",
+  "duration_ms": 3907
+ },
+ {
+  "file": "s1_thud_2.mp3",
+  "role": "s1_thud",
+  "query": "heavy wooden thud",
+  "title": "FloorBang_03.wav",
+  "license": "cc0",
+  "creator": "Faulkin",
+  "source": "https://freesound.org/people/Faulkin/sounds/336489",
+  "duration_ms": 724
+ },
+ {
+  "file": "s1_thud_3.mp3",
+  "role": "s1_thud",
+  "query": "heavy wooden thud",
+  "title": "Wood and metal clanking.wav",
+  "license": "cc0",
+  "creator": "bouncyballblue",
+  "source": "https://freesound.org/people/bouncyballblue/sounds/529393",
+  "duration_ms": 15529
+ },
+ {
+  "file": "s1_thud_4.mp3",
+  "role": "s1_thud",
+  "query": "heavy wooden thud",
+  "title": "big log on dirt throwing.wav",
+  "license": "cc0",
+  "creator": "krypaw",
+  "source": "https://freesound.org/people/krypaw/sounds/584891",
+  "duration_ms": 14750
+ },
+ {
+  "file": "s1_rumble_1.mp3",
+  "role": "s1_rumble",
+  "query": "low rumble",
+  "title": "Monster Low Rumble 2.wav",
+  "license": "cc0",
+  "creator": "ecfike",
+  "source": "https://freesound.org/people/ecfike/sounds/132873",
+  "duration_ms": 9451
+ },
+ {
+  "file": "s1_rumble_2.mp3",
+  "role": "s1_rumble",
+  "query": "low rumble",
+  "title": "Low rumble and reverse scream",
+  "license": "cc0",
+  "creator": "axisistilter",
+  "source": "https://freesound.org/people/axisistilter/sounds/136394",
+  "duration_ms": 17302
+ },
+ {
+  "file": "s1_rumble_3.mp3",
+  "role": "s1_rumble",
+  "query": "low rumble",
+  "title": "Monster Low Rumble 1.wav",
+  "license": "cc0",
+  "creator": "ecfike",
+  "source": "https://freesound.org/people/ecfike/sounds/132872",
+  "duration_ms": 9451
+ },
+ {
+  "file": "s1_rumble_4.mp3",
+  "role": "s1_rumble",
+  "query": "low rumble",
+  "title": "8-bit low rumbling noise.wav",
+  "license": "cc0",
+  "creator": "EVRetro",
+  "source": "https://freesound.org/people/EVRetro/sounds/501109",
+  "duration_ms": 12900
+ },
+ {
+  "file": "s1_sand_1.mp3",
+  "role": "s1_sand",
+  "query": "sand pouring",
+  "title": "sand pour on sand FF662.aif",
+  "license": "cc0",
+  "creator": "martinimeniscus",
+  "source": "https://freesound.org/people/martinimeniscus/sounds/199332",
+  "duration_ms": 21955
+ },
+ {
+  "file": "s1_sand_2.mp3",
+  "role": "s1_sand",
+  "query": "sand pouring",
+  "title": "sand pour on glass FF673.aif",
+  "license": "cc0",
+  "creator": "martinimeniscus",
+  "source": "https://freesound.org/people/martinimeniscus/sounds/199355",
+  "duration_ms": 27027
+ },
+ {
+  "file": "s1_sand_3.mp3",
+  "role": "s1_sand",
+  "query": "sand pouring",
+  "title": "sand pour on glass FF675.aif",
+  "license": "cc0",
+  "creator": "martinimeniscus",
+  "source": "https://freesound.org/people/martinimeniscus/sounds/199361",
+  "duration_ms": 9476
+ },
+ {
+  "file": "s1_sand_4.mp3",
+  "role": "s1_sand",
+  "query": "sand pouring",
+  "title": "sand pour on metal FF664.aif",
+  "license": "cc0",
+  "creator": "martinimeniscus",
+  "source": "https://freesound.org/people/martinimeniscus/sounds/199358",
+  "duration_ms": 21955
+ },
+ {
+  "file": "s1_cloth_1.mp3",
+  "role": "s1_cloth",
+  "query": "fabric rustle",
+  "title": "Fabric Rustling 2.aif",
+  "license": "cc0",
+  "creator": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/103994",
+  "duration_ms": 8000
+ },
+ {
+  "file": "s1_cloth_2.mp3",
+  "role": "s1_cloth",
+  "query": "fabric rustle",
+  "title": "Light Fabric Rustling, Zipper Zipping.wav",
+  "license": "cc0",
+  "creator": "bmacphail",
+  "source": "https://freesound.org/people/bmacphail/sounds/569542",
+  "duration_ms": 18000
+ },
+ {
+  "file": "s1_cloth_3.mp3",
+  "role": "s1_cloth",
+  "query": "fabric rustle",
+  "title": "Cloth_1(rustle, fabric, clothes).WAV",
+  "license": "cc0",
+  "creator": "o_ciz",
+  "source": "https://freesound.org/people/o_ciz/sounds/475440",
+  "duration_ms": 15589
+ },
+ {
+  "file": "s1_cloth_4.mp3",
+  "role": "s1_cloth",
+  "query": "fabric rustle",
+  "title": "couch quick rise up 4_bip.wav",
+  "license": "cc0",
+  "creator": "muses212",
+  "source": "https://freesound.org/people/muses212/sounds/77255",
+  "duration_ms": 13653
+ },
+ {
+  "file": "s1_clink_1.mp3",
+  "role": "s1_clink",
+  "query": "metal clink",
+  "title": "Metallic Clink 1.wav",
+  "license": "cc0",
+  "creator": "HenKonen",
+  "source": "https://freesound.org/people/HenKonen/sounds/682152",
+  "duration_ms": 2054
+ },
+ {
+  "file": "s1_clink_2.mp3",
+  "role": "s1_clink",
+  "query": "metal clink",
+  "title": "bells ringing, metallic clinking,",
+  "license": "cc0",
+  "creator": "Minecraft_playr1234",
+  "source": "https://freesound.org/people/Minecraft_playr1234/sounds/523418",
+  "duration_ms": 30000
+ },
+ {
+  "file": "s1_clink_3.mp3",
+  "role": "s1_clink",
+  "query": "metal clink",
+  "title": "Car Keys Tinkling.wav",
+  "license": "cc0",
+  "creator": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/50912",
+  "duration_ms": 4176
+ },
+ {
+  "file": "s1_clink_4.mp3",
+  "role": "s1_clink",
+  "query": "metal clink",
+  "title": "Empty Beer Bottles Clinking, Clanking.wav",
+  "license": "cc0",
+  "creator": "Fugeni",
+  "source": "https://freesound.org/people/Fugeni/sounds/416288",
+  "duration_ms": 742
+ },
+ {
+  "file": "s1_swoosh_1.mp3",
+  "role": "s1_swoosh",
+  "query": "swoosh fast",
+  "title": "swosh-08.flac - 'stick cutting air'",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/59995",
+  "duration_ms": 330
+ },
+ {
+  "file": "s1_swoosh_2.mp3",
+  "role": "s1_swoosh",
+  "query": "swoosh fast",
+  "title": "whoosh_short_low.wav",
+  "license": "cc0",
+  "creator": "DJT4NN3R",
+  "source": "https://freesound.org/people/DJT4NN3R/sounds/449992",
+  "duration_ms": 2678
+ },
+ {
+  "file": "s1_swoosh_3.mp3",
+  "role": "s1_swoosh",
+  "query": "swoosh fast",
+  "title": "Multiple Swooshes.aiff",
+  "license": "cc0",
+  "creator": "lsprings",
+  "source": "https://freesound.org/people/lsprings/sounds/178259",
+  "duration_ms": 14898
+ },
+ {
+  "file": "s1_swoosh_4.mp3",
+  "role": "s1_swoosh",
+  "query": "swoosh fast",
+  "title": "Fast Swoosh.wav",
+  "license": "cc0",
+  "creator": "swidmark",
+  "source": "https://freesound.org/people/swidmark/sounds/171321",
+  "duration_ms": 1851
+ },
+ {
+  "file": "s1_torch_1.mp3",
+  "role": "s1_torch",
+  "query": "torch fire burning",
+  "title": "Fire -massive no cracking.wav",
+  "license": "cc0",
+  "creator": "Aegersum",
+  "source": "https://freesound.org/people/Aegersum/sounds/387924",
+  "duration_ms": 20137
+ },
+ {
+  "file": "s1_torch_2.mp3",
+  "role": "s1_torch",
+  "query": "torch fire burning",
+  "title": "Blow Torch Version_1",
+  "license": "cc0",
+  "creator": "DRFX",
+  "source": "https://freesound.org/people/DRFX/sounds/347447",
+  "duration_ms": 5944
+ },
+ {
+  "file": "s1_torch_3.mp3",
+  "role": "s1_torch",
+  "query": "torch fire burning",
+  "title": "Gas Torch Light",
+  "license": "cc0",
+  "creator": "SyntaxSeed",
+  "source": "https://freesound.org/people/SyntaxSeed/sounds/244229",
+  "duration_ms": 19365
+ },
+ {
+  "file": "s1_torch_4.mp3",
+  "role": "s1_torch",
+  "query": "torch fire burning",
+  "title": "Flamethrower",
+  "license": "cc0",
+  "creator": "SamsterBirdies",
+  "source": "https://freesound.org/people/SamsterBirdies/sounds/490166",
+  "duration_ms": 13441
+ },
+ {
+  "file": "s1_gong_1.mp3",
+  "role": "s1_gong",
+  "query": "gong",
+  "title": "low gong bash",
+  "license": "cc0",
+  "creator": "hiddenpersuader",
+  "source": "https://freesound.org/people/hiddenpersuader/sounds/155460",
+  "duration_ms": 23572
+ },
+ {
+  "file": "s1_gong_2.mp3",
+  "role": "s1_gong",
+  "query": "gong",
+  "title": "Gong sabi 2.wav",
+  "license": "cc0",
+  "creator": "Logicogonist",
+  "source": "https://freesound.org/people/Logicogonist/sounds/209917",
+  "duration_ms": 24485
+ },
+ {
+  "file": "s1_gong_3.mp3",
+  "role": "s1_gong",
+  "query": "gong",
+  "title": "Paiste Gong",
+  "license": "cc0",
+  "creator": "LloydEvans09",
+  "source": "https://freesound.org/people/LloydEvans09/sounds/185824",
+  "duration_ms": 17373
+ },
+ {
+  "file": "s1_gong_4.mp3",
+  "role": "s1_gong",
+  "query": "gong",
+  "title": "Gong",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/157432",
+  "duration_ms": 4932
+ },
+ {
+  "file": "s1_shout_1.mp3",
+  "role": "s1_shout",
+  "query": "explosion distant",
+  "title": "Distant Boom.wav",
+  "license": "cc0",
+  "creator": "Henrythetrain",
+  "source": "https://freesound.org/people/Henrythetrain/sounds/142598",
+  "duration_ms": 10000
+ },
+ {
+  "file": "s1_shout_2.mp3",
+  "role": "s1_shout",
+  "query": "explosion distant",
+  "title": "hit with dust fall.aiff",
+  "license": "cc0",
+  "creator": "SoundCollectah",
+  "source": "https://freesound.org/people/SoundCollectah/sounds/109746",
+  "duration_ms": 4593
+ },
+ {
+  "file": "s1_shout_3.mp3",
+  "role": "s1_shout",
+  "query": "explosion distant",
+  "title": "hit with swooshed material.aiff",
+  "license": "cc0",
+  "creator": "SoundCollectah",
+  "source": "https://freesound.org/people/SoundCollectah/sounds/109747",
+  "duration_ms": 4593
+ },
+ {
+  "file": "s1_shout_4.mp3",
+  "role": "s1_shout",
+  "query": "explosion distant",
+  "title": "daftBomb.ogg",
+  "license": "cc0",
+  "creator": "Diboz",
+  "source": "https://freesound.org/people/Diboz/sounds/215652",
+  "duration_ms": 10806
+ },
+ {
+  "file": "d2_stream_1.mp3",
+  "role": "d2_stream",
+  "query": "stream water",
+  "title": "fountain, stream, water",
+  "license": "cc0",
+  "creator": "blukotek",
+  "source": "https://freesound.org/people/blukotek/sounds/276279",
+  "duration_ms": 9138
+ },
+ {
+  "file": "d2_stream_2.mp3",
+  "role": "d2_stream",
+  "query": "stream water",
+  "title": "Streamlet/stream water",
+  "license": "cc0",
+  "creator": "fleurescence",
+  "source": "https://freesound.org/people/fleurescence/sounds/573156",
+  "duration_ms": 13202
+ },
+ {
+  "file": "d2_stream_3.mp3",
+  "role": "d2_stream",
+  "query": "stream water",
+  "title": "fountain",
+  "license": "cc0",
+  "creator": "martats",
+  "source": "https://freesound.org/people/martats/sounds/156969",
+  "duration_ms": 28801
+ },
+ {
+  "file": "d2_stream_4.mp3",
+  "role": "d2_stream",
+  "query": "stream water",
+  "title": "WaterAmbiance01.wav",
+  "license": "cc0",
+  "creator": "Shain_T",
+  "source": "https://freesound.org/people/Shain_T/sounds/352962",
+  "duration_ms": 24257
+ },
+ {
+  "file": "d2_cutlery_1.mp3",
+  "role": "d2_cutlery",
+  "query": "dish on table",
+  "title": "put to table a dish",
+  "license": "cc0",
+  "creator": "sityu",
+  "source": "https://freesound.org/people/sityu/sounds/380692",
+  "duration_ms": 12933
+ },
+ {
+  "file": "d2_cutlery_2.mp3",
+  "role": "d2_cutlery",
+  "query": "dish on table",
+  "title": "table stroke",
+  "license": "cc0",
+  "creator": "gibranst",
+  "source": "https://freesound.org/people/gibranst/sounds/106240",
+  "duration_ms": 690
+ },
+ {
+  "file": "d2_cutlery_3.mp3",
+  "role": "d2_cutlery",
+  "query": "dish on table",
+  "title": "Ceramic Plate Set Down.wav",
+  "license": "cc0",
+  "creator": "bbrocer",
+  "source": "https://freesound.org/people/bbrocer/sounds/382643",
+  "duration_ms": 25568
+ },
+ {
+  "file": "d2_cutlery_4.mp3",
+  "role": "d2_cutlery",
+  "query": "dish on table",
+  "title": "Hit on table",
+  "license": "cc0",
+  "creator": "brunoboselli",
+  "source": "https://freesound.org/people/brunoboselli/sounds/482933",
+  "duration_ms": 5500
+ },
+ {
+  "file": "d2_whoosh_1.mp3",
+  "role": "d2_whoosh",
+  "query": "whoosh air",
+  "title": "Swosh swoosh whoosh air sound, free, high quality",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60026",
+  "duration_ms": 490
+ },
+ {
+  "file": "d2_whoosh_2.mp3",
+  "role": "d2_whoosh",
+  "query": "whoosh air",
+  "title": "whip03.wav",
+  "license": "cc0",
+  "creator": "snowflakes",
+  "source": "https://freesound.org/people/snowflakes/sounds/72191",
+  "duration_ms": 419
+ },
+ {
+  "file": "d2_whoosh_3.mp3",
+  "role": "d2_whoosh",
+  "query": "whoosh air",
+  "title": "Deep Whoosh #1",
+  "license": "cc0",
+  "creator": "Kinoton",
+  "source": "https://freesound.org/people/Kinoton/sounds/351256",
+  "duration_ms": 3155
+ },
+ {
+  "file": "d2_whoosh_4.mp3",
+  "role": "d2_whoosh",
+  "query": "whoosh air",
+  "title": "Swipe Whoosh",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60007",
+  "duration_ms": 447
+ },
+ {
+  "file": "d2_impact_1.mp3",
+  "role": "d2_impact",
+  "query": "metal impact hit",
+  "title": "FX SaSc Low Metallic Rhytmic Periodic Movement Metal Impacts Hits Geofon.wav",
+  "license": "cc0",
+  "creator": "Profispiesser",
+  "source": "https://freesound.org/people/Profispiesser/sounds/583305",
+  "duration_ms": 27129
+ },
+ {
+  "file": "d2_impact_2.mp3",
+  "role": "d2_impact",
+  "query": "metal impact hit",
+  "title": "Metal Impact",
+  "license": "cc0",
+  "creator": "Rickplayer",
+  "source": "https://freesound.org/people/Rickplayer/sounds/530486",
+  "duration_ms": 1790
+ },
+ {
+  "file": "d2_impact_3.mp3",
+  "role": "d2_impact",
+  "query": "metal impact hit",
+  "title": "ANI Big Pipe Hit",
+  "license": "cc0",
+  "creator": "ani_music",
+  "source": "https://freesound.org/people/ani_music/sounds/244983",
+  "duration_ms": 1000
+ },
+ {
+  "file": "d2_impact_4.mp3",
+  "role": "d2_impact",
+  "query": "metal impact hit",
+  "title": "shield guard",
+  "license": "cc0",
+  "creator": "nekoninja",
+  "source": "https://freesound.org/people/nekoninja/sounds/370203",
+  "duration_ms": 824
+ },
+ {
+  "file": "d2_drum_1.mp3",
+  "role": "d2_drum",
+  "query": "bass drum hit",
+  "title": "Bass Boom",
+  "license": "cc0",
+  "creator": "LordHannes",
+  "source": "https://freesound.org/people/LordHannes/sounds/268084",
+  "duration_ms": 10347
+ },
+ {
+  "file": "d2_drum_2.mp3",
+  "role": "d2_drum",
+  "query": "bass drum hit",
+  "title": "Simple Kick Drum",
+  "license": "cc0",
+  "creator": "IanStarGem",
+  "source": "https://freesound.org/people/IanStarGem/sounds/274775",
+  "duration_ms": 441
+ },
+ {
+  "file": "d2_drum_3.mp3",
+  "role": "d2_drum",
+  "query": "bass drum hit",
+  "title": "Got that beat, haa! - Loop.wav",
+  "license": "cc0",
+  "creator": "afleetingspeck",
+  "source": "https://freesound.org/people/afleetingspeck/sounds/168178",
+  "duration_ms": 16000
+ },
+ {
+  "file": "d2_drum_4.mp3",
+  "role": "d2_drum",
+  "query": "bass drum hit",
+  "title": "Kick Drum",
+  "license": "cc0",
+  "creator": "Poligonstudio",
+  "source": "https://freesound.org/people/Poligonstudio/sounds/410149",
+  "duration_ms": 960
+ },
+ {
+  "file": "d2_pages_1.mp3",
+  "role": "d2_pages",
+  "query": "door knock wood",
+  "title": "door_knock.wav",
+  "license": "cc0",
+  "creator": "wjtaylor",
+  "source": "https://freesound.org/people/wjtaylor/sounds/268500",
+  "duration_ms": 2077
+ },
+ {
+  "file": "d2_pages_2.mp3",
+  "role": "d2_pages",
+  "query": "door knock wood",
+  "title": "wood_knock.wav",
+  "license": "cc0",
+  "creator": "110110010",
+  "source": "https://freesound.org/people/110110010/sounds/66397",
+  "duration_ms": 708
+ },
+ {
+  "file": "d2_pages_3.mp3",
+  "role": "d2_pages",
+  "query": "door knock wood",
+  "title": "Knock on door",
+  "license": "cc0",
+  "creator": "jankooiker",
+  "source": "https://freesound.org/people/jankooiker/sounds/237937",
+  "duration_ms": 767
+ },
+ {
+  "file": "d2_pages_4.mp3",
+  "role": "d2_pages",
+  "query": "door knock wood",
+  "title": "wood door knock.wav",
+  "license": "cc0",
+  "creator": "ripper351",
+  "source": "https://freesound.org/people/ripper351/sounds/151088",
+  "duration_ms": 3125
+ },
+ {
+  "file": "d2_gust_1.mp3",
+  "role": "d2_gust",
+  "query": "wind gust",
+  "title": "Wind Gust",
+  "license": "cc0",
+  "creator": "crashoverride6",
+  "source": "https://freesound.org/people/crashoverride6/sounds/146932",
+  "duration_ms": 7701
+ },
+ {
+  "file": "d2_gust_2.mp3",
+  "role": "d2_gust",
+  "query": "wind gust",
+  "title": "Wind gust",
+  "license": "cc0",
+  "creator": "wintuh",
+  "source": "https://freesound.org/people/wintuh/sounds/471854",
+  "duration_ms": 5390
+ },
+ {
+  "file": "d2_flutter_1.mp3",
+  "role": "d2_flutter",
+  "query": "bird wings flutter",
+  "title": "Light Wing Flap",
+  "license": "cc0",
+  "creator": "TurboFool",
+  "source": "https://freesound.org/people/TurboFool/sounds/561009",
+  "duration_ms": 2143
+ },
+ {
+  "file": "d2_flutter_2.mp3",
+  "role": "d2_flutter",
+  "query": "bird wings flutter",
+  "title": "Bird Flap B 03.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/330964",
+  "duration_ms": 1942
+ },
+ {
+  "file": "d2_flutter_3.mp3",
+  "role": "d2_flutter",
+  "query": "bird wings flutter",
+  "title": "Bird Flap B 05.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/330967",
+  "duration_ms": 1930
+ },
+ {
+  "file": "d2_flutter_4.mp3",
+  "role": "d2_flutter",
+  "query": "bird wings flutter",
+  "title": "crow wings flutter.wav",
+  "license": "cc0",
+  "creator": "lwdickens",
+  "source": "https://freesound.org/people/lwdickens/sounds/263483",
+  "duration_ms": 11520
+ },
+ {
+  "file": "d2_slam_1.mp3",
+  "role": "d2_slam",
+  "query": "body slam",
+  "title": "Telephone Slam.wav",
+  "license": "cc0",
+  "creator": "190129_Tristan_Woolmington",
+  "source": "https://freesound.org/people/190129_Tristan_Woolmington/sounds/492476",
+  "duration_ms": 13000
+ },
+ {
+  "file": "d2_flame_1.mp3",
+  "role": "d2_flame",
+  "query": "flamethrower",
+  "title": "HQ Flamethrower - Burning",
+  "license": "cc0",
+  "creator": "Quaker540",
+  "source": "https://freesound.org/people/Quaker540/sounds/214456",
+  "duration_ms": 1242
+ },
+ {
+  "file": "d2_flame_2.mp3",
+  "role": "d2_flame",
+  "query": "flamethrower",
+  "title": "Blast + Flamethrower cooldown",
+  "license": "cc0",
+  "creator": "Breviceps",
+  "source": "https://freesound.org/people/Breviceps/sounds/447941",
+  "duration_ms": 1923
+ },
+ {
+  "file": "d2_flame_3.mp3",
+  "role": "d2_flame",
+  "query": "flamethrower",
+  "title": "Flamethrower",
+  "license": "cc0",
+  "creator": "SamsterBirdies",
+  "source": "https://freesound.org/people/SamsterBirdies/sounds/490166",
+  "duration_ms": 13441
+ },
+ {
+  "file": "d2_flame_4.mp3",
+  "role": "d2_flame",
+  "query": "flamethrower",
+  "title": "flamewind.wav",
+  "license": "cc0",
+  "creator": "scarbelly25",
+  "source": "https://freesound.org/people/scarbelly25/sounds/33943",
+  "duration_ms": 11192
  }
 ]
