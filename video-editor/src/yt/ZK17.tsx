@@ -1,6 +1,6 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, useCurrentFrame, getInputProps } from "remotion";
 import dg from "../../public/zk17/gehena.json";
 import dl from "../../public/zk17/lucifer.json";
 import { FPS, KFONT } from "../kit/Kit";
@@ -119,7 +119,7 @@ const Cap: React.FC<{ t: number; W: Wd[]; keys: Set<string> }> = ({ t, W, keys }
   const groups: Wd[][] = [];
   // Regla 16 dic.: si el video abre con pregunta, el cuadro 1 muestra la PREGUNTA COMPLETA (un solo bloque, encendida).
   const q = W[0]?.w.startsWith("¿") ? W.findIndex((w) => /\?$/.test(w.w)) : -1;
-  const qOpen = q >= 0 && q < 16;
+  const qOpen = !!getInputProps().qFull && q >= 0 && q < 16;
   W.forEach((w, wi) => { const g = groups[groups.length - 1]; if (qOpen && wi <= q) { if (!g) groups.push([w]); else g.push(w); return; } if (!g || (qOpen && wi === q + 1) || g.length >= 4 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.3) groups.push([w]); else g.push(w); });
   const g = groups.find((x, i) => t >= x[0].s - 0.05 && t < (groups[i + 1]?.[0].s ?? 999) - 0.05);
   if (!g || t > W[W.length - 1].e + 0.6) return null;
