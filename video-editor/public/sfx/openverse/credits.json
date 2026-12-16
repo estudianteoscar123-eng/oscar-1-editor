@@ -3808,5 +3808,665 @@
   "creator": "4wdcowboy",
   "source": "https://freesound.org/people/4wdcowboy/sounds/250263",
   "duration_ms": 27468
+ },
+ {
+  "file": "n3_swish_1.mp3",
+  "role": "n3_swish",
+  "query": "air swish",
+  "title": "Deep Whoosh #1",
+  "license": "cc0",
+  "creator": "Kinoton",
+  "source": "https://freesound.org/people/Kinoton/sounds/351256",
+  "duration_ms": 3155
+ },
+ {
+  "file": "n3_swish_2.mp3",
+  "role": "n3_swish",
+  "query": "air swish",
+  "title": "Swosh swoosh whoosh air sound, free, high quality",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60026",
+  "duration_ms": 490
+ },
+ {
+  "file": "n3_swish_3.mp3",
+  "role": "n3_swish",
+  "query": "air swish",
+  "title": "Swipe Whoosh",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60007",
+  "duration_ms": 447
+ },
+ {
+  "file": "n3_swish_4.mp3",
+  "role": "n3_swish",
+  "query": "air swish",
+  "title": "swosh-08.flac - 'stick cutting air'",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/59995",
+  "duration_ms": 330
+ },
+ {
+  "file": "n3_swish_5.mp3",
+  "role": "n3_swish",
+  "query": "air swish",
+  "title": "Swoosh 15 Windy",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60002",
+  "duration_ms": 415
+ },
+ {
+  "file": "n3_swing_1.mp3",
+  "role": "n3_swing",
+  "query": "sword swing",
+  "title": "Fast Sword Swing Sound",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60004",
+  "duration_ms": 383
+ },
+ {
+  "file": "n3_swing_2.mp3",
+  "role": "n3_swing",
+  "query": "sword swing",
+  "title": "Sword Swings",
+  "license": "cc0",
+  "creator": "SamsterBirdies",
+  "source": "https://freesound.org/people/SamsterBirdies/sounds/353708",
+  "duration_ms": 1729
+ },
+ {
+  "file": "n3_swing_3.mp3",
+  "role": "n3_swing",
+  "query": "sword swing",
+  "title": "Knife/sword swing",
+  "license": "cc0",
+  "creator": "spycrah",
+  "source": "https://freesound.org/people/spycrah/sounds/471097",
+  "duration_ms": 3919
+ },
+ {
+  "file": "n3_swing_4.mp3",
+  "role": "n3_swing",
+  "query": "sword swing",
+  "title": "Weapon, Sword, Metal sword, Swing, fast, impact",
+  "license": "cc0",
+  "creator": "julianmateo_",
+  "source": "https://freesound.org/people/julianmateo_/sounds/522701",
+  "duration_ms": 1582
+ },
+ {
+  "file": "n3_swing_5.mp3",
+  "role": "n3_swing",
+  "query": "sword swing",
+  "title": "mouth emulated sword swings",
+  "license": "cc0",
+  "creator": "KurtBlissZ",
+  "source": "https://freesound.org/people/KurtBlissZ/sounds/559486",
+  "duration_ms": 986
+ },
+ {
+  "file": "n3_punch_1.mp3",
+  "role": "n3_punch",
+  "query": "karate punch",
+  "title": "Blocking Arm With Hand",
+  "license": "cc0",
+  "creator": "mmasonghi",
+  "source": "https://freesound.org/people/mmasonghi/sounds/321810",
+  "duration_ms": 430
+ },
+ {
+  "file": "n3_punch_2.mp3",
+  "role": "n3_punch",
+  "query": "karate punch",
+  "title": "punch.mp3",
+  "license": "cc0",
+  "creator": "theredshore",
+  "source": "https://freesound.org/people/theredshore/sounds/83976",
+  "duration_ms": 719
+ },
+ {
+  "file": "n3_punch_3.mp3",
+  "role": "n3_punch",
+  "query": "karate punch",
+  "title": "Fist/Hand Stop",
+  "license": "cc0",
+  "creator": "joeboarder14",
+  "source": "https://freesound.org/people/joeboarder14/sounds/276330",
+  "duration_ms": 7968
+ },
+ {
+  "file": "n3_punch_4.mp3",
+  "role": "n3_punch",
+  "query": "karate punch",
+  "title": "Kick 001.wav",
+  "license": "cc0",
+  "creator": "AudioPapkin",
+  "source": "https://freesound.org/people/AudioPapkin/sounds/648890",
+  "duration_ms": 1458
+ },
+ {
+  "file": "n3_punch_5.mp3",
+  "role": "n3_punch",
+  "query": "karate punch",
+  "title": "Kick 002.wav",
+  "license": "cc0",
+  "creator": "AudioPapkin",
+  "source": "https://freesound.org/people/AudioPapkin/sounds/648889",
+  "duration_ms": 1179
+ },
+ {
+  "file": "n3_zap_1.mp3",
+  "role": "n3_zap",
+  "query": "electric zap",
+  "title": "Electric Zap Loop",
+  "license": "cc0",
+  "creator": "Resaural",
+  "source": "https://freesound.org/people/Resaural/sounds/531421",
+  "duration_ms": 4907
+ },
+ {
+  "file": "n3_zap_2.mp3",
+  "role": "n3_zap",
+  "query": "electric zap",
+  "title": "Electrical Shock (Zap).wav",
+  "license": "cc0",
+  "creator": "BigKahuna360",
+  "source": "https://freesound.org/people/BigKahuna360/sounds/160421",
+  "duration_ms": 3641
+ },
+ {
+  "file": "n3_zap_3.mp3",
+  "role": "n3_zap",
+  "query": "electric zap",
+  "title": "electrocute.wav",
+  "license": "cc0",
+  "creator": "aust_paul",
+  "source": "https://freesound.org/people/aust_paul/sounds/30933",
+  "duration_ms": 3924
+ },
+ {
+  "file": "n3_zap_4.mp3",
+  "role": "n3_zap",
+  "query": "electric zap",
+  "title": "Electric zap.wav",
+  "license": "cc0",
+  "creator": "michael_grinnell",
+  "source": "https://freesound.org/people/michael_grinnell/sounds/512471",
+  "duration_ms": 224
+ },
+ {
+  "file": "n3_zap_5.mp3",
+  "role": "n3_zap",
+  "query": "electric zap",
+  "title": "Electricity 3",
+  "license": "cc0",
+  "creator": "PureAudioNinja",
+  "source": "https://freesound.org/people/PureAudioNinja/sounds/341611",
+  "duration_ms": 7958
+ },
+ {
+  "file": "n3_stomp_1.mp3",
+  "role": "n3_stomp",
+  "query": "stomp",
+  "title": "Hard Stomp Sound",
+  "license": "cc0",
+  "creator": "philRacoIndie",
+  "source": "https://freesound.org/people/philRacoIndie/sounds/512483",
+  "duration_ms": 5538
+ },
+ {
+  "file": "n3_stomp_2.mp3",
+  "role": "n3_stomp",
+  "query": "stomp",
+  "title": "Rusty Mech Stomp SFX",
+  "license": "cc0",
+  "creator": "Renovatio871",
+  "source": "https://freesound.org/people/Renovatio871/sounds/324450",
+  "duration_ms": 6000
+ },
+ {
+  "file": "n3_stomp_3.mp3",
+  "role": "n3_stomp",
+  "query": "stomp",
+  "title": "Stomp Soft",
+  "license": "cc0",
+  "creator": "brettrader",
+  "source": "https://freesound.org/people/brettrader/sounds/683044",
+  "duration_ms": 169
+ },
+ {
+  "file": "n3_stomp_4.mp3",
+  "role": "n3_stomp",
+  "query": "stomp",
+  "title": "hard outdoor stomping w birds_1-2.aif",
+  "license": "cc0",
+  "creator": "thesecretmachine",
+  "source": "https://freesound.org/people/thesecretmachine/sounds/62304",
+  "duration_ms": 4871
+ },
+ {
+  "file": "n3_stomp_5.mp3",
+  "role": "n3_stomp",
+  "query": "stomp",
+  "title": "gloss stomp sub firm",
+  "license": "cc0",
+  "creator": "hyperglosss",
+  "source": "https://freesound.org/people/hyperglosss/sounds/720897",
+  "duration_ms": 976
+ },
+ {
+  "file": "n3_kick_1.mp3",
+  "role": "n3_kick",
+  "query": "kick bag",
+  "title": "Kicking a bag of cans - shock.wav",
+  "license": "cc0",
+  "creator": "domrodrig",
+  "source": "https://freesound.org/people/domrodrig/sounds/116778",
+  "duration_ms": 2202
+ },
+ {
+  "file": "n3_kick_2.mp3",
+  "role": "n3_kick",
+  "query": "kick bag",
+  "title": "Tirar el bolso..wav",
+  "license": "cc0",
+  "creator": "Sol5",
+  "source": "https://freesound.org/people/Sol5/sounds/450332",
+  "duration_ms": 404
+ },
+ {
+  "file": "n3_blast_1.mp3",
+  "role": "n3_blast",
+  "query": "energy blast",
+  "title": "Energy Blast",
+  "license": "cc0",
+  "creator": "Kinoton",
+  "source": "https://freesound.org/people/Kinoton/sounds/369516",
+  "duration_ms": 6283
+ },
+ {
+  "file": "n3_blast_2.mp3",
+  "role": "n3_blast",
+  "query": "energy blast",
+  "title": "Sci-Fi Weapon Charging 01.wav",
+  "license": "cc0",
+  "creator": "Tim_Verberne",
+  "source": "https://freesound.org/people/Tim_Verberne/sounds/514082",
+  "duration_ms": 9655
+ },
+ {
+  "file": "n3_blast_3.mp3",
+  "role": "n3_blast",
+  "query": "energy blast",
+  "title": "magicProjectile_impact.wav",
+  "license": "cc0",
+  "creator": "rafaelzimrp",
+  "source": "https://freesound.org/people/rafaelzimrp/sounds/570855",
+  "duration_ms": 1941
+ },
+ {
+  "file": "n3_blast_4.mp3",
+  "role": "n3_blast",
+  "query": "energy blast",
+  "title": "Sci-Fi Weapon Charging 02.wav",
+  "license": "cc0",
+  "creator": "Tim_Verberne",
+  "source": "https://freesound.org/people/Tim_Verberne/sounds/514081",
+  "duration_ms": 6511
+ },
+ {
+  "file": "n3_blast_5.mp3",
+  "role": "n3_blast",
+  "query": "energy blast",
+  "title": "Sci-Fi Bass Blast",
+  "license": "cc0",
+  "creator": "magnuswaker",
+  "source": "https://freesound.org/people/magnuswaker/sounds/528816",
+  "duration_ms": 1126
+ },
+ {
+  "file": "c3_swing_1.mp3",
+  "role": "c3_swing",
+  "query": "stick swing whoosh",
+  "title": "Swosh swoosh whoosh air sound, free, high quality",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60026",
+  "duration_ms": 490
+ },
+ {
+  "file": "c3_swing_2.mp3",
+  "role": "c3_swing",
+  "query": "stick swing whoosh",
+  "title": "Swipe Whoosh",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60007",
+  "duration_ms": 447
+ },
+ {
+  "file": "c3_swing_3.mp3",
+  "role": "c3_swing",
+  "query": "stick swing whoosh",
+  "title": "swosh-08.flac - 'stick cutting air'",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/59995",
+  "duration_ms": 330
+ },
+ {
+  "file": "c3_swing_4.mp3",
+  "role": "c3_swing",
+  "query": "stick swing whoosh",
+  "title": "whip03.wav",
+  "license": "cc0",
+  "creator": "snowflakes",
+  "source": "https://freesound.org/people/snowflakes/sounds/72191",
+  "duration_ms": 419
+ },
+ {
+  "file": "c3_swing_5.mp3",
+  "role": "c3_swing",
+  "query": "stick swing whoosh",
+  "title": "Swoosh 15 Windy",
+  "license": "cc0",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60002",
+  "duration_ms": 415
+ },
+ {
+  "file": "c3_flyby_1.mp3",
+  "role": "c3_flyby",
+  "query": "fly by",
+  "title": "Flying Mosquito.wav",
+  "license": "cc0",
+  "creator": "Zywx",
+  "source": "https://freesound.org/people/Zywx/sounds/188708",
+  "duration_ms": 11737
+ },
+ {
+  "file": "c3_flyby_2.mp3",
+  "role": "c3_flyby",
+  "query": "fly by",
+  "title": "Pigeons flying",
+  "license": "cc0",
+  "creator": "mcmikai",
+  "source": "https://freesound.org/people/mcmikai/sounds/532180",
+  "duration_ms": 5640
+ },
+ {
+  "file": "c3_flyby_3.mp3",
+  "role": "c3_flyby",
+  "query": "fly by",
+  "title": "Bronze Dragon Fly",
+  "license": "cc0",
+  "creator": "melissapons",
+  "source": "https://freesound.org/people/melissapons/sounds/162141",
+  "duration_ms": 6677
+ },
+ {
+  "file": "c3_flyby_4.mp3",
+  "role": "c3_flyby",
+  "query": "fly by",
+  "title": "Projectile fly",
+  "license": "cc0",
+  "creator": "humanoide9000",
+  "source": "https://freesound.org/people/humanoide9000/sounds/329030",
+  "duration_ms": 11557
+ },
+ {
+  "file": "c3_flyby_5.mp3",
+  "role": "c3_flyby",
+  "query": "fly by",
+  "title": "Flying Blade",
+  "license": "cc0",
+  "creator": "loudernoises",
+  "source": "https://freesound.org/people/loudernoises/sounds/334167",
+  "duration_ms": 6557
+ },
+ {
+  "file": "c3_slam_1.mp3",
+  "role": "c3_slam",
+  "query": "metal slam",
+  "title": "Metalic Slam (Itself).wav",
+  "license": "cc0",
+  "creator": "staticpony1",
+  "source": "https://freesound.org/people/staticpony1/sounds/315862",
+  "duration_ms": 4666
+ },
+ {
+  "file": "c3_slam_2.mp3",
+  "role": "c3_slam",
+  "query": "metal slam",
+  "title": "Door Metal Slam 01",
+  "license": "cc0",
+  "creator": "jemaillard",
+  "source": "https://freesound.org/people/jemaillard/sounds/724095",
+  "duration_ms": 1237
+ },
+ {
+  "file": "c3_slam_3.mp3",
+  "role": "c3_slam",
+  "query": "metal slam",
+  "title": "Light Metal Slam",
+  "license": "cc0",
+  "creator": "alegemaate",
+  "source": "https://freesound.org/people/alegemaate/sounds/667281",
+  "duration_ms": 1530
+ },
+ {
+  "file": "c3_slam_4.mp3",
+  "role": "c3_slam",
+  "query": "metal slam",
+  "title": "Large Metal Lift Door Closing.wav",
+  "license": "cc0",
+  "creator": "lolamadeus",
+  "source": "https://freesound.org/people/lolamadeus/sounds/161230",
+  "duration_ms": 3985
+ },
+ {
+  "file": "c3_slam_5.mp3",
+  "role": "c3_slam",
+  "query": "metal slam",
+  "title": "Slap.wav",
+  "license": "cc0",
+  "creator": "abstraktgeneriert",
+  "source": "https://freesound.org/people/abstraktgeneriert/sounds/233631",
+  "duration_ms": 500
+ },
+ {
+  "file": "c3_thud_1.mp3",
+  "role": "c3_thud",
+  "query": "punch bag hit",
+  "title": "Punching Bag.wav",
+  "license": "cc0",
+  "creator": "aidansamuel",
+  "source": "https://freesound.org/people/aidansamuel/sounds/540131",
+  "duration_ms": 4040
+ },
+ {
+  "file": "c3_thud_2.mp3",
+  "role": "c3_thud",
+  "query": "punch bag hit",
+  "title": "Punch2.wav",
+  "license": "cc0",
+  "creator": "Daleonfire",
+  "source": "https://freesound.org/people/Daleonfire/sounds/507131",
+  "duration_ms": 353
+ },
+ {
+  "file": "c3_thud_3.mp3",
+  "role": "c3_thud",
+  "query": "punch bag hit",
+  "title": "adult professional boxer hits punching bag with trainer comments in Russian 01.wav",
+  "license": "cc0",
+  "creator": "gladkiy",
+  "source": "https://freesound.org/people/gladkiy/sounds/390642",
+  "duration_ms": 11480
+ },
+ {
+  "file": "c3_thud_4.mp3",
+  "role": "c3_thud",
+  "query": "punch bag hit",
+  "title": "11.2) Punching bag.WAV",
+  "license": "cc0",
+  "creator": "16FPanskaLipovska_Katerina",
+  "source": "https://freesound.org/people/16FPanskaLipovska_Katerina/sounds/497916",
+  "duration_ms": 3238
+ },
+ {
+  "file": "c3_thud_5.mp3",
+  "role": "c3_thud",
+  "query": "punch bag hit",
+  "title": "R19-27-Big Fight Punches.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/483272",
+  "duration_ms": 9778
+ },
+ {
+  "file": "c3_charge_1.mp3",
+  "role": "c3_charge",
+  "query": "power up charge",
+  "title": "Power Charge",
+  "license": "cc0",
+  "creator": "crashoverride6",
+  "source": "https://freesound.org/people/crashoverride6/sounds/193610",
+  "duration_ms": 8981
+ },
+ {
+  "file": "c3_charge_2.mp3",
+  "role": "c3_charge",
+  "query": "power up charge",
+  "title": "Machine Charge.wav",
+  "license": "cc0",
+  "creator": "Glitchedtones",
+  "source": "https://freesound.org/people/Glitchedtones/sounds/375925",
+  "duration_ms": 2493
+ },
+ {
+  "file": "c3_charge_3.mp3",
+  "role": "c3_charge",
+  "query": "power up charge",
+  "title": "open-buildup.wav",
+  "license": "cc0",
+  "creator": "anational",
+  "source": "https://freesound.org/people/anational/sounds/443955",
+  "duration_ms": 2275
+ },
+ {
+  "file": "c3_charge_4.mp3",
+  "role": "c3_charge",
+  "query": "power up charge",
+  "title": "chargeduphit.mp3",
+  "license": "cc0",
+  "creator": "Milky0519",
+  "source": "https://freesound.org/people/Milky0519/sounds/563857",
+  "duration_ms": 3884
+ },
+ {
+  "file": "c3_explo_1.mp3",
+  "role": "c3_explo",
+  "query": "explosion close",
+  "title": "low mid afar explosion 1.wav",
+  "license": "cc0",
+  "creator": "Logicogonist",
+  "source": "https://freesound.org/people/Logicogonist/sounds/264031",
+  "duration_ms": 7211
+ },
+ {
+  "file": "c3_explo_2.mp3",
+  "role": "c3_explo",
+  "query": "explosion close",
+  "title": "pistol_riccochet.ogg",
+  "license": "cc0",
+  "creator": "Diboz",
+  "source": "https://freesound.org/people/Diboz/sounds/213925",
+  "duration_ms": 2630
+ },
+ {
+  "file": "c3_explo_3.mp3",
+  "role": "c3_explo",
+  "query": "explosion close",
+  "title": "Bum.wav",
+  "license": "cc0",
+  "creator": "Sancho82",
+  "source": "https://freesound.org/people/Sancho82/sounds/78457",
+  "duration_ms": 388
+ },
+ {
+  "file": "c3_explo_4.mp3",
+  "role": "c3_explo",
+  "query": "explosion close",
+  "title": "beer open!!.aiff",
+  "license": "cc0",
+  "creator": "SoundCollectah",
+  "source": "https://freesound.org/people/SoundCollectah/sounds/109355",
+  "duration_ms": 9187
+ },
+ {
+  "file": "c3_explo_5.mp3",
+  "role": "c3_explo",
+  "query": "explosion close",
+  "title": "PONCHON_Alix_2016_2017_OldBombTimer.wav",
+  "license": "cc0",
+  "creator": "univ_lyon3",
+  "source": "https://freesound.org/people/univ_lyon3/sounds/368082",
+  "duration_ms": 10897
+ },
+ {
+  "file": "c3_rise_1.mp3",
+  "role": "c3_rise",
+  "query": "tension rise",
+  "title": "Jumpscare sound/buildup",
+  "license": "cc0",
+  "creator": "Cman634",
+  "source": "https://freesound.org/people/Cman634/sounds/235357",
+  "duration_ms": 4957
+ },
+ {
+  "file": "c3_rise_2.mp3",
+  "role": "c3_rise",
+  "query": "tension rise",
+  "title": "rise-crash.wav",
+  "license": "cc0",
+  "creator": "soneproject",
+  "source": "https://freesound.org/people/soneproject/sounds/334522",
+  "duration_ms": 8000
+ },
+ {
+  "file": "c3_rise_3.mp3",
+  "role": "c3_rise",
+  "query": "tension rise",
+  "title": "rise5.wav",
+  "license": "cc0",
+  "creator": "soneproject",
+  "source": "https://freesound.org/people/soneproject/sounds/334525",
+  "duration_ms": 8000
+ },
+ {
+  "file": "c3_rise_4.mp3",
+  "role": "c3_rise",
+  "query": "tension rise",
+  "title": "SFX Thrilling Build-Up and Hit 4 (Made at Paradise AIR).wav",
+  "license": "cc0",
+  "creator": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/367667",
+  "duration_ms": 3833
+ },
+ {
+  "file": "c3_rise_5.mp3",
+  "role": "c3_rise",
+  "query": "tension rise",
+  "title": "Rising Tone.wav",
+  "license": "cc0",
+  "creator": "greenrover",
+  "source": "https://freesound.org/people/greenrover/sounds/221552",
+  "duration_ms": 2229
  }
 ]

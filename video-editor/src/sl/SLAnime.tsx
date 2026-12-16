@@ -7,6 +7,8 @@ import rW from "../../public/sl-anime/rocklee.json";
 import bW from "../../public/sl-anime/burlas.json";
 import pW from "../../public/sl-anime/pesas.json";
 import sW from "../../public/sl-anime/solo.json";
+import naW from "../../public/sl-anime/nadie.json";
+import ceW from "../../public/sl-anime/cero.json";
 
 loadFont({ family: "BB", url: staticFile("fonts/just-another-hand-latin-400-normal.woff2"), weight: "400" });
 
@@ -79,7 +81,7 @@ const Card: React.FC<{ t: number; words: Wd[]; keys: Set<string>; glow: Set<stri
 };
 
 type Behind = { s: number; e: number; text: string };
-const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = [], cuts: number[] = [], pro = false, behind: Behind[] = []) => {
+const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: string, glowW: string[] = [], cuts: number[] = [], pro = false, behind: Behind[] = [], grade = true) => {
   const total = Math.round((W[W.length - 1].e + 1.0) * FPS);
   const ks = new Set(keys.map(nrm)); const gs = new Set(glowW.map(nrm));
   const C: React.FC = () => {
@@ -92,7 +94,7 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
           const lastK = pro ? W.filter((w) => ks.has(nrm(w.w)) && t >= w.s).slice(-1)[0] : undefined;
           const punch = lastK ? 0.07 * Math.max(0, 1 - (t - lastK.s) / 0.45) * (kw ? 1 : 0) : 0;
           const base0 = cuts.length ? (cuts.filter((c) => t >= c).length % 2 ? 1.1 : 1.0) : 1.02 + 0.04 * ((f % 120) / 120);
-          const tf = `scale(${base0 + punch})`, gr = pro ? "contrast(1.12) saturate(1.06) brightness(0.98) hue-rotate(-4deg)" : undefined;
+          const tf = `scale(${base0 + punch})`, gr = pro && grade ? "contrast(1.12) saturate(1.06) brightness(0.98) hue-rotate(-4deg)" : undefined;
           const bi = pro ? behind.findIndex((x) => t >= x.s && t < x.e) : -1; const b = bi >= 0 ? behind[bi] : undefined;
           return (<>
             <OffthreadVideo src={staticFile(`sl-anime/${base}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 38%", transform: tf, filter: gr }} />
@@ -115,7 +117,7 @@ const make = (base: string, W: Wd[], shots: Shot[], keys: string[], color: strin
                   transform: (() => { const k = f - Math.round(at * FPS); const t = f / FPS; const hit = pro ? W.find((w) => ks.has(nrm(w.w)) && t >= w.s && t < w.s + 0.18 && w.s >= at && w.s < end) : undefined;
                     const sh = hit ? 14 * (1 - (t - hit.s) / 0.18) : 0; const wp = pro ? Math.pow(1 - Math.min(1, k / 5), 2) : 0;
                     return `translate(${wp * 140 + (sh ? Math.sin(f * 7.3) * sh : 0)}px, ${sh ? Math.cos(f * 5.1) * sh : 0}px) scale(${1.14 + 0.14 * Math.pow(1 - Math.min(1, k / 10), 3)})`; })(),
-                  filter: pro ? `contrast(1.12) saturate(1.3) blur(${Math.max(0, 10 - (f - Math.round(at * FPS)) * 2.5)}px)` : undefined }} />
+                  filter: pro ? `${grade ? "contrast(1.12) saturate(1.3) " : ""}blur(${Math.max(0, 10 - (f - Math.round(at * FPS)) * 2.5)}px)` : undefined }} />
                 <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
               </AbsoluteFill>
             </Sequence>
@@ -206,3 +208,21 @@ export const { C: SLSolo, total: SLSOL_TOTAL } = make("solo", sW as Wd[], SOL,
   ["solo", "debil", "peligroso", "nadie", "impresionar", "cambiar", "viernes", "gimnasio", "invitarte", "escribirte", "naruto", "desprecio", "ninja", "entreno", "cayo", "levanto", "pueblo", "nombre", "soledad", "fuerza", "distracciones", "perfecto", "venir"], "#FF8A1E",
   ["peligroso", "nombre", "perfecto", "venir"], SOL_CUTS, true,
   [{ s: 3.3, e: 4.75, text: "NADIE" }, { s: 13.25, e: 13.95, text: "GIMNASIO" }, { s: 17.9, e: 18.8, text: "SOLO" }, { s: 34.4, e: 36.2, text: "SOLEDAD" }]);
+
+// 16 dic. · Asta (nadie creyó en ti) y Vegeta (empezar de cero). Filtro SL ya aplicado en la cámara y en el anime (sin gradación extra).
+const NA: Shot[] = [
+  [0, "na00", 0], [1.9, "face", 0], [4.3, "na01", 0], [5.4, "astaamv16", 9.3], [6.62, "face", 0], [8.2, "na03", 0], [9.8, "na04", 0],
+  [10.32, "na05", 0], [11.44, "na06", 0], [13.08, "face", 0], [16.42, "na07", 0], [17.56, "na08", 0], [18.72, "na09", 0], [19.36, "na10", 0], [20.88, "na11", 0], [22.0, "face", 0],
+];
+const NA_CUTS = [1.9, 6.62, 13.08, 22.0];
+export const { C: SLNadie, total: SLNAD_TOTAL } = make("nadie", naW as Wd[], NA,
+  ["nadie", "perfecto", "asta", "magia", "reian", "entrenar", "dias", "sangraban", "manos", "decepcionar", "mismo", "joven", "miedo", "rian", "sigue"], "#FF2A2A",
+  ["perfecto", "entrenar", "miedo", "sigue"], NA_CUTS, true, [{ s: 13.5, e: 14.9, text: "NADIE" }], false);
+const CE: Shot[] = [
+  [0, "ce00", 0], [1.98, "face", 0], [3.26, "ce01", 0], [4.92, "ce02", 0], [5.7, "ce03", 0], [7.08, "ce04", 0], [7.84, "ce05", 0], [8.62, "ce06", 0],
+  [9.56, "face", 0], [13.06, "ce07", 0], [15.5, "ce08", 0], [16.96, "face", 0], [20.58, "ce09", 0], [21.5, "ce10", 0],
+];
+const CE_CUTS = [1.98, 9.56, 16.96];
+export const { C: SLCero, total: SLCER_TOTAL } = make("cero", ceW as Wd[], CE,
+  ["cansado", "cero", "vegeta", "goku", "entrenar", "perdio", "humillaron", "superaron", "mataron", "nunca", "caida", "golpe", "experiencia", "parar", "nadie"], "#3A8BFF",
+  ["cero", "experiencia", "parar", "mataron"], CE_CUTS, true, [{ s: 17.34, e: 18.84, text: "CERO" }], false);

@@ -119,7 +119,7 @@ import { ZKLucifer as ZKLuciferCaida, ZK46_TOTAL } from "./yt/ZK46";
 import { ZKAngeles72, ZK47_TOTAL } from "./yt/ZK47";
 import { ZKSerafin, ZK48_TOTAL } from "./yt/ZK48";
 import { ZKDaniel21, ZK49_TOTAL } from "./yt/ZK49";
-import { SLSolo, SLSOL_TOTAL, SLPesas, SLPES_TOTAL, SLRockLee, SLLEE_TOTAL as SLROCK_TOTAL, SLBurlas, SLBUR_TOTAL, SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL } from "./sl/SLAnime";
+import { SLSolo, SLSOL_TOTAL, SLPesas, SLPES_TOTAL, SLRockLee, SLLEE_TOTAL as SLROCK_TOTAL, SLBurlas, SLBUR_TOTAL, SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL, SLNadie, SLNAD_TOTAL, SLCero, SLCER_TOTAL } from "./sl/SLAnime";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -292,6 +292,8 @@ export const Main = () => {
       <Composition id="SLSolo" component={SLSolo} durationInFrames={SLSOL_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLPesas" component={SLPesas} durationInFrames={SLPES_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLRockLee" component={SLRockLee} durationInFrames={SLROCK_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="SLNadie" component={SLNadie} durationInFrames={SLNAD_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="SLCero" component={SLCero} durationInFrames={SLCER_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLBurlas" component={SLBurlas} durationInFrames={SLBUR_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLCapitulo" component={SLCapitulo} durationInFrames={SLCAP_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLEditIppo" component={SLEditIppo} durationInFrames={417} fps={30} width={1080} height={1920} />
