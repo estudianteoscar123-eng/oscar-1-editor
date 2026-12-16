@@ -40,3 +40,11 @@
 17. **Filtro fijo de SL (16 dic.)**: en todo el video SL (cámara y B-roll) se aplica siempre `tools/sl_filtro.sh` (LUT exacta del filtro del celular).
     Sin bajar calidad (16 bits, salida casi sin pérdida) y con imagen suave (quitar ruido sin perder detalle).
     Exposición −19, Contraste +51, Destacados −100, Sombras −21; lo demás en 0. Ver `tools/sl_filtro.sh`.
+18. **Pensar en grande (16 dic.)**: apuntar siempre a lo máximo y hacer todo lo posible para que fracasar sea casi
+    imposible. No repetir advertencias de "nadie puede garantizar"; actuar con mentalidad ganadora.
+19. **Saldo antes de gastar (16 dic.)**: antes de cualquier búsqueda o herramienta de pago, revisar el saldo disponible,
+    optimizar para sacar lo mejor con lo que hay; si el saldo se acaba, pausar, esperar a que se renueve y continuar
+    donde se quedó (guardar el avance para no repetir gastos).
+20. **Proyecto "canal completo" (pendiente)**: estudiar los ~400 videos de un referente de marca personal/marketing,
+    del más reciente al más antiguo, sin saltar ninguno; extraer métodos, pasos y formatos y convertirlos en un manual
+    (skill) que se aplica a cada idea, guion y video de SL y ZK. Empezar con prueba de 3 videos.
