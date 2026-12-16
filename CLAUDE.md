@@ -45,6 +45,6 @@
 19. **Saldo antes de gastar (16 dic.)**: SIEMPRE dejar 0,50 USD sin gastar en el saldo de Composio. Antes de cualquier búsqueda o herramienta de pago, revisar el saldo disponible (lo da el usuario; cada llamada informa su costo y se lleva la cuenta),
     optimizar para sacar lo mejor con lo que hay; si el saldo se acaba, pausar, esperar a que se renueve y continuar
     donde se quedó (guardar el avance para no repetir gastos).
-20. **Proyecto "canal completo" (pendiente)**: estudiar los ~400 videos de un referente de marca personal/marketing,
-    del más reciente al más antiguo, sin saltar ninguno; extraer métodos, pasos y formatos y convertirlos en un manual
-    (skill) que se aplica a cada idea, guion y video de SL y ZK. Empezar con prueba de 3 videos.
+20. **Método viral (16 dic., HECHO):** se estudiaron los 207 videos del canal de Víctor Heras completos. Su sistema está en
+    la skill `.claude/skills/metodo-viral` (resumen) y en `zk/referente/notas/` (notas por video). Se aplica a TODA idea,
+    guion, gancho, escena, edición y revisión de ZK y SL. Documento para el usuario: https://claude.ai/artifact/7YSk98uLp4PANTX9tX6QiS
