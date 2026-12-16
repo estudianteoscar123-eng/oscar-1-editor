@@ -42,7 +42,7 @@
     Exposición −19, Contraste +51, Destacados −100, Sombras −21; lo demás en 0. Ver `tools/sl_filtro.sh`.
 18. **Pensar en grande (16 dic.)**: apuntar siempre a lo máximo y hacer todo lo posible para que fracasar sea casi
     imposible. No repetir advertencias de "nadie puede garantizar"; actuar con mentalidad ganadora.
-19. **Saldo antes de gastar (16 dic.)**: antes de cualquier búsqueda o herramienta de pago, revisar el saldo disponible,
+19. **Saldo antes de gastar (16 dic.)**: SIEMPRE dejar 0,50 USD sin gastar en el saldo de Composio. Antes de cualquier búsqueda o herramienta de pago, revisar el saldo disponible (lo da el usuario; cada llamada informa su costo y se lleva la cuenta),
     optimizar para sacar lo mejor con lo que hay; si el saldo se acaba, pausar, esperar a que se renueve y continuar
     donde se quedó (guardar el avance para no repetir gastos).
 20. **Proyecto "canal completo" (pendiente)**: estudiar los ~400 videos de un referente de marca personal/marketing,
