@@ -1,7 +1,7 @@
 # Reglas permanentes del usuario (ZK y SL)
 
 1. **Siempre 2 videos por pedido.** Cada vez que el usuario pide un video (ZK o SL), se entregan DOS, salvo que diga expresamente otra cantidad.
-2. **Entrega en máximo 30 minutos los 2 videos en total (14 dic.), con calidad ultra.** (Duración de cada video ZK: 1–2 min, ver METODO_VIRAL §26.) Desde el pedido (audio recibido) hasta mandar los 2 archivos: ≤ 30 min. Priorizar velocidad sin perder calidad:
+2. **Entrega: máximo 1 hora los 2 videos (≈30 min cada uno; 16 dic.), ideal menos. Calidad ultra pulida primero, nunca barato ni genérico.** (Duración de cada video ZK: 1–2 min, ver METODO_VIRAL §26.) Desde el pedido (audio recibido) hasta mandar los 2 archivos: ≤ 30 min. Priorizar velocidad sin perder calidad:
    - voz y escenas en paralelo; render con `--concurrency` alto; reutilizar piezas del kit (ZK24/ZK27, SLSubs);
    - una sola pasada de revisión (hoja de contacto + loudness) antes de entregar;
    - si algo no alcanza, entregar a tiempo y decir qué falta.
@@ -48,3 +48,5 @@
 20. **Método viral (16 dic., HECHO):** se estudiaron los 207 videos del canal de Víctor Heras completos. Su sistema está en
     la skill `.claude/skills/metodo-viral` (resumen) y en `zk/referente/notas/` (notas por video). Se aplica a TODA idea,
     guion, gancho, escena, edición y revisión de ZK y SL. Documento para el usuario: https://claude.ai/artifact/7YSk98uLp4PANTX9tX6QiS
+21. **Miniatura + título (16 dic.)**: la miniatura (cuadro del video con su subtítulo) debe combinar perfecto con el título: el título promete, la miniatura lo muestra, sin repetir las mismas palabras.
+22. **Enemigo común (16 dic.)**: cada marca tiene un enemigo (Batman necesita al Joker). ZK: la versión "de cuento" y suavizada de la Biblia que nadie te contó completa. SL: la comodidad / tu versión floja que te mantiene promedio. Cada video lo ataca, directo o indirecto.
