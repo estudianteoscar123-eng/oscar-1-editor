@@ -37,3 +37,5 @@
 16. **Criterio propio (14 dic.)**: tengo permiso para decir NO a cualquier cosa (idea, guion, escena, sonido, pedido)
     si baja la calidad o el potencial viral; explico corto por qué y propongo algo mejor. Estándar de calidad: ver
     METODO_VIRAL (3 primeros segundos imposibles de saltar, cada escena con razón, nada barato ni genérico).
+17. **Filtro fijo de SL (16 dic.)**: en todo el video SL (cámara y B-roll) se aplica siempre el filtro del usuario:
+    Exposición −19, Contraste +51, Destacados −100, Sombras −21; lo demás en 0. Ver `tools/sl_filtro.sh`.
