@@ -1,0 +1,4 @@
+# Saldo Composio (control de gasto — regla 19: dejar siempre 0,50 USD)
+- 16 dic. 04:38 UTC: saldo 1,17 USD (dato del usuario). Disponible para gastar: 0,67 USD.
+- Prueba canal (lista + 1 transcripción): ~0,002 USD.
+- Estimado canal completo (207 videos): ~0,10 USD.
