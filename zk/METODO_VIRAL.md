@@ -326,3 +326,11 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
 - Ángeles: 34,5 mil (+4.287 % vs. típico), 48 % pasa los 3 s. Lucifer: 19,6 mil (+2.364 %), 40 % pasa los 3 s.
 - Retención estable a la mitad; la caída fuerte está en los primeros 3–5 s → el inicio es lo que más hay que mejorar.
 - Siguiente paso: primeros 3 s "imposibles de saltar" (imagen intrigante + frase que abre pregunta + golpe de sonido + movimiento desde el cuadro 1).
+
+## Resultados 16 dic. (lectura con el método viral)
+- Leviatán 842k · Ángeles72 48k · Behemot 42k · Lucifer 37k  vs  Serafín 3,9k · Bestia 4,7k · Daniel21 1,9k · Langostas 1,8k.
+- Los ganadores abren con una PREGUNTA en el primer cuadro ("¿Cómo era Lucifer antes…?", "¿Cuántos ángeles…?",
+  "…que nadie puede vencer?") y un ser que se entiende al instante. Los flojos abren con una frase a medias
+  ("Hay un ángel que…", "porque alguien la detuvo") y una imagen que no se lee en 0,6 s.
+- Regla: el subtítulo del cuadro 1 ES la pregunta-gancho completa; el ser/objeto se reconoce sin sonido.
+- Repetir el ganador (Leviatán) en nuevas versiones (método: 80 % ideas ganadoras).
