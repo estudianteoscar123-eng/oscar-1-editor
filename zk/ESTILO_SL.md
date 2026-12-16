@@ -351,3 +351,8 @@ Estilo: película emocional de Hollywood, ritmo que atrapa desde la 1ª línea, 
 
 - La miniatura NUNCA muestra al usuario (12 dic.): solo cuadros de anime con su subtítulo.
 - Música SL: ahogada (paso bajo ~1.5 kHz) y por debajo de la voz; la voz siempre manda.
+
+## Audio SL (regla 16 dic.)
+- SL SIN efectos de sonido: solo voz + la música que da el usuario.
+- Música con efecto AHOGADO (paso bajo fuerte ~900 Hz, graves realzados), bien audible bajo la voz (≈ -18 LUFS antes de mezclar), con leve compresión por la voz.
+- Miniatura SL: el momento más fuerte del video, con anime y palabra grande (sin la cara del usuario).
