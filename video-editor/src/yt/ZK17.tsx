@@ -117,12 +117,15 @@ const Stage: React.FC<{ scenes: Sc[]; t: number }> = ({ scenes, t }) => {
 };
 const Cap: React.FC<{ t: number; W: Wd[]; keys: Set<string> }> = ({ t, W, keys }) => {
   const groups: Wd[][] = [];
-  W.forEach((w) => { const g = groups[groups.length - 1]; if (!g || g.length >= 4 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.3) groups.push([w]); else g.push(w); });
+  // Regla 16 dic.: si el video abre con pregunta, el cuadro 1 muestra la PREGUNTA COMPLETA (un solo bloque, encendida).
+  const q = W[0]?.w.startsWith("¿") ? W.findIndex((w) => /\?$/.test(w.w)) : -1;
+  const qOpen = q >= 0 && q < 16;
+  W.forEach((w, wi) => { const g = groups[groups.length - 1]; if (qOpen && wi <= q) { if (!g) groups.push([w]); else g.push(w); return; } if (!g || (qOpen && wi === q + 1) || g.length >= 4 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.3) groups.push([w]); else g.push(w); });
   const g = groups.find((x, i) => t >= x[0].s - 0.05 && t < (groups[i + 1]?.[0].s ?? 999) - 0.05);
   if (!g || t > W[W.length - 1].e + 0.6) return null;
   return (
     <div style={{ position: "absolute", top: 330, left: 70, right: 70, textAlign: "center", fontFamily: KFONT, fontWeight: 600, fontSize: 64, lineHeight: 1.25, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,0.9)" }}>
-      {g.map((w, i) => { const on = t >= w.s - 0.05, k = on && keys.has(nrm(w.w)); return <React.Fragment key={i}>{i ? " " : ""}<span style={{ opacity: on ? 1 : 0.35, fontWeight: k ? 800 : 600, background: k ? RED : undefined, padding: k ? "0 12px" : undefined, borderRadius: 6 }}>{w.w}</span></React.Fragment>; })}
+      {g.map((w, i) => { const on = t >= w.s - 0.05 || (qOpen && g === groups[0]), k = on && keys.has(nrm(w.w)); return <React.Fragment key={i}>{i ? " " : ""}<span style={{ opacity: on ? 1 : 0.35, fontWeight: k ? 800 : 600, background: k ? RED : undefined, padding: k ? "0 12px" : undefined, borderRadius: 6 }}>{w.w}</span></React.Fragment>; })}
     </div>
   );
 };
