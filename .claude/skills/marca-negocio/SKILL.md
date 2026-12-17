@@ -110,3 +110,40 @@ description: Cómo convertir ZK y SL en marcas que valgan millones (posicionamie
 6. Medir con el semáforo y aplicar el 80/20.
 7. Lista de espera y preventa del producto.
 8. Lanzar y repetir cada mes.
+
+## 8. Branding en 3 capas: Concepto → Forma → Percepción (video -R4VeoyHR1E)
+La venta no viene de la viralidad, viene del **posicionamiento**. Una marca se siente antes de verse: es identidad visual, verbal y sensorial coherente, y la experiencia completa (cómo comunica, cómo trata, qué promete y si lo cumple). El logo y los colores son solo "la máscara".
+
+1. **Concepto (identidad de marca = el norte, a donde volver cuando te pierdes).** Se define respondiendo:
+   1. Historia: de dónde vienes y cómo te transformaste.
+   2. ¿Por qué existe la marca? (Simon Sinek: empezar por el porqué. Patagonia: "Estamos en el negocio para salvar el mundo").
+   3. Verdad central: la idea que defiendes en público.
+   4. Creencias contrarias (enemigo común).
+   5. Valores.
+   6. Personalidad: **autoridad** (Hormozi) o **amigo un paso adelante** (Germán Garmendia).
+   7. **Debilidades**: los errores y caídas te vuelven el puente de A a B.
+
+   Además:
+   - **Ingeniería inversa:** resultado SMART → ¿por qué tendría que ser conocido? → ¿qué hago para ser conocido por eso? → ¿qué hago HOY?
+   - **Rasgos únicos (brand outliers):** talentos, idiomas, hobbies, gustos. Ejemplo: "blanco que vive en China, habla chino, corre y juega Switch".
+   - **El vehículo:** la oferta, al final.
+2. **Forma (identidad visual = la traducción del concepto; sin concepto es pura estética).** Tablero con 3 capas:
+   - **Referentes de contenido:** 5 referentes, qué tomar de cada uno y cómo aplicarlo. Incluir **referentes de fuera del nicho** (por ejemplo, de cine) y **los referentes de tus referentes**, que son el diamante en bruto.
+   - **Voz y tono:** autoridad, hermano mayor, etc. Y las asociaciones de marca: ropa, objetos, paisajes.
+   - **Referentes visuales:** moodboard de colores, fotos, ambiente.
+
+   Todo esto termina en un documento de esencia visual (tipografías, estilo) para los editores.
+3. **Percepción (lo más importante y lo menos controlable: la marca es lo que la gente percibe).**
+   - **Directa** (el primer segundo): calidad de imagen y audio, ropa, voz, cero muletillas.
+     - *Castigo*: con mala calidad técnica, el cliente asume que el producto también es malo.
+     - Error: repetir la misma foto o pose una y otra vez.
+   - **Indirecta** (con el tiempo): señales de autoridad, como dar conferencias o tener gente escuchándote.
+   - **Regla de los 5 segundos:** al entrar al perfil, la persona le pone una nota mental (por ejemplo 7/10). Después cada video solo la mueve décimas (7,1… o 6,9…). **Hay que arrancar con un estándar inicial muy alto.**
+   - Cada punto de contacto (contenido, respuestas, web) refuerza lo mismo una y otra vez. Nada es casual.
+- **Universo de marca en 4 círculos:** identidad → enemigo común → comunicación y mensaje → posicionamiento y percepción.
+- Lo único que no se copia eres tú: tu historia y tu forma de ver las cosas. Hay que amplificar con intención lo que ya eres, nunca fingir.
+
+**Aplicación:**
+- **ZK y SL:** escribir el Concepto con las 7 preguntas, hacer el tablero de Forma y cuidar la Percepción desde el primer video del perfil. Fijar los videos de máxima calidad: la nota de 5 segundos se decide con lo primero que ve la gente.
+- **SL:** las debilidades y la historia real del creador son el puente.
+- **ZK (sin cara):** la percepción la cargan la voz, la calidad de cine y la coherencia visual.
