@@ -7,3 +7,4 @@
 - 17 dic.: saldo informado por el usuario = 1,01 USD. Disponible para gastar: 0,51 (reserva 0,50).
 
 - 17 dic.: gema de cine (81 transcripciones + listados) ≈ 0,04 USD. Saldo estimado ≈ 0,97.
+- 17 dic.: validación TikTok 8 búsquedas ≈ 0,008 USD. Saldo estimado ≈ 0,96.
