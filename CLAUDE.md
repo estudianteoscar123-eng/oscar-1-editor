@@ -50,3 +50,4 @@
     guion, gancho, escena, edición y revisión de ZK y SL. Documento para el usuario: https://claude.ai/artifact/7YSk98uLp4PANTX9tX6QiS
 21. **Miniatura + título (16 dic.)**: la miniatura (cuadro del video con su subtítulo) debe combinar perfecto con el título: el título promete, la miniatura lo muestra, sin repetir las mismas palabras.
 22. **Enemigo común (16 dic.)**: cada marca tiene un enemigo (Batman necesita al Joker). ZK: la versión "de cuento" y suavizada de la Biblia que nadie te contó completa. SL: la comodidad / tu versión floja que te mantiene promedio. Cada video lo ataca, directo o indirecto.
+23. **Miniaturas y títulos (17 dic.)**: se estudiaron 5 videos de referencia; sistema en la skill `.claude/skills/miniaturas-titulos` (método AIC, brecha de información, packaging antes del guion, formatos). Se aplica a toda idea, título y portada de ZK y SL.
