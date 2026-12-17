@@ -3,3 +3,5 @@
 - Prueba canal (lista + 1 transcripción): ~0,002 USD.
 - Estimado canal completo (207 videos): ~0,10 USD.
 - 16 dic.: canal completo (lista 7 páginas + 207 transcripciones): 0,090 USD. Saldo estimado: ~1,08 USD.
+
+- 17 dic.: saldo informado por el usuario = 1,01 USD. Disponible para gastar: 0,51 (reserva 0,50).
