@@ -334,3 +334,11 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
   ("Hay un ángel que…", "porque alguien la detuvo") y una imagen que no se lee en 0,6 s.
 - Regla: el subtítulo del cuadro 1 ES la pregunta-gancho completa; el ser/objeto se reconoce sin sonido.
 - Repetir el ganador (Leviatán) en nuevas versiones (método: 80 % ideas ganadoras).
+
+## Resultados 17 dic. (FB, 1 día) — diagnóstico
+- Leviatán 2: 4.516 vistas FB + 2,8 mil IG, 477 % sobre lo típico, 13 seguidores, 0,63 USD. Querubines: 632 vistas, 0 seguidores (bajo lo típico).
+- Mejores de la página (30 días): "¿Cuántos ángeles podía llamar?" 54 mil; "¿Cómo era Lucifer antes?" 46 mil; "Hay un ángel que…" 8 mil.
+- **Fallo principal: los 3 primeros segundos.** Reproducciones de 3 s ≈ 48 % (Leviatán) y 45 % (Querubines) → más de la mitad se va antes de 3 s. El centro del video retiene bien (curva plana), así que el guion funciona una vez que entran.
+- Causas: (1) primer cuadro débil: dibujo de líneas o figura caricaturesca, poco "cine"; (2) bloque de texto de 3 líneas en el cuadro 1, que se siente pesado; (3) Leviatán repetido en la misma página (el público ya lo vio); (4) Querubines: tema de poca tracción y pregunta sin número ni personaje famoso.
+- Patrón ganador: personaje famoso (Jesús, Lucifer, ángeles) + dato oculto + pregunta concreta, a veces con número; figura grande, luminosa y centrada.
+- Metas nuevas: 3 s ≥ 70 % de las vistas; primer cuadro = key visual de cine (regla cine-visual); texto del gancho de 3–5 palabras; no repetir temas ya publicados en la misma página.
