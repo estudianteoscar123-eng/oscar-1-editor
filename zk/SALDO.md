@@ -5,3 +5,5 @@
 - 16 dic.: canal completo (lista 7 páginas + 207 transcripciones): 0,090 USD. Saldo estimado: ~1,08 USD.
 
 - 17 dic.: saldo informado por el usuario = 1,01 USD. Disponible para gastar: 0,51 (reserva 0,50).
+
+- 17 dic.: gema de cine (81 transcripciones + listados) ≈ 0,04 USD. Saldo estimado ≈ 0,97.
