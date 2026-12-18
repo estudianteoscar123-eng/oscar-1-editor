@@ -5908,5 +5908,375 @@
   "creator": "MrPugles",
   "source": "https://freesound.org/people/MrPugles/sounds/608994",
   "duration_ms": 8149
+ },
+ {
+  "file": "jh_choir_1.mp3",
+  "role": "jh_choir",
+  "query": "choir aah reverb",
+  "title": "choir_aah.wav",
+  "license": "cc0",
+  "creator": "Diboz",
+  "source": "https://freesound.org/people/Diboz/sounds/211494",
+  "duration_ms": 7406
+ },
+ {
+  "file": "jh_choir_2.mp3",
+  "role": "jh_choir",
+  "query": "choir aah reverb",
+  "title": "Voice Choir OOOH.wav",
+  "license": "cc0",
+  "creator": "Uzbazur",
+  "source": "https://freesound.org/people/Uzbazur/sounds/413713",
+  "duration_ms": 8556
+ },
+ {
+  "file": "jh_fire_1.mp3",
+  "role": "jh_fire",
+  "query": "fireplace burning",
+  "title": "Fireplace Burning",
+  "license": "cc0",
+  "creator": "EminYILDIRIM",
+  "source": "https://freesound.org/people/EminYILDIRIM/sounds/595244",
+  "duration_ms": 13413
+ },
+ {
+  "file": "jh_fire_2.mp3",
+  "role": "jh_fire",
+  "query": "fireplace burning",
+  "title": "Fireplace Burning Crackle",
+  "license": "cc0",
+  "creator": "EminYILDIRIM",
+  "source": "https://freesound.org/people/EminYILDIRIM/sounds/595247",
+  "duration_ms": 22400
+ },
+ {
+  "file": "jh_fire_3.mp3",
+  "role": "jh_fire",
+  "query": "fireplace burning",
+  "title": "Crackle (fire).wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/164471",
+  "duration_ms": 17344
+ },
+ {
+  "file": "jh_fire_4.mp3",
+  "role": "jh_fire",
+  "query": "fireplace burning",
+  "title": "Spark sounds",
+  "license": "cc0",
+  "creator": "xavimuse",
+  "source": "https://freesound.org/people/xavimuse/sounds/232841",
+  "duration_ms": 7764
+ },
+ {
+  "file": "jh_fall_1.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "Body fall_04.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346692",
+  "duration_ms": 1372
+ },
+ {
+  "file": "jh_fall_2.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "Body fall_01.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346695",
+  "duration_ms": 1569
+ },
+ {
+  "file": "jh_fall_3.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "Body fall_02.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346694",
+  "duration_ms": 1620
+ },
+ {
+  "file": "jh_fall_4.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "Body fall_03.wav",
+  "license": "cc0",
+  "creator": "deleted_user_2104797",
+  "source": "https://freesound.org/people/deleted_user_2104797/sounds/346693",
+  "duration_ms": 1965
+ },
+ {
+  "file": "jh_fall_5.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "FallingDown.wav",
+  "license": "cc0",
+  "creator": "cinevid",
+  "source": "https://freesound.org/people/cinevid/sounds/172413",
+  "duration_ms": 15265
+ },
+ {
+  "file": "jh_fall_6.mp3",
+  "role": "jh_fall",
+  "query": "body fall ground",
+  "title": "Body falling on the ground 1",
+  "license": "cc0",
+  "creator": "ihitokage",
+  "source": "https://freesound.org/people/ihitokage/sounds/395331",
+  "duration_ms": 827
+ },
+ {
+  "file": "jh_quake_1.mp3",
+  "role": "jh_quake",
+  "query": "earthquake rumble low",
+  "title": "Earthquake **audible only with appropriate speakers**",
+  "license": "cc0",
+  "creator": "MBARI_MARS",
+  "source": "https://freesound.org/people/MBARI_MARS/sounds/369485",
+  "duration_ms": 20334
+ },
+ {
+  "file": "jh_quake_2.mp3",
+  "role": "jh_quake",
+  "query": "earthquake rumble low",
+  "title": "FX - Earthquake",
+  "license": "cc0",
+  "creator": "bolkmar",
+  "source": "https://freesound.org/people/bolkmar/sounds/529244",
+  "duration_ms": 11500
+ },
+ {
+  "file": "jh_quake_3.mp3",
+  "role": "jh_quake",
+  "query": "earthquake rumble low",
+  "title": "Rumble · fade out 10s",
+  "license": "cc0",
+  "creator": "unfa",
+  "source": "https://freesound.org/people/unfa/sounds/258340",
+  "duration_ms": 10000
+ },
+ {
+  "file": "jh_sword_1.mp3",
+  "role": "jh_sword",
+  "query": "sword ring metal shing",
+  "title": "unsheath_sword.wav",
+  "license": "cc0",
+  "creator": "Qat",
+  "source": "https://freesound.org/people/Qat/sounds/107589",
+  "duration_ms": 1013
+ },
+ {
+  "file": "jh_sword_2.mp3",
+  "role": "jh_sword",
+  "query": "sword ring metal shing",
+  "title": "SharpeningBlade.wav",
+  "license": "cc0",
+  "creator": "Sclolex",
+  "source": "https://freesound.org/people/Sclolex/sounds/236008",
+  "duration_ms": 24575
+ },
+ {
+  "file": "jh_sword_3.mp3",
+  "role": "jh_sword",
+  "query": "sword ring metal shing",
+  "title": "sheath_sword.wav",
+  "license": "cc0",
+  "creator": "Qat",
+  "source": "https://freesound.org/people/Qat/sounds/107590",
+  "duration_ms": 626
+ },
+ {
+  "file": "jh_sword_4.mp3",
+  "role": "jh_sword",
+  "query": "sword ring metal shing",
+  "title": "Dagger",
+  "license": "cc0",
+  "creator": "IENBA",
+  "source": "https://freesound.org/people/IENBA/sounds/611310",
+  "duration_ms": 22339
+ },
+ {
+  "file": "jh_sword_5.mp3",
+  "role": "jh_sword",
+  "query": "sword ring metal shing",
+  "title": "Brushing Against Metal",
+  "license": "cc0",
+  "creator": "njjjjjjjjjjjjjjjjjjjjjjjj",
+  "source": "https://freesound.org/people/njjjjjjjjjjjjjjjjjjjjjjjj/sounds/567577",
+  "duration_ms": 3677
+ },
+ {
+  "file": "jh_heart_1.mp3",
+  "role": "jh_heart",
+  "query": "heartbeat single",
+  "title": "Single Heartbeat Clean HQ_BeatSmith.wav",
+  "license": "cc0",
+  "creator": "Lunardrive",
+  "source": "https://freesound.org/people/Lunardrive/sounds/22440",
+  "duration_ms": 664
+ },
+ {
+  "file": "jh_heart_2.mp3",
+  "role": "jh_heart",
+  "query": "heartbeat single",
+  "title": "Single Heartbeat HQ_BeatSmith.wav",
+  "license": "cc0",
+  "creator": "Lunardrive",
+  "source": "https://freesound.org/people/Lunardrive/sounds/22417",
+  "duration_ms": 901
+ },
+ {
+  "file": "jh_water_1.mp3",
+  "role": "jh_water",
+  "query": "waterfall large",
+  "title": "Medium Waterfall (Loopable).wav",
+  "license": "cc0",
+  "creator": "Osiruswaltz",
+  "source": "https://freesound.org/people/Osiruswaltz/sounds/530170",
+  "duration_ms": 16114
+ },
+ {
+  "file": "jh_water_2.mp3",
+  "role": "jh_water",
+  "query": "waterfall large",
+  "title": "Mid-sized Waterfall",
+  "license": "cc0",
+  "creator": "ProductionNow",
+  "source": "https://freesound.org/people/ProductionNow/sounds/352903",
+  "duration_ms": 11912
+ },
+ {
+  "file": "jh_water_3.mp3",
+  "role": "jh_water",
+  "query": "waterfall large",
+  "title": "Large Waterfall 2 (Loopable).wav",
+  "license": "cc0",
+  "creator": "Osiruswaltz",
+  "source": "https://freesound.org/people/Osiruswaltz/sounds/530169",
+  "duration_ms": 16114
+ },
+ {
+  "file": "jh_swell_1.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "λόγος Timpani",
+  "license": "cc0",
+  "creator": "Stereo Surgeon",
+  "source": "https://freesound.org/people/Stereo%20Surgeon/sounds/322589",
+  "duration_ms": 22941
+ },
+ {
+  "file": "jh_swell_2.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "Movie Short Swell",
+  "license": "cc0",
+  "creator": "jordivburgel",
+  "source": "https://freesound.org/people/jordivburgel/sounds/218354",
+  "duration_ms": 8000
+ },
+ {
+  "file": "jh_swell_3.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "Movie Swell 2",
+  "license": "cc0",
+  "creator": "jordivburgel",
+  "source": "https://freesound.org/people/jordivburgel/sounds/218524",
+  "duration_ms": 5000
+ },
+ {
+  "file": "jh_swell_4.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "Mechanical Synth Swell.wav",
+  "license": "cc0",
+  "creator": "Stereo Surgeon",
+  "source": "https://freesound.org/people/Stereo%20Surgeon/sounds/261210",
+  "duration_ms": 17554
+ },
+ {
+  "file": "jh_swell_5.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "Scary Strings Crescendo Fast 2",
+  "license": "cc0",
+  "creator": "MathewHenry",
+  "source": "https://freesound.org/people/MathewHenry/sounds/684802",
+  "duration_ms": 5625
+ },
+ {
+  "file": "jh_swell_6.mp3",
+  "role": "jh_swell",
+  "query": "cinematic swell",
+  "title": "Scary Strings Crescendo Slow 2",
+  "license": "cc0",
+  "creator": "MathewHenry",
+  "source": "https://freesound.org/people/MathewHenry/sounds/684801",
+  "duration_ms": 10078
+ },
+ {
+  "file": "jh_drone_1.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "lowlinedelayed.wav",
+  "license": "cc0",
+  "creator": "Elektrocell",
+  "source": "https://freesound.org/people/Elektrocell/sounds/20752",
+  "duration_ms": 13718
+ },
+ {
+  "file": "jh_drone_2.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "Deep 05 engine noise",
+  "license": "cc0",
+  "creator": "cabled_mess",
+  "source": "https://freesound.org/people/cabled_mess/sounds/338363",
+  "duration_ms": 3692
+ },
+ {
+  "file": "jh_drone_3.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "Deep 03 drone",
+  "license": "cc0",
+  "creator": "cabled_mess",
+  "source": "https://freesound.org/people/cabled_mess/sounds/338362",
+  "duration_ms": 4276
+ },
+ {
+  "file": "jh_drone_4.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "Deep 07 working robotic machine",
+  "license": "cc0",
+  "creator": "cabled_mess",
+  "source": "https://freesound.org/people/cabled_mess/sounds/338366",
+  "duration_ms": 27818
+ },
+ {
+  "file": "jh_drone_5.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "Deep 06 low machine ambience",
+  "license": "cc0",
+  "creator": "cabled_mess",
+  "source": "https://freesound.org/people/cabled_mess/sounds/338365",
+  "duration_ms": 22276
+ },
+ {
+  "file": "jh_drone_6.mp3",
+  "role": "jh_drone",
+  "query": "low drone dark ambience",
+  "title": "Deep 01 loading, looping",
+  "license": "cc0",
+  "creator": "cabled_mess",
+  "source": "https://freesound.org/people/cabled_mess/sounds/338368",
+  "duration_ms": 1906
  }
 ]

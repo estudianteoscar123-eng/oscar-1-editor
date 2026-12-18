@@ -121,6 +121,8 @@ import { ZKSerafin, ZK48_TOTAL } from "./yt/ZK48";
 import { ZKDaniel21, ZK49_TOTAL } from "./yt/ZK49";
 import { ZKLeviatan2, ZK50_TOTAL } from "./yt/ZK50";
 import { ZKQuerubines, ZK51_TOTAL } from "./yt/ZK51";
+import { ZKJesusHoy, ZK52_TOTAL } from "./yt/ZK52";
+import { ZKMiguel, ZK53_TOTAL } from "./yt/ZK53";
 import { SLSolo, SLSOL_TOTAL, SLPesas, SLPES_TOTAL, SLRockLee, SLLEE_TOTAL as SLROCK_TOTAL, SLBurlas, SLBUR_TOTAL, SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL, SLNadie, SLNAD_TOTAL, SLCero, SLCER_TOTAL } from "./sl/SLAnime";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
@@ -292,6 +294,8 @@ export const Main = () => {
       <Composition id="ZKDaniel21" component={ZKDaniel21} durationInFrames={ZK49_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKLeviatan2" component={ZKLeviatan2} durationInFrames={ZK50_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="ZKQuerubines" component={ZKQuerubines} durationInFrames={ZK51_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKJesusHoy" component={ZKJesusHoy} durationInFrames={ZK52_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="ZKMiguel" component={ZKMiguel} durationInFrames={ZK53_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLFactura" component={SLFactura} durationInFrames={SLFACT_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLSolo" component={SLSolo} durationInFrames={SLSOL_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLPesas" component={SLPesas} durationInFrames={SLPES_TOTAL} fps={30} width={1080} height={1920} />
