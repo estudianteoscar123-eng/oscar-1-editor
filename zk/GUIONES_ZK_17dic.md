@@ -77,3 +77,27 @@ Y Daniel dice que, al final de los tiempos, Miguel se va a levantar otra vez.
 
 Si el ángel más fuerte no usa su propia fuerza…
 ¿por qué tú sigues peleando con la tuya?
+
+# ZK 19 dic.
+## A. Un solo ángel (2 Reyes 19)
+¿Qué tan poderoso es un solo ángel? La Biblia lo dice con un número: ciento ochenta y cinco mil.
+Olvídate de los angelitos con arpa de las estampitas.
+Año 701 antes de Cristo. El ejército más temido del mundo, el de Asiria, rodea Jerusalén. Ya habían arrasado ciudad tras ciudad. Su rey, Senaquerib, le manda una carta al rey Ezequías: "Ningún dios ha podido librar a nadie de mi mano".
+Ezequías no responde con espadas. Toma la carta, entra al templo, la extiende delante de Dios… y ora.
+Esa misma noche salió el ángel del Señor. Uno solo. Sin ejército. Sin ruido.
+Y cuando amaneció… ciento ochenta y cinco mil soldados estaban muertos.
+Pero aquí viene lo que casi nadie lee. Senaquerib huyó a su tierra. Y un día, mientras adoraba a su dios dentro de su propio templo… sus propios hijos lo mataron a espada.
+El dios en el que confiaba no pudo salvarlo ni dentro de su casa.
+Segundo de Reyes, capítulo diecinueve.
+Y si un solo ángel hizo eso en una noche… imagina a Miguel, el que dirige a los ángeles en la guerra del Apocalipsis.
+
+## B. Los Nefilim (Génesis 6)
+Antes del diluvio pasó algo que casi nunca te cuentan en la iglesia.
+Génesis, capítulo seis: "Los hijos de Dios vieron que las hijas de los hombres eran hermosas… y tomaron para sí las que quisieron".
+Muchos estudiosos creen que esos "hijos de Dios" eran ángeles. Y de esa unión nacieron los Nefilim: los valientes de la antigüedad, hombres de renombre.
+Justo después, Génesis dice que la tierra se llenó de violencia… y Dios mandó el diluvio.
+Pero no desaparecieron del todo. Siglos después, doce espías entran a la tierra prometida. Diez vuelven temblando: "Vimos gigantes, los hijos de Anac, de la raza de los Nefilim… y a su lado parecíamos langostas".
+Y aquí está lo que casi nadie conecta. El Nuevo Testamento, en la carta de Judas, habla de ángeles que abandonaron su propia morada… y que Dios guarda encadenados en oscuridad hasta el día del juicio.
+Siglos después, en una de las ciudades donde quedaron los hijos de Anac, nació un guerrero de casi tres metros.
+Se llamaba Goliat.
+Y lo derribó un muchacho con una piedra.

@@ -342,3 +342,10 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
 - Causas: (1) primer cuadro débil: dibujo de líneas o figura caricaturesca, poco "cine"; (2) bloque de texto de 3 líneas en el cuadro 1, que se siente pesado; (3) Leviatán repetido en la misma página (el público ya lo vio); (4) Querubines: tema de poca tracción y pregunta sin número ni personaje famoso.
 - Patrón ganador: personaje famoso (Jesús, Lucifer, ángeles) + dato oculto + pregunta concreta, a veces con número; figura grande, luminosa y centrada.
 - Metas nuevas: 3 s ≥ 70 % de las vistas; primer cuadro = key visual de cine (regla cine-visual); texto del gancho de 3–5 palabras; no repetir temas ya publicados en la misma página.
+
+## Resultados 19 dic. (Miguel y Jesús hoy, publicados 18 dic.)
+- Miguel ("¿Quién es el ángel más poderoso…?"): FB 13,4 mil (+2.322 % sobre lo típico), **IG 317 mil**, 3 s = 42 %, 1 min = 26 %, 25 seguidores, FB pagó 1,00 USD (≈0,075 USD por cada mil vistas).
+- Jesús hoy: FB 3,4 mil, IG 18 mil, 3 s = 46 %.
+- Lo que gana: PODER y JERARQUÍA de ángeles/demonios (Lucifer 77 mil, ángeles de Jesús 60 mil, Miguel 317 mil IG). Seguir esa línea como serie.
+- Problema que sigue: más de la mitad se va antes de 3 s → el primer cuadro y la primera frase tienen que pegar más.
+- Ya hechos (no repetir): dragón/Miguel, Jesús hoy, querubines, Leviatán, serafín, 72 legiones, Lucifer, diez cuernos, langostas con cola de escorpión.
