@@ -6278,5 +6278,145 @@
   "creator": "cabled_mess",
   "source": "https://freesound.org/people/cabled_mess/sounds/338368",
   "duration_ms": 1906
+ },
+ {
+  "file": "a_army_1.mp3",
+  "role": "a_army",
+  "query": "army marching",
+  "title": "244429__milton__army-band-1_mono.wav",
+  "license": "cc0",
+  "creator": "brote",
+  "source": "https://freesound.org/people/brote/sounds/255782",
+  "duration_ms": 8527
+ },
+ {
+  "file": "a_army_2.mp3",
+  "role": "a_army",
+  "query": "army marching",
+  "title": "MARCHING_SOUND.mp3",
+  "license": "cc0",
+  "creator": "ciapaqua",
+  "source": "https://freesound.org/people/ciapaqua/sounds/637107",
+  "duration_ms": 3122
+ },
+ {
+  "file": "a_bigfire_1.mp3",
+  "role": "a_bigfire",
+  "query": "large fire burning",
+  "title": "Fire -massive no cracking.wav",
+  "license": "cc0",
+  "creator": "Aegersum",
+  "source": "https://freesound.org/people/Aegersum/sounds/387924",
+  "duration_ms": 20137
+ },
+ {
+  "file": "a_bigfire_2.mp3",
+  "role": "a_bigfire",
+  "query": "large fire burning",
+  "title": "Gas Torch Light",
+  "license": "cc0",
+  "creator": "SyntaxSeed",
+  "source": "https://freesound.org/people/SyntaxSeed/sounds/244229",
+  "duration_ms": 19365
+ },
+ {
+  "file": "a_paperburn_1.mp3",
+  "role": "a_paperburn",
+  "query": "paper burning",
+  "title": "13GBernardD_papir.wav",
+  "license": "cc0",
+  "creator": "13GPanska_Bernard_David",
+  "source": "https://freesound.org/people/13GPanska_Bernard_David/sounds/376838",
+  "duration_ms": 14720
+ },
+ {
+  "file": "a_paperburn_2.mp3",
+  "role": "a_paperburn",
+  "query": "paper burning",
+  "title": "Sizzle_lighter_strike_flame.mp3",
+  "license": "cc0",
+  "creator": "KevinT1001",
+  "source": "https://freesound.org/people/KevinT1001/sounds/701441",
+  "duration_ms": 19069
+ },
+ {
+  "file": "a_scroll_1.mp3",
+  "role": "a_scroll",
+  "query": "parchment unroll",
+  "title": "Unrolling Scroll.wav",
+  "license": "cc0",
+  "creator": "spookymodem",
+  "source": "https://freesound.org/people/spookymodem/sounds/202107",
+  "duration_ms": 3528
+ },
+ {
+  "file": "a_scroll_2.mp3",
+  "role": "a_scroll",
+  "query": "parchment unroll",
+  "title": "Unrolling parchment paper in a garage",
+  "license": "cc0",
+  "creator": "RavenWolfProds",
+  "source": "https://freesound.org/people/RavenWolfProds/sounds/503663",
+  "duration_ms": 16202
+ },
+ {
+  "file": "a_shimmer_1.mp3",
+  "role": "a_shimmer",
+  "query": "wind chimes",
+  "title": "Wind Chime (G-003) +.wav",
+  "license": "cc0",
+  "creator": "GnoteSoundz",
+  "source": "https://freesound.org/people/GnoteSoundz/sounds/169855",
+  "duration_ms": 3372
+ },
+ {
+  "file": "a_shimmer_2.mp3",
+  "role": "a_shimmer",
+  "query": "wind chimes",
+  "title": "Solfeggio Wind Chimes Mi 528 Hz single-cut",
+  "license": "cc0",
+  "creator": "the_very_Real_Horst",
+  "source": "https://freesound.org/people/the_very_Real_Horst/sounds/239040",
+  "duration_ms": 9633
+ },
+ {
+  "file": "a_crows_1.mp3",
+  "role": "a_crows",
+  "query": "crows cawing",
+  "title": "210701 American Crows, caws calling, sparrows, robin, urban residential, TORONTO, 7am.wav",
+  "license": "cc0",
+  "creator": "TRP",
+  "source": "https://freesound.org/people/TRP/sounds/616975",
+  "duration_ms": 25911
+ },
+ {
+  "file": "a_crows_2.mp3",
+  "role": "a_crows",
+  "query": "crows cawing",
+  "title": "Raven Croak or Crow Caw",
+  "license": "cc0",
+  "creator": "fudgealtoid",
+  "source": "https://freesound.org/people/fudgealtoid/sounds/716962",
+  "duration_ms": 4783
+ },
+ {
+  "file": "a_crack_1.mp3",
+  "role": "a_crack",
+  "query": "stone cracking",
+  "title": "ski_04.wav",
+  "license": "cc0",
+  "creator": "blaukreuz",
+  "source": "https://freesound.org/people/blaukreuz/sounds/52151",
+  "duration_ms": 3840
+ },
+ {
+  "file": "a_crack_2.mp3",
+  "role": "a_crack",
+  "query": "stone cracking",
+  "title": "Flint Strike",
+  "license": "cc0",
+  "creator": "Za-Games",
+  "source": "https://freesound.org/people/Za-Games/sounds/539973",
+  "duration_ms": 613
  }
 ]

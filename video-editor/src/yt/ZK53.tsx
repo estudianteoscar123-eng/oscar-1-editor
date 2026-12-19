@@ -26,7 +26,7 @@ const MWing: React.FC<{ side: number; open: number; t: number }> = ({ side, open
   </g>
 );
 // Miguel: armadura de acero con borde de luz, alas grandes, rostro en contraluz (sin facciones), espada de luz.
-const Michael: React.FC<{ x: number; y: number; s?: number; t: number; sword?: number; open?: number; raise?: number; o?: number; glow?: number }> = ({ x, y, s = 1, t, sword = 1, open = 1, raise = 0, o = 1, glow = 1 }) => (
+export const Michael: React.FC<{ x: number; y: number; s?: number; t: number; sword?: number; open?: number; raise?: number; o?: number; glow?: number }> = ({ x, y, s = 1, t, sword = 1, open = 1, raise = 0, o = 1, glow = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
     <FDefs />
     <Soft cx={0} cy={-420} rx={700} ry={800} c={STEEL} o={0.25 * glow} />
