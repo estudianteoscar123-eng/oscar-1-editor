@@ -203,7 +203,7 @@ const Hold: React.FC<{ t: number; ws: Wd[]; serif: Set<string> }> = ({ t, ws, se
 // 4) En enumeraciones, el B-roll entra en una tarjeta redondeada sobre negro.
 type St = "s" | "i" | "b" | "B" | "rs" | "rb" | "t";
 type Ln = { t: number; txt: string; st: St; al?: "l" | "c" | "r" };
-type Moment = { s: number; e: number; kind: "stack" | "card" | "inset"; y?: number; comps?: { at: number; lines: Ln[] }[] };
+type Moment = { s: number; e: number; kind: "stack" | "card" | "inset"; dim?: number; y?: number; comps?: { at: number; lines: Ln[] }[] };
 const RED2 = "#E01B22";
 const lnStyle = (st: St, dark: boolean, txt: string): React.CSSProperties => {
   const col = dark ? "#16171A" : "#FFFFFF";
@@ -220,6 +220,7 @@ const lnStyle = (st: St, dark: boolean, txt: string): React.CSSProperties => {
 };
 const Comp: React.FC<{ t: number; lines: Ln[]; dark: boolean; y: number }> = ({ t, lines, dark, y }) => {
   const sh = dark ? "none" : "0 2px 3px rgba(0,0,0,.55), 0 5px 22px rgba(0,0,0,.45)";
+  const shR = "0 2px 4px rgba(0,0,0,.7), 0 0 26px rgba(0,0,0,.75), 0 0 60px rgba(0,0,0,.5)";
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div style={{ position: "absolute", top: y, transform: "translateY(-50%)", display: "inline-flex", flexDirection: "column", maxWidth: 980 }}>
@@ -227,7 +228,7 @@ const Comp: React.FC<{ t: number; lines: Ln[]; dark: boolean; y: number }> = ({ 
           const p = ease(t, l.t - 0.06, 0.22); const big = l.st === "b" || l.st === "B" || l.st === "t" || l.st === "rs" || l.st === "rb";
           const red = l.st === "rs" || l.st === "rb";
           return (
-            <div key={i} style={{ ...lnStyle(l.st, dark, l.txt), whiteSpace: "nowrap", textShadow: sh, alignSelf: l.al === "r" ? "flex-end" : l.al === "c" ? "center" : "flex-start",
+            <div key={i} style={{ ...lnStyle(l.st, dark, l.txt), whiteSpace: "nowrap", textShadow: red ? shR : sh, alignSelf: l.al === "r" ? "flex-end" : l.al === "c" ? "center" : "flex-start",
               marginTop: i === 0 ? 0 : big ? -6 : red ? -20 : -2, opacity: p,
               transform: `translateY(${(1 - p) * (big ? 18 : 8)}px) scale(${red ? 1.14 - 0.14 * p : 1})`, filter: big ? `blur(${(1 - p) * 6}px)` : undefined }}>{l.txt}</div>
           );
@@ -267,6 +268,7 @@ export const Ensayo: React.FC<{ c: EnsayoCfg & { moments: Moment[] } }> = ({ c }
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)" }} />
       </AbsoluteFill>
       {card && <AbsoluteFill style={{ background: "#E9EAEC" }} />}
+      {m?.dim ? <AbsoluteFill style={{ background: `rgba(0,0,0,${m.dim * ease(t, m.s, 0.25)})` }} /> : null}
       <Title t={t} {...c.title} />
       {comp && <Comp t={t} lines={comp.lines} dark={card} y={m!.y ?? 1000} />}
       {!m && !inTitle && <Tiny t={t} W={tinyW} y={low ? 1150 : 1040} />}
@@ -279,8 +281,8 @@ const L = (t: number, txt: string, st: St, al?: "l" | "c" | "r"): Ln => ({ t, tx
 const KAMO = {
   video: "sl-anime/kamogawa_broll.mp4", words: kW as Wd[], total: 110.6, keys: [] as string[],
   hook: { until: 0, big: [] as string[] }, holds: [] as { s: number; e: number }[],
-  title: { at: 14.9, dur: 3.3, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
-  face: [[5.6, 14.9], [104.0, 106.4]] as [number, number][],
+  title: { at: 14.9, dur: 2.6, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
+  face: [[5.6, 8.9], [11.6, 14.9], [104.0, 106.4]] as [number, number][],
   moments: [
     // gancho: 3 composiciones con rojo
     { s: 0, e: 5.75, kind: "stack", y: 980, comps: [
@@ -294,8 +296,8 @@ const KAMO = {
     { s: 41.8, e: 43.6, kind: "stack", y: 1000, comps: [
       { at: 41.8, lines: [L(41.80, "Y aun así sucede", "s"), L(42.54, "todo lo", "b", "c"), L(42.92, "contrario", "rb", "r")] },
     ] },
-    { s: 58.85, e: 61.1, kind: "card", y: 960, comps: [
-      { at: 58.85, lines: [L(58.90, "Pero aquí está", "B", "l"), L(59.84, "lo que casi", "s", "c"), L(60.30, "nadie nota", "t", "r")] },
+    { s: 58.85, e: 61.1, kind: "stack", dim: 0.55, y: 960, comps: [
+      { at: 58.85, lines: [L(58.90, "Pero aquí está", "B", "l"), L(59.84, "lo que casi", "s", "c"), L(60.30, "nadie nota", "rs", "r")] },
     ] },
     { s: 69.3, e: 72.3, kind: "stack", y: 1000, comps: [
       { at: 69.3, lines: [L(69.38, "y al amanecer", "s"), L(70.22, "volvió con diez", "b", "c"), L(71.32, "en la mano.", "i", "r")] },
@@ -308,8 +310,8 @@ const KAMO = {
       { at: 82.6, lines: [L(82.60, "y la familia", "b"), L(83.80, "que uno siente", "i", "r")] },
       { at: 84.6, lines: [L(84.62, "cuando por fin", "s"), L(85.50, "alguien lo ve", "b", "c"), L(86.12, "capaz", "rs", "r")] },
     ] },
-    { s: 101.7, e: 104.0, kind: "card", y: 960, comps: [
-      { at: 101.7, lines: [L(101.74, "El esfuerzo", "B", "l"), L(102.70, "nunca", "s", "c"), L(103.02, "traiciona", "t", "r")] },
+    { s: 101.7, e: 104.0, kind: "stack", dim: 0.5, y: 960, comps: [
+      { at: 101.7, lines: [L(101.74, "El esfuerzo", "B", "l"), L(102.70, "nunca", "s", "c"), L(103.02, "traiciona", "b", "r")] },
     ] },
     { s: 106.1, e: 110.6, kind: "stack", y: 990, comps: [
       { at: 106.1, lines: [L(106.14, "es la", "s"), L(106.58, "mano", "rs", "c"), L(107.16, "que le das a alguien", "i", "r"), L(108.38, "para levantarse.", "b", "c")] },
