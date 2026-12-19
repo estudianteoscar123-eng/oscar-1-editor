@@ -18,6 +18,8 @@ loadFont({ family: "POm", url: staticFile("fonts/poppins-latin-500-normal.woff2"
 loadFont({ family: "MDf", url: staticFile("fonts/mr-dafoe-latin-400-normal.woff2"), weight: "400" });
 loadFont({ family: "DSd", url: staticFile("fonts/dm-serif-display-latin-400-normal.woff2"), weight: "400" });
 loadFont({ family: "POi", url: staticFile("fonts/poppins-latin-700-italic.woff2"), weight: "700" });
+loadFont({ family: "INi", url: staticFile("fonts/instrument-sans-latin-500-italic.woff2"), weight: "500" });
+loadFont({ family: "DMb", url: staticFile("fonts/dm-sans-latin-700-normal.woff2"), weight: "700" });
 loadFont({ family: "ITl", url: staticFile("fonts/inter-tight-latin-400-normal.woff2"), weight: "400" });
 
 const FPS = 30;
@@ -193,43 +195,126 @@ const Hold: React.FC<{ t: number; ws: Wd[]; serif: Set<string> }> = ({ t, ws, se
   );
 };
 
-export const Ensayo: React.FC<{ c: EnsayoCfg }> = ({ c }) => {
-  const f = useCurrentFrame(); const t = f / FPS;
-  const keys = new Set(c.keys.map(nrm));
-  const inHook = t < c.hook.until;
-  const hold = c.holds.find((h) => t >= h.s && t < h.e);
-  const inTitle = t >= c.title.at && t < c.title.at + c.title.dur;
-  const low = c.face.some(([a, b]) => t >= a && t < b);
-  const subW = c.words.filter((w) => w.s >= c.hook.until && !c.holds.some((h) => w.s >= h.s - 0.01 && w.s < h.e));
-  const grain = (f * 7919) % 97;
+// ===== Criterio del creador de referencia (V2) =====
+// 1) El 90 % del video: subtítulo diminuto y sobrio (1–3 palabras, sans blanca, en el pecho).
+// 2) Composiciones tipográficas grandes SOLO en momentos clave (gancho, giros, cierre). Se arman línea por línea
+//    mientras se dicen: línea chica sans, palabra grande serif, palabra ROJA (pincel o serif gruesa), cursiva chica.
+// 3) Tarjeta clara a pantalla completa (gris claro, texto oscuro) como golpe de ritmo.
+// 4) En enumeraciones, el B-roll entra en una tarjeta redondeada sobre negro.
+type St = "s" | "i" | "b" | "B" | "rs" | "rb" | "t";
+type Ln = { t: number; txt: string; st: St; al?: "l" | "c" | "r" };
+type Moment = { s: number; e: number; kind: "stack" | "card" | "inset"; y?: number; comps?: { at: number; lines: Ln[] }[] };
+const RED2 = "#E01B22";
+const lnStyle = (st: St, dark: boolean, txt: string): React.CSSProperties => {
+  const col = dark ? "#16171A" : "#FFFFFF";
+  const fit = (base: number, k: number) => Math.min(base, 960 / Math.max(1, txt.length * k));
+  switch (st) {
+    case "s": return { fontFamily: "POm", fontSize: 48, color: col, letterSpacing: -0.3, lineHeight: 1.05 };
+    case "i": return { fontFamily: "INi", fontSize: 46, color: col, lineHeight: 1.05 };
+    case "b": return { ...SER(450, fit(132, 0.47)), color: col, lineHeight: 1.04 };
+    case "B": return { fontFamily: "DMb", fontSize: fit(110, 0.56), color: col, letterSpacing: -3, lineHeight: 1 };
+    case "t": return { fontFamily: "ISi", fontSize: fit(150, 0.42), color: col, lineHeight: 1 };
+    case "rs": return { fontFamily: "MDf", fontSize: fit(230, 0.36), color: RED2, lineHeight: 0.95, padding: "0 0.1em" };
+    case "rb": return { fontFamily: "DSd", fontSize: fit(190, 0.5), color: RED2, letterSpacing: -3, lineHeight: 1 };
+  }
+};
+const Comp: React.FC<{ t: number; lines: Ln[]; dark: boolean; y: number }> = ({ t, lines, dark, y }) => {
+  const sh = dark ? "none" : "0 2px 3px rgba(0,0,0,.55), 0 5px 22px rgba(0,0,0,.45)";
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      <OffthreadVideo src={staticFile(c.video)} muted style={{ width: 1080, height: 1920, transform: `scale(${1.0 + 0.012 * Math.sin(t * 0.5)})` }} />
-      {/* viñeta + degradado inferior para los subtítulos */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%)" }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%)" }} />
-      {inHook && <HookSubs t={t} W={c.words.filter((w) => w.s < c.hook.until)} keys={new Set(c.hook.big.map(nrm))} />}
-      {hold && <Hold t={t} ws={c.words.filter((w) => w.s >= hold.s - 0.01 && w.s < hold.e)} serif={new Set((hold.serif ?? []).map(nrm))} />}
-      <Title t={t} {...c.title} />
-      {!inHook && !hold && !inTitle && <Subs t={t} W={subW} keys={keys} low={low} />}
-      {/* grano fino */}
-      <AbsoluteFill style={{ opacity: 0.06, mixBlendMode: "overlay", backgroundImage: "url(data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='${grain}'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>`).replace(/%2523/g, "%23") + ")" }} />
-      {/* firma */}
-      
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div style={{ position: "absolute", top: y, transform: "translateY(-50%)", display: "inline-flex", flexDirection: "column", maxWidth: 980 }}>
+        {lines.map((l, i) => {
+          const p = ease(t, l.t - 0.06, 0.22); const big = l.st === "b" || l.st === "B" || l.st === "t" || l.st === "rs" || l.st === "rb";
+          const red = l.st === "rs" || l.st === "rb";
+          return (
+            <div key={i} style={{ ...lnStyle(l.st, dark, l.txt), whiteSpace: "nowrap", textShadow: sh, alignSelf: l.al === "r" ? "flex-end" : l.al === "c" ? "center" : "flex-start",
+              marginTop: i === 0 ? 0 : big ? -6 : red ? -20 : -2, opacity: p,
+              transform: `translateY(${(1 - p) * (big ? 18 : 8)}px) scale(${red ? 1.14 - 0.14 * p : 1})`, filter: big ? `blur(${(1 - p) * 6}px)` : undefined }}>{l.txt}</div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+// subtítulo diminuto del cuerpo
+const Tiny: React.FC<{ t: number; W: Wd[]; y: number }> = ({ t, W, y }) => {
+  const groups: Wd[][] = [];
+  W.forEach((w) => { const g = groups[groups.length - 1]; if (!g || g.length >= 3 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.35) groups.push([w]); else g.push(w); });
+  const gi = groups.findIndex((x, i) => t >= x[0].s - 0.04 && t < Math.min(groups[i + 1]?.[0].s ?? 1e9, x[x.length - 1].e + 0.6) - 0.04);
+  if (gi < 0) return null;
+  return (
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div style={{ position: "absolute", top: y, fontFamily: "POm", fontSize: 46, letterSpacing: -0.3, color: "#fff", whiteSpace: "nowrap",
+        textShadow: "0 1px 2px rgba(0,0,0,.7), 0 2px 12px rgba(0,0,0,.45)" }}>{groups[gi].map((w) => w.w).join(" ")}</div>
     </AbsoluteFill>
   );
 };
 
-const KAMO: EnsayoCfg = {
-  video: "sl-anime/kamogawa_broll.mp4", words: kW as Wd[], total: 110.6,
-  keys: ["golpe", "derriba", "levanta", "cero", "familia", "desastre", "contrario", "suelo", "fácil", "amanecer", "respeto", "orgullo", "capaz", "fuerte", "levantarse"],
-  hook: { until: 5.6, big: ["golpe", "derriba", "levanta"] },
-  title: { at: 14.9, dur: 3.3, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
-  holds: [
-    { s: 58.85, e: 61.0, serif: ["nota"] },
-    { s: 101.7, e: 104.0, serif: ["traiciona"] },
-  ],
-  face: [[5.6, 14.9], [104.0, 106.4]],
+export const Ensayo: React.FC<{ c: EnsayoCfg & { moments: Moment[] } }> = ({ c }) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  const m = c.moments.find((x) => t >= x.s && t < x.e);
+  const inTitle = t >= c.title.at && t < c.title.at + c.title.dur;
+  const low = c.face.some(([a, b]) => t >= a && t < b);
+  const tinyW = c.words.filter((w) => !c.moments.some((x) => w.s >= x.s - 0.02 && w.s < x.e));
+  const comp = m?.comps ? [...m.comps].reverse().find((x) => t >= x.at - 0.06) : undefined;
+  const inset = m?.kind === "inset" ? ease(t, m.s, 0.35) * (1 - ease(t, m.e - 0.3, 0.3)) : 0;
+  const card = m?.kind === "card";
+  const grain = (f * 7919) % 97;
+  return (
+    <AbsoluteFill style={{ background: "#050505" }}>
+      <AbsoluteFill style={{ transform: `scale(${1 - 0.16 * inset})`, borderRadius: 60 * inset, overflow: "hidden" }}>
+        <OffthreadVideo src={staticFile(c.video)} muted style={{ width: 1080, height: 1920, transform: `scale(${1.0 + 0.012 * Math.sin(t * 0.5)})` }} />
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)" }} />
+      </AbsoluteFill>
+      {card && <AbsoluteFill style={{ background: "#E9EAEC" }} />}
+      <Title t={t} {...c.title} />
+      {comp && <Comp t={t} lines={comp.lines} dark={card} y={m!.y ?? 1000} />}
+      {!m && !inTitle && <Tiny t={t} W={tinyW} y={low ? 1150 : 1040} />}
+      <AbsoluteFill style={{ opacity: card ? 0.03 : 0.06, mixBlendMode: "overlay", backgroundImage: "url(data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='${grain}'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>`).replace(/%2523/g, "%23") + ")" }} />
+    </AbsoluteFill>
+  );
 };
-export const SLKamogawa: React.FC = () => <Ensayo c={KAMO} />;
+
+const L = (t: number, txt: string, st: St, al?: "l" | "c" | "r"): Ln => ({ t, txt, st, al });
+const KAMO = {
+  video: "sl-anime/kamogawa_broll.mp4", words: kW as Wd[], total: 110.6, keys: [] as string[],
+  hook: { until: 0, big: [] as string[] }, holds: [] as { s: number; e: number }[],
+  title: { at: 14.9, dur: 3.3, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
+  face: [[5.6, 14.9], [104.0, 106.4]] as [number, number][],
+  moments: [
+    // gancho: 3 composiciones con rojo
+    { s: 0, e: 5.75, kind: "stack", y: 980, comps: [
+      { at: 0, lines: [L(0, "Si hay un", "s"), L(0.58, "golpe", "rs", "c"), L(0.78, "que todos deberíamos", "i", "r"), L(1.54, "aprender a dar", "i", "r")] },
+      { at: 2.54, lines: [L(2.54, "no es el que", "s"), L(2.98, "derriba", "rb", "c"), L(3.40, "a alguien.", "i", "r")] },
+      { at: 4.04, lines: [L(4.04, "Es el que", "s"), L(4.84, "lo", "b"), L(4.96, "levanta", "rs", "r")] },
+    ] },
+    { s: 27.1, e: 30.6, kind: "stack", y: 1000, comps: [
+      { at: 27.1, lines: [L(27.12, "son una", "s"), L(27.56, "familia", "b", "c"), L(28.40, "con todo lo que", "i", "r"), L(29.26, "esa palabra significa", "i", "r")] },
+    ] },
+    { s: 41.8, e: 43.6, kind: "stack", y: 1000, comps: [
+      { at: 41.8, lines: [L(41.80, "Y aun así sucede", "s"), L(42.54, "todo lo", "b", "c"), L(42.92, "contrario", "rb", "r")] },
+    ] },
+    { s: 58.85, e: 61.1, kind: "card", y: 960, comps: [
+      { at: 58.85, lines: [L(58.90, "Pero aquí está", "B", "l"), L(59.84, "lo que casi", "s", "c"), L(60.30, "nadie nota", "t", "r")] },
+    ] },
+    { s: 69.3, e: 72.3, kind: "stack", y: 1000, comps: [
+      { at: 69.3, lines: [L(69.38, "y al amanecer", "s"), L(70.22, "volvió con diez", "b", "c"), L(71.32, "en la mano.", "i", "r")] },
+    ] },
+    { s: 76.3, e: 86.9, kind: "inset", y: 1000, comps: [
+      { at: 76.3, lines: [L(76.36, "el respeto", "b"), L(77.00, "a alguien que se levanta", "i", "r")] },
+      { at: 78.1, lines: [L(78.10, "aunque esté", "s"), L(78.54, "sangrando", "rb", "c")] },
+      { at: 79.5, lines: [L(79.52, "el orgullo", "b"), L(80.30, "de ver a un compañero", "i", "r")] },
+      { at: 81.2, lines: [L(81.20, "que nunca baja", "s"), L(82.12, "la guardia", "b", "r")] },
+      { at: 82.6, lines: [L(82.60, "y la familia", "b"), L(83.80, "que uno siente", "i", "r")] },
+      { at: 84.6, lines: [L(84.62, "cuando por fin", "s"), L(85.50, "alguien lo ve", "b", "c"), L(86.12, "capaz", "rs", "r")] },
+    ] },
+    { s: 101.7, e: 104.0, kind: "card", y: 960, comps: [
+      { at: 101.7, lines: [L(101.74, "El esfuerzo", "B", "l"), L(102.70, "nunca", "s", "c"), L(103.02, "traiciona", "t", "r")] },
+    ] },
+    { s: 106.1, e: 110.6, kind: "stack", y: 990, comps: [
+      { at: 106.1, lines: [L(106.14, "es la", "s"), L(106.58, "mano", "rs", "c"), L(107.16, "que le das a alguien", "i", "r"), L(108.38, "para levantarse.", "b", "c")] },
+    ] },
+  ] as Moment[],
+};
+export const SLKamogawa: React.FC = () => <Ensayo c={KAMO as any} />;
 export const SLKAMO_TOTAL = Math.round(KAMO.total * FPS);
