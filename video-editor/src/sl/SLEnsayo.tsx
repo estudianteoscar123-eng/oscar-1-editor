@@ -12,6 +12,9 @@ loadFont({ family: "PFi", url: staticFile("fonts/playfair-display-latin-700-ital
 loadFont({ family: "ISi", url: staticFile("fonts/instrument-serif-latin-400-italic.woff2"), weight: "400" });
 loadFont({ family: "ITs", url: staticFile("fonts/inter-tight-latin-600-normal.woff2"), weight: "600" });
 loadFont({ family: "ISn", url: staticFile("fonts/instrument-serif-latin-400-normal.woff2"), weight: "400" });
+loadFont({ family: "FRs", url: staticFile("fonts/fraunces-latin-full-normal.woff2"), weight: "100 900" });
+loadFont({ family: "PFi4", url: staticFile("fonts/playfair-display-latin-400-italic.woff2"), weight: "400" });
+loadFont({ family: "POm", url: staticFile("fonts/poppins-latin-500-normal.woff2"), weight: "500" });
 loadFont({ family: "ITl", url: staticFile("fonts/inter-tight-latin-400-normal.woff2"), weight: "400" });
 
 const FPS = 30;
@@ -57,18 +60,60 @@ const Kinetic: React.FC<{ t: number; ws: Wd[]; big: Set<string>; size?: number }
   );
 };
 
-// subtítulos (referencia 13): frase de pocas palabras, blanca, sans seminegrita, centrada un poco abajo del centro
-const Subs: React.FC<{ t: number; W: Wd[]; keys: Set<string>; low: boolean }> = ({ t, W, low }) => {
+// subtítulos estilo V2 (las 12 referencias del usuario):
+// normal = 1–3 palabras en serif suave blanca, al centro del pecho; la palabra aún no dicha, tenue.
+// clave = bloque apilado: línea pequeña sans arriba-izq., palabra en serif cursiva dorada grande, línea sans abajo-der.
+const GOLDV = "#D9A33A";
+const TSH = "0 1px 2px rgba(0,0,0,.65), 0 3px 16px rgba(0,0,0,.55)";
+const Stack: React.FC<{ t: number; g: Wd[]; k: number; scale?: number }> = ({ t, g, k, scale = 1 }) => {
+  const pre = g.slice(0, k), post = g.slice(k + 1), K = g[k];
+  const a = ease(t, g[0].s - 0.06, 0.22);
+  const sm: React.CSSProperties = { fontFamily: "POm", fontSize: 50 * scale, lineHeight: 1, color: "#fff", textShadow: TSH, letterSpacing: -0.3, whiteSpace: "nowrap" };
+  return (
+    <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "stretch" }}>
+      {pre.length > 0 && <div style={{ ...sm, textAlign: "left", marginBottom: -10 * scale }}>{pre.map((w) => w.w.replace(/[,]$/, "")).join(" ")}</div>}
+      <div style={{ fontFamily: "PFi4", fontSize: 128 * scale, lineHeight: 1.05, color: GOLDV, textShadow: "0 2px 4px rgba(0,0,0,.75), 0 4px 24px rgba(0,0,0,.65), 0 0 50px rgba(0,0,0,.35)", textAlign: "center", padding: "0 0.06em", whiteSpace: "nowrap",
+        opacity: 0.2 + 0.8 * a, transform: `translateY(${(1 - a) * 8}px)` }}>{K.w.replace(/[,.;:]$/, "")}</div>
+      {post.length > 0 && <div style={{ ...sm, textAlign: "right", marginTop: -2 * scale }}>{post.map((w) => w.w).join(" ")}</div>}
+    </div>
+  );
+};
+const makeGroups = (W: Wd[], stack: Set<string>) => {
   const groups: Wd[][] = [];
-  W.forEach((w) => { const g = groups[groups.length - 1]; if (!g || g.length >= 5 || /[?.,:!…]$/.test(g[g.length - 1].w) || w.s - g[g.length - 1].e > 0.35) groups.push([w]); else g.push(w); });
+  const endsPhrase = (w: Wd) => /[?.,:!…]$/.test(w.w);
+  let i = 0;
+  while (i < W.length) {
+    // ¿hay palabra clave dentro de las próximas 3 palabras de la misma frase?
+    let k = -1;
+    for (let j = i; j < Math.min(W.length, i + 3); j++) { if (stack.has(nrm(W[j].w))) { k = j; break; } if (endsPhrase(W[j]) || (j + 1 < W.length && W[j + 1].s - W[j].e > 0.35)) break; }
+    if (k >= 0) {
+      const g = W.slice(i, k + 1); let j = k + 1;
+      // línea de abajo: hasta 3 palabras si la frase sigue y no son solo una palabrita
+      if (!endsPhrase(W[k])) { const post: Wd[] = []; while (j < W.length && post.length < 3 && W[j].s - (post[post.length - 1] ?? W[k]).e < 0.35 && !stack.has(nrm(W[j].w))) { post.push(W[j]); j++; if (endsPhrase(W[j - 1])) break; }
+        if (post.length === 1 && post[0].w.replace(/[^a-záéíóúñ]/gi, "").length <= 3) { j--; post.pop(); }
+        g.push(...post); }
+      groups.push(g); i = j; continue;
+    }
+    const g: Wd[] = [W[i]]; i++;
+    while (i < W.length && g.length < 3 && !endsPhrase(g[g.length - 1]) && W[i].s - g[g.length - 1].e < 0.35 && !stack.has(nrm(W[i].w))) { g.push(W[i]); i++; }
+    groups.push(g);
+  }
+  return groups;
+};
+const Subs: React.FC<{ t: number; W: Wd[]; keys: Set<string>; low: boolean }> = ({ t, W, keys, low }) => {
+  const groups = makeGroups(W, keys);
   const gi = groups.findIndex((x, i) => t >= x[0].s - 0.05 && t < Math.min(groups[i + 1]?.[0].s ?? 1e9, x[x.length - 1].e + 0.7) - 0.05);
   if (gi < 0) return null;
   const g = groups[gi];
+  const k = g.findIndex((w) => keys.has(nrm(w.w)));
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
-      <div style={{ position: "absolute", top: low ? 1290 : 1130, width: 960, textAlign: "center", fontFamily: "ITs", fontSize: 52, lineHeight: 1.15, letterSpacing: -1,
-        color: "#FFFFFF", textShadow: "0 0 2px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.45)" }}>
-        {g.map((w) => w.w).join(" ")}
+      <div style={{ position: "absolute", top: low ? 1160 : 1060, width: 1000, display: "flex", justifyContent: "center" }}>
+        {k >= 0 ? <Stack t={t} g={g} k={k} /> : (
+          <div style={{ fontFamily: "FRs", fontVariationSettings: "'SOFT' 100, 'WONK' 0, 'opsz' 72", fontWeight: 500, fontSize: 60, lineHeight: 1.1, letterSpacing: -1, color: "#fff", textShadow: TSH, textAlign: "center" }}>
+            {g.map((w) => w.w.replace(/[,]$/, "")).join(" ")}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );
@@ -96,12 +141,21 @@ const Title: React.FC<{ t: number; at: number; dur: number; name: string; sub: s
   );
 };
 
-// frase grande en pausa (texto a pantalla, palabra por palabra)
-const Hold: React.FC<{ t: number; ws: Wd[]; serif: Set<string> }> = ({ t, ws, serif }) => (
-  <AbsoluteFill style={{ background: "rgba(0,0,0,.42)" }}>
-    <Kinetic t={t} ws={ws.map((w, i) => (i < ws.length - 1 ? { ...w, w: w.w.replace(/[,.]$/, "") } : w))} big={serif} size={140} />
-  </AbsoluteFill>
-);
+// pausa: tarjeta a pantalla (azul noche translúcido) con la frase en grupos de 1–3 palabras, más grande
+const Hold: React.FC<{ t: number; ws: Wd[]; serif: Set<string> }> = ({ t, ws, serif }) => {
+  const groups = makeGroups(ws, serif);
+  const gi = Math.max(0, groups.findIndex((x, i) => t < (groups[i + 1]?.[0].s ?? 1e9) - 0.05));
+  const g = groups[gi]; const k = g.findIndex((w) => serif.has(nrm(w.w)));
+  return (
+    <AbsoluteFill style={{ background: "rgba(8,14,28,.72)", justifyContent: "center", alignItems: "center" }}>
+      {k >= 0 ? <Stack t={t} g={g} k={k} scale={1.45} /> : (
+        <div style={{ fontFamily: "FRs", fontVariationSettings: "'SOFT' 100, 'WONK' 0, 'opsz' 144", fontWeight: 500, fontSize: 96, letterSpacing: -2, color: "#fff", textShadow: TSH }}>
+          {g.map((w) => w.w.replace(/[,.]$/, "")).join(" ")}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
 
 export const Ensayo: React.FC<{ c: EnsayoCfg }> = ({ c }) => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -126,19 +180,19 @@ export const Ensayo: React.FC<{ c: EnsayoCfg }> = ({ c }) => {
       {/* grano fino */}
       <AbsoluteFill style={{ opacity: 0.06, mixBlendMode: "overlay", backgroundImage: "url(data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='${grain}'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>`).replace(/%2523/g, "%23") + ")" }} />
       {/* firma */}
-      {!inHook && !inTitle && <div style={{ position: "absolute", top: 1500, width: 1080, textAlign: "center", fontFamily: "ITs", fontSize: 40, letterSpacing: -0.5, color: "rgba(255,255,255,.72)", textShadow: "0 1px 3px rgba(0,0,0,.6)" }}>Sin Límites</div>}
+      
     </AbsoluteFill>
   );
 };
 
 const KAMO: EnsayoCfg = {
   video: "sl-anime/kamogawa_broll.mp4", words: kW as Wd[], total: 110.6,
-  keys: ["golpe", "cero", "castillo", "héroes", "gimnasio", "sudor", "carteles", "río", "familia", "desastre", "arrogante", "pelearse", "gruñón", "contrario", "Takamura", "suelo", "Ippo", "Tímido", "Solo", "madre", "padre", "levanta", "diez", "fácil", "noche", "amanecer", "boxeo", "respeto", "sangrando", "orgullo", "guardia", "capaz", "insultándose", "ring", "largo", "Kamogawa", "entrenador", "levantarse", "mano", "vida"],
-  hook: { until: 5.6, big: ["golpe", "derriba", "levanta"] },
+  keys: ["golpe", "derriba", "levanta", "cero", "familia", "desastre", "contrario", "suelo", "fácil", "amanecer", "respeto", "orgullo", "capaz", "fuerte", "levantarse"],
+  hook: { until: 0, big: [] },
   title: { at: 14.9, dur: 3.3, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
   holds: [
-    { s: 58.85, e: 61.0, serif: ["nadie", "nota"] },
-    { s: 101.7, e: 104.0, serif: ["esfuerzo", "traiciona"] },
+    { s: 58.85, e: 61.0, serif: ["nota"] },
+    { s: 101.7, e: 104.0, serif: ["traiciona"] },
   ],
   face: [[5.6, 14.9], [104.0, 106.4]],
 };
