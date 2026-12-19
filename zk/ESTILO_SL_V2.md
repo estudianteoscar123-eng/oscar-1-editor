@@ -40,3 +40,21 @@ Archivos y transcripciones en `/tmp/claude-0/s/180036947712/scratchpad/v2ref/` (
 - 1–2 tarjetas de texto a pantalla completa como pausa antes del giro (silencio estratégico).
 - Ritual de cierre propio (no copiar el suyo) + serie numerada.
 - Duración ≥ 60 s, con gancho contrario + re-gancho a los 20–25 s (sistema Kallaway).
+
+## Referencia 13 (favorita del usuario, 19 dic.): ensayo de anime (Alex Mulia, "El club de fisicoculturismo", Mob Psycho 100), 98 s
+- **Formato:** voz en off sobre anime, sin cara. Un corte cada ~2,7 s (36 cortes).
+- **Diseño:**
+  - El clip va dentro de una tarjeta con esquinas redondeadas, centrada sobre fondo gris oscuro (no a pantalla completa).
+  - Subtítulo blanco pequeño dentro de la tarjeta, abajo, y la firma "Alex Mulia" pequeña.
+- **Apertura:** tipografía cinética. Cada palabra de la frase-tesis aparece GRANDE, una por una, en tamaños y fuentes distintas (serif, serif cursiva para "definitivamente" y "corazón").
+- **Título tipo película a los ~7 s:** "El club de Fisicoculturismo" en serif, con el anime y la firma.
+- **Guion (ensayo emocional):**
+  1. Tesis-metáfora: "Si hay un músculo que todos debemos entrenar, ese es el corazón."
+  2. Admiración personal: "de todos los animes que he visto…".
+  3. "No solo por X, sino porque Y."
+  4. Expectativa vs. realidad: parecen bullies y pasa todo lo contrario.
+  5. Ejemplos concretos de la serie.
+  6. Letanía de valores en anáfora: "al respeto…, al orgullo…, a la hermandad…".
+  7. Contraste con el mundo: "en un mundo lleno de indiferencia…".
+  8. Cierre que rima con la tesis.
+- **Para SL:** la voz del usuario sobre anime con este diseño de tarjeta, tipografía cinética en el gancho, título-película con el nombre del anime y firma SL, y ensayo emocional ≥ 60 s.
