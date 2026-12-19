@@ -65,16 +65,18 @@ const Kinetic: React.FC<{ t: number; ws: Wd[]; big: Set<string>; size?: number }
 // clave = bloque apilado: línea pequeña sans arriba-izq., palabra en serif cursiva dorada grande, línea sans abajo-der.
 const GOLDV = "#D9A33A";
 const TSH = "0 1px 2px rgba(0,0,0,.65), 0 3px 16px rgba(0,0,0,.55)";
+const SER = (w: number, sz: number): React.CSSProperties => ({ fontFamily: "FRs", fontWeight: w, fontVariationSettings: `'SOFT' 50, 'WONK' 1, 'opsz' ${sz > 90 ? 144 : 72}`, fontSize: sz, letterSpacing: -sz * 0.025, color: "#fff", whiteSpace: "nowrap" });
+const BSH = "0 2px 3px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.5), 0 0 40px rgba(0,0,0,.25)";
+// bloque clave (referencias V2): línea pequeña arriba alineada a la izquierda + frase fuerte grande abajo, todo blanco
 const Stack: React.FC<{ t: number; g: Wd[]; k: number; scale?: number }> = ({ t, g, k, scale = 1 }) => {
-  const pre = g.slice(0, k), post = g.slice(k + 1), K = g[k];
-  const a = ease(t, g[0].s - 0.06, 0.22);
-  const sm: React.CSSProperties = { fontFamily: "POm", fontSize: 50 * scale, lineHeight: 1, color: "#fff", textShadow: TSH, letterSpacing: -0.3, whiteSpace: "nowrap" };
+  const pre = g.slice(0, k), big = g.slice(k);
+  const bigTxt = big.map((w) => w.w).join(" ").replace(/[,;:.]$/, "");
+  const bsz = Math.min(124 * scale, 940 / Math.max(1, bigTxt.length * 0.47));
+  const a = ease(t, g[0].s - 0.06, 0.2);
   return (
-    <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "stretch" }}>
-      {pre.length > 0 && <div style={{ ...sm, textAlign: "left", marginBottom: -10 * scale }}>{pre.map((w) => w.w.replace(/[,]$/, "")).join(" ")}</div>}
-      <div style={{ fontFamily: "PFi4", fontSize: 128 * scale, lineHeight: 1.05, color: GOLDV, textShadow: "0 2px 4px rgba(0,0,0,.75), 0 4px 24px rgba(0,0,0,.65), 0 0 50px rgba(0,0,0,.35)", textAlign: "center", padding: "0 0.06em", whiteSpace: "nowrap",
-        opacity: 0.2 + 0.8 * a, transform: `translateY(${(1 - a) * 8}px)` }}>{K.w.replace(/[,.;:]$/, "")}</div>
-      {post.length > 0 && <div style={{ ...sm, textAlign: "right", marginTop: -2 * scale }}>{post.map((w) => w.w).join(" ")}</div>}
+    <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-start", opacity: a, transform: `translateY(${(1 - a) * 10}px)`, textShadow: BSH }}>
+      {pre.length > 0 && <div style={{ ...SER(430, Math.max(54, bsz * 0.52)), lineHeight: 1, marginLeft: bsz * 0.06, marginBottom: -bsz * 0.08 }}>{pre.map((w) => w.w.replace(/[,]$/, "")).join(" ")}</div>}
+      <div style={{ ...SER(460, bsz), lineHeight: 1.08 }}>{bigTxt}</div>
     </div>
   );
 };
@@ -89,8 +91,9 @@ const makeGroups = (W: Wd[], stack: Set<string>) => {
     if (k >= 0) {
       const g = W.slice(i, k + 1); let j = k + 1;
       // línea de abajo: hasta 3 palabras si la frase sigue y no son solo una palabrita
-      if (!endsPhrase(W[k])) { const post: Wd[] = []; while (j < W.length && post.length < 3 && W[j].s - (post[post.length - 1] ?? W[k]).e < 0.35 && !stack.has(nrm(W[j].w))) { post.push(W[j]); j++; if (endsPhrase(W[j - 1])) break; }
-        if (post.length === 1 && post[0].w.replace(/[^a-záéíóúñ]/gi, "").length <= 3) { j--; post.pop(); }
+      if (!endsPhrase(W[k])) { const post: Wd[] = []; while (j < W.length && post.length < 2 && (W[k].w + post.map((x) => x.w).join('') + W[j].w).length <= 15 && W[j].s - (post[post.length - 1] ?? W[k]).e < 0.35 && !stack.has(nrm(W[j].w))) { post.push(W[j]); j++; if (endsPhrase(W[j - 1])) break; }
+        const FN = new Set(["de", "tu", "a", "el", "la", "un", "una", "que", "y", "en", "su", "lo", "con", "por", "al", "del", "los", "las", "se", "le", "mas"]);
+        while (post.length && FN.has(nrm(post[post.length - 1].w)) && !/[.,]$/.test(post[post.length - 1].w)) { j--; post.pop(); }
         g.push(...post); }
       groups.push(g); i = j; continue;
     }
@@ -108,10 +111,10 @@ const Subs: React.FC<{ t: number; W: Wd[]; keys: Set<string>; low: boolean }> = 
   const k = g.findIndex((w) => keys.has(nrm(w.w)));
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
-      <div style={{ position: "absolute", top: low ? 1160 : 1060, width: 1000, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: low ? 1120 : 1000, width: 1000, display: "flex", justifyContent: "center" }}>
         {k >= 0 ? <Stack t={t} g={g} k={k} /> : (
-          <div style={{ fontFamily: "FRs", fontVariationSettings: "'SOFT' 100, 'WONK' 0, 'opsz' 72", fontWeight: 500, fontSize: 60, lineHeight: 1.1, letterSpacing: -1, color: "#fff", textShadow: TSH, textAlign: "center" }}>
-            {g.map((w) => w.w.replace(/[,]$/, "")).join(" ")}
+          <div style={{ ...SER(440, 76), lineHeight: 1.1, textShadow: BSH, textAlign: "center" }}>
+            {g.map((w) => w.w).join(" ").replace(/[,.]$/, "")}
           </div>
         )}
       </div>
@@ -149,7 +152,7 @@ const Hold: React.FC<{ t: number; ws: Wd[]; serif: Set<string> }> = ({ t, ws, se
   return (
     <AbsoluteFill style={{ background: "rgba(8,14,28,.72)", justifyContent: "center", alignItems: "center" }}>
       {k >= 0 ? <Stack t={t} g={g} k={k} scale={1.45} /> : (
-        <div style={{ fontFamily: "FRs", fontVariationSettings: "'SOFT' 100, 'WONK' 0, 'opsz' 144", fontWeight: 500, fontSize: 96, letterSpacing: -2, color: "#fff", textShadow: TSH }}>
+        <div style={{ ...SER(440, 104), textShadow: BSH }}>
           {g.map((w) => w.w.replace(/[,.]$/, "")).join(" ")}
         </div>
       )}
