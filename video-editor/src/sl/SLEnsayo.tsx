@@ -15,6 +15,9 @@ loadFont({ family: "ISn", url: staticFile("fonts/instrument-serif-latin-400-norm
 loadFont({ family: "FRs", url: staticFile("fonts/fraunces-latin-full-normal.woff2"), weight: "100 900" });
 loadFont({ family: "PFi4", url: staticFile("fonts/playfair-display-latin-400-italic.woff2"), weight: "400" });
 loadFont({ family: "POm", url: staticFile("fonts/poppins-latin-500-normal.woff2"), weight: "500" });
+loadFont({ family: "MDf", url: staticFile("fonts/mr-dafoe-latin-400-normal.woff2"), weight: "400" });
+loadFont({ family: "DSd", url: staticFile("fonts/dm-serif-display-latin-400-normal.woff2"), weight: "400" });
+loadFont({ family: "POi", url: staticFile("fonts/poppins-latin-700-italic.woff2"), weight: "700" });
 loadFont({ family: "ITl", url: staticFile("fonts/inter-tight-latin-400-normal.woff2"), weight: "400" });
 
 const FPS = 30;
@@ -80,29 +83,59 @@ const Stack: React.FC<{ t: number; g: Wd[]; k: number; scale?: number }> = ({ t,
     </div>
   );
 };
-const makeGroups = (W: Wd[], stack: Set<string>) => {
+const makeGroups = (W: Wd[], stack: Set<string>, preMax = 3, postChars = 15, postMax = 2, gap = 0.35) => {
   const groups: Wd[][] = [];
   const endsPhrase = (w: Wd) => /[?.,:!…]$/.test(w.w);
   let i = 0;
   while (i < W.length) {
     // ¿hay palabra clave dentro de las próximas 3 palabras de la misma frase?
     let k = -1;
-    for (let j = i; j < Math.min(W.length, i + 3); j++) { if (stack.has(nrm(W[j].w))) { k = j; break; } if (endsPhrase(W[j]) || (j + 1 < W.length && W[j + 1].s - W[j].e > 0.35)) break; }
+    for (let j = i; j < Math.min(W.length, i + preMax); j++) { if (stack.has(nrm(W[j].w))) { k = j; break; } if (endsPhrase(W[j]) || (j + 1 < W.length && W[j + 1].s - W[j].e > gap)) break; }
     if (k >= 0) {
       const g = W.slice(i, k + 1); let j = k + 1;
       // línea de abajo: hasta 3 palabras si la frase sigue y no son solo una palabrita
-      if (!endsPhrase(W[k])) { const post: Wd[] = []; while (j < W.length && post.length < 2 && (W[k].w + post.map((x) => x.w).join('') + W[j].w).length <= 15 && W[j].s - (post[post.length - 1] ?? W[k]).e < 0.35 && !stack.has(nrm(W[j].w))) { post.push(W[j]); j++; if (endsPhrase(W[j - 1])) break; }
+      if (!endsPhrase(W[k])) { const post: Wd[] = []; while (j < W.length && post.length < postMax && (W[k].w + post.map((x) => x.w).join('') + W[j].w).length <= postChars && W[j].s - (post[post.length - 1] ?? W[k]).e < gap && !stack.has(nrm(W[j].w))) { post.push(W[j]); j++; if (endsPhrase(W[j - 1])) break; }
         const FN = new Set(["de", "tu", "a", "el", "la", "un", "una", "que", "y", "en", "su", "lo", "con", "por", "al", "del", "los", "las", "se", "le", "mas"]);
         while (post.length && FN.has(nrm(post[post.length - 1].w)) && !/[.,]$/.test(post[post.length - 1].w)) { j--; post.pop(); }
         g.push(...post); }
       groups.push(g); i = j; continue;
     }
     const g: Wd[] = [W[i]]; i++;
-    while (i < W.length && g.length < 3 && !endsPhrase(g[g.length - 1]) && W[i].s - g[g.length - 1].e < 0.35 && !stack.has(nrm(W[i].w))) { g.push(W[i]); i++; }
+    while (i < W.length && g.length < 3 && !endsPhrase(g[g.length - 1]) && W[i].s - g[g.length - 1].e < gap && !stack.has(nrm(W[i].w))) { g.push(W[i]); i++; }
     groups.push(g);
   }
   return groups;
 };
+// gancho (referencia V2 "¿Sabes cuál / es el ERROR / más grande"): línea sans pequeña arriba, palabra clave ROJA grande
+// (alterna cursiva de pincel y serif gruesa), línea pequeña en cursiva abajo a la derecha.
+const RED = "#E3161C";
+const HookSubs: React.FC<{ t: number; W: Wd[]; keys: Set<string> }> = ({ t, W, keys }) => {
+  const groups = makeGroups(W, keys, 5, 24, 3, 0.7);
+  const gi = groups.findIndex((x, i) => t >= x[0].s - 0.05 && t < Math.min(groups[i + 1]?.[0].s ?? 1e9, x[x.length - 1].e + 0.7) - 0.05);
+  if (gi < 0) return null;
+  const g = groups[gi]; const k = g.findIndex((w) => keys.has(nrm(w.w)));
+  const sh = "0 2px 3px rgba(0,0,0,.6), 0 4px 18px rgba(0,0,0,.45)";
+  const sm: React.CSSProperties = { fontFamily: "POm", fontSize: 50, color: "#fff", textShadow: sh, whiteSpace: "nowrap", lineHeight: 1 };
+  if (k < 0) return (
+    <AbsoluteFill style={{ alignItems: "center" }}><div style={{ position: "absolute", top: 1000, ...sm, fontSize: 56 }}>{g.map((w) => w.w).join(" ").replace(/[,.]$/, "")}</div></AbsoluteFill>
+  );
+  const kis = [...keys]; const script = kis.indexOf(nrm(g[k].w)) % 2 === 0;
+  const pre = g.slice(0, k), post = g.slice(k + 1); const K = g[k].w.replace(/[,.]$/, "");
+  const ka = ease(t, g[k].s - 0.06, 0.16);
+  return (
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div style={{ position: "absolute", top: 880, display: "inline-flex", flexDirection: "column", alignItems: "center", opacity: ease(t, g[0].s - 0.06, 0.15) }}>
+        {pre.length > 0 && <div style={{ ...sm, alignSelf: "flex-start", marginBottom: script ? -30 : -6 }}>{pre.map((w) => w.w).join(" ")}</div>}
+        <div style={{ fontFamily: script ? "MDf" : "DSd", fontSize: script ? 230 : 190, lineHeight: 1, color: RED, letterSpacing: script ? 0 : -3,
+          textShadow: "0 3px 6px rgba(0,0,0,.45), 0 6px 26px rgba(0,0,0,.35)", whiteSpace: "nowrap", padding: "0 0.12em",
+          opacity: ka, transform: `scale(${1.12 - 0.12 * ka})` }}>{K}</div>
+        {post.length > 0 && <div style={{ fontFamily: "POi", fontSize: 46, color: "#fff", textShadow: sh, alignSelf: "flex-end", marginTop: script ? -12 : -4, whiteSpace: "nowrap",
+          opacity: t >= post[0].s - 0.06 ? 1 : 0 }}>{post.map((w) => w.w).join(" ").replace(/[,.]$/, "")}</div>}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Subs: React.FC<{ t: number; W: Wd[]; keys: Set<string>; low: boolean }> = ({ t, W, keys, low }) => {
   const groups = makeGroups(W, keys);
   const gi = groups.findIndex((x, i) => t >= x[0].s - 0.05 && t < Math.min(groups[i + 1]?.[0].s ?? 1e9, x[x.length - 1].e + 0.7) - 0.05);
@@ -175,8 +208,7 @@ export const Ensayo: React.FC<{ c: EnsayoCfg }> = ({ c }) => {
       {/* viñeta + degradado inferior para los subtítulos */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%)" }} />
-      {inHook && <AbsoluteFill style={{ background: "rgba(0,0,0,.35)" }} />}
-      {inHook && <Kinetic t={t} ws={c.words.filter((w) => w.s < c.hook.until)} big={new Set(c.hook.big.map(nrm))} />}
+      {inHook && <HookSubs t={t} W={c.words.filter((w) => w.s < c.hook.until)} keys={new Set(c.hook.big.map(nrm))} />}
       {hold && <Hold t={t} ws={c.words.filter((w) => w.s >= hold.s - 0.01 && w.s < hold.e)} serif={new Set((hold.serif ?? []).map(nrm))} />}
       <Title t={t} {...c.title} />
       {!inHook && !hold && !inTitle && <Subs t={t} W={subW} keys={keys} low={low} />}
@@ -191,7 +223,7 @@ export const Ensayo: React.FC<{ c: EnsayoCfg }> = ({ c }) => {
 const KAMO: EnsayoCfg = {
   video: "sl-anime/kamogawa_broll.mp4", words: kW as Wd[], total: 110.6,
   keys: ["golpe", "derriba", "levanta", "cero", "familia", "desastre", "contrario", "suelo", "fácil", "amanecer", "respeto", "orgullo", "capaz", "fuerte", "levantarse"],
-  hook: { until: 0, big: [] },
+  hook: { until: 5.6, big: ["golpe", "derriba", "levanta"] },
   title: { at: 14.9, dur: 3.3, name: "El Gimnasio Kamogawa", sub: "Hajime no Ippo" },
   holds: [
     { s: 58.85, e: 61.0, serif: ["nota"] },
