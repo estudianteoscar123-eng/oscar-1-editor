@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, Easing } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import kW from "../../public/sl-anime/kamogawa.json";
+import tW from "../../public/sl-anime/toros.json";
 
 // SL ensayo de anime (19 dic., referencia 13 adaptada a 9:16 completo):
 // gancho con tipografía cinética serif palabra por palabra, título tipo película,
@@ -166,13 +167,11 @@ const Title: React.FC<{ t: number; at: number; dur: number; name: string; sub: s
   return (
     <AbsoluteFill style={{ opacity: 1 - out }}>
       <AbsoluteFill style={{ background: "rgba(0,0,0,.45)" }} />
-      <div style={{ position: "absolute", top: 330, left: 80, fontFamily: "ISn", fontSize: 64, color: "#fff", textShadow: W, opacity: inn }}>SL</div>
       <div style={{ position: "absolute", top: 330, right: 80, fontFamily: "ISn", fontSize: 64, color: "#fff", textShadow: W, opacity: inn }}>{sub}</div>
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <div style={{ textAlign: "center", opacity: inn, transform: `translateY(${(1 - inn) * 16}px)` }}>
           <div style={{ fontFamily: "ISn", fontSize: 96, lineHeight: 1, color: "#fff", textShadow: W }}>{parts.join(" ")}</div>
           <div style={{ fontFamily: "ISn", fontSize: 150, lineHeight: 1, color: "#fff", textShadow: W, letterSpacing: -2 }}>{last}</div>
-          <div style={{ fontFamily: "ISn", fontSize: 50, color: "rgba(255,255,255,.9)", marginTop: 26, textShadow: W, opacity: ease(lt, 0.5, 0.6) }}>Sin Límites</div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -320,3 +319,46 @@ const KAMO = {
 };
 export const SLKamogawa: React.FC = () => <Ensayo c={KAMO as any} />;
 export const SLKAMO_TOTAL = Math.round(KAMO.total * FPS);
+
+const TOROS = {
+  video: "sl-anime/toros_broll.mp4", words: tW as Wd[], total: 113.54, keys: [] as string[],
+  hook: { until: 0, big: [] as string[] }, holds: [] as { s: number; e: number }[],
+  title: { at: 15.0, dur: 2.6, name: "Los Toros Negros", sub: "Black Clover" },
+  face: [[5.8, 9.0], [12.0, 15.0], [110.6, 113.54]] as [number, number][],
+  moments: [
+    { s: 0, e: 5.8, kind: "stack", y: 980, comps: [
+      { at: 0, lines: [L(0, "Si hay una", "s"), L(0.6, "magia", "rs", "c"), L(1.0, "que todos debemos", "i", "r"), L(1.4, "aprender", "i", "r")] },
+      { at: 2.6, lines: [L(2.6, "no es la que", "s"), L(3.1, "naces teniendo", "b", "c")] },
+      { at: 4.4, lines: [L(4.4, "Es la de", "s"), L(5.2, "creer", "rs", "c"), L(5.4, "en alguien", "i", "r")] },
+    ] },
+    { s: 21.2, e: 24.3, kind: "stack", y: 1000, comps: [
+      { at: 21.2, lines: [L(21.2, "son una", "s"), L(21.6, "familia", "b", "c"), L(22.1, "con todo lo que", "i", "r"), L(23.2, "esa palabra significa", "i", "r")] },
+    ] },
+    { s: 40.5, e: 42.75, kind: "stack", y: 1000, comps: [
+      { at: 40.5, lines: [L(40.5, "Y aun así sucede", "s"), L(42.0, "todo lo", "b", "c"), L(42.3, "contrario", "rb", "r")] },
+    ] },
+    { s: 59.7, e: 61.9, kind: "stack", dim: 0.55, y: 960, comps: [
+      { at: 59.7, lines: [L(59.7, "Pero aquí hay algo", "B", "l"), L(60.8, "que casi", "s", "c"), L(61.2, "nadie nota", "rs", "r")] },
+    ] },
+    { s: 70.7, e: 73.4, kind: "stack", y: 1000, comps: [
+      { at: 70.7, lines: [L(70.7, "y el único que creyó en él", "s"), L(72.0, "fue Julius", "b", "c"), L(72.9, "el Rey Mago", "i", "r")] },
+    ] },
+    { s: 77.5, e: 90.1, kind: "inset", y: 1000, comps: [
+      { at: 77.5, lines: [L(77.5, "La lealtad", "b"), L(78.6, "a un compañero", "i", "r")] },
+      { at: 79.6, lines: [L(79.6, "aunque todos lo den", "s"), L(80.8, "por perdido", "rb", "c")] },
+      { at: 81.5, lines: [L(81.5, "El orgullo", "b"), L(82.4, "de ver a un amigo", "i", "r")] },
+      { at: 83.4, lines: [L(83.4, "que se levanta", "s"), L(84.3, "una vez más", "b", "r")] },
+      { at: 84.8, lines: [L(84.8, "y la familia", "b"), L(85.8, "que uno siente", "i", "r")] },
+      { at: 86.4, lines: [L(86.4, "cuando por fin alguien", "s"), L(88.1, "lo acepta", "rs", "c"), L(88.8, "tal como es", "i", "r")] },
+    ] },
+    { s: 100.9, e: 106.9, kind: "stack", y: 1000, comps: [
+      { at: 100.9, lines: [L(100.9, "Los Toros Negros nos enseñan", "s"), L(102.7, "que la magia", "b", "c"), L(103.6, "más poderosa", "i", "r")] },
+      { at: 104.5, lines: [L(104.5, "no es la que", "s"), L(105.2, "se hereda", "b", "c"), L(105.8, "se pasa", "rs", "r")] },
+    ] },
+    { s: 110.4, e: 113.54, kind: "stack", y: 1260, comps: [
+      { at: 110.4, lines: [L(110.4, "y ahora alguien", "s"), L(111.4, "está esperando", "b", "c"), L(112.1, "que tú", "i", "r"), L(112.7, "creas en él", "rs", "c")] },
+    ] },
+  ] as Moment[],
+};
+export const SLToros: React.FC = () => <Ensayo c={TOROS as any} />;
+export const SLTOROS_TOTAL = Math.round(TOROS.total * FPS);
