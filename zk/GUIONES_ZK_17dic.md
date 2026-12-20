@@ -176,3 +176,38 @@ En Bet-semes, unos hombres se atrevieron a mirar adentro. Murieron.
 Pero aquí está lo que casi nadie sabe. El arca desapareció de la historia. Nadie sabe dónde quedó.
 Hasta el último libro de la Biblia. Apocalipsis once: "Y el templo de Dios fue abierto en el cielo… y el arca de su pacto se veía en su templo".
 Nunca se perdió. Volvió a casa.
+
+# ZK 20 dic. — FINALES ULTRA PULIDOS (método Víctor Heras aplicado)
+Qué se aplicó:
+- La pregunta del gancho lleva a la respuesta equivocada, y la respuesta real se guarda hasta el final.
+- Embudo invertido: miedo universal al inicio, fe al final.
+- 5 elementos inmersivos: dónde, acción, pensamiento, emoción, diálogo.
+- "Pero / por eso" y "¿y sabes lo peor?"; algo nuevo cada 8–10 s; silencio antes de la frase clave.
+- Frase final citable + 1 CTA con beneficio (sin pedir palabra clave, regla 27).
+
+## G. Jacob (Génesis 27; 32:6-32)
+Un hombre peleó contra Dios toda una noche… y Dios lo dejó ganar. ¿Por qué?
+Se llamaba Jacob. Y estaba aterrado.
+Años atrás le había robado la bendición a su hermano Esaú. Y ahora Esaú venía a buscarlo… con cuatrocientos hombres.
+Esa noche, Jacob se queda solo junto al río. Oscuridad total. Y de pronto, alguien se le lanza encima.
+No sabe quién es. Solo sabe que tiene que aguantar.
+Pelean hasta el amanecer. Ninguno cede.
+¿Y sabes lo peor? El desconocido le toca la cadera… y se la disloca. Con un solo toque.
+Pero ahí está la clave. Si con un toque podía romperlo… pudo haber ganado en el primer segundo.
+"Suéltame, que ya amanece".
+Y Jacob, cojeando, sin fuerzas, le responde: "No te soltaré… hasta que me bendigas".
+Entonces le cambia el nombre: "Ya no te llamarás Jacob, sino Israel. Porque luchaste con Dios… y venciste".
+Génesis treinta y dos.
+Dios no lo dejó ganar porque Jacob fuera fuerte. Lo dejó ganar porque no lo soltó.
+Si hoy sientes que estás peleando con Dios… no lo sueltes. Guarda este video para esa noche.
+
+## H. El Arca (2 Samuel 6:3-7; 1 Samuel 5:2-4; 6:19; Apocalipsis 11:19)
+¿Qué le pasaba a quien tocaba el Arca de la Alianza?
+Uza lo hizo con buena intención. Llevaban el arca en una carreta. Los bueyes tropezaron, el arca se ladeó… y él estiró la mano para que no cayera.
+Cayó muerto. Ahí mismo. Segundo de Samuel seis.
+Pero no solo pasaba con los de Israel. Los filisteos la robaron y la pusieron en el templo de su dios, Dagón. A la mañana siguiente, la estatua estaba tirada boca abajo frente al arca. La levantaron. Al otro día amaneció otra vez en el suelo… con la cabeza y las manos cortadas.
+¿Y sabes lo peor? En Bet-semes, unos hombres solo se asomaron a mirar adentro. Y murieron.
+Por eso todos se preguntan dónde está hoy. Porque un día desapareció. Y la Biblia no vuelve a nombrarla… hasta el último libro.
+Apocalipsis once: "El templo de Dios fue abierto en el cielo… y el arca de su pacto se veía en su templo".
+El arca no se perdió. Volvió con su dueño.
+La próxima vez que alguien te diga que Dios es un cuento… cuéntale lo de Dagón.
