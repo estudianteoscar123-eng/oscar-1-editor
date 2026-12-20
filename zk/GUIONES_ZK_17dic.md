@@ -151,3 +151,28 @@ Daniel vio uno junto al río: su cara brillaba como un relámpago, sus ojos eran
 En la tumba de Jesús, un ángel bajó del cielo y movió la piedra. Su aspecto era como un relámpago. Y los soldados romanos, entrenados para la guerra, temblaron… y quedaron como muertos.
 Pero aquí está lo que casi nadie nota. En Apocalipsis, Juan cae a los pies de un ángel para adorarlo. Y el ángel lo detiene: "No lo hagas. Yo soy siervo, igual que tú. Adora a Dios".
 Si un solo ángel puede tumbar de miedo a unos soldados… imagina cómo será Aquel ante quien los ángeles se cubren el rostro.
+
+# ZK 20 dic. — DEFINITIVOS (temas nunca tocados, validados TikTok)
+Datos (top / mediana): Jacob lucha con el ángel 6,9 M / **178 mil** (el más fuerte medido, idea del usuario); arca de la alianza "qué pasaba si la tocabas" 2,3 M / 1,9 M en el top; torre de Babel 6 M top pero mediana 1,8 mil; Enoc/Elías no murieron mediana 3,5 mil; Elías vs Baal 12 mil; Balaam 1 mil; horno de fuego 1,1 mil; Ananías 3 mil.
+
+## G. Jacob pelea con Dios (Génesis 32:22-32)
+¿Quién fue el único hombre que peleó contra Dios toda una noche… y no lo soltó?
+Jacob. Génesis, capítulo treinta y dos.
+Al día siguiente, su hermano Esaú venía a buscarlo con cuatrocientos hombres. Jacob se queda solo junto al río, de noche… y alguien lo ataca en la oscuridad.
+Pelean hasta el amanecer. Ninguno cede.
+Entonces el hombre le toca la cadera… y se la disloca. Con un solo toque.
+Pero aquí está lo que casi nadie nota. Si con un toque podía romperlo… pudo haber ganado desde el principio. No quiso.
+"Suéltame, que ya amanece". Y Jacob, cojeando, le responde: "No te soltaré hasta que me bendigas".
+Y le cambia el nombre: "Ya no te llamarás Jacob, sino Israel… porque has luchado con Dios y con los hombres, y has vencido".
+Una nación entera lleva el nombre de esa pelea.
+A veces Dios no quiere que ganes. Quiere que no lo sueltes.
+
+## H. ¿Qué pasaba si tocabas el Arca? (2 Samuel 6:6-7; 1 Samuel 5:2-4; 6:19; Apocalipsis 11:19)
+¿Qué pasaba si tocabas el Arca de la Alianza?
+Un hombre llamado Uza lo hizo. Los bueyes tropezaron, el arca se tambaleó… y él extendió la mano para sostenerla.
+Cayó muerto ahí mismo. Segundo de Samuel, capítulo seis.
+Y no fue el único. Cuando los filisteos la robaron, la pusieron en el templo de su dios, Dagón. A la mañana siguiente, la estatua estaba tirada boca abajo frente al arca. La levantaron. Al otro día amaneció otra vez en el suelo… con la cabeza y las manos cortadas.
+En Bet-semes, unos hombres se atrevieron a mirar adentro. Murieron.
+Pero aquí está lo que casi nadie sabe. El arca desapareció de la historia. Nadie sabe dónde quedó.
+Hasta el último libro de la Biblia. Apocalipsis once: "Y el templo de Dios fue abierto en el cielo… y el arca de su pacto se veía en su templo".
+Nunca se perdió. Volvió a casa.

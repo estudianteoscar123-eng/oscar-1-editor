@@ -10,3 +10,4 @@
 - 17 dic.: validación TikTok 8 búsquedas ≈ 0,008 USD. Saldo estimado ≈ 0,96.
 
 - 20 dic.: 12 búsquedas TikTok ≈ 0,012 USD. Saldo estimado ≈ 0,90 USD.
+- 20 dic.: 15 búsquedas TikTok más ≈ 0,015 USD. Saldo estimado ≈ 0,88 USD.
