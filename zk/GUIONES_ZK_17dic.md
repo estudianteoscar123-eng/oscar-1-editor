@@ -101,3 +101,25 @@ Y aquí está lo que casi nadie conecta. El Nuevo Testamento, en la carta de Jud
 Siglos después, en una de las ciudades donde quedaron los hijos de Anac, nació un guerrero de casi tres metros.
 Se llamaba Goliat.
 Y lo derribó un muchacho con una piedra.
+
+# ZK 20 dic. (reglas nuevas: pregunta de poder + figura de luz + 45–60 s)
+## C. El ángel con la espada sobre Jerusalén (1 Crónicas 21; 2 Crónicas 3:1)
+¿Qué vio el rey David que lo hizo caer de rodillas, vestido de luto?
+Un ángel. De pie entre el cielo y la tierra. Con una espada desenvainada… extendida sobre Jerusalén.
+Primero de Crónicas, capítulo veintiuno. David cuenta a su ejército por orgullo, y Dios envía una plaga. Setenta mil hombres mueren. Y el ángel avanza hacia la ciudad.
+Pero justo antes de que baje la espada, Dios le dice: "Basta. Detén tu mano".
+El ángel se detiene sobre una era, un lugar donde trillaban el trigo. David la compra, levanta un altar… y el ángel guarda su espada.
+Y aquí viene lo que casi nadie conecta. Esa era estaba en el monte Moriah. El mismo monte donde Abraham casi sacrifica a su hijo Isaac.
+Y en ese mismo lugar, Salomón construyó el templo de Dios.
+Donde se detuvo la espada… ahí Dios puso su casa.
+
+## D. Moisés y la gloria de Dios (Éxodo 33–34; Mateo 17)
+¿Qué le pasa a un hombre que ve a Dios?
+Moisés lo pidió una vez: "Muéstrame tu gloria".
+Y Dios le respondió: "No podrás ver mi rostro, porque nadie puede verme y seguir con vida".
+Así que lo escondió en la hendidura de una roca, lo cubrió con su mano… y pasó.
+Moisés solo vio su espalda. Y aun así, cuando bajó del monte, su cara brillaba tanto que el pueblo tuvo miedo de acercarse. Tuvo que cubrirse con un velo.
+Éxodo, capítulos treinta y tres y treinta y cuatro.
+Pero aquí está lo que casi nadie conecta. Moisés murió sin entrar a la tierra prometida.
+Mil cuatrocientos años después, en un monte de esa misma tierra, Jesús se transfigura: su rostro brilla como el sol… y a su lado aparece Moisés.
+El hombre que solo pudo ver la espalda de Dios… por fin lo vio cara a cara.
