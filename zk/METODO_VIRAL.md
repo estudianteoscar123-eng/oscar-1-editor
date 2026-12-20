@@ -349,3 +349,13 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
 - Lo que gana: PODER y JERARQUÍA de ángeles/demonios (Lucifer 77 mil, ángeles de Jesús 60 mil, Miguel 317 mil IG). Seguir esa línea como serie.
 - Problema que sigue: más de la mitad se va antes de 3 s → el primer cuadro y la primera frase tienen que pegar más.
 - Ya hechos (no repetir): dragón/Miguel, Jesús hoy, querubines, Leviatán, serafín, 72 legiones, Lucifer, diez cuernos, langostas con cola de escorpión.
+
+## Resultados 20 dic. (Un solo ángel y Nefilim, publicados 19 dic.)
+- Un solo ángel: FB 17,6 mil (+2.050 %), 3 s = 48 %, 1 min = 23 %, 30 seguidores. IG solo 798.
+- Nefilim: FB 684, IG 624, 3 s = 39 %. Fracaso.
+- Miguel subió a 49 mil FB; Jesús hoy, a 33,5 mil.
+- Por qué perdió Nefilim:
+  1. Empieza con una afirmación vaga ("Antes del diluvio pasó algo…") y no con una pregunta concreta. TODOS los ganadores abren con pregunta de poder o número: ¿Qué tan poderoso…?, ¿Quién es el más poderoso…?, ¿Cuántos ángeles…?, ¿Cómo era Lucifer…?
+  2. El primer cuadro es oscuro y gris, y el gigante parece un muñeco. Los ganadores tienen una figura de LUZ en el centro.
+- Dato de Meta: en esta página, los reels de 45–60 s rinden 147 % más que los demás. Nuevo objetivo de duración ZK: 45–60 s (ajusta METODO_VIRAL §26).
+- Regla nueva: gancho = pregunta concreta (poder/número/jerarquía) + figura luminosa centrada en el primer cuadro + 45–60 s.
