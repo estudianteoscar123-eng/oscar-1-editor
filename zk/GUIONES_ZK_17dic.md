@@ -123,3 +123,31 @@ Moisés solo vio su espalda. Y aun así, cuando bajó del monte, su cara brillab
 Pero aquí está lo que casi nadie conecta. Moisés murió sin entrar a la tierra prometida.
 Mil cuatrocientos años después, en un monte de esa misma tierra, Jesús se transfigura: su rostro brilla como el sol… y a su lado aparece Moisés.
 El hombre que solo pudo ver la espalda de Dios… por fin lo vio cara a cara.
+
+# ZK 20 dic. — VALIDADOS en TikTok (reemplazan C y D)
+Datos TikTok, 12 búsquedas (máximo / mediana de vistas):
+- qué pasa cuando mueres: 8,8 M / 47 mil.
+- cómo son realmente los ángeles: 5,9 M / 126 mil.
+- ángel más poderoso: 958 mil / 58 mil.
+- cielo: 1,7 M / 17 mil.
+- Moisés y la gloria: 1,3 M / 10 mil.
+- ángel con espada: mediana 2 mil.
+- transfiguración: mediana 1,8 mil.
+C y D quedaron flojos frente a estos datos, así que se descartan.
+
+## E. ¿Qué pasa al morir? (Lucas 16:19-31; Lucas 23:43; Eclesiastés 12:7)
+¿Qué pasa en el primer segundo después de morir? Jesús lo contó… y casi nadie lo lee completo.
+Lucas, capítulo dieciséis. Dos hombres mueren. Un rico que lo tuvo todo… y un mendigo llamado Lázaro, que comía las migajas de su mesa.
+Y Jesús dice que, al morir, los ángeles llevaron a Lázaro. No a un túnel de luz. Lo llevaron ángeles.
+El rico, en cambio, abre los ojos en tormento. Y lo más inquietante: los dos están conscientes. Recuerdan. Hablan. Y entre ellos hay un abismo que nadie puede cruzar.
+Pero aquí está lo que casi nadie nota. En la cruz, un ladrón le pide a Jesús que se acuerde de él. Y Jesús no le dice "algún día". Le dice: "Hoy estarás conmigo en el paraíso".
+Hoy.
+El cuerpo vuelve al polvo… pero el espíritu vuelve a Dios. Y según Jesús, no hay que esperar ni un día para saber a dónde.
+
+## F. ¿Por qué los ángeles dicen "no temas"? (Daniel 10:5-9; Mateo 28:2-4; Apocalipsis 19:10; Isaías 6:2)
+¿Por qué cada vez que un ángel aparece en la Biblia, lo primero que dice es "no tengas miedo"?
+Porque la gente caía al suelo.
+Daniel vio uno junto al río: su cara brillaba como un relámpago, sus ojos eran como antorchas de fuego, y su voz sonaba como una multitud. Daniel se quedó sin fuerzas y cayó con el rostro en tierra.
+En la tumba de Jesús, un ángel bajó del cielo y movió la piedra. Su aspecto era como un relámpago. Y los soldados romanos, entrenados para la guerra, temblaron… y quedaron como muertos.
+Pero aquí está lo que casi nadie nota. En Apocalipsis, Juan cae a los pies de un ángel para adorarlo. Y el ángel lo detiene: "No lo hagas. Yo soy siervo, igual que tú. Adora a Dios".
+Si un solo ángel puede tumbar de miedo a unos soldados… imagina cómo será Aquel ante quien los ángeles se cubren el rostro.

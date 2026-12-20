@@ -8,3 +8,5 @@
 
 - 17 dic.: gema de cine (81 transcripciones + listados) ≈ 0,04 USD. Saldo estimado ≈ 0,97.
 - 17 dic.: validación TikTok 8 búsquedas ≈ 0,008 USD. Saldo estimado ≈ 0,96.
+
+- 20 dic.: 12 búsquedas TikTok ≈ 0,012 USD. Saldo estimado ≈ 0,90 USD.
