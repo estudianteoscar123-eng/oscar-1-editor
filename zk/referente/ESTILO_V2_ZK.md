@@ -18,3 +18,9 @@ Favoritos del usuario: los 9 últimos (01–09): Horno de fuego, Abismo, Josué 
 4. Puente al presente en cada video.
 5. CTA "Envíaselo a ese amigo que…" con un tipo de persona concreto (ya lo usamos; afinarlo).
 Antes de producir: captura de prueba aprobada por el usuario.
+
+## CORRECCIÓN (21 dic., usuario): NADA de caras ni personajes de colores
+La prueba ilustrada con caras fue rechazada ("asqueroso"). Regla: SILUETAS oscuras sin cara + seres de luz; cada video debe verse de más de 1000 USD.
+Camino nuevo: escenas 3D reales con Blender (`tools/cine3d/`, bpy desde PyPI): luz volumétrica, niebla, telas con pliegues, agua, fuego y alas de plumas.
+Acabado con `grade.py` (bloom, contraste, viñeta, grano). Pendiente de aprobación con capturas (mar abierto, destructor, ángel).
+Instalar: python3.13 -m venv + pip install bpy (sin sudo).
