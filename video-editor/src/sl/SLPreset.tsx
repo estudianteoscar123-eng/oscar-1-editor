@@ -4,11 +4,11 @@ import { loadFont } from "@remotion/fonts";
 
 // Preset de subtítulos SL (21 dic.) — réplica medida de las 3 referencias (ver zk/PRESET_SUBS_SL.md).
 // Letra Inter 800/900 apretada; rojo #D00A0E con resplandor de 3 capas medido píxel a píxel; blanco con halo oscuro;
-// serif cursiva Playfair 700 italic. Animaciones medidas cuadro a cuadro: aparición seca, crecer desde chico,
+// serif cursiva Rowan Semibold Italic (Fontshare, gratis uso comercial; elegida por el usuario 21 dic.). Animaciones medidas cuadro a cuadro: aparición seca, crecer desde chico,
 // zoom desenfocado, subida desenfocada, deslizamiento y serif que se enfoca. Cambio de bloque = corte seco.
 loadFont({ family: "PI8", url: staticFile("fonts/inter-latin-800-normal.woff2"), weight: "800" });
 loadFont({ family: "PI9", url: staticFile("fonts/inter-latin-900-normal.woff2"), weight: "900" });
-loadFont({ family: "PPF", url: staticFile("fonts/playfair-display-latin-700-italic.woff2"), weight: "700" });
+loadFont({ family: "PPF", url: staticFile("fonts/rowan-semibold-italic.woff2"), weight: "600" });
 
 const FPS = 30;
 export type Kind = "s" | "w" | "r" | "i"; // chica blanca, grande blanca, grande roja, serif cursiva

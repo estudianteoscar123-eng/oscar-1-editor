@@ -130,3 +130,5 @@ Imágenes: zk/subs_catalogo_1.jpg, zk/subs_catalogo_2.jpg y zk/subs_catalogo_3.j
 28. Tachado
 29. Eco
 30. Dividido
+
+## Cursiva oficial (21 dic.): Rowan Semibold Italic (Fontshare). Reemplaza a Playfair, que no le gustó al usuario. Archivo: public/fonts/rowan-semibold-italic.woff2
