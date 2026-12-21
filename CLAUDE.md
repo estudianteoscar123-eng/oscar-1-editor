@@ -81,3 +81,5 @@
 37. **SL semanal (21 dic.; reemplaza la duración de la regla 30):** se planean y graban los 7 reels de la semana de una vez. Cada uno dura entre 1:00 y 1:10, nunca más.
     Orden: idea y guion (donde más tiempo se invierte, método Víctor) → aprobación del usuario → grabación → edición. Edición = lo más fundamental: que parezca de más de
     1000 USD y nunca hecha por IA. La estrategia se presenta y se aprueba antes de producir.
+38. **SL: formato y cantidad (21 dic.; corrige la 37):** 2 videos diarios = **14 por semana** (14 ideas, 14 guiones). Formato: SOLO el usuario a cámara + escenas de anime;
+    NO escenas 3D de cine en SL (no aprobado). NO usar ni pedir experiencias personales del usuario; nunca inventarlas. El foco es el contenido.
