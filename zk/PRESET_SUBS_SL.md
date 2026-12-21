@@ -41,3 +41,11 @@ Copias en /tmp/claude-0/s/180036947712/scratchpad/subref/ (temporales).
 - **Rojo:** #E8141C, con resplandor de 3 capas (14 px al 95 %, 38 px al 75 %, 80 px al 45 %).
 - **Serif cursiva:** DM Serif Display italic, blanca, con brillo suave.
 - **Sombras:** suaves y oscuras, sin bordes.
+
+## Brillo medido píxel por píxel (21 dic.) — reemplaza los valores anteriores
+- **Rojo:** color #D00A0E. Resplandor de 3 capas, sin desplazamiento: 6 px al 100 % · 60 px al 35 % · 220 px al 50 %, todas en rgb(220,12,18).
+  - Error frente a la referencia: 2 sobre 94 en la curva de brillo.
+- **Blanco** (#F4F3F6): halo OSCURO suave, sombra de 42 px negra al 30 %, sin desplazamiento. No lleva brillo blanco.
+  - Error: 2,2.
+- **Espaciado:** −0,058 em en las palabras chicas (Inter 800) y −0,068 em en la roja (Inter 900).
+- **Serif:** Playfair Display 700 italic, más gruesa, como "reflejo".
