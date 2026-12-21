@@ -22,3 +22,13 @@ Copias en /tmp/claude-0/s/180036947712/scratchpad/subref/ (temporales).
 - Deslizar hacia la derecha.
 - Mini zoom.
 - Destello rojo circular como transición.
+
+## Medición cuadro por cuadro (21 dic.) — r1 a 60 fps, r2/r3 a 24 fps
+- **r1 (cuerpo y bloques):** SIN animación. Cada palabra aparece de golpe, en 1 cuadro, cuando se dice, y el bloque se va armando palabra por palabra ("te voy" → "a" → "ahorrar" → "días en" → "capcut"). Las palabras grandes entran igual de seco.
+- **r3, "Hoy te":** entra grande y desenfocada y se encoge hasta su tamaño; desenfoque ≈16 px → 0, escala 1,45 → 1, en 4 cuadros (0,17 s).
+- **r3, palabra roja clave ("te voy a", "efecto de", "Capcut"):** crece desde 30 % → 100 % en 4 cuadros (0,17 s), con curva que frena al final. Lleva resplandor rojo fuerte.
+- **r3, serif cursiva ("enseñar", "reflejo"):** aparece desenfocada y transparente → nítida en 2 cuadros.
+- **r2, palabra roja ("utiliza", "nivel"):** sube desde ≈150 px más abajo, con desenfoque ≈24 px → 0 y escala 1,12 → 1, en 5–6 cuadros (0,25 s).
+- **r2, palabra blanca chica ("al siguiente", "un mejor"):** se desliza desde la izquierda ≈140 px con desenfoque de movimiento, en 2–4 cuadros.
+- **Cambio de bloque:** corte seco (el bloque anterior desaparece entero y en el cuadro siguiente empieza el nuevo).
+- **Nunca usar el resaltado amarillo tipo karaoke:** r2 lo muestra como el ejemplo de lo que NO hay que hacer.
