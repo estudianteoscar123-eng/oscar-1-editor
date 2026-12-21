@@ -132,3 +132,18 @@ Imágenes: zk/subs_catalogo_1.jpg, zk/subs_catalogo_2.jpg y zk/subs_catalogo_3.j
 30. Dividido
 
 ## Cursiva oficial (21 dic.): Rowan Semibold Italic (Fontshare). Reemplaza a Playfair, que no le gustó al usuario. Archivo: public/fonts/rowan-semibold-italic.woff2
+
+## Catálogo ampliado a 40 variantes (21 dic., con Rowan)
+31. Serif + cifra
+32. Envoltura
+33. Pregunta serif
+34. Firma
+35. Bloque justificado
+36. Rojo + serif
+37. Mini y gigante
+38. Escalón triple
+39. Antes / ahora
+40. Regla
+
+Imágenes: zk/subs_catalogo_1.jpg a zk/subs_catalogo_4.jpg.
+Techo útil: unas 40–50 composiciones de verdad distintas. Más allá, son repeticiones con otra palabra. La variedad infinita sale de combinar cada composición con las 6 animaciones, el color del anime y el tipo de toma (cara, plano medio, B-roll).

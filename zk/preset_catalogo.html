@@ -1,7 +1,7 @@
 <html><head><style>
 @font-face{font-family:I8;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/inter-latin-800-normal.woff2)}
 @font-face{font-family:I9;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/inter-latin-900-normal.woff2)}
-@font-face{font-family:PF;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:PF;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/rowan-semibold-italic.woff2)}
 body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
 .w{position:absolute;white-space:nowrap;line-height:1}
@@ -45,6 +45,16 @@ const V=[
 ['Tachado',[['no es','s',160,1180,74],['suerte','b x',160,1240,130],['es','s',160,1390,74],['hambre','a',260,1350,150]]],
 ['Eco',[['otra vez','b',510,1150,110,'c',0.25],['otra vez','b',510,1250,110,'c',0.55],['otra vez','a',510,1350,130,'c']]],
 ['Dividido',[['antes','s',140,1180,80],['después','s',940,1180,80,'r'],['tú','a',510,1260,220,'c']]],
+['Serif + cifra',[['solo','i',150,1200,150],['1%','a',930,1170,260,'r'],['diario','s',160,1370,78]]],
+['Envoltura',[['la','s',160,1170,76],['verdadera','i',230,1206,130],['fuerza','a',510,1330,170,'c']]],
+['Pregunta serif',[['y después de todo','s',510,1180,72,'c'],['¿y tú?','i',510,1250,210,'c']]],
+['Firma',[['nadie lo hará por ti','b',140,1200,92],['tu yo del futuro','i',940,1320,96,'r']]],
+['Bloque justificado',[['de','s',560,1150,76,'r'],['hacer','b',560,1210,130,'r'],['todo','b',560,1320,130,'r'],['más','s',560,1430,76,'r']]],
+['Rojo + serif',[['dolor','a',130,1220,170],['temporal','i',560,1250,130]]],
+['Mini y gigante',[['solo','s',160,1190,64],['uno','a',510,1220,280,'c']]],
+['Escalón triple',[['primero','s',130,1160,76],['te caes','b',300,1226,120],['luego','s',560,1330,76],['vuelves','a',940,1380,130,'r']]],
+['Antes / ahora',[['antes','b x',140,1180,120],['ahora','i',360,1300,170]]],
+['Regla',[['regla','s',150,1170,74],['número uno','i',140,1226,140],['no rendirse','a',940,1380,110,'r']]],
 ];
 const bgs=['bg1.png','bg2.png','bg3.png'];
 document.getElementById('bg').src='file:///tmp/claude-0/s/180036947712/scratchpad/subref/'+bgs[id%3];
