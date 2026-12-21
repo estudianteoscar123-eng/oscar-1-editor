@@ -370,3 +370,5 @@ CORRECCIÓN (21 dic., con los videos viejos): Leviatán "¿…que nadie puede ve
 Ley real: EL SER MÁS PODEROSO O ATERRADOR DE LA BIBLIA, como la Biblia lo describe de verdad (no de cuento), + pregunta de reto
 ("¿quién puede vencer…?", "¿cuántos…?", "¿cómo era… antes?") + portada con UNA sola figura simple y grande, de alto contraste.
 Pierde: repetir tema (Leviatán 2 = 5k, un solo ángel 2 = 3k), portadas recargadas (diez cuernos, escorpión, querubines), humanos y objetos.
+
+- **Escenas ZK (21 dic.):** el usuario quiere dejar el estilo de "dibujitos". Va a subir al Drive referencias del estilo nuevo; al llegar, estudiarlas cuadro a cuadro y replicarlo antes del próximo video.
