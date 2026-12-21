@@ -24,3 +24,8 @@ La prueba ilustrada con caras fue rechazada ("asqueroso"). Regla: SILUETAS oscur
 Camino nuevo: escenas 3D reales con Blender (`tools/cine3d/`, bpy desde PyPI): luz volumétrica, niebla, telas con pliegues, agua, fuego y alas de plumas.
 Acabado con `grade.py` (bloom, contraste, viñeta, grano). Pendiente de aprobación con capturas (mar abierto, destructor, ángel).
 Instalar: python3.13 -m venv + pip install bpy (sin sudo).
+
+## Medido (21 dic., 4 núcleos, sin GPU)
+- Blender completo 1080×1920: mar 279 s, destructor 297 s, ángel 359 s por imagen.
+- Motor mixto (`motor.py` + piezas horneadas en `piezas/`): 120 cuadros en 28,6 s (carga incluida). Dos videos de 72 s (4.320 cuadros) ≈ 15–18 min de render (proyección).
+- Blender solo para: piezas nuevas y 2–3 cuadros clave por video, hechos ANTES de que llegue la voz.
