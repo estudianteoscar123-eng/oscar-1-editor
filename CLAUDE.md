@@ -76,3 +76,5 @@
     menos de 30 min, sin bajar calidad (lo que no quepa se adelanta o se simplifica ANTES de pedir la voz).
 35. **Medida de éxito (21 dic.):** cada video se evalúa solo. Pegó = más de 100 mil; éxito = 1 millón; objetivo mayor = un video de 10 millones.
     Cada video es un intento individual y la responsabilidad del resultado es mía. Nada genérico ni que parezca hecho por IA.
+36. **Subtítulos ZK (21 dic., APROBADO):** preset fijo en `zk/PRESET_SUBS_ZK.md` (letra y brillo de SL, casi todo blanco, rojo solo en lo esencial, gigante detrás
+    del personaje solo cuando se necesita). Orden de trabajo: primero definir el sistema de SL con el usuario; el kit de ZK va después.

@@ -1,4 +1,4 @@
-# Preset de subtítulos ZK (21 dic., pendiente de aprobación final)
+# Preset de subtítulos ZK (APROBADO por el usuario, 21 dic.)
 Letra, colores y brillo de SL (ver PRESET_SUBS_SL.md): Inter 800 blanco #F4F3F6; Inter 900 rojo #D00A0E con resplandor de 3 capas. Espaciado −0,05/−0,06 em (un pelo más abierto que SL porque aquí va más chico).
 - **Normal (casi todo):** blanco, 86 px, 1–2 líneas, 2–5 palabras, centrado.
 - **Rojo:** SOLO palabras de suma importancia (≈3–5 por video, nunca dos frases seguidas).
