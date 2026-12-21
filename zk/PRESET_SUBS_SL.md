@@ -32,3 +32,12 @@ Copias en /tmp/claude-0/s/180036947712/scratchpad/subref/ (temporales).
 - **r2, palabra blanca chica ("al siguiente", "un mejor"):** se desliza desde la izquierda ≈140 px con desenfoque de movimiento, en 2–4 cuadros.
 - **Cambio de bloque:** corte seco (el bloque anterior desaparece entero y en el cuadro siguiente empieza el nuevo).
 - **Nunca usar el resaltado amarillo tipo karaoke:** r2 lo muestra como el ejemplo de lo que NO hay que hacer.
+
+## Valores finales del preset (21 dic.)
+- **Letra:** Inter, la gemela libre de la letra del iPhone que usan las referencias.
+  - Chica: 800, ≈68–78 px, espaciado −0,035 em.
+  - Grande blanca: 800, ≈150 px, espaciado −0,045 em.
+  - Grande roja: 900, 148–190 px.
+- **Rojo:** #E8141C, con resplandor de 3 capas (14 px al 95 %, 38 px al 75 %, 80 px al 45 %).
+- **Serif cursiva:** DM Serif Display italic, blanca, con brillo suave.
+- **Sombras:** suaves y oscuras, sin bordes.
