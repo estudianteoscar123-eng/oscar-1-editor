@@ -78,3 +78,6 @@
     Cada video es un intento individual y la responsabilidad del resultado es mía. Nada genérico ni que parezca hecho por IA.
 36. **Subtítulos ZK (21 dic., APROBADO):** preset fijo en `zk/PRESET_SUBS_ZK.md` (letra y brillo de SL, casi todo blanco, rojo solo en lo esencial, gigante detrás
     del personaje solo cuando se necesita). Orden de trabajo: primero definir el sistema de SL con el usuario; el kit de ZK va después.
+37. **SL semanal (21 dic.; reemplaza la duración de la regla 30):** se planean y graban los 7 reels de la semana de una vez. Cada uno dura entre 1:00 y 1:10, nunca más.
+    Orden: idea y guion (donde más tiempo se invierte, método Víctor) → aprobación del usuario → grabación → edición. Edición = lo más fundamental: que parezca de más de
+    1000 USD y nunca hecha por IA. La estrategia se presenta y se aprueba antes de producir.
