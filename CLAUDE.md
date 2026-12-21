@@ -71,3 +71,8 @@
     identificada. El video es CÍCLICO (la última frase e imagen conectan con la primera). Lo más importante y donde más se invierte: idea y guion (método Víctor).
     Escenas = cortometraje de cine: un solo mundo por el que viaja la cámara (acercar, alejar, rodear), personajes que actúan y pelean.
     Entrega ideal: 2 videos + 2 títulos en menos de 30 min desde la voz.
+34. **Kit completo primero (21 dic.):** antes de los próximos videos se arma el kit entero (siluetas, acciones, lugares, efectos, cámara, sonidos), se hace un ensayo
+    con reloj de 2 videos completos y se informa el tiempo real. Regla que no se rompe: desde que llegan las voces, los 2 videos + 2 títulos se entregan juntos en
+    menos de 30 min, sin bajar calidad (lo que no quepa se adelanta o se simplifica ANTES de pedir la voz).
+35. **Medida de éxito (21 dic.):** cada video se evalúa solo. Pegó = más de 100 mil; éxito = 1 millón; objetivo mayor = un video de 10 millones.
+    Cada video es un intento individual y la responsabilidad del resultado es mía. Nada genérico ni que parezca hecho por IA.
