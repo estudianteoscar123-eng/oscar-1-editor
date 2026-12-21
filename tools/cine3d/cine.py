@@ -20,7 +20,7 @@ class Mundo:
         y0, h, lk, ln = CAMS[n]; fw = np.array([0, 6-y0, lk-h], float); fw /= np.linalg.norm(fw); s.o = np.array([0, y0, h]); s.F = fw; s.R = np.array([1., 0, 0]); s.U = np.cross(s.R, fw); s.f = ln/36*PH; s.n = n; s.l = luz
         s.z = z; L = luz; fog = 1-np.exp(-np.maximum(0, z-L['nz'])/L['nd']); s.fog = fog; al3 = al[..., None]
         s.base = ((a[..., 1:2]*L['lado']+a[..., 0:1]*L['luna'])*al3+al3*L['amb'])*(1-fog[..., None]); s.key = a[..., 2]*al*(1-fog); s.em = em*np.exp(-np.maximum(0, z-20)/90); s.sky = (1-al).astype(f32); s.fz = (fog*al).astype(f32)
-        s.pack = cv2.merge([s.key.astype(f32), s.em.astype(f32), s.sky, s.fz]); s.base = s.base.astype(f32); s.zq = cv2.erode(cv2.resize(z, (PW//2, PH//2), interpolation=cv2.INTER_AREA), np.ones((3, 3)))
+        s.pack = cv2.merge([s.key.astype(f32), s.em.astype(f32), s.sky, s.fz]); s.base = s.base.astype(f32); s.zq = cv2.resize(z, (PW//2, PH//2), interpolation=cv2.INTER_NEAREST).astype(f32)
         gy, gx = np.mgrid[0:H//Q, 0:W//Q].astype(f32); s.gx, s.gy = gx*Q+(Q-1)/2, gy*Q+(Q-1)/2; s.n1 = _n(1); s.n2 = _n(2)
     def cam(s, c):
         """c: x,y,z (m derecha, arriba, adelante), pan,tilt (px), zoom, rot (grados)"""
@@ -31,11 +31,18 @@ class Mundo:
         if D < .6: return None
         a, b = X*s.k/D-s.px, -Y*s.k/D+s.py; return W/2+a*s.cr-b*s.sr, H/2+a*s.sr+b*s.cr, s.k/D, D
     def mapa(s):
-        ax, ay = s.gx-W/2, s.gy-H/2; a = ax*s.cr+ay*s.sr+s.px; b = -ax*s.sr+ay*s.cr-s.py; ux, uy = a/s.k, -b/s.k; d = np.full_like(ux, 30.)
-        px, py = PW/2+ux*s.f, PH/2-uy*s.f; T = s.T; still = max(map(abs, T)) < 1e-4
-        for _ in range(1 if still else 5):
-            d = cv2.remap(s.zq, px/2, py/2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); e = np.maximum(d-T[2], .3); px = PW/2+(ux*e+T[0])/d*s.f; py = PH/2-(uy*e+T[1])/d*s.f
-        s.dq = np.maximum(d-T[2], .3); M = cv2.resize(cv2.merge([px, py]).astype(f32), (W, H), interpolation=cv2.INTER_LINEAR); return M
+        ax, ay = s.gx-W/2, s.gy-H/2; a = ax*s.cr+ay*s.sr+s.px; b = -ax*s.sr+ay*s.cr-s.py; ux, uy = a/s.k, -b/s.k; T = s.T; f = s.f; cx, cy = PW/2, PH/2
+        P = lambda e: ((cx+(ux*e+T[0])/(e+T[2])*f)/2-.25, (cy-(uy*e+T[1])/(e+T[2])*f)/2-.25)
+        Z = lambda x, y: cv2.remap(s.zq, x, y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+        if max(map(abs, T)) < 1e-4: x, y = P(np.full_like(ux, 30.)); e = Z(x, y)
+        else:                                                # recorre el rayo de cerca a lejos y se detiene en la primera superficie: nada se derrite
+            E = np.geomspace(.9, 158, 34).astype(f32); hi = np.full_like(ux, 158.); lo = np.full_like(ux, 158.); ok = np.zeros(ux.shape, bool); pv = .5
+            for q in E:
+                q = float(q); x, y = P(q); h = (Z(x, y) <= q+T[2]) & ~ok; hi[h] = q; lo[h] = pv; ok |= h; pv = q
+                if ok.all(): break
+            for _ in range(5): m = (lo+hi)*.5; x, y = P(m); h = Z(x, y) <= m+T[2]; hi = np.where(h, m, hi); lo = np.where(h, lo, m)
+            e = hi
+        s.dq = np.maximum(e, .3).astype(f32); em = cv2.medianBlur(s.dq, 5); s.dq = em; x, y = P(em); return cv2.resize(cv2.merge([x*2+.5, y*2+.5]).astype(f32), (W, H), interpolation=cv2.INTER_LINEAR)
     def fondo(s, t, fk=1., fe=1.):
         L = s.l; M = s.mapa(); m = lambda im, i=cv2.INTER_LINEAR: cv2.remap(im, M, None, i, borderMode=cv2.BORDER_REPLICATE)
         im = m(s.base); p = m(s.pack); k, e, sk, fz = cv2.split(p); q = lambda a: cv2.resize(a, (W//Q, H//Q), interpolation=cv2.INTER_AREA); s.skq = q(sk); s.fzq = q(fz)
@@ -235,7 +242,7 @@ class Marco:                                                 # puerta con luz cÃ
             if u(a, b) > 0: cv2.line(m, P(sd*.80, 2.46), P(sd*.80, 2.46-1.75*u(a, b)), 1., w, cv2.LINE_AA)
         for i in range(11):
             if p > .2+.07*i: x = -.8+1.6*rnd(i*3.1); L = (.12+.42*rnd(i*5.3))*clamp((p-.2-.07*i)*3); cv2.line(m, P(x, 2.52), P(x, 2.50-L), 1., max(1, w//4), cv2.LINE_AA)
-        m = cv2.resize(m, (W, H))[..., None]*(.72+.28*_t(_n(1), 0, 0, 2.5, 2.5, (H, W))[..., None]); im *= 1-.94*m; im += m*np.array([.006, .004, .34], f32)*(1+.4*f)
+        m = cv2.resize(m, (W, H))[..., None]*(.72+.28*_t(_n(1), 0, 0, 2.5, 2.5, (H, W))[..., None]); im *= 1-.94*m; im += m*np.array([.005, .003, .20], f32)*(1+.35*f)
 class Multitud:                                              # muchas siluetas en filas, cada una con su ritmo
     def __init__(s, n, filas=8, y0=2, y1=30, ancho=1.15, pas=0., x0=0, mira=1, seed=1, vel=16, jit=.22, lados=False, camina=0., rim=None, cx=0.):
         r = np.random.default_rng(seed); ns = n if isinstance(n, (list, tuple)) else [n]; s.a = []
