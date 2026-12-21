@@ -67,3 +67,7 @@
     Equilibrio calidad 10/10 y velocidad en TODO el proceso (guion, escenas, render, sonido, revisión). Meta: 2 videos en ≤ 30 min (aún sin medir).
     **Estilo aprobado por el usuario (21 dic.):** capturas `zk/cine3d_capturas.jpg` y prueba mixta de 4 s. El sonido debe estar al MISMO nivel que la imagen:
     priorizar grabaciones reales (biblioteca `public/sfx/openverse`) sobre sonidos generados; capas (ambiente, detalle, golpe, grave, silencio) y eco según el lugar.
+33. **Guion y cierre ZK (21 dic.):** NO usar más "mándaselo/envíaselo a ese amigo". El final es una REFLEXIÓN en la que la persona que mira se siente
+    identificada. El video es CÍCLICO (la última frase e imagen conectan con la primera). Lo más importante y donde más se invierte: idea y guion (método Víctor).
+    Escenas = cortometraje de cine: un solo mundo por el que viaja la cámara (acercar, alejar, rodear), personajes que actúan y pelean.
+    Entrega ideal: 2 videos + 2 títulos en menos de 30 min desde la voz.
