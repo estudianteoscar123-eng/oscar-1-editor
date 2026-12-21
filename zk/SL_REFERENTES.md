@@ -10,3 +10,5 @@
 | yaelyanez | 218.770 | 3.174 (1,5 %) | 74 s | Rock Lee |
 | kyomuspeech (inglés) | 339.395 | 6.909 (2,0 %) | 55 s | Los momentos que vas a extrañar |
 Pendiente: el usuario envía sus 2 referentes y elige 3 de aquí; luego estudiar sus guiones palabra por palabra.
+
+Referentes aprobados por el usuario (21 dic.): mugix012, shinji.elinteligente, benjamin_.gonzalez_.p (ya los sigue). Faltan los 2 del usuario.
