@@ -359,3 +359,10 @@ Mentalidad: director creativo y estratega de retención. Título + miniatura = d
   2. El primer cuadro es oscuro y gris, y el gigante parece un muñeco. Los ganadores tienen una figura de LUZ en el centro.
 - Dato de Meta: en esta página, los reels de 45–60 s rinden 147 % más que los demás. Nuevo objetivo de duración ZK: 45–60 s (ajusta METODO_VIRAL §26).
 - Regla nueva: gancho = pregunta concreta (poder/número/jerarquía) + figura luminosa centrada en el primer cuadro + 45–60 s.
+
+## Resultados 21 dic. (12 videos, FB) — LA LEY DE ZK
+Ganan (50k–111k): Lucifer antes de caer 111k · ¿Cuántos ángeles podía llamar? 80k · Un solo ángel 73k · El dragón pierde 57k · "lo ve" (ángel blanco) 54k · Hay un ángel que… 21k.
+Pierden (<6k): Leviatán 5k · "alguien la detuvo" 3k · Jacob 1,2k · Querubines 911 · Nefilim 844 · Arca 609.
+Ley: (1) el tema es ÁNGELES / Lucifer / guerra del cielo; (2) el primer cuadro es UNA figura luminosa y bella (blanca o dorada) al centro sobre fondo oscuro; (3) poder, número o jerarquía.
+Pierde: monstruos, objetos, humanos, escenas grises o figuras raras (los querubines con caras de animal = monstruo, no ángel).
+Lección: validar en TikTok NO basta (Jacob y Arca ganaban allá). Manda nuestro propio dato: solo ángeles hasta nuevo aviso.
