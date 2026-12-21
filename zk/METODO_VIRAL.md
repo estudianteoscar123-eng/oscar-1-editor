@@ -366,3 +366,7 @@ Pierden (<6k): Leviatán 5k · "alguien la detuvo" 3k · Jacob 1,2k · Querubine
 Ley: (1) el tema es ÁNGELES / Lucifer / guerra del cielo; (2) el primer cuadro es UNA figura luminosa y bella (blanca o dorada) al centro sobre fondo oscuro; (3) poder, número o jerarquía.
 Pierde: monstruos, objetos, humanos, escenas grises o figuras raras (los querubines con caras de animal = monstruo, no ángel).
 Lección: validar en TikTok NO basta (Jacob y Arca ganaban allá). Manda nuestro propio dato: solo ángeles hasta nuevo aviso.
+CORRECCIÓN (21 dic., con los videos viejos): Leviatán "¿…que nadie puede vencer?" 1.010k · Ofanim "no tengas miedo" 240k · Behemot 49k.
+Ley real: EL SER MÁS PODEROSO O ATERRADOR DE LA BIBLIA, como la Biblia lo describe de verdad (no de cuento), + pregunta de reto
+("¿quién puede vencer…?", "¿cuántos…?", "¿cómo era… antes?") + portada con UNA sola figura simple y grande, de alto contraste.
+Pierde: repetir tema (Leviatán 2 = 5k, un solo ángel 2 = 3k), portadas recargadas (diez cuernos, escorpión, querubines), humanos y objetos.
