@@ -97,3 +97,36 @@ Se pasa al componente como `acc:{c, g}`. Anime nuevo = elegir el color dominante
 11. **Palabra única:** una sola palabra de color, enorme, con punto final.
 12. **Diagonal:** palabras chicas en escalera hasta una GRANDE de color.
 - Regla de uso: no repetir la misma variante en dos bloques seguidos. El cuerpo (1) es la base; las demás van en momentos clave.
+
+## Catálogo completo: 30 variantes de posición y dinamismo (21 dic., en rojo, solo toma a cámara)
+Imágenes: zk/subs_catalogo_1.jpg, zk/subs_catalogo_2.jpg y zk/subs_catalogo_3.jpg. Posiciones exactas: zk/preset_catalogo.html.
+1. Cuerpo
+2. Cuerpo doble
+3. Escalera
+4. Escalera inversa
+5. Lateral
+6. Lateral derecha
+7. Impacto
+8. Impacto abajo
+9. Doble grande
+10. Doble inverso
+11. Marco
+12. Serif protagonista
+13. Sándwich serif
+14. Número
+15. Número derecha
+16. Pregunta
+17. Palabra única
+18. Palabra única izquierda
+19. Diagonal bajada
+20. Diagonal subida
+21. Torre izquierda
+22. Torre derecha
+23. Contraste
+24. Lista
+25. Arriba de la cabeza
+26. Cita
+27. Puente
+28. Tachado
+29. Eco
+30. Dividido

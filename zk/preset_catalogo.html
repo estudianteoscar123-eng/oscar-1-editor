@@ -1,0 +1,53 @@
+<html><head><style>
+@font-face{font-family:I8;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:I9;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/inter-latin-900-normal.woff2)}
+@font-face{font-family:PF;src:url(file:///home/user/oscar-1-editor/video-editor/public/fonts/playfair-display-latin-700-italic.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.w{position:absolute;white-space:nowrap;line-height:1}
+.s,.b{font-family:I8;color:#F4F3F6;text-shadow:0 0 42px rgba(0,0,0,.3)} .s{letter-spacing:-0.058em} .b{letter-spacing:-0.062em}
+.a{font-family:I9;letter-spacing:-0.068em;color:#D00A0E;text-shadow:0 0 6px rgba(220,12,18,1),0 0 60px rgba(220,12,18,.35),0 0 220px rgba(220,12,18,.5)}
+.i{font-family:PF;color:#F4F3F6;letter-spacing:-0.01em;text-shadow:0 0 42px rgba(0,0,0,.3)}
+.x{text-decoration:line-through;text-decoration-color:#D00A0E;text-decoration-thickness:12px}
+#tag{position:absolute;left:30px;top:150px;font:700 52px Arial;color:#fff;background:rgba(0,0,0,.7);padding:8px 18px;border-radius:12px}
+</style></head><body><img id=bg><div id=c></div><div id=tag></div>
+<script>
+const id=+new URLSearchParams(location.search.slice(1)).get('id');
+// [nombre, [texto, clase, x, y, tamaño, ancla, opacidad]]
+const V=[
+['Cuerpo',[['deja de esperar','s',510,1240,84,'c']]],
+['Cuerpo doble',[['nadie viene','s',510,1210,80,'c'],['a salvarte','s',510,1300,80,'c']]],
+['Escalera',[['Hoy te','s',190,1180,76],['voy a contar','a',140,1240,150],['algo','i',650,1372,130]]],
+['Escalera inversa',[['lo que','s',930,1180,76,'r'],['nadie ve','a',940,1240,160,'r'],['tu esfuerzo','i',140,1390,110]]],
+['Lateral',[['a','s',140,1316,84],['entrenar','a',196,1240,150]]],
+['Lateral derecha',[['entrena','a',120,1240,180],['hoy','s',800,1330,84]]],
+['Impacto',[['mejor','s',230,1180,84],['entrena','a',510,1250,240,'c']]],
+['Impacto abajo',[['cambia','a',510,1190,240,'c'],['o quédate igual','s',940,1420,72,'r']]],
+['Doble grande',[['nunca','b',130,1190,170],['pares','a',330,1325,170]]],
+['Doble inverso',[['tú','a',140,1190,170],['decides','b',300,1325,170]]],
+['Marco',[['si hoy','s',140,1180,76],['duele','a',510,1240,220,'c'],['mañana pesa menos','s',940,1440,64,'r']]],
+['Serif protagonista',[['y eso se llama','s',240,1190,76],['disciplina','i',510,1256,170,'c']]],
+['Sándwich serif',[['no es','s',200,1180,74],['talento','i',510,1236,160,'c'],['es hambre','a',510,1380,120,'c']]],
+['Número',[['21','a',150,1180,300],['días','s',520,1226,84],['sin fallar','s',520,1316,84]]],
+['Número derecha',[['el','s',140,1230,80],['1%','a',930,1170,300,'r'],['diario','s',140,1320,80]]],
+['Pregunta',[['¿y si','s',150,1150,84],['nadie','b',140,1220,190],['viene?','a',380,1380,190]]],
+['Palabra única',[['basta.','a',510,1236,250,'c']]],
+['Palabra única izquierda',[['regla #1','s',120,1180,72],['constancia','a',110,1250,170]]],
+['Diagonal bajada',[['el','s',140,1150,80],['que','s',230,1220,80],['se','s',350,1290,80],['levanta','a',300,1360,150]]],
+['Diagonal subida',[['gana','a',110,1330,170],['el','s',600,1290,80],['que','s',700,1210,80],['insiste','s',800,1130,80]]],
+['Torre izquierda',[['sin','s',90,1150,80],['miedo','b',90,1226,120],['sin','s',90,1342,80],['excusas','a',90,1410,110]]],
+['Torre derecha',[['hoy','s',960,1150,80,'r'],['no','b',960,1226,120,'r'],['fallas','a',960,1342,150,'r']]],
+['Contraste',[['no es','s',140,1180,74],['suerte','b',140,1240,130],['es','s',580,1300,74],['trabajo','a',940,1360,140,'r']]],
+['Lista',[['come · duerme · entrena','s',510,1180,70,'c'],['repite','a',510,1256,220,'c']]],
+['Arriba de la cabeza',[['lo que haces','s',510,240,74,'c'],['hoy','a',510,300,170,'c']]],
+['Cita',[['“','i',120,1150,260],['el dolor es temporal','b',200,1250,96],['rendirte no','a',200,1350,120]]],
+['Puente',[['ellos','s',120,1170,80],['descansan','a',510,1240,200,'c'],['tú no','s',960,1430,80,'r']]],
+['Tachado',[['no es','s',160,1180,74],['suerte','b x',160,1240,130],['es','s',160,1390,74],['hambre','a',260,1350,150]]],
+['Eco',[['otra vez','b',510,1150,110,'c',0.25],['otra vez','b',510,1250,110,'c',0.55],['otra vez','a',510,1350,130,'c']]],
+['Dividido',[['antes','s',140,1180,80],['después','s',940,1180,80,'r'],['tú','a',510,1260,220,'c']]],
+];
+const bgs=['bg1.png','bg2.png','bg3.png'];
+document.getElementById('bg').src='file:///tmp/claude-0/s/180036947712/scratchpad/subref/'+bgs[id%3];
+const [n,items]=V[id]; document.getElementById('tag').textContent=(id+1)+' · '+n;
+document.getElementById('c').innerHTML=items.map(([t,k,x,y,sz,an,op])=>{const tr=an==='c'?'translateX(-50%)':an==='r'?'translateX(-100%)':'';return '<div class="w '+k+'" style="left:'+x+'px;top:'+y+'px;font-size:'+sz+'px;transform:'+tr+';opacity:'+(op??1)+'">'+t+'</div>'}).join('');
+</script></body></html>
