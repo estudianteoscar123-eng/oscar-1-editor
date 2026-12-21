@@ -62,3 +62,6 @@
     (colores, efectos, transiciones, movimientos, subtítulos, sonido: toda la composición). Subtítulos: 2 presets propios,
     uno PRINCIPAL que da identidad visual y de marca, con variaciones según el momento. Los presets se construyen a partir de
     los 5–10 videos de referencia del usuario (análisis cuadro por cuadro) y se aprueban con un clip de prueba antes de usarse.
+32. **ZK mixto (21 dic.):** videos de máximo ~1:12 (1,2 min), nunca 2 min. Estilo: SILUETAS sin cara + seres de luz, nada de dibujitos ni caras.
+    Producción mixta: piezas 3D hechas una vez en Blender (`tools/cine3d/`) y guardadas + movimiento, luz, niebla y fuego por código.
+    Equilibrio calidad 10/10 y velocidad en TODO el proceso (guion, escenas, render, sonido, revisión). Meta: 2 videos en ≤ 30 min (aún sin medir).
