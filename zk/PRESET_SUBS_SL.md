@@ -66,3 +66,7 @@ Fuentes: guías de zonas seguras de TikTok, Reels, Shorts y Facebook, y estudios
 - **B-roll o fondo vacío:** el bloque va en el espacio negativo más grande DENTRO de la zona segura (como r3: tercio de arriba).
 - **Zooms de corte:** se anclan arriba (origen 50 % 15 %) y llegan como máximo a ×1,10, para que la barbilla no invada la franja del texto.
 - **Grabación (lo que más sube la nota):** cámara un poco más lejos y los ojos sobre la línea del tercio superior (y ≈ 640). Así queda espacio limpio para bloques grandes, como en las referencias.
+- **Corrección "esencia" (21 dic.):**
+  - Las palabras grandes NO se achican para caber; el bloque se compacta con líneas casi tocándose.
+  - Escalonado: las chicas cuelgan a los lados de la grande.
+  - El bloque se pega justo debajo de la cara, sobre el pecho oscuro, dentro de la zona segura.
