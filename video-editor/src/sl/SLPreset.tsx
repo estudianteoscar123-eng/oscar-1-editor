@@ -1,0 +1,82 @@
+import React from "react";
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, Easing } from "remotion";
+import { loadFont } from "@remotion/fonts";
+
+// Preset de subtítulos SL (21 dic.) — réplica medida de las 3 referencias (ver zk/PRESET_SUBS_SL.md).
+// Letra Inter 800/900 apretada; rojo #D00A0E con resplandor de 3 capas medido píxel a píxel; blanco con halo oscuro;
+// serif cursiva Playfair 700 italic. Animaciones medidas cuadro a cuadro: aparición seca, crecer desde chico,
+// zoom desenfocado, subida desenfocada, deslizamiento y serif que se enfoca. Cambio de bloque = corte seco.
+loadFont({ family: "PI8", url: staticFile("fonts/inter-latin-800-normal.woff2"), weight: "800" });
+loadFont({ family: "PI9", url: staticFile("fonts/inter-latin-900-normal.woff2"), weight: "900" });
+loadFont({ family: "PPF", url: staticFile("fonts/playfair-display-latin-700-italic.woff2"), weight: "700" });
+
+const FPS = 30;
+export type Kind = "s" | "w" | "r" | "i"; // chica blanca, grande blanca, grande roja, serif cursiva
+export type Anim = "pop" | "grow" | "zoomblur" | "rise" | "slide" | "focus";
+export type Item = { t: number; txt: string; k: Kind; a: Anim; x: number; y: number; size: number; anchor?: "l" | "c" | "r" };
+export type Block = { s: number; e: number; items: Item[] };
+
+const RED_GLOW = "0 0 6px rgba(220,12,18,1), 0 0 60px rgba(220,12,18,.35), 0 0 220px rgba(220,12,18,.5)";
+const DARK_HALO = "0 0 42px rgba(0,0,0,.3)";
+const ease = (v: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
+
+const style = (k: Kind, size: number): React.CSSProperties => {
+  if (k === "r") return { fontFamily: "PI9", color: "#D00A0E", letterSpacing: "-0.068em", textShadow: RED_GLOW, fontSize: size };
+  if (k === "i") return { fontFamily: "PPF", color: "#F4F3F6", letterSpacing: "-0.01em", textShadow: DARK_HALO, fontSize: size };
+  return { fontFamily: "PI8", color: "#F4F3F6", letterSpacing: k === "w" ? "-0.062em" : "-0.058em", textShadow: DARK_HALO, fontSize: size };
+};
+// cada animación en cuadros a 30 fps (las referencias van a 24: 4 cuadros = 5 aquí)
+const anim = (a: Anim, f: number): { tr: string; blur: number; op: number } => {
+  if (a === "pop") return { tr: "", blur: 0, op: 1 };
+  if (a === "grow") { const p = ease(f / 5); return { tr: `scale(${0.3 + 0.7 * p})`, blur: 0, op: 1 }; }
+  if (a === "zoomblur") { const p = ease(f / 5); return { tr: `scale(${1.45 - 0.45 * p})`, blur: 16 * (1 - p), op: 0.4 + 0.6 * p }; }
+  if (a === "rise") { const p = ease(f / 7); return { tr: `translateY(${150 * (1 - p)}px) scale(${1.12 - 0.12 * p})`, blur: 24 * (1 - p), op: 1 }; }
+  if (a === "slide") { const p = ease(f / 4); return { tr: `translateX(${-140 * (1 - p)}px)`, blur: 9 * (1 - p), op: 0.5 + 0.5 * p }; }
+  const p = ease(f / 3); return { tr: "", blur: 10 * (1 - p), op: 0.25 + 0.75 * p }; // focus
+};
+
+export const SubsPreset: React.FC<{ blocks: Block[]; t: number }> = ({ blocks, t }) => {
+  const b = blocks.find((x) => t >= x.s && t < x.e);
+  if (!b) return null;
+  return (
+    <AbsoluteFill>
+      {b.items.filter((it) => t >= it.t).map((it, i) => {
+        const f = (t - it.t) * FPS; const m = anim(it.a, f);
+        const tx = it.anchor === "r" ? "translateX(-100%)" : it.anchor === "c" ? "translateX(-50%)" : "";
+        return (
+          <div key={i} style={{ position: "absolute", left: it.x, top: it.y, transform: tx, whiteSpace: "nowrap", lineHeight: 1 }}>
+            <div style={{ ...style(it.k, it.size), transform: m.tr, transformOrigin: "50% 60%", filter: m.blur > 0.05 ? `blur(${m.blur}px)` : undefined, opacity: m.op }}>{it.txt}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ---- Clip de prueba: 9,4 s del usuario a cámara ("Porque si alguna vez me dieran a elegir…") ----
+const I = (t: number, txt: string, k: Kind, a: Anim, x: number, y: number, size: number, anchor?: "l" | "c" | "r"): Item => ({ t, txt, k, a, x, y, size, anchor });
+const BLOCKS: Block[] = [
+  { s: 0.2, e: 2.0, items: [I(0.25, "Porque", "s", "pop", 540, 1300, 72, "c"), I(0.53, "si alguna", "s", "pop", 540, 1380, 72, "c")] },
+  { s: 2.0, e: 3.1, items: [I(2.03, "vez", "s", "pop", 330, 1260, 70), I(2.33, "me dieran", "s", "pop", 458, 1260, 70), I(2.67, "a", "s", "pop", 250, 1372, 70), I(2.81, "elegir", "w", "zoomblur", 300, 1328, 156)] },
+  { s: 3.1, e: 4.66, items: [I(3.13, "un lugar", "s", "pop", 200, 1250, 72), I(3.71, "dentro de un", "s", "slide", 200, 1328, 72), I(4.45, "anime", "r", "grow", 520, 1410, 190, "c")] },
+  { s: 4.66, e: 6.1, items: [I(4.69, "para", "s", "slide", 300, 1270, 74), I(4.91, "empezar", "w", "zoomblur", 260, 1346, 150), I(5.21, "de", "s", "pop", 580, 1510, 74), I(5.43, "cero", "i", "focus", 680, 1482, 150)] },
+  { s: 6.1, e: 7.36, items: [I(6.13, "no elegiría", "s", "pop", 540, 1260, 72, "c"), I(6.75, "un", "s", "pop", 230, 1372, 72), I(6.89, "castillo", "w", "rise", 330, 1330, 160)] },
+  { s: 7.36, e: 9.4, items: [I(7.39, "ni una", "s", "pop", 240, 1260, 72), I(7.71, "academia", "w", "zoomblur", 220, 1332, 150), I(8.17, "de", "s", "pop", 300, 1510, 74), I(8.85, "héroes", "r", "grow", 640, 1550, 170, "c")] },
+];
+// cortes de zoom (como un editor de CapCut): la toma "salta" de encuadre en palabras clave
+const ZOOMS: [number, number][] = [[0, 1.0], [2.81, 1.08], [4.45, 1.16], [6.13, 1.0], [7.71, 1.08], [8.85, 1.16]];
+
+export const SLPresetTest: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  const z = [...ZOOMS].reverse().find(([a]) => t >= a)![1];
+  const drift = interpolate(t, [0, 9.4], [0, 0.03], { easing: Easing.inOut(Easing.sin) });
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <AbsoluteFill style={{ transform: `scale(${z + drift})`, transformOrigin: "50% 22%" }}>
+        <OffthreadVideo src={staticFile("sltest/face.mp4")} style={{ width: 1080, height: 1920 }} />
+      </AbsoluteFill>
+      <SubsPreset blocks={BLOCKS} t={t} />
+    </AbsoluteFill>
+  );
+};
+export const SLPRESET_TOTAL = Math.round(9.4 * FPS);

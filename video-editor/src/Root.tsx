@@ -129,6 +129,7 @@ import { ZKJacob, ZK56_TOTAL } from "./yt/ZK56";
 import { ZKArca, ZK57_TOTAL } from "./yt/ZK57";
 import { SLSolo, SLSOL_TOTAL, SLPesas, SLPES_TOTAL, SLRockLee, SLLEE_TOTAL as SLROCK_TOTAL, SLBurlas, SLBUR_TOTAL, SLFactura, SLFACT_TOTAL, SLCapitulo, SLCAP_TOTAL, SLNadie, SLNAD_TOTAL, SLCero, SLCER_TOTAL } from "./sl/SLAnime";
 import { SLKamogawa, SLKAMO_TOTAL, SLToros, SLTOROS_TOTAL } from "./sl/SLEnsayo";
+import { SLPresetTest, SLPRESET_TOTAL } from "./sl/SLPreset";
 import { SLEditIppo, SLEditLee } from "./sl/SLEdit";
 import { SLSubTest, SLFinalIppo, SLFinalLee } from "./sl/SLSubs";
 import { SLSubOpt } from "./sl/SLSubOpt";
@@ -170,6 +171,7 @@ import { MiVideoV3 as Winter2 } from "./winter2/MiVideoV3";
 export const Main = () => {
   return (
     <>
+      <Composition id="SLPresetTest" component={SLPresetTest} durationInFrames={SLPRESET_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLToros" component={SLToros} durationInFrames={SLTOROS_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="SLKamogawa" component={SLKamogawa} durationInFrames={SLKAMO_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="David" component={David} durationInFrames={DAVID_TOTAL} fps={30} width={1080} height={1920} />
