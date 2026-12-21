@@ -49,3 +49,20 @@ Copias en /tmp/claude-0/s/180036947712/scratchpad/subref/ (temporales).
   - Error: 2,2.
 - **Espaciado:** −0,058 em en las palabras chicas (Inter 800) y −0,068 em en la roja (Inter 900).
 - **Serif:** Playfair Display 700 italic, más gruesa, como "reflejo".
+
+## Posición de subtítulos (21 dic.) — cuadrícula y zona segura
+Fuentes: guías de zonas seguras de TikTok, Reels, Shorts y Facebook, y estudios de mirada sobre subtítulos (ver chat).
+- **Zona segura común (1080×1920):** x 60–960, y 220–1500.
+  - Arriba, los 220 px son del perfil.
+  - Abajo, desde 1500 están la descripción y el audio (Reels/Facebook).
+  - Derecha, desde 960 están los botones (TikTok).
+  - Nada de texto fuera de esa caja.
+- **Centro horizontal del texto:** x ≈ 510 (centro de la zona segura, un poco a la izquierda del centro real).
+- **Primer plano (cara grande):**
+  - Los subtítulos van en la franja entre la barbilla + 40 px e y = 1500. Máximo 2 filas.
+  - Nunca encima de ojos ni boca.
+  - El texto cerca de la cara se lee sin que el ojo "viaje"; la mirada vuelve sola a la cara.
+- **Plano medio (cara en el tercio de arriba):** el bloque va a la altura del pecho, y ≈ 900–1400 (como la referencia r1).
+- **B-roll o fondo vacío:** el bloque va en el espacio negativo más grande DENTRO de la zona segura (como r3: tercio de arriba).
+- **Zooms de corte:** se anclan arriba (origen 50 % 15 %) y llegan como máximo a ×1,10, para que la barbilla no invada la franja del texto.
+- **Grabación (lo que más sube la nota):** cámara un poco más lejos y los ojos sobre la línea del tercio superior (y ≈ 640). Así queda espacio limpio para bloques grandes, como en las referencias.

@@ -57,16 +57,19 @@ export const SubsPreset: React.FC<{ blocks: Block[]; t: number }> = ({ blocks, t
 
 // ---- Clip de prueba: 9,4 s del usuario a cámara ("Porque si alguna vez me dieran a elegir…") ----
 const I = (t: number, txt: string, k: Kind, a: Anim, x: number, y: number, size: number, anchor?: "l" | "c" | "r"): Item => ({ t, txt, k, a, x, y, size, anchor });
+// Posición (21 dic.): zona segura común TikTok/Reels/Shorts/Facebook = x 60–960, y 220–1500.
+// En primer plano la cara ocupa ~y 430–1180; los subtítulos van en la franja entre barbilla+40 y 1500,
+// máximo 2 filas, centrados sobre el eje de la cara (x ≈ 510, centro de la zona segura).
 const BLOCKS: Block[] = [
-  { s: 0.2, e: 2.0, items: [I(0.25, "Porque", "s", "pop", 540, 1300, 72, "c"), I(0.53, "si alguna", "s", "pop", 540, 1380, 72, "c")] },
-  { s: 2.0, e: 3.1, items: [I(2.03, "vez", "s", "pop", 330, 1260, 70), I(2.33, "me dieran", "s", "pop", 458, 1260, 70), I(2.67, "a", "s", "pop", 250, 1372, 70), I(2.81, "elegir", "w", "zoomblur", 300, 1328, 156)] },
-  { s: 3.1, e: 4.66, items: [I(3.13, "un lugar", "s", "pop", 200, 1250, 72), I(3.71, "dentro de un", "s", "slide", 200, 1328, 72), I(4.45, "anime", "r", "grow", 520, 1410, 190, "c")] },
-  { s: 4.66, e: 6.1, items: [I(4.69, "para", "s", "slide", 300, 1270, 74), I(4.91, "empezar", "w", "zoomblur", 260, 1346, 150), I(5.21, "de", "s", "pop", 580, 1510, 74), I(5.43, "cero", "i", "focus", 680, 1482, 150)] },
-  { s: 6.1, e: 7.36, items: [I(6.13, "no elegiría", "s", "pop", 540, 1260, 72, "c"), I(6.75, "un", "s", "pop", 230, 1372, 72), I(6.89, "castillo", "w", "rise", 330, 1330, 160)] },
-  { s: 7.36, e: 9.4, items: [I(7.39, "ni una", "s", "pop", 240, 1260, 72), I(7.71, "academia", "w", "zoomblur", 220, 1332, 150), I(8.17, "de", "s", "pop", 300, 1510, 74), I(8.85, "héroes", "r", "grow", 640, 1550, 170, "c")] },
+  { s: 0.2, e: 2.0, items: [I(0.25, "Porque", "s", "pop", 510, 1300, 72, "c"), I(0.53, "si alguna", "s", "pop", 510, 1380, 72, "c")] },
+  { s: 2.0, e: 3.1, items: [I(2.03, "vez", "s", "pop", 300, 1262, 70), I(2.33, "me dieran", "s", "pop", 428, 1262, 70), I(2.67, "a", "s", "pop", 226, 1384, 70), I(2.81, "elegir", "w", "zoomblur", 276, 1338, 150)] },
+  { s: 3.1, e: 4.66, items: [I(3.13, "un lugar", "s", "pop", 200, 1262, 70), I(3.71, "dentro de un", "s", "slide", 470, 1262, 70), I(4.45, "anime", "r", "grow", 510, 1330, 165, "c")] },
+  { s: 4.66, e: 6.1, items: [I(4.69, "para", "s", "slide", 210, 1290, 72), I(4.91, "empezar", "w", "zoomblur", 360, 1250, 140), I(5.21, "de", "s", "pop", 420, 1420, 72), I(5.43, "cero", "i", "focus", 500, 1388, 120)] },
+  { s: 6.1, e: 7.36, items: [I(6.13, "no elegiría", "s", "pop", 510, 1262, 72, "c"), I(6.75, "un", "s", "pop", 236, 1384, 72), I(6.89, "castillo", "w", "rise", 330, 1338, 150)] },
+  { s: 7.36, e: 9.4, items: [I(7.39, "ni una", "s", "pop", 140, 1300, 64), I(7.71, "academia", "w", "zoomblur", 330, 1268, 116), I(8.17, "de", "s", "pop", 250, 1424, 64), I(8.85, "héroes", "r", "grow", 540, 1372, 132, "c")] },
 ];
-// cortes de zoom (como un editor de CapCut): la toma "salta" de encuadre en palabras clave
-const ZOOMS: [number, number][] = [[0, 1.0], [2.81, 1.08], [4.45, 1.16], [6.13, 1.0], [7.71, 1.08], [8.85, 1.16]];
+// cortes de zoom suaves y desde arriba, para que la barbilla nunca baje a la franja del texto
+const ZOOMS: [number, number][] = [[0, 1.0], [2.81, 1.05], [4.45, 1.1], [6.13, 1.0], [7.71, 1.05], [8.85, 1.1]];
 
 export const SLPresetTest: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -74,7 +77,7 @@ export const SLPresetTest: React.FC = () => {
   const drift = interpolate(t, [0, 9.4], [0, 0.03], { easing: Easing.inOut(Easing.sin) });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${z + drift})`, transformOrigin: "50% 22%" }}>
+      <AbsoluteFill style={{ transform: `scale(${z + drift})`, transformOrigin: "50% 15%" }}>
         <OffthreadVideo src={staticFile("sltest/face.mp4")} style={{ width: 1080, height: 1920 }} />
       </AbsoluteFill>
       <SubsPreset blocks={BLOCKS} t={t} />
