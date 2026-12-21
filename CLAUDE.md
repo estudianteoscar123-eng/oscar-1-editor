@@ -65,3 +65,5 @@
 32. **ZK mixto (21 dic.):** videos de máximo ~1:12 (1,2 min), nunca 2 min. Estilo: SILUETAS sin cara + seres de luz, nada de dibujitos ni caras.
     Producción mixta: piezas 3D hechas una vez en Blender (`tools/cine3d/`) y guardadas + movimiento, luz, niebla y fuego por código.
     Equilibrio calidad 10/10 y velocidad en TODO el proceso (guion, escenas, render, sonido, revisión). Meta: 2 videos en ≤ 30 min (aún sin medir).
+    **Estilo aprobado por el usuario (21 dic.):** capturas `zk/cine3d_capturas.jpg` y prueba mixta de 4 s. El sonido debe estar al MISMO nivel que la imagen:
+    priorizar grabaciones reales (biblioteca `public/sfx/openverse`) sobre sonidos generados; capas (ambiente, detalle, golpe, grave, silencio) y eco según el lugar.
