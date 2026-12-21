@@ -70,3 +70,30 @@ Fuentes: guías de zonas seguras de TikTok, Reels, Shorts y Facebook, y estudios
   - Las palabras grandes NO se achican para caber; el bloque se compacta con líneas casi tocándose.
   - Escalonado: las chicas cuelgan a los lados de la grande.
   - El bloque se pega justo debajo de la cara, sobre el pecho oscuro, dentro de la zona segura.
+
+## Color según el anime (21 dic., idea del usuario)
+El color de acento de las palabras clave cambia según el anime del video. Letra, efectos y animación NO cambian.
+| Anime / personaje | Color | Resplandor RGB |
+|---|---|---|
+| Rock Lee (Naruto) | verde #1FC24E | 30,200,80 |
+| Naruto | naranja #FF7A12 | 255,120,20 |
+| Blue Lock | aguamarina #14D2C4 (o azul oscuro) | 20,210,196 |
+| Hajime no Ippo / Kamogawa | rojo #D00A0E | 220,12,18 |
+| Vegeta (Dragon Ball) | azul #1F6BFF | 40,110,255 |
+| Vinland Saga / dorado | oro #F0B429 | 245,180,40 |
+Se pasa al componente como `acc:{c, g}`. Anime nuevo = elegir el color dominante del personaje.
+
+## Las 12 variantes de posición del preset (zk/subs_variantes.jpg)
+1. **Cuerpo:** 1–3 palabras chicas bajo la barbilla.
+2. **Escalera:** chica arriba-izq · GRANDE color · serif abajo-der.
+3. **Lateral:** palabra chica pegada a la grande en la misma línea, más una chica abajo-der.
+4. **Torre:** columna alineada a la derecha al lado de la cabeza (en tomas con espacio a un lado).
+5. **Impacto:** chica + 1 palabra de color enorme (≈240 px).
+6. **Doble grande:** dos palabras grandes (blanca + color) escalonadas.
+7. **Marco:** chica arriba-izq · GRANDE centro · chica abajo-der (en el tercio de arriba, en B-roll).
+8. **Serif protagonista:** chica + palabra serif cursiva grande.
+9. **Número:** número gigante de color + 2 líneas chicas al lado.
+10. **Pregunta:** "¿y si" chica · GRANDE blanca · GRANDE color con "?".
+11. **Palabra única:** una sola palabra de color, enorme, con punto final.
+12. **Diagonal:** palabras chicas en escalera hasta una GRANDE de color.
+- Regla de uso: no repetir la misma variante en dos bloques seguidos. El cuerpo (1) es la base; las demás van en momentos clave.
