@@ -13,3 +13,4 @@
 - 20 dic.: 15 búsquedas TikTok más ≈ 0,015 USD. Saldo estimado ≈ 0,88 USD.
 - 21 dic.: 8 búsquedas TikTok (0,008). Saldo estimado ≈0,85.
 - 21 dic.: 5 búsquedas más (0,005). Saldo estimado ≈0,845.
+- 21 dic.: 10 búsquedas TikTok para referentes SL (0,010). Saldo estimado ≈0,835.
