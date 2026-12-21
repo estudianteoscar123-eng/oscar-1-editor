@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, Easing } from "remotion";
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, Easing, getInputProps } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
 // Preset de subtítulos SL (21 dic.) — réplica medida de las 3 referencias (ver zk/PRESET_SUBS_SL.md).
@@ -16,12 +16,14 @@ export type Anim = "pop" | "grow" | "zoomblur" | "rise" | "slide" | "focus";
 export type Item = { t: number; txt: string; k: Kind; a: Anim; x: number; y: number; size: number; anchor?: "l" | "c" | "r" };
 export type Block = { s: number; e: number; items: Item[] };
 
-const RED_GLOW = "0 0 6px rgba(220,12,18,1), 0 0 60px rgba(220,12,18,.35), 0 0 220px rgba(220,12,18,.5)";
+// color de acento: rojo medido de la referencia por defecto; se puede cambiar con input props {acc:{c, g}}
+const ACC = ((getInputProps() as { acc?: { c: string; g: string } }).acc) ?? { c: "#D00A0E", g: "220,12,18" };
+const RED_GLOW = `0 0 6px rgba(${ACC.g},1), 0 0 60px rgba(${ACC.g},.35), 0 0 220px rgba(${ACC.g},.5)`;
 const DARK_HALO = "0 0 42px rgba(0,0,0,.3)";
 const ease = (v: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
 
 const style = (k: Kind, size: number): React.CSSProperties => {
-  if (k === "r") return { fontFamily: "PI9", color: "#D00A0E", letterSpacing: "-0.068em", textShadow: RED_GLOW, fontSize: size };
+  if (k === "r") return { fontFamily: "PI9", color: ACC.c, letterSpacing: "-0.068em", textShadow: RED_GLOW, fontSize: size };
   if (k === "i") return { fontFamily: "PPF", color: "#F4F3F6", letterSpacing: "-0.01em", textShadow: DARK_HALO, fontSize: size };
   return { fontFamily: "PI8", color: "#F4F3F6", letterSpacing: k === "w" ? "-0.062em" : "-0.058em", textShadow: DARK_HALO, fontSize: size };
 };
