@@ -147,3 +147,4 @@ Imágenes: zk/subs_catalogo_1.jpg, zk/subs_catalogo_2.jpg y zk/subs_catalogo_3.j
 
 Imágenes: zk/subs_catalogo_1.jpg a zk/subs_catalogo_4.jpg.
 Techo útil: unas 40–50 composiciones de verdad distintas. Más allá, son repeticiones con otra palabra. La variedad infinita sale de combinar cada composición con las 6 animaciones, el color del anime y el tipo de toma (cara, plano medio, B-roll).
+- **Siempre creativos (21 dic.):** en cada video SL se juega con los subtítulos. Se combinan las 40 variantes, las 6 animaciones, el color del anime y la toma, sin repetir bloques seguidos ni hacerlo igual que en el video anterior.
