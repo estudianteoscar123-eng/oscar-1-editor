@@ -7,7 +7,8 @@ for n, F in G.items():
     B, off, ims = [], [], []
     for f in F:
         a = cv2.imread(f, -1).astype(np.float32)/65535; al = a[..., 3]; ys, xs = np.where(al > .02); x0, x1, y0, y1 = max(0, xs.min()-2), xs.max()+3, max(0, ys.min()-2), ys.max()+3
-        c = np.sqrt(np.clip(cv2.GaussianBlur(a[..., :3], (0, 0), .7), 0, 1)); im = (np.dstack([c, al])*255+.5).astype(np.uint8)[y0:y1, x0:x1]; j = f[:-4]+'.json'; off.append(json.load(open(j)) if os.path.exists(j) else [0, 0]); B.append([int(x0), int(y0)]); ims.append(im)
+        c = np.sqrt(np.clip(cv2.GaussianBlur(a[..., :3], (0, 0), .7), 0, 1)); c = np.dstack([cv2.bilateralFilter(cv2.medianBlur(c[..., i], 5), 9, .10, 4) for i in range(3)]); im = (np.dstack([c, al])*255+.5).astype(np.uint8)[y0:y1, x0:x1]; j = f[:-4]+'.json'; off.append(json.load(open(j)) if os.path.exists(j) else [0, 0]); B.append([int(x0), int(y0)]); ims.append(im)
     for i, im in enumerate(ims): cv2.imwrite(f'{o}/{n}_{i:02d}.webp' if len(ims) > 1 else f'{o}/{n}.webp', im, [cv2.IMWRITE_WEBP_QUALITY, 92])
-    json.dump(dict(off=off, box=B, ppm=ppm, org=[ox, oy]), open(f'{o}/{n}.json', 'w'))
+    mt = F[0][:-4]; mt = re.sub(r'_\d\d$', '', mt)+'.meta'; M = json.load(open(mt)) if os.path.exists(mt) else dict(ppm=ppm, org=[ox, oy])
+    json.dump(dict(off=off, box=B, ppm=M['ppm'], org=M['org']), open(f'{o}/{n}.json', 'w'))
 print(len(G), 'piezas')

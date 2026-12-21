@@ -60,7 +60,7 @@ class Subs:
         for f in s.F:
             if f['gig'] and f['tg']-.02 <= t < f['fin']:
                 a, y0 = s._im(f"g{f['id']}"); u = clamp((t-f['tg'])*FPS/6); e = 1-(1-u)**3; k = 1.30-.30*e+.018*(t-f['tg']); hh = len(a); M = f32([[k, 0, W/2*(1-k)], [0, k, base-hh*k]]); q = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR); al = q[..., 3:]*min(1, u*2+.3); b = cv2.resize(cv2.GaussianBlur(cv2.resize(q[..., 3], (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 9), (W, H))[..., None]
-                return al*.97, al*np.array([.006, .004, .50], f32)*(1+.8*(1-e))+b*np.array([.01, .008, .30], f32)*(1-al)
+                return al, q[..., :3]*min(1, u*2+.3)+al*(1-e)*.35, b*np.array([.06, .05, .80], f32)*(.9+1.2*(1-e))
 class Corto:
     """tomas: [(inicio s, Escena, transición, dict(sub=y, gig=(profundidad, base)))]"""
     def __init__(s, voz, tomas, rojo=(), gigante=(), sub=330, mini=1.0, cola=.9, sonidos=()):
