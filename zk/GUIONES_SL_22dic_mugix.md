@@ -17,7 +17,6 @@ Itachi Uchiha representa el lado más doloroso de querer a alguien: cuidarlo sin
 El mundo lo recuerda como un traidor. Pero su verdadera condena no fue perder a su familia. Fue mirar a su hermano a los ojos… y convertirse en el malo de su historia.
 Itachi no buscaba que lo perdonaran. Buscaba que Sasuke siguiera vivo, aunque el precio fuera su odio.
 Es el reflejo de los que cargan con todo en silencio. De los que dicen "no pasa nada" para no preocupar a nadie. De los que se alejan… y dejan que los demás piensen lo peor.
-Pero callar también tiene un precio. Quien te protege con una mentira… te deja solo con ella.
 Al final, cuando por fin pudo hablar, no habló de honor ni de sacrificio. Solo le dijo que, hiciera lo que hiciera, siempre lo iba a querer.
 Porque a veces lo más difícil no es dar la vida por alguien. Es decírselo a tiempo.
 
