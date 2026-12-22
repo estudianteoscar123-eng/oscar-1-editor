@@ -18,3 +18,4 @@
 - 22 dic.: 10 búsquedas TikTok ZK (0,010; una primera tanda falló y pudo cobrar otros 0,010). Saldo estimado ≈0,795–0,805.
 - 22 dic. (tarde): 38 búsquedas + 60 fichas TikTok para SL (≈0,098). Saldo estimado ≈0,70.
 - 22 dic. (tarde): cuenta completa de mugix (lista, búsquedas y perfil) ≈0,107. Saldo estimado ≈0,59.
+- 22 dic. (tarde): 23 búsquedas + 8 fichas TikTok para los 2 guiones SL (≈0,031). Saldo estimado ≈0,56.

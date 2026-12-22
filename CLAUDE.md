@@ -95,3 +95,5 @@
 42. **SL: referente principal = mugix012 (22 dic.):** el usuario quiere su esencia, criterio, guion e ideas (molde y tono, nunca copiar sus frases). Estudio de la cuenta completa: `zk/SL_MUGIX_COMPLETO.md`.
     Diferencia nuestra: un UNIVERSO propio (anime + Marvel + DC + películas, personajes famosos) con la misma voz, subtítulos y color. El inicio nunca es negro: el cuadro 1 ya es escena en movimiento.
     Nivel de más de 1000 USD en todo: idea, guion, subtítulos, edición.
+43. **SL: estándar de guion APROBADO (22 dic.):** el ejemplo de Peter Parker (`zk/SL_EJEMPLO_PETER.md`) es el nivel y el molde a repetir. Sistema paso a paso al final de `zk/GUIONES_SL_22dic_FINAL.md`.
+    Flujo: ideas validadas → guion → aprobación → el usuario graba a cámara y manda las escenas → capturas → aprobación → render.
