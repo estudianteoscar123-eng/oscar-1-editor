@@ -81,13 +81,14 @@ def humano(p, rol, mat, phase=0.0, seed=1):
     if r.get('capa'):                                      # capa: tela que cuelga o vuela según 'wind'
         L = 1.02*r['capa']; w = p['wind']; nx, ny = 26, 40
         def fn(u, s):
-            y = (u-.5)*2; a = w*(.25+.9*s)-th*.4+9*math.sin(s*5-phase*6.283+y)*min(1, .25+abs(w)/35)*s; return a, y
+            y = (u-.5)*2; kl = max(0., min(1., (th-14)/20)); a = w*(.25+.9*s)-th*.4*(1-kl)+th*1.15*kl*(1-.35*s)+9*math.sin(s*5-phase*6.283+y)*min(1, .25+abs(w)/35)*s; return a, y
         pts = []; acc = [ch+up*.03-fw*.10+Vector((0, (i/(nx-1)-.5)*.36, 0)) for i in range(nx)]
         for j in range(ny):
             s = j/(ny-1)
             for i in range(nx):
                 a, y = fn(i/(nx-1), s)
                 if j: acc[i] = acc[i]+Vector((-S(a), y*.16*(1-.5*s), -C(a)))*(L/ny)
+                if j and acc[i].z < .015: acc[i] = Vector((acc[i].x-(.015-acc[i].z)*.9, acc[i].y, .015+.008*math.sin(i*.9+j*.7)))      # al tocar el suelo se tiende hacia atrás
                 g = .030*s*math.sin(y*9+seed+phase*6.283*.5)*(1+s); pts.append(tuple(acc[i]+Vector((g, 0, g*.3))))
         f = [(j*nx+i, j*nx+i+1, (j+1)*nx+i+1, (j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]; objs.append(mesh('capa', pts, f, mat))
     if r.get('alas'):                                      # alas de murciélago: 5 dedos y membrana con curvas
