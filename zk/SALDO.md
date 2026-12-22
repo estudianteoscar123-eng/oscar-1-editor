@@ -14,3 +14,4 @@
 - 21 dic.: 8 búsquedas TikTok (0,008). Saldo estimado ≈0,85.
 - 21 dic.: 5 búsquedas más (0,005). Saldo estimado ≈0,845.
 - 21 dic.: 10 búsquedas TikTok para referentes SL (0,010). Saldo estimado ≈0,835.
+- 22 dic.: 6 búsquedas + 15 fichas TikTok de los 3 referentes SL (0,021). Saldo estimado ≈0,814.
