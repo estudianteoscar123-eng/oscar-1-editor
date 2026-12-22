@@ -100,10 +100,12 @@ def desenfoca(im, dz, Df, ap):
     """lente de cine: lo que está lejos del foco se vuelve suave, con círculos de luz"""
     c = np.clip(ap*np.abs(1/np.maximum(dz, .5)-1/Df), 0, 34); c = cv2.GaussianBlur(cv2.dilate(c.astype(f32), np.ones((3, 3))), (0, 0), 2.0)
     if c.max() < 1.6: return
-    q = cv2.resize(im, (W//Q, H//Q), interpolation=cv2.INTER_AREA); h = cv2.resize(im, (W//2, H//2), interpolation=cv2.INTER_AREA); L = [(0, None), (5, cv2.resize(cv2.filter2D(h, -1, _disco(2.5)), (W, H), interpolation=cv2.INTER_LINEAR))]+[(R, cv2.resize(cv2.filter2D(q, -1, _disco(R/Q)), (W, H), interpolation=cv2.INTER_LINEAR)) for R in ((14, 32) if c.max() > 5 else ())]
-    C = cv2.resize(c, (W, H), interpolation=cv2.INTER_LINEAR); o = im.copy()
-    for (a, _), (b, x) in zip(L, L[1:]): u = np.clip((C-a)/(b-a), 0, 1)[..., None]; o += (x-o)*u
-    im[:] = o
+    # todo el desenfoque se arma a media resolución y solo se mezcla con lo nítido donde hace falta (rápido y sin perder detalle)
+    h = cv2.resize(im, (W//2, H//2), interpolation=cv2.INTER_AREA); C = cv2.resize(c, (W//2, H//2), interpolation=cv2.INTER_LINEAR); o = cv2.filter2D(h, -1, _disco(2.5))
+    if c.max() > 5:
+        q = cv2.resize(h, (W//Q, H//Q), interpolation=cv2.INTER_AREA); up = lambda x: cv2.resize(x, (W//2, H//2), interpolation=cv2.INTER_LINEAR); u1 = np.clip((C-5)/9, 0, 1); o = cv2.blendLinear(up(cv2.filter2D(q, -1, _disco(3.5))), o, u1, 1-u1)
+        if c.max() > 14: u2 = np.clip((C-14)/18, 0, 1); o = cv2.blendLinear(up(cv2.filter2D(q, -1, _disco(8.))), o, u2, 1-u2)
+    u = np.clip(cv2.resize(c, (W, H), interpolation=cv2.INTER_LINEAR)/5, 0, 1); im[:] = cv2.blendLinear(cv2.resize(o, (W, H), interpolation=cv2.INTER_LINEAR), im, u, 1-u)
 def _ponb(im, spr, M, o, fog, ff, b):
     g = 4 if b > 7 else 2; h, w = spr.shape[:2]; c = M@np.array([[0, w, 0, w], [0, 0, h, h], [1, 1, 1, 1]], float); m = int(b)+g*2; x0, y0, x1, y1 = [int(v)//g for v in (max(0, c[0].min()-m), max(0, c[1].min()-m), min(W, c[0].max()+m)+g-1, min(H, c[1].max()+m)+g-1)]; p = int(b/g)+2
     if x1 <= x0 or y1 <= y0: return
