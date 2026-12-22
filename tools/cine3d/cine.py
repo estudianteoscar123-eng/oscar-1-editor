@@ -132,8 +132,8 @@ def poner(im, spr, M, o=1., fog=None, ff=0., ocl=None, D=0., add=False, pie=None
 FRENTE = [None]                                            # silueta de lo que queda delante de la palabra gigante
 class A:
     """actor: pieza en el mundo. y crece hacia el fondo. camino=[(t,x,y)], partes=[(t,nombre,vel)] encadena acciones"""
-    def __init__(s, n, x=0, y=0, z=0, e=1., mira=1, vel=24, t0=0, fijo=None, camino=None, partes=None, op=None, luz=None, loop=None, rim=None, giro=0, ref=True, sube=None, brillo=0, esc=None, bate=0, gira=None, veloz=2.6, abre=0):
-        s.__dict__.update(n=n, x=x, y=y, z=z, e=e, mira=mira, vel=vel, t0=t0, fijo=fijo, camino=camino, partes=partes, op=op, loop=loop, rim=rim, giro=giro, ref=ref, sube=sube, brillo=brillo, esc=esc, bate=bate, gira=gira, veloz=veloz, abre=abre)
+    def __init__(s, n, x=0, y=0, z=0, e=1., mira=1, vel=24, t0=0, fijo=None, camino=None, partes=None, op=None, luz=None, loop=None, rim=None, giro=0, ref=True, sube=None, brillo=0, esc=None, bate=0, gira=None, veloz=2.6, abre=0, hunde=None):
+        s.hunde = hunde; s.__dict__.update(n=n, x=x, y=y, z=z, e=e, mira=mira, vel=vel, t0=t0, fijo=fijo, camino=camino, partes=partes, op=op, loop=loop, rim=rim, giro=giro, ref=ref, sube=sube, brillo=brillo, esc=esc, bate=bate, gira=gira, veloz=veloz, abre=abre)
     def pinta(s, im, mu, t, fogim):
         n, v, tt = s.n, s.vel, t-s.t0
         if s.partes:
@@ -144,7 +144,11 @@ class A:
         if not q: return
         sx, sy, k, D = q; sc = k*e/P.ppm; o = kf(s.op, t)[0] if s.op else 1.
         if o <= 0 or sc > 6: return
-        L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .8)}; spr = P.get(i, L, s.rim); bx, by = P.box[i]; g = math.radians(s.giro+(kf(s.gira, t)[0] if s.gira else 0)+s.mira*s.abre+s.mira*s.bate*(math.sin(t*s.veloz)+.25*math.sin(t*s.veloz*2+1)))+math.atan2(mu.sr, mu.cr); cg, sg = math.cos(g), math.sin(g)
+        L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .8)}; spr = P.get(i, L, s.rim); bx, by = P.box[i]
+        if s.hunde:                                          # se echa en el suelo: baja y las patas quedan bajo el cuerpo
+            hh = kf(s.hunde, t)[0]; z -= hh; sy += hh*k*1.0; fila = int(P.org[1]-by-hh*P.ppm/e)
+            if hh > 0: spr = spr.copy(); spr[max(0, fila):] = 0
+        g = math.radians(s.giro+(kf(s.gira, t)[0] if s.gira else 0)+s.mira*s.abre+s.mira*s.bate*(math.sin(t*s.veloz)+.25*math.sin(t*s.veloz*2+1)))+math.atan2(mu.sr, mu.cr); cg, sg = math.cos(g), math.sin(g)
         def mat(fy=1): B = np.array([[cg, -sg], [sg, cg]])@np.diag([s.mira*sc, fy*sc]); org = np.array([P.org[0]-bx, P.org[1]-by]); return np.hstack([B, (np.array([sx, sy])-B@org)[:, None]])
         fx_, fy_ = int(clamp(sx, 0, W-1))//Q, int(clamp(sy-4, 0, H-1))//Q; Dz = min(D, float(mu.dq[fy_, fx_])) if 0 <= sx < W and 0 <= sy < H and z < .3 else D
         ff = float(1-math.exp(-max(0, D-mu.l['nz'])/mu.l['nd'])); near = clamp((D-.8)/1.0); o *= near
@@ -321,7 +325,7 @@ _v = np.linspace(0, 1, 4096, dtype=f32); _tm = _v*6; _tm = _tm*(2.51*_tm+.03)/(_
 LUT = np.clip(_tm*_tm*(3-2*_tm)*.50+_tm*.50, 0, 1).astype(f32)
 def acabado(im, mu, f, exp=1., bloom=1., rayos=.35, sat=1.04, tinte=None):
     q = cv2.resize(im, (W//Q, H//Q), interpolation=cv2.INTER_AREA); sx, sy = mu.sol()
-    if rayos: hi = np.clip(q-.30, 0, 1.6); im += cv2.resize(rays(hi, clamp(sx/Q, -W/Q, 2*W/Q), clamp(sy/Q, -H/Q, 1.5*H/Q)), (W, H), interpolation=cv2.INTER_LINEAR)*rayos
+    if rayos: yy_, xx_ = np.ogrid[:q.shape[0], :q.shape[1]]; hi = np.clip(q-.30, 0, 1.6)*np.exp(-((xx_-sx/Q)**2+(yy_-sy/Q)**2)/(2*(330/Q)**2)).astype(f32)[..., None]; im += cv2.resize(rays(hi, clamp(sx/Q, -W/Q, 2*W/Q), clamp(sy/Q, -H/Q, 1.5*H/Q)), (W, H), interpolation=cv2.INTER_LINEAR)*rayos
     hi = np.clip(q-.55, 0, 3); e = cv2.resize(hi, (W//16, H//16), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(hi, (0, 0), 2.4)*.30+cv2.resize(cv2.GaussianBlur(e, (0, 0), 2.6)*.26+cv2.GaussianBlur(e, (0, 0), 8)*.20, (W//Q, H//Q)); im += cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)*bloom
     im = cv2.transform(im, XT); im *= VIG*exp; ix = np.clip(im*(4095/6), 0, 4095).astype(np.uint16); o = LUT[ix]; g = cv2.cvtColor(o, cv2.COLOR_BGR2GRAY)[..., None]; o = g+(o-g)*sat; dx, dy = (f*37) % 64, (f*23) % 64; o += GR[dy:dy+H, dx:dx+W]*.85; return o
 class Escena:

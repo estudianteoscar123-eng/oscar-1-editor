@@ -28,7 +28,7 @@ def humano(p, rol, mat, phase=0.0, seed=1):
     hands = {}
     for s, a, b, e in ((-1, p['a1'], p['b1'], p['e1']), (1, p['a2'], p['b2'], p['e2'])):
         o = sh(s); d = Vector((S(a), s*S(b), -C(a))).normalized(); el = o+d*.29; d2 = Vector((S(a+e), s*S(b)*.4, -C(a+e))).normalized(); w = el+d2*.26; hands[s] = (w, d2)
-        sl = r.get('manga', .5); parts += [cyl([o, o.lerp(el, .5), el], [.072, .060, .052+.02*sl]), cyl([el, el.lerp(w, .5), w], [.050+.02*sl, .046+.05*sl, .034+.09*sl], 18), ell(w+d2*.055, (.040, .034, .046))]
+        sl = r.get('manga', .5); parts += [cyl([o, o.lerp(el, .5), el], [.072, .060, .052+.02*sl]), cyl([el, el.lerp(w, .5), w], [.050+.02*sl, .045+.03*sl, .036+.05*sl], 18), ell(w+d2*.055, (.040, .034, .046))]
     W = r.get('ancho', 1); rg = []
     for q, rx, ry in ((-.06, .125, .155), (.06, .118, .150), (.20, .108, .138), (.32, .125, .165), (.42, .118, .195), (.49, .085, .150), (.55, .052, .062)):
         c = H+up*q; T = tw*max(0, q)/.44; rg.append([tuple(c+fw*(rx*W*math.cos(t))+Vector((-S(T), C(T), 0))*(ry*W*math.sin(t))) for t in [2*math.pi*j/40 for j in range(40)]])
