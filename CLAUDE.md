@@ -85,3 +85,8 @@
     NO escenas 3D de cine en SL (no aprobado). NO usar ni pedir experiencias personales del usuario; nunca inventarlas. El foco es el contenido.
     **Kit terminado y medido (22 dic.):** ensayo con reloj de 2 videos completos (80 s y 71 s, 60 escenas ya escritas): 15 min 13 s desde las voces hasta los 2 archivos.
     NO incluye escribir las escenas de un guion nuevo: eso se hace ANTES de pedir la voz. Uso: `tools/cine3d/entrega.py`.
+39. **Los 3 complementos y la meta (22 dic.):** idea, guion y escenas se sostienen entre sí: si uno falla, el video NO se produce. Lo más importante: idea y guion.
+    Filtro obligatorio en `zk/FILTRO_3_PILARES.md`. Escala por video (individual, no se suma): menos de 100 mil = fracaso · 100 mil = regular ·
+    10 millones en UN video = misión cumplida (plazo del usuario: menos de 20 días desde el 22 dic.). 2 videos diarios = 2 oportunidades, cada uno se hace como si fuera el único.
+40. **Planos (22 dic., APROBADO):** todo video ZK usa 3 planos (cerca, medio, fondo), enfoque que cambia, primeros planos, detalles, contrapicado, picado y sobre el hombro.
+    Dos tomas seguidas nunca tienen el mismo tamaño y ángulo. Cortometraje "dopamínico": el método de Víctor también manda en lo visual (escena, movimiento, dinamismo).
