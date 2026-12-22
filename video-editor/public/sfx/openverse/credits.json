@@ -6418,5 +6418,255 @@
   "creator": "Za-Games",
   "source": "https://freesound.org/people/Za-Games/sounds/539973",
   "duration_ms": 613
+ },
+ {
+  "file": "zk_galope_1.mp3",
+  "role": "zk_galope",
+  "query": "horse gallop",
+  "title": "Horse Gallop - Loopable.mp3",
+  "license": "cc0",
+  "creator": "HebronTheatre",
+  "source": "https://freesound.org/people/HebronTheatre/sounds/197212",
+  "duration_ms": 2890
+ },
+ {
+  "file": "zk_galope_2.mp3",
+  "role": "zk_galope",
+  "query": "horse gallop",
+  "title": "horse gallop 2.wav",
+  "license": "cc0",
+  "creator": "SAMAMM101",
+  "source": "https://freesound.org/people/SAMAMM101/sounds/328819",
+  "duration_ms": 7081
+ },
+ {
+  "file": "zk_galope_3.mp3",
+  "role": "zk_galope",
+  "query": "horse gallop",
+  "title": "R13-27-Horse Gallops and Stops on Stone.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/479699",
+  "duration_ms": 16514
+ },
+ {
+  "file": "zk_casco_1.mp3",
+  "role": "zk_casco",
+  "query": "horse hooves walk",
+  "title": "Footsteps Dirt 01",
+  "license": "cc0",
+  "creator": "aglinder",
+  "source": "https://freesound.org/people/aglinder/sounds/264469",
+  "duration_ms": 26006
+ },
+ {
+  "file": "zk_casco_2.mp3",
+  "role": "zk_casco",
+  "query": "horse hooves walk",
+  "title": "horse snort.wav",
+  "license": "cc0",
+  "creator": "bruno.auzet",
+  "source": "https://freesound.org/people/bruno.auzet/sounds/538697",
+  "duration_ms": 10111
+ },
+ {
+  "file": "zk_casco_3.mp3",
+  "role": "zk_casco",
+  "query": "horse hooves walk",
+  "title": "horse gallop 2.wav",
+  "license": "cc0",
+  "creator": "SAMAMM101",
+  "source": "https://freesound.org/people/SAMAMM101/sounds/328819",
+  "duration_ms": 7081
+ },
+ {
+  "file": "zk_relincho_1.mp3",
+  "role": "zk_relincho",
+  "query": "horse neigh",
+  "title": "Horse_neighing.wav",
+  "license": "cc0",
+  "creator": "Lydmakeren",
+  "source": "https://freesound.org/people/Lydmakeren/sounds/510903",
+  "duration_ms": 10950
+ },
+ {
+  "file": "zk_relincho_2.mp3",
+  "role": "zk_relincho",
+  "query": "horse neigh",
+  "title": "Horse",
+  "license": "cc0",
+  "creator": "poodaddy69",
+  "source": "https://freesound.org/people/poodaddy69/sounds/521246",
+  "duration_ms": 2275
+ },
+ {
+  "file": "zk_relincho_3.mp3",
+  "role": "zk_relincho",
+  "query": "horse neigh",
+  "title": "horse with old cart.wav",
+  "license": "cc0",
+  "creator": "bruno.auzet",
+  "source": "https://freesound.org/people/bruno.auzet/sounds/538438",
+  "duration_ms": 33360
+ },
+ {
+  "file": "zk_soplo_1.mp3",
+  "role": "zk_soplo",
+  "query": "horse snort",
+  "title": "Horse(snort)_2.wav",
+  "license": "cc0",
+  "creator": "o_ciz",
+  "source": "https://freesound.org/people/o_ciz/sounds/475479",
+  "duration_ms": 564
+ },
+ {
+  "file": "zk_soplo_2.mp3",
+  "role": "zk_soplo",
+  "query": "horse snort",
+  "title": "Horse(snort)_1.wav",
+  "license": "cc0",
+  "creator": "o_ciz",
+  "source": "https://freesound.org/people/o_ciz/sounds/475480",
+  "duration_ms": 586
+ },
+ {
+  "file": "zk_soplo_3.mp3",
+  "role": "zk_soplo",
+  "query": "horse snort",
+  "title": "R23-58-Horses Snorting and Walking.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/479801",
+  "duration_ms": 27114
+ },
+ {
+  "file": "zk_cadena_1.mp3",
+  "role": "zk_cadena",
+  "query": "chain rattle",
+  "title": "Chain Rattling - 2",
+  "license": "cc0",
+  "creator": "Roxis_Boy",
+  "source": "https://freesound.org/people/Roxis_Boy/sounds/401621",
+  "duration_ms": 9672
+ },
+ {
+  "file": "zk_cadena_2.mp3",
+  "role": "zk_cadena",
+  "query": "chain rattle",
+  "title": "Chain Rattling on Fence.wav",
+  "license": "cc0",
+  "creator": "JarredGibb",
+  "source": "https://freesound.org/people/JarredGibb/sounds/233139",
+  "duration_ms": 11260
+ },
+ {
+  "file": "zk_cadena_3.mp3",
+  "role": "zk_cadena",
+  "query": "chain rattle",
+  "title": "Chain Rattling - 1",
+  "license": "cc0",
+  "creator": "Roxis_Boy",
+  "source": "https://freesound.org/people/Roxis_Boy/sounds/401622",
+  "duration_ms": 9672
+ },
+ {
+  "file": "zk_cadenab_1.mp3",
+  "role": "zk_cadenab",
+  "query": "chain drag",
+  "title": "Steel Chain Dragged, Hard Reverb",
+  "license": "cc0",
+  "creator": "ani_music",
+  "source": "https://freesound.org/people/ani_music/sounds/167912",
+  "duration_ms": 1842
+ },
+ {
+  "file": "zk_cadenab_2.mp3",
+  "role": "zk_cadenab",
+  "query": "chain drag",
+  "title": "chains dragging and dropping.m4a",
+  "license": "cc0",
+  "creator": "smjosephrn",
+  "source": "https://freesound.org/people/smjosephrn/sounds/663921",
+  "duration_ms": 25792
+ },
+ {
+  "file": "zk_cadenab_3.mp3",
+  "role": "zk_cadenab",
+  "query": "chain drag",
+  "title": "Metal Chain Dragging across Messy Floor.wav",
+  "license": "cc0",
+  "creator": "VeronicaStratton",
+  "source": "https://freesound.org/people/VeronicaStratton/sounds/388489",
+  "duration_ms": 22763
+ },
+ {
+  "file": "zk_trompeta_1.mp3",
+  "role": "zk_trompeta",
+  "query": "shofar",
+  "title": "shofar blast medium length two tone.m4a",
+  "license": "cc0",
+  "creator": "Sonicsheep",
+  "source": "https://freesound.org/people/Sonicsheep/sounds/479310",
+  "duration_ms": 6336
+ },
+ {
+  "file": "zk_cuerno_1.mp3",
+  "role": "zk_cuerno",
+  "query": "horn blast",
+  "title": "War Horn Blast",
+  "license": "cc0",
+  "creator": "jocmusic",
+  "source": "https://freesound.org/people/jocmusic/sounds/482686",
+  "duration_ms": 11311
+ },
+ {
+  "file": "zk_cuerno_2.mp3",
+  "role": "zk_cuerno",
+  "query": "horn blast",
+  "title": "truck horn blasts aggressive.flac",
+  "license": "cc0",
+  "creator": "kyles",
+  "source": "https://freesound.org/people/kyles/sounds/637920",
+  "duration_ms": 13470
+ },
+ {
+  "file": "zk_cuerno_3.mp3",
+  "role": "zk_cuerno",
+  "query": "horn blast",
+  "title": "S29-07 Destroyer horn blasts warning for 5 inch guns to fire.wav",
+  "license": "cc0",
+  "creator": "craigsmith",
+  "source": "https://freesound.org/people/craigsmith/sounds/675788",
+  "duration_ms": 24133
+ },
+ {
+  "file": "zk_llaves_1.mp3",
+  "role": "zk_llaves",
+  "query": "keys jingle",
+  "title": "Keys jingling",
+  "license": "cc0",
+  "creator": "Lightnessko",
+  "source": "https://freesound.org/people/Lightnessko/sounds/390324",
+  "duration_ms": 2400
+ },
+ {
+  "file": "zk_llaves_2.mp3",
+  "role": "zk_llaves",
+  "query": "keys jingle",
+  "title": "key jingle",
+  "license": "cc0",
+  "creator": "JohnsonBrandEditing",
+  "source": "https://freesound.org/people/JohnsonBrandEditing/sounds/173943",
+  "duration_ms": 38581
+ },
+ {
+  "file": "zk_llaves_3.mp3",
+  "role": "zk_llaves",
+  "query": "keys jingle",
+  "title": "Keys Jingling",
+  "license": "cc0",
+  "creator": "vmgraw",
+  "source": "https://freesound.org/people/vmgraw/sounds/235614",
+  "duration_ms": 8408
  }
 ]

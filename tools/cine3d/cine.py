@@ -8,11 +8,11 @@ KIT = os.environ.get('ZKKIT', os.path.join(os.path.dirname(os.path.abspath(__fil
 f32 = np.float32
 def rgb(h, k=1.0): h = h.lstrip('#'); c = np.array([int(h[i:i+2], 16)/255 for i in (4, 2, 0)], f32)**2.2; return c*k            # BGR lineal
 ease = lambda u: u*u*(3-2*u); clamp = lambda v, a=0., b=1.: max(a, min(b, v)); rnd = lambda i: (math.sin(i*127.1+311.7)*43758.5453) % 1
-CAMS = dict(desierto=(-15, 1.7, 6.2, 26), calle=(-15, 1.7, 6.6, 26), templo=(-15, 1.8, 6.4, 25), palacio=(-15, 1.7, 5.6, 25), mar=(-9.5, 2.0, 6.6, 26), tormenta=(-15, 3.2, 6.0, 26), cueva=(-15, 1.7, 4.6, 25), cima=(-15, 1.5, 6.0, 26), cielo=(-15, 3.2, 7.2, 26), abismo=(-15, 2.0, 5.6, 25), jardin=(-15, 1.7, 5.6, 26), batalla=(-15, 1.7, 5.6, 26), ciudad=(-15, 1.7, 7.4, 25), cuarto=(-7.6, 1.35, 2.3, 27), ciudadela=(-15, 1.7, 6.2, 26))
-BRILLA = dict(templo=.22, palacio=.24, ciudad=.30, mar=.10, cuarto=.10, calle=.06)
+CAMS = dict(rio=(-15, 1.7, 6.4, 26), desierto=(-15, 1.7, 6.2, 26), calle=(-15, 1.7, 6.6, 26), templo=(-15, 1.8, 6.4, 25), palacio=(-15, 1.7, 5.6, 25), mar=(-9.5, 2.0, 6.6, 26), tormenta=(-15, 3.2, 6.0, 26), cueva=(-15, 1.7, 4.6, 25), cima=(-15, 1.5, 6.0, 26), cielo=(-15, 3.2, 7.2, 26), abismo=(-15, 2.0, 5.6, 25), jardin=(-15, 1.7, 5.6, 26), batalla=(-15, 1.7, 5.6, 26), ciudad=(-15, 1.7, 7.4, 25), cuarto=(-7.6, 1.35, 2.3, 27), ciudadela=(-15, 1.7, 6.2, 26))
+BRILLA = dict(rio=.30, templo=.22, palacio=.24, ciudad=.30, mar=.10, cuarto=.10, calle=.06)
 
 for _b in list(CAMS): CAMS[_b+'_baja'] = (-15, .42, 10.2, 21); CAMS[_b+'_alta'] = (-15, 9.5, -3.2, 25)      # contrapicado (poder) y picado (pequeñez)
-AIRE = ('jardin', 'calle', 'desierto', 'batalla', 'ciudadela', 'ciudad', 'abismo', 'cima')          # lugares con cielo: lo que un árbol tapaba se rellena con cielo
+AIRE = ('rio', 'jardin', 'calle', 'desierto', 'batalla', 'ciudadela', 'ciudad', 'abismo', 'cima')          # lugares con cielo: lo que un árbol tapaba se rellena con cielo
 class Mundo:
     def __init__(s, n, luz, d=None):
         d = d or KIT+'/mundos'; wb = os.path.exists(f'{d}/{n}_luz.webp'); a = cv2.imread(f'{d}/{n}_luz.'+('webp' if wb else 'png'), -1); p = cv2.imread(f'{d}/{n}_prof.png', -1) if os.path.exists(f'{d}/{n}_prof.png') else None; a = a if a.shape[2] == 4 else np.dstack([a, np.full(a.shape[:2], 255, a.dtype)]); mx = 65535. if a.dtype == np.uint16 else 255.
@@ -85,7 +85,7 @@ class Pieza:                                                 # secuencia o image
         d = KIT+'/piezas/'+n; F = sorted(glob.glob(d+'_[0-9][0-9].webp')) or [d+'.webp']; s.im = [cv2.imread(f, -1) for f in F]; m = json.load(open(d+'.json')); s.off = m['off']; s.box = m['box']; s.ppm = m['ppm']; s.org = m['org']; s.n = len(s.im); s.c = {}
         if n == 'hierba': s.im = [np.dstack([a[..., :3], (a[..., 3]*np.clip((len(a)-1-np.arange(len(a)))/(len(a)*.30), 0, 1)[:, None]**.8).astype(np.uint8)]) for a in s.im]
     def get(s, i, L, tint):
-        k = (i, tint)
+        k = (i, tint, float(L['fill'].sum()), float(L['rim'].sum()), float(L['rim2'].sum()))
         if k not in s.c:
             a = s.im[i].astype(f32)/255; al = a[..., 3:]; q = a[..., :3]**2; c = q[..., 2:3]*L['rim']+q[..., 1:2]*L['rim2']+q[..., 0:1]*L['fill']
             if len(s.c) > 40: s.c.clear()
@@ -132,8 +132,8 @@ def poner(im, spr, M, o=1., fog=None, ff=0., ocl=None, D=0., add=False, pie=None
 FRENTE = [None]                                            # silueta de lo que queda delante de la palabra gigante
 class A:
     """actor: pieza en el mundo. y crece hacia el fondo. camino=[(t,x,y)], partes=[(t,nombre,vel)] encadena acciones"""
-    def __init__(s, n, x=0, y=0, z=0, e=1., mira=1, vel=24, t0=0, fijo=None, camino=None, partes=None, op=None, luz=None, loop=None, rim=None, giro=0, ref=True, sube=None, brillo=0, esc=None, bate=0, gira=None, veloz=2.6, abre=0, hunde=None):
-        s.hunde = hunde; s.__dict__.update(n=n, x=x, y=y, z=z, e=e, mira=mira, vel=vel, t0=t0, fijo=fijo, camino=camino, partes=partes, op=op, loop=loop, rim=rim, giro=giro, ref=ref, sube=sube, brillo=brillo, esc=esc, bate=bate, gira=gira, veloz=veloz, abre=abre)
+    def __init__(s, n, x=0, y=0, z=0, e=1., mira=1, vel=24, t0=0, fijo=None, camino=None, partes=None, op=None, luz=None, loop=None, rim=None, giro=0, ref=True, sube=None, brillo=0, esc=None, bate=0, gira=None, veloz=2.6, abre=0, hunde=None, lum=None):
+        s.hunde = hunde; s.lum = lum; s.__dict__.update(n=n, x=x, y=y, z=z, e=e, mira=mira, vel=vel, t0=t0, fijo=fijo, camino=camino, partes=partes, op=op, loop=loop, rim=rim, giro=giro, ref=ref, sube=sube, brillo=brillo, esc=esc, bate=bate, gira=gira, veloz=veloz, abre=abre)
     def pinta(s, im, mu, t, fogim):
         n, v, tt = s.n, s.vel, t-s.t0
         if s.partes:
@@ -144,7 +144,7 @@ class A:
         if not q: return
         sx, sy, k, D = q; sc = k*e/P.ppm; o = kf(s.op, t)[0] if s.op else 1.
         if o <= 0 or sc > 6: return
-        L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .8)}; spr = P.get(i, L, s.rim); bx, by = P.box[i]
+        L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .8)}; L = L if not s.lum else {**L, 'fill': rgb(s.lum[0], s.lum[1])}; spr = P.get(i, L, s.rim); bx, by = P.box[i]
         if s.hunde:                                          # se echa en el suelo: baja y las patas quedan bajo el cuerpo
             hh = kf(s.hunde, t)[0]; z -= hh; sy += hh*k*1.0; fila = int(P.org[1]-by-hh*P.ppm/e)
             if hh > 0: spr = spr.copy(); spr[max(0, fila):] = 0
@@ -160,13 +160,13 @@ class A:
 class Cerca:
     """plano cercano: busto, mano, arco, reja, rama... puesto en el CUADRO. x,y = centro/base (0..1), h = alto (1 = pantalla), d = metros al lente (decide desenfoque y paralaje)
     sigue = cuánto acompaña a la cámara (1 = pegado). va=[(t,dx,dy,escala)]. ojos=(color,[(u,v)..],radio)"""
-    def __init__(s, n, x=.5, y=1.02, h=.8, mira=1, d=1.5, vel=6, t0=0, sigue=.93, osc=1., va=None, op=None, rim=None, giro=0, ojos=None, fijo=None, brillo=0, meneo=1.): s.__dict__.update(n=n, x=x, y=y, h=h, mira=mira, d=d, vel=vel, t0=t0, sigue=sigue, osc=osc, va=va, op=op, rim=rim, giro=giro, ojos=ojos, fijo=fijo, brillo=brillo, meneo=meneo)
+    def __init__(s, n, x=.5, y=1.02, h=.8, mira=1, d=1.5, vel=6, t0=0, sigue=.93, osc=1., va=None, op=None, rim=None, giro=0, ojos=None, fijo=None, brillo=0, meneo=1., lum=None): s.lum = lum; s.__dict__.update(n=n, x=x, y=y, h=h, mira=mira, d=d, vel=vel, t0=t0, sigue=sigue, osc=osc, va=va, op=op, rim=rim, giro=giro, ojos=ojos, fijo=fijo, brillo=brillo, meneo=meneo)
     def pinta(s, im, mu, t, fogim, Df=None, ap=0):
         P = pieza(s.n); tt = t-s.t0; o = kf(s.op, t)[0] if s.op else 1.
         if o <= 0: return
         i = s.fijo if s.fijo is not None else int(clamp(tt*s.vel, 0, P.n-1)) if s.n.endswith('_mira') else int(tt*s.vel) % P.n if P.n > 1 else 0; c, c0 = mu.c, mu.c0; g = 1-s.sigue; dx, dy, k = kf(s.va, t) if s.va else (0, 0, 1); d = max(.3, s.d-(c['z']-c0['z'])*g); e = s.d/d*k*c['zoom']/c0['zoom']
         X = W/2+(s.x+dx-.5)*W*e/k-(c['x']-c0['x'])*g*mu.k/d-(c['pan']-c0['pan'])*1.15; Y = H/2+(s.y+dy-.5)*H*e/k+(c['y']-c0['y'])*g*mu.k/d+(c['tilt']-c0['tilt'])*1.15; X += s.meneo*4*math.sin(t*1.1+s.x*9); Y += s.meneo*5*math.sin(t*1.5+s.y*7)
-        sc = s.h*H*e/P.org[1]; L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .7)}; spr = P.get(i, L, s.rim); spr = spr if s.osc == 1 else spr*f32([s.osc]*3+[1]); bx, by = P.box[i]; a = math.radians(s.giro+s.meneo*.35*math.sin(t*.9+s.x*5))+math.atan2(mu.sr, mu.cr); B = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])@np.diag([s.mira*sc, sc]); M = np.hstack([B, (np.array([X, Y])-B@np.array([P.org[0]-bx, P.org[1]-by]))[:, None]])
+        sc = s.h*H*e/P.org[1]; L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .7)}; L = L if not s.lum else {**L, 'fill': rgb(s.lum[0], s.lum[1])}; spr = P.get(i, L, s.rim); spr = spr if s.osc == 1 else spr*f32([s.osc]*3+[1]); bx, by = P.box[i]; a = math.radians(s.giro+s.meneo*.35*math.sin(t*.9+s.x*5))+math.atan2(mu.sr, mu.cr); B = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])@np.diag([s.mira*sc, sc]); M = np.hstack([B, (np.array([X, Y])-B@np.array([P.org[0]-bx, P.org[1]-by]))[:, None]])
         b = min(40, ap*abs(1/d-1/Df)) if Df else 0
         if s.brillo: halo(im, X, Y-s.h*H*e*.55, s.h*H*e*.55, mu.l['rim'], s.brillo*o)
         BORR[0] = b; poner(im, spr, M, o, None, 0); BORR[0] = 0
@@ -207,14 +207,14 @@ RAMPA = np.array([rgb('#ff2a00', .0), rgb('#c01800', .55), rgb('#ff5a0a', 1.5), 
 def _fuego(i, col=None):
     a = _llama()[i]; v = a*4*.999; k = v.astype(int); u = (v-k)[..., None]; R = RAMPA if not col else np.array([rgb(col, q) for q in (0, .4, 1.2, 2.4, 3.6)], f32)+np.array([[0]*3]*4+[[.8]*3], f32); return np.dstack([R[k]*(1-u)+R[k+1]*u, a]).astype(f32)
 class Fuego:
-    def __init__(s, x, y, z=0, e=1., k=1., col=None, luz=1., op=None): s.__dict__.update(x=x, y=y, z=z, e=e, k=k, col=col, luz=luz, op=op)
+    def __init__(s, x, y, z=0, e=1., k=1., col=None, luz=1., op=None, camino=None, giro=0): s.camino = camino; s.giro = giro; s.__dict__.update(x=x, y=y, z=z, e=e, k=k, col=col, luz=luz, op=op)
     def pinta(s, im, mu, t, fogim):
-        q = mu.proy(s.x, s.y, s.z)
+        q = mu.proy(*(kf(s.camino, t) if s.camino else (s.x, s.y)), s.z)
         if not q: return
         x, y, k, D = q; o = s.k*(kf(s.op, t)[0] if s.op else 1)
         if o <= 0: return
         h = 1.6*s.e*k/256; ph = rnd(s.x*3+s.y)*40; f = .86+.10*math.sin(t*17+ph)+.07*math.sin(t*29+ph*2); c = rgb(s.col or '#ff8a30')
-        for j in range(2): i = int(t*26+ph+j*19) % 40; M = np.array([[h*(1-.25*j)*(1 if j else -1), 0, x-(80*h*(1-.25*j)*(1 if j else -1))], [0, h*(1-.22*j), y-250*h*(1-.22*j)]]); poner(im, _fuego(i, s.col), M, o*.85, None, 0, mu.dq, D, add=True)
+        for j in range(2): i = int(t*26+ph+j*19) % 40; M = np.array([[h*(1-.25*j)*(1 if j else -1), 0, x-(80*h*(1-.25*j)*(1 if j else -1))], [0, h*(1-.22*j), y-250*h*(1-.22*j)]]); M = M if not s.giro else cv2.getRotationMatrix2D((x, y), -s.giro, 1)@np.vstack([M, [0, 0, 1]]); poner(im, _fuego(i, s.col), M, o*.85, None, 0, mu.dq, D, add=True)
         halo(im, x, y-.5*s.e*k, 2.6*s.e*k*f, c, .55*o*s.luz*f); halo(im, x, y, 3.4*s.e*k, c, .30*o*s.luz*f, .8*s.e*k)
 class Brasas:                                                # chispas, ceniza, nieve, polvo, plumas de luz: partículas en 3D
     def __init__(s, n=140, col='#ffa040', sube=1.2, cae=0., viento=.5, tam=.018, k=1.6, caja=(6, -11, 22, 9), brilla=True, t0=None, seed=1, vida=None): s.__dict__.update(n=n, col=rgb(col, k), v=sube-cae, w=viento, tam=tam, c=caja, br=brilla, t0=t0, seed=seed)
@@ -222,7 +222,7 @@ class Brasas:                                                # chispas, ceniza, 
         ax, y0, y1, hz = s.c; o = 1 if s.t0 is None else clamp((t-s.t0)*2)
         if o <= 0: return
         for i in range(s.n):
-            a, b, c, d, e = (rnd(i*7.13+j*3.7+s.seed*11) for j in range(5)); z = ((c*hz+t*s.v*(.5+d)) % hz); x = (a-.5)*2*ax+math.sin(t*(.7+e)+i)*.35*abs(s.w)+((t*s.w*(.4+d)) % (2*ax)); x = (x+ax) % (2*ax)-ax; q = mu.proy(x, y0+b*(y1-y0), z)
+            a, b, c, d, e = (rnd(i*7.13+j*3.7+s.seed*11) for j in range(5)); z = ((c*hz+t*s.v*(.5+d)) % hz); x = (a-.5)*2*ax+math.sin(t*(.7+e)+i)*.35*abs(s.w)+((t*s.w*(.4+d)) % (2*ax)); x = (x+ax) % (2*ax)-ax+getattr(s, 'dx', 0); q = mu.proy(x, y0+b*(y1-y0), z)
             if not q: continue
             X, Y, k, D = q; r = max(1.1, s.tam*(.5+e)*k); 
             if D < 3: r = min(r*1.3, 26)
@@ -272,13 +272,13 @@ class Haz:                                                   # columna de luz de
     def pinta(s, im, mu, t, fogim):
         q, p = mu.proy(s.x, s.y, 0), mu.proy(s.x, s.y, s.alto); o = s.k*(kf(s.op, t)[0] if s.op else 1)
         if not q or not p or o <= 0: return
-        c = rgb(s.col) if s.col else mu.l['sol']; Y = mu.gy; u = np.clip((Y-p[1])/(q[1]-p[1]+1e-3), 0, 1.0); cx = p[0]+(q[0]-p[0])*u; w = s.a*(p[2]*.55*(1-u)+q[2]*u); g = np.exp(-np.abs((mu.gx-cx)/np.maximum(w, 1))**2.6)*(Y < q[1]+.12*q[2]*s.a)*(.35+.65*u); n = _t(mu.n2, t*8, -t*20, 1.6, .25); g = g*(.6+.7*n)*o; im += cv2.resize(g.astype(f32), (W, H))[..., None]*c; halo(im, q[0], q[1], s.a*2.1*q[2], c, .55*o, s.a*.5*q[2])
+        c = rgb(s.col) if s.col else mu.l['sol']; Y = mu.gy; u = np.clip((Y-p[1])/(q[1]-p[1]+1e-3), 0, 1.0); cx = p[0]+(q[0]-p[0])*u; w = s.a*(p[2]*.55*(1-u)+q[2]*u); g = np.exp(-np.abs((mu.gx-cx)/np.maximum(w, 1))**2.6)*np.clip((q[1]+.10*q[2]*s.a-Y)/max(4., .30*q[2]*s.a), 0, 1)*(.35+.65*u); n = _t(mu.n2, t*8, -t*20, 1.6, .25); g = g*(.6+.7*n)*o; im += cv2.resize(g.astype(f32), (W, H))[..., None]*c; halo(im, q[0], q[1], s.a*2.1*q[2], c, .55*o, s.a*.5*q[2])
 class Orbe:                                                  # luz que flota: estrella, alma, aliento, lámpara
-    def __init__(s, x=0, y=0, z=1.5, r=.6, col='#ffe0a0', k=2., camino=None, op=None, late=0): s.__dict__.update(x=x, y=y, z=z, r=r, col=rgb(col, k), camino=camino, op=op, late=late)
+    def __init__(s, x=0, y=0, z=1.5, r=.6, col='#ffe0a0', k=2., camino=None, op=None, late=0, nucleo=1.): s.nu = nucleo; s.__dict__.update(x=x, y=y, z=z, r=r, col=rgb(col, k), camino=camino, op=op, late=late)
     def pinta(s, im, mu, t, fogim):
         x, y, z = kf(s.camino, t) if s.camino else (s.x, s.y, s.z); q = mu.proy(x, y, z); o = kf(s.op, t)[0] if s.op else 1
         if not q or o <= 0: return
-        X, Y, k, D = q; p = 1+s.late*math.sin(t*6.283*1.2)**8+.03*math.sin(t*13); halo(im, X, Y, s.r*k*p, s.col, o); halo(im, X, Y, s.r*k*4.5*p, s.col, .22*o); halo(im, X, Y, s.r*.32*k, np.ones(3, f32), 2.5*o)
+        X, Y, k, D = q; p = 1+s.late*math.sin(t*6.283*1.2)**8+.03*math.sin(t*13); halo(im, X, Y, s.r*k*p, s.col, o); halo(im, X, Y, s.r*k*4.5*p, s.col, .22*o); (halo(im, X, Y, s.r*.32*k, np.ones(3, f32), 2.5*o*s.nu) if s.nu else None)
 def alado(n, x, y, e=1., z=0, ala=None, bate=7, rim=None, brillo=0, sep=.06, alto=1.34, veloz=2.2, abre=0, **k):
     """cualquier silueta con alas de plumas que baten"""
     a = ala or e; w = dict(rim=rim, bate=bate, veloz=veloz, abre=abre, ref=False, **{q: k[q] for q in ('camino', 'op', 'sube') if q in k}); c = lambda m: A('ala', x+m*sep*e, y+.12, z+alto*e, a*.62, m, **({**w, 'camino': [(t, X+m*sep*e, Y+.12) for t, X, Y in w['camino']]} if 'camino' in w else w)); return [c(1), c(-1), A(n, x, y, z, e, rim=rim, brillo=brillo, **k)]

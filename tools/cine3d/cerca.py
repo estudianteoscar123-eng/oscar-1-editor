@@ -42,7 +42,7 @@ def busto(n, q, mira, m):
             t = 6.283*j/N; w = 0 if liso else fo*(.030*math.sin(9*t+1.3*math.sin(2*t+1)+z*5)+.017*math.sin(17*t+z*9+2)+.010*math.sin(31*t-z*14)+.012*math.sin(5*t+z*6+ph)); w += .006*fo*math.sin(23*t+z*40) if n == 'moderno' and z < 1.5 else 0; r_.append((-.012+rx*W**.5*(1+w)*math.cos(t), ry*W*(1+w*.8)*math.sin(t), z-.010*fo*math.cos(2*t)))
         rg.append(r_)
     v, c = loft(rg[::-1]); O.append(mesh('manto', v, c)); O.append(tubo([(-.015, 0, 1.50), at(-.025, 0, -.05)], [.066, .060], 24)); neg = negro()
-    if n in ('profeta', 'pueblo'):
+    if n in ('profeta', 'pueblo', 'parca'):
         vl = n == 'pueblo'; cr = ell(at(-.005, 0, -.010), (.070, .082, .118), rot=a); cr.data.materials.append(neg); O.append(cr); rg = []
         for i in range(44):                                 # capucha: del borde de la cara hacia atrás
             s_ = i/43; e = math.sin(min(1, s_*1.25)*1.5708); fx = .098-.255*s_; cz = math.sqrt(max(0, 1-max(0, (s_-.42)/.58)**2.6)); ry, rz = (.080+.036*e)*cz, (.122+.026*e)*cz; r_ = []
@@ -118,7 +118,36 @@ def tela(m):
         u = j/(ny-1)
         for i in range(nx): x = i/(nx-1); v.append((-1.4+x*(1.15+.35*u*u)+.03*math.sin(u*7+x*3), .10*math.sin(x*34+2*math.sin(u*2.2))*(.5+.6*u), 5.3-u*5.6))
     return [mesh('t', v, [(j*nx+i, j*nx+i+1, (j+1)*nx+i+1, (j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)], m)]
-OB = dict(mano_pinta=(lambda m: mano(m, 62, -.02, -.02, .10, 1., True), .62, .05, 1100), mano_toca=(lambda m: mano(m, 38, 0, 0, .16, 1.1), .55, .02, 1100), manos_oran=(oran, .50, -.03, 1000), arco=(arco, 4.9, 2.35, 1500), reja=(reja, 4.9, 2.35, 1400), rama=(rama, 3.0, 1.9, 1200), columna=(columna, 4.9, 2.35, 1200), tela=(tela, 4.9, 2.35, 1200))
+def eslabones(p0, d, n, l=.30, r=.030, w=.085, lado=0):
+    """cadena de hierro: eslabones ovalados que se alternan"""
+    d = V(d).normalized(); a = V((0, 1, 0)); b = d.cross(a).normalized(); O = []; p = V(p0)
+    for i in range(n):
+        s = b*math.cos(.5)+a*math.sin(.5) if (i+lado) % 2 else -b*math.sin(.5)+a*math.cos(.5); q = []
+        for j in range(33): t = 6.283*j/32; q.append(tuple(p+d*(math.copysign(l*.28, math.cos(t))+w*math.cos(t))+s*(w*math.sin(t))))
+        O.append(tubo(q, [r]*33, 10)); p = p+d*(l*.56+2*w-2.2*r)
+    return O
+def aro(c, n, R_, r, k=48): n = V(n).normalized(); a = n.orthogonal().normalized(); b = n.cross(a); return tubo([tuple(V(c)+a*R_*math.cos(6.283*j/k)+b*R_*math.sin(6.283*j/k)) for j in range(k+1)], [r]*(k+1), 12)
+def cadena(m): return eslabones((0, 0, 5.2), (.04, 0, -1), 16, .50, .062, .165)
+def grillete(m):
+    D = V((math.cos(math.radians(72)), 0, math.sin(math.radians(72)))); L = mano(m, 72, .02, .03, .06, .9); c = V((.02, 0, .03))-D*.062; b = c-D*.02+V((.062, -.02, -.02))
+    return L+[aro(c+D*(.012*i), D, .058, .0135) for i in (-1, 0, 1)]+[aro(b, (0, 1, .2), .020, .007)]+eslabones(b+V((.018, 0, -.022)), (.62, -.1, -1), 9, .062, .0072, .020)
+def llave(o, l=.20):                                         # llave antigua que cuelga
+    o = V(o); z = V((0, 0, -1)); x = V((1, 0, 0)); O = [aro(o+z*.026, (0, 1, 0), .026, .0075), tubo([o+z*.05, o+z*(.05+l)], [.0085, .0080], 12), tubo([o+z*.058, o+z*.070], [.014, .014], 12), tubo([o+z*(l-.03), o+z*(l-.02)], [.012, .012], 12)]
+    for k, w in ((.0, .048), (.022, .030), (.044, .050)): bpy.ops.mesh.primitive_cube_add(size=1, location=o+z*(.045+l-k)+x*(w/2)); c = bpy.context.object; c.scale = (w, .012, .015); O.append(c)
+    return O
+def llaves(m):
+    L = mano(m, 128, .06, .06, .62, .5, esp=-1); c = V((-.035, -.050, .075)); O = L+[aro(c, (.15, 1, 0), .052, .006)]
+    for dx, g, l in ((-.026, 17, .19), (.030, -20, .160)):
+        K_ = llave((0, 0, 0), l); a = math.radians(g)
+        for q in K_: q.location = tuple(V((q.location.x*math.cos(a)+q.location.z*math.sin(a), q.location.y, -q.location.x*math.sin(a)+q.location.z*math.cos(a)))+c+V((dx, 0, -.048))); q.rotation_euler = (0, a, 0)
+        O += K_
+    return O
+def trompeta(m):
+    P0, P1 = V((-.95, 0, .05)), V((.62, -.25, 1.05)); n = 60; q = []; r_ = []
+    for i in range(n): u = i/(n-1); c = P0.lerp(P1, u); c.z -= .10*math.sin(u*3.14); q.append(c); r_.append(.022+.018*u+.20*max(0, (u-.72)/.28)**2.6)
+    d = (q[-1]-q[-2]).normalized(); neg = negro(); b = mesh('n', *loft([[tuple(q[-1]-d*.012+(d.orthogonal().normalized()*math.cos(t)+d.cross(d.orthogonal().normalized())*math.sin(t))*(r_[-1]*k)) for t in [6.283*j/40 for j in range(40)]] for k in (.93, .02)])); b.data.materials.append(neg)
+    return [tubo(q, r_, 40), aro(q[-1], d, r_[-1], .010)]+[aro(q[k], q[k+1]-q[k], r_[k]+.006, .009) for k in (3, 14, 30, 41)]+[b]
+OB = dict(cadena=(cadena, 4.9, 2.35, 1300), grillete=(grillete, .62, -.03, 1100), llaves=(llaves, .62, -.03, 1100), trompeta=(trompeta, 1.9, .55, 1200), mano_pinta=(lambda m: mano(m, 62, -.02, -.02, .10, 1., True), .62, .05, 1100), mano_toca=(lambda m: mano(m, 38, 0, 0, .16, 1.1), .55, .02, 1100), manos_oran=(oran, .50, -.03, 1000), arco=(arco, 4.9, 2.35, 1500), reja=(reja, 4.9, 2.35, 1400), rama=(rama, 3.0, 1.9, 1200), columna=(columna, 4.9, 2.35, 1200), tela=(tela, 4.9, 2.35, 1200))
 if __name__ == '__main__':
     import json
     out, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); flt = sys.argv[4:]; ok = lambda a: not flt or any(q in a for q in flt)

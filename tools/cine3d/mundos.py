@@ -46,6 +46,20 @@ def calle():
             if R.random() < .5: caja(fx-sd*.7, y-1.2, 2.9, 1.5, 2.0, .05, w)
             for k in range(R.randint(0, 3)): cil(fx-sd*(.4+k*.45), y-1.9+k*.3, 0, .6+.2*k, .17, .11, a, 10)
     suelo(pr(c=.45, rough=.4, bs=2, spec=.8), 30, amp=.10, fr=1.3); mont(a, 92, 11, seed=8); luces(kb=20000)
+def rio():                                                  # el Éufrates: agua ancha, orillas con juncos y ruinas de Babilonia
+    cam(1.7, 6.4); w = pr(c=.42, rough=.10, bump=.30, bs=.9, vary=.5, spec=1); t = pr(c=.5, bump=.5, bs=5); b = pr(c=.5, bs=1.6, bump=.5)
+    grid(260, 420, lambda u, v: ((u-.5)*34*(1+v*1.6), -14+134*v**1.6, .030*fbm(u*26, v*70)+.016*math.sin(v*420+4*fbm(u*7, v*20))), w)
+    eje = lambda y: 1.4*math.sin(y*.045)*min(1, max(0, (y-8)/30))
+    for sd in (-1, 1): grid(170, 420, lambda u, v, sd=sd: (eje(-14+134*v**1.6)+sd*(5.6+.7*fbm(v*22, sd*3)+u**1.4*46*(1+v)), -14+134*v**1.6, -.25+1.15*min(1, u*7)**.8+3.2*u*max(0, .4+fbm(u*4, v*9, sd))+.10*fbm(u*40, v*90)), t)
+    for i in range(1500):                                   # juncos
+        sd = R.choice((-1, 1)); y = -13+R.random()**1.6*70; x = eje(y)+sd*(5.9+abs(R.gauss(0, .9))); h = R.uniform(.9, 2.3); a = R.gauss(0, .16); T_ = [(x, y, 0), (x+a*h*.4, y, h*.55), (x+a*h, y+R.gauss(0, .1), h)]; v, f = tube(T_, [.022, .017, .004], 5); mesh('j', v, f, t)
+        if i % 4 == 0: v, f = tube([T_[2], (T_[2][0]+a*.1, T_[2][1], T_[2][2]+.16), (T_[2][0]+a*.2, T_[2][1], T_[2][2]+.30)], [.015, .045, .012], 7); mesh('j', v, f, t)
+    for x, y, s_, n in ((-15, 66, 9, 5), (19, 80, 13, 6)):     # zigurats en ruinas
+        for k in range(n): q = s_*(1-k/(n+.6)); caja(x+R.gauss(0, .2), y, s_*.17*(k+.5)*1.5, q*2, q*2, s_*.17*1.5, b, bev=.25)
+        caja(x, y-s_*1.02, s_*.5, s_*.34, s_*.5, s_*1.05, b, bev=.2)
+    for x, y, h in ((-8.8, 6, 5.2), (-9.6, 14, 7.0), (9.2, 11, 6.1), (10.2, 22, 3.6), (-10.5, 27, 6.4), (8.4, 1, 2.4)): cil(x, y, .3, h, .62, .54, b, 16, .03); caja(x, y, .6, 1.7, 1.7, .5, b); caja(x+.08, y, h+.05, 1.0, .9, .35, b, .3, .12)
+    for i in range(12): roca(R.choice((-1, 1))*R.uniform(6.3, 11), R.uniform(-9, 26), R.uniform(.25, .9), t, i, .6)
+    mont(pr(c=.45), 92, 12, seed=11); luces(kb=24000)
 def templo():
     cam(1.8, 6.4, 25); m = pr(c=.6, bs=1.6, bump=.35); e = brillo()
     for sd in (-1, 1):

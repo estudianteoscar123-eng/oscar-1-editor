@@ -16,11 +16,11 @@ class Voz:
                 c += 1
                 if c == k: return s.w[i+len(q)-1]['e'] if fin else s.w[i]['s']
         raise KeyError(f'no encuentro "{p}" #{k}')
-def frases(v, rojo, gig):
+def frases(v, rojo, gig0):
     """corta por sentido (2–5 palabras), casi todo blanco; rojo/gigante solo lo marcado en el guion"""
     F, cur = [], []; R = {}; ct = {}
     for r in rojo: w, _, k = r.partition('#'); R[(norm(w), int(k or 1))] = 1
-    G = {(norm(w.partition('#')[0]), int(w.partition('#')[2] or 1)): 1 for w in gig}; ch = lambda L: sum(len(x['w'])+1 for x in L)
+    gig = [q.partition('#')[0] for q in gig0]; G = {(norm(w.partition('#')[0]), int(w.partition('#')[2] or 1)): 1 for w in gig0}; ch = lambda L: sum(len(x['w'])+1 for x in L)
     def cierra():
         if cur: F.append(list(cur)); cur.clear()
     for i, x in enumerate(v.w):
@@ -38,7 +38,7 @@ def frases(v, rojo, gig):
             m = min(range(1, len(L)), key=lambda k: abs(ch(L[:k])-ch(L[k:]))+(6 if len(L[k-1]['w']) <= 3 else 0)) if len(L) > 1 else 1; a, b = L[:m], L[m:]
         else: a = L
         fin = F[i+1][0]['s'] if i+1 < len(F) else v.fin+.5; fin = min(fin, f[-1]['e']+.9); lim = lambda w: re.sub(r'["“”«»]', '', w).rstrip(',.;:') if not w.endswith(('…', '...')) else re.sub(r'["“”«»]', '', w)
-        out.append(dict(id=i, t=f[0]['s'], fin=fin, ts=[x['s'] for x in L], tg=g and g['s'], gig=g and lim(g['w']).lower(), lineas=[[dict(w=lim(x['w']), r=x['r']) for x in l] for l in (a, b) if l]))
+        out.append(dict(id=i, t=f[0]['s'], fin=fin, ts=[x['s'] for x in L], tg=g and g['s'], gig=g and (lim(g['w']) if any(norm(q) == norm(g['w']) and q[:1].isupper() for q in gig) else lim(g['w']).lower()), lineas=[[dict(w=lim(x['w']), r=x['r']) for x in l] for l in (a, b) if l]))
     return out
 class Subs:
     def __init__(s, F, d): s.F = F; s.d = d; s.c = {}
@@ -127,6 +127,8 @@ class Corto:
                         elif 'demonio' in nm and 'guardia' in nm: ad(ta+.2, 'bestia', -12+near, pan=p, vel=.85)
                         elif 'leon' in nm: ad(ta+.3, 'leon', -9+near, pan=p)
                         elif 'cordero' in nm: ad(ta+.4, 'oveja', -16+near, pan=p)
+                        elif 'quimera' in nm: ad(ta, 'galope', -12+near, loop=1, dur=L-ta, pan=p, ancla='inicio')
+                        elif 'muerte_' in nm: ad(ta, 'casco', -11+near, loop=1, dur=L-ta, pan=p, ancla='inicio')
                         elif 'jinete' in nm or 'caballo' in nm: ad(ta, 'ejercito', -13+near, dur=L-ta, pan=p, ancla='inicio')
         for f in s.F:
             if f['gig']: C.append(dict(t=f['tg'], cat='grave', g=-4)); C.append(dict(t=f['tg'], cat='golpe', g=-7))
