@@ -92,3 +92,6 @@
     Dos tomas seguidas nunca tienen el mismo tamaño y ángulo. Cortometraje "dopamínico": el método de Víctor también manda en lo visual (escena, movimiento, dinamismo).
 41. **Sin render hasta que el usuario lo apruebe (22 dic.):** no se hace ningún video completo (ni de prueba) hasta que él lo diga. Para mostrar avances: SOLO capturas.
     Fabricar piezas del kit sí se puede.
+42. **SL: referente principal = mugix012 (22 dic.):** el usuario quiere su esencia, criterio, guion e ideas (molde y tono, nunca copiar sus frases). Estudio de la cuenta completa: `zk/SL_MUGIX_COMPLETO.md`.
+    Diferencia nuestra: un UNIVERSO propio (anime + Marvel + DC + películas, personajes famosos) con la misma voz, subtítulos y color. El inicio nunca es negro: el cuadro 1 ya es escena en movimiento.
+    Nivel de más de 1000 USD en todo: idea, guion, subtítulos, edición.
