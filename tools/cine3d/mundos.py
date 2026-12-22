@@ -129,16 +129,10 @@ def jardin():
         rg = [[(x+s*(.55*math.sin(q*2.6+sd)+(.62-.42*q+.5*(1-q)**6)*(1+.16*math.sin(5*t+q*3+sd))*math.cos(t)), y+s*((.62-.42*q+.5*(1-q)**6)*(1+.16*math.sin(5*t+q*3))*math.sin(t)), s*q*6.2) for t in [2*math.pi*j/36 for j in range(36)]] for q in [k/18 for k in range(19)]]; v, f = loft(rg); mesh('tr', v, f, m)
         for i in range(24): a = R.uniform(0, 6.28); d = R.random()**.6*3.6; o = inst(b, (x+s*(.3+d*math.cos(a)), y+s*d*math.sin(a)*.8, s*(6.3+R.uniform(-.5, 2.4)-d*.28)), a, s*R.uniform(.7, 1.45))
     for i in range(20): y = R.uniform(-3, 60); sd = R.choice((-1, 1)); arbol(sd*(6+abs(R.gauss(0, 4))+y*.10), y, R.uniform(.75, 1.35), i)
-    arbol(1.2, 24, 1.5, 3); suelo(m, 60, amp=.22, fr=.4); v = [(0, 0, 0), (.035, .02, 0), (.10, .10, .52)]; h = mesh('hierba', v, [(0, 1, 2)], hoja); h.location = (0, -90, 0)
-    for i in range(16000): y = -11+R.random()**1.6*46; x = R.uniform(-1, 1)*(5+y*.5+5); inst(h, (x, y, .05), R.uniform(0, 6.28), R.uniform(.5, 1.5))
+    arbol(1.2, 24, 1.5, 3); suelo(pr('pasto', c=.42, bs=26, bump=.55, vary=.45), 60, amp=.16, fr=.5)
     luces(back=(1, 48, 13), kb=26000)
 def batalla():
     cam(1.7, 5.6, 26); m = pr(c=.42, bs=1.8, bump=.8); suelo(m, 60, amp=.35, fr=.35); mont(m, 92, 13, seed=12); me = pr(c=.6, rough=.35, bs=8, bump=.1)
-    for i in range(130):
-        y = -8+R.random()**1.4*60; x = R.uniform(-1, 1)*(6+y*.55); 
-        if abs(x) < 1.3 and y < 14: continue
-        a, b_ = R.gauss(0, .32), R.gauss(0, .32); L = R.uniform(1.3, 2.7); e_ = (x+a*L, y+b_*L, L); cyl_ = tube([(x, y, -.1), ((x+e_[0])/2, (y+e_[1])/2, L/2), e_], [.028, .028, .024], 7); mesh('l', *cyl_, me)
-        if R.random() < .22: k = R.uniform(.6, 1.1); mesh('bandera', [(e_[0], e_[1], L), (e_[0]+.9*k, e_[1]+.1, L-.12), (e_[0]+.75*k, e_[1], L-.55*k), (e_[0]+.95*k, e_[1]+.1, L-.95*k), (e_[0]-.05, e_[1], L-.85*k)], [(0, 1, 2, 3, 4)], me)
     for i in range(16): roca(R.choice((-1, 1))*R.uniform(2.6, 12), R.uniform(-6, 26), R.uniform(.25, .9), m, i, .6)
     luces()
 def ciudad():

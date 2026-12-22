@@ -51,11 +51,11 @@ def mezcla(cues, dur, voz, out, vid):
         if e in ECO: buses.setdefault(e, np.zeros((N, 2), np.float32))[t0:t0+len(a)] += a*ECO[e][1]*c.get('mojado', 1.)
         rep.append((round(c['t'], 2), c.get('cat'), os.path.basename(f), c.get('g', -8)))
     for e, b in buses.items(): h = ir(ECO[e][0]); seco += np.stack([fftconvolve(b[:, i], h[:, i])[:N] for i in (0, 1)], 1).astype(np.float32)
-    V = lee(voz); v = np.zeros((N, 2), np.float32); v[:min(N, len(V))] = V[:N]; m = np.abs(v).max(1); e = np.sqrt(np.convolve(m[::48]**2, np.ones(120)/120, 'same')); r = float(np.sqrt((e[e > e.max()*.15]**2).mean())); v *= .16/max(r, 1e-4)
-    k = np.clip(e/(e.max()*.30), 0, 1); d = np.zeros_like(k); q = 0.                                                                   # la voz siempre por encima: el sonido baja ~5 dB cuando hablas
+    V = lee(voz); v = np.zeros((N, 2), np.float32); v[:min(N, len(V))] = V[:N]; m = np.abs(v).max(1); e = np.sqrt(np.convolve(m[::48]**2, np.ones(120)/120, 'same')); hay = float(e.max()) > 1e-4; r = float(np.sqrt((e[e > e.max()*.15]**2).mean())) if hay else 1.; v *= .16/max(r, 1e-4)
+    k = np.clip(e/(max(float(e.max()), 1e-4)*.30), 0, 1) if hay else np.zeros_like(e); d = np.zeros_like(k); q = 0.                                                                   # la voz siempre por encima: el sonido baja ~5 dB cuando hablas
     for i, x in enumerate(k): q = x if x > q else q+(x-q)*.0045; d[i] = q
     duck = db(-5.5*np.interp(np.arange(N), np.arange(len(d))*48, d))[:, None]; bd = seco*duck; bp = lambda x: np.diff(np.convolve(x.mean(1)[::3], np.ones(3)/3, 'same')); j = voz.rsplit('.', 1)[0]+'.json'; CL = None
-    if os.path.exists(j):
+    if os.path.exists(j) and hay:
         ws = [w for w in json.load(open(j)) if w['e']-w['s'] > .05]; VB = bp(v)
         def mide(): EB = bp(bd); return [(10*math.log10((float((VB[int(w['s']*16000):int(w['e']*16000)]**2).mean())+1e-12)/(float((EB[int(w['s']*16000):int(w['e']*16000)]**2).mean())+1e-12)), w['w'], w['s'], w['e']) for w in ws]
         q = mide(); ex = np.zeros(N//480+2, np.float32)

@@ -81,7 +81,7 @@ class Corto:
             if tr == 'atravesar':
                 for q in range(m): zz = z*(1+.16*u*q/m); acc = acc+cv2.warpAffine(x, f32([[zz, 0, W/4*(1-zz)], [0, zz, H/4*(1-zz)]]), (W//2, H//2), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)/m
                 im = cv2.resize(acc, (W, H))*(1-.5*u*u)
-            elif tr == 'fuego': g = cv2.resize(_t(_n2(), t*40, t*260, 1.1, .8), (W, H)); yy = np.linspace(1, 0, H, dtype=f32)[:, None]; a = np.clip((g*.55+yy*.75-(1.25-1.35*u))*6, 0, 1)[..., None]; im = im*(1-a)+a*np.array([.10, .45, 1.], f32)*(.7+.5*g[..., None])
+            elif tr == 'fuego': g = cv2.resize(_t(_n2(), t*40, t*260, 1.1, .8), (W, H)); yy = np.linspace(1, 0, H, dtype=f32)[:, None]; a = np.clip((g*.55+yy*.75-(1.25-1.35*u))*6, 0, 1)[..., None]; b = np.clip((g*.55+yy*.75-(1.25-1.35*u))*2.6, 0, 1)[..., None]; hot = np.clip(1-b*1.6, 0, 1); im = im*(1-a)+a*(np.array([.02, .06, .30], f32)*(.4+g[..., None])+hot*np.array([.16, .52, 1.], f32)*(.65+.5*g[..., None]))
         s.S.pinta(im, t, e.op.get('sub', s.sub)); fd = clamp((s.n-2-f)/9); return (np.clip(im*(1 if fd >= 1 else fd), 0, 1)*255+.5).astype(np.uint8)
     # --- sonido automático ---
     def cues(s):

@@ -4,7 +4,13 @@ AQ = os.path.dirname(os.path.abspath(__file__)); T0 = time.time(); seg = lambda:
 def di(x): m = f'[{int(seg())//60}:{int(seg())%60:02d}] {x}'; print(m, flush=True); R.append(m)
 def oye(a):
     voz, txt = a; js = voz.rsplit('.', 1)[0]+'.json'; wav = js[:-5]+'_16k.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', voz, '-ar', '16000', '-ac', '1', wav], check=True); import numpy as np, wave; from faster_whisper import WhisperModel
-    w = wave.open(wav); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)/32768; m = WhisperModel('/tmp/claude-0/asrmodel/small', device='cpu', compute_type='int8', cpu_threads=2); s, _ = m.transcribe(x, language='es', word_timestamps=True, initial_prompt=open(txt).read()[:600]); O = [dict(w=q.word.strip(), s=round(q.start, 2), e=round(q.end, 2)) for z in s for q in z.words]; G = open(txt).read().split(); n = lambda t: re.sub(r'[^a-záéíóúñü0-9]', '', t.lower()); out = []
+    w = wave.open(wav); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)/32768; m = WhisperModel('/tmp/claude-0/asrmodel/small', device='cpu', compute_type='int8', cpu_threads=2); n = lambda t: re.sub(r'[^a-záéíóúñü0-9]', '', t.lower()); G0 = [n(q) for q in open(txt).read().split()]; mejor = (0, [])
+    for k in (dict(), dict(vad_filter=True), dict(condition_on_previous_text=False, temperature=.2), dict(initial_prompt=open(txt).read()[:220])):      # si no coincide con el guion, lo vuelve a oír de otra forma
+        s, _ = m.transcribe(x, language='es', word_timestamps=True, **k); O = [dict(w=q.word.strip(), s=round(q.start, 2), e=round(q.end, 2)) for z in s for q in z.words]; r = difflib.SequenceMatcher(None, [n(q['w']) for q in O], G0, autojunk=False).ratio(); mejor = max(mejor, (r, O), key=lambda q: q[0])
+        if r > .95: break
+    O = mejor[1]
+    if mejor[0] < .90: raise SystemExit(f'ALTO: la voz {voz} no coincide con el guion ({mejor[0]:.0%})')
+    G = open(txt).read().split(); n = lambda t: re.sub(r'[^a-záéíóúñü0-9]', '', t.lower()); out = []
     for op, a, b, c, d in difflib.SequenceMatcher(None, [n(q['w']) for q in O], [n(t) for t in G], autojunk=False).get_opcodes():       # manda la ortografía del guion; manda el tiempo de la voz
         if op == 'equal': out += [dict(O[a+k], w=G[c+k]) for k in range(b-a)]
         elif d > c:

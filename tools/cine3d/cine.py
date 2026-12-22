@@ -11,17 +11,22 @@ ease = lambda u: u*u*(3-2*u); clamp = lambda v, a=0., b=1.: max(a, min(b, v)); r
 CAMS = dict(desierto=(-15, 1.7, 6.2, 26), calle=(-15, 1.7, 6.6, 26), templo=(-15, 1.8, 6.4, 25), palacio=(-15, 1.7, 5.6, 25), mar=(-9.5, 2.0, 6.6, 26), tormenta=(-15, 3.2, 6.0, 26), cueva=(-15, 1.7, 4.6, 25), cima=(-15, 1.5, 6.0, 26), cielo=(-15, 3.2, 7.2, 26), abismo=(-15, 2.0, 5.6, 25), jardin=(-15, 1.7, 5.6, 26), batalla=(-15, 1.7, 5.6, 26), ciudad=(-15, 1.7, 7.4, 25), cuarto=(-7.6, 1.35, 2.3, 27), ciudadela=(-15, 1.7, 6.2, 26))
 BRILLA = dict(templo=.22, palacio=.24, ciudad=.30, mar=.10, cuarto=.10, calle=.06)
 
+AIRE = ('jardin', 'calle', 'desierto', 'batalla', 'ciudadela', 'ciudad', 'abismo', 'cima')          # lugares con cielo: lo que un árbol tapaba se rellena con cielo
 class Mundo:
     def __init__(s, n, luz, d=None):
-        d = d or KIT+'/mundos'; wb = os.path.exists(f'{d}/{n}_luz.webp'); a = cv2.imread(f'{d}/{n}_luz.'+('webp' if wb else 'png'), -1); p = cv2.imread(f'{d}/{n}_prof.png', -1); mx = 65535. if a.dtype == np.uint16 else 255.
+        d = d or KIT+'/mundos'; wb = os.path.exists(f'{d}/{n}_luz.webp'); a = cv2.imread(f'{d}/{n}_luz.'+('webp' if wb else 'png'), -1); p = cv2.imread(f'{d}/{n}_prof.png', -1) if os.path.exists(f'{d}/{n}_prof.png') else None; a = a if a.shape[2] == 4 else np.dstack([a, np.full(a.shape[:2], 255, a.dtype)]); mx = 65535. if a.dtype == np.uint16 else 255.
         a = cv2.resize(a, (PW, PH), interpolation=cv2.INTER_AREA if a.shape[1] > PW else cv2.INTER_CUBIC).astype(f32)/mx; a = np.clip(a, 0, 1); a = np.dstack([a[..., :3]**2, a[..., 3]]) if wb else a; al = a[..., 3]
         if p is None: yy = np.linspace(0, 1, PH, dtype=f32)[:, None]; z = np.repeat(np.clip(9/np.clip(np.abs(yy-.60), .05, 1), 14, 90), PW, 1).astype(f32); em = np.zeros_like(z)
         else: p = cv2.resize(p, (PW, PH), interpolation=cv2.INTER_NEAREST if p.shape[1] == PW else cv2.INTER_LINEAR).astype(f32)/65535; z = np.where(p[..., 3] > .5, p[..., 2]*160, 160).astype(f32); em = p[..., 1]*(p[..., 3] > .5)
         y0, h, lk, ln = CAMS[n]; fw = np.array([0, 6-y0, lk-h], float); fw /= np.linalg.norm(fw); s.o = np.array([0, y0, h]); s.F = fw; s.R = np.array([1., 0, 0]); s.U = np.cross(s.R, fw); s.f = ln/36*PH; s.n = n; s.l = luz
         s.z = z; L = luz; fog = 1-np.exp(-np.maximum(0, z-L['nz'])/L['nd']); s.fog = fog; al3 = al[..., None]
         s.base = ((a[..., 1:2]*L['lado']+a[..., 0:1]*L['luna'])*al3+al3*L['amb'])*(1-fog[..., None]); s.key = a[..., 2]*al*(1-fog); s.em = em*np.exp(-np.maximum(0, z-20)/90); s.sky = (1-al).astype(f32); s.fz = (fog*al).astype(f32)
-        s.pack = cv2.merge([s.key.astype(f32), s.em.astype(f32), s.sky, s.fz]); s.base = s.base.astype(f32); s.zq = cv2.resize(z, (PW//2, PH//2), interpolation=cv2.INTER_NEAREST).astype(f32)
+        s.pack = cv2.merge([s.key.astype(f32), s.em.astype(f32), s.sky, s.fz]); s.base = s.base.astype(f32); s.zq = s.limpia_z(z)
         gy, gx = np.mgrid[0:H//Q, 0:W//Q].astype(f32); s.gx, s.gy = gx*Q+(Q-1)/2, gy*Q+(Q-1)/2; s.n1 = _n(1); s.n2 = _n(2)
+    def limpia_z(s, z):
+        """suelo = plano exacto (no se raya al avanzar); bordes finos (lanzas, ramas) con un margen para que no salgan dentados"""
+        v = s.F[2]-s.U[2]*(np.arange(PH, dtype=f32)[:, None]-PH/2)/s.f; D = np.where(v < -.004, -s.o[2]/np.minimum(v, -.004), 1e6).astype(f32); q = 1.0 if s.n in ('mar', 'cueva', 'cielo', 'cima', 'tormenta', 'abismo') else .30; z = np.where((np.abs(z-D) < .30*D) & (q < 1), D, z).astype(f32) if q < 1 else z
+        e = cv2.erode(z, np.ones((9, 9))); return cv2.resize(np.where(z-e > .14*z, e, z), (PW//2, PH//2), interpolation=cv2.INTER_NEAREST).astype(f32)
     def cam(s, c):
         """c: x,y,z (m derecha, arriba, adelante), pan,tilt (px), zoom, rot (grados)"""
         s.c = c; v = np.array([c.get('x', 0), c.get('z', 0), c.get('y', 0)], float); s.T = [float(v@s.R), float(v@s.U), float(v@s.F)]; s.k = float(s.f*.75*c.get('zoom', 1)); r = math.radians(c.get('rot', 0)); s.cr, s.sr = math.cos(r), math.sin(r); s.px, s.py = c.get('pan', 0), c.get('tilt', 0)
@@ -34,13 +39,16 @@ class Mundo:
         ax, ay = s.gx-W/2, s.gy-H/2; a = ax*s.cr+ay*s.sr+s.px; b = -ax*s.sr+ay*s.cr-s.py; ux, uy = a/s.k, -b/s.k; T = s.T; f = s.f; cx, cy = PW/2, PH/2
         P = lambda e: ((cx+(ux*e+T[0])/(e+T[2])*f)/2-.25, (cy-(uy*e+T[1])/(e+T[2])*f)/2-.25)
         Z = lambda x, y: cv2.remap(s.zq, x, y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+        s.nod = None
         if max(map(abs, T)) < 1e-4: x, y = P(np.full_like(ux, 30.)); e = Z(x, y)
-        else:                                                # recorre el rayo de cerca a lejos y se detiene en la primera superficie: nada se derrite
-            E = np.geomspace(.9, 158, 34).astype(f32); hi = np.full_like(ux, 158.); lo = np.full_like(ux, 158.); ok = np.zeros(ux.shape, bool); pv = .5
+        else:
+            th = .88 if s.n in AIRE else .60                 # recorre el rayo de cerca a lejos y se detiene en la primera superficie: nada se derrite
+            E = np.geomspace(.9, 158, 64 if s.n in AIRE else 46).astype(f32); hi = np.full_like(ux, 158.); lo = np.full_like(ux, 150.); ok = np.zeros(ux.shape, bool); fb = np.zeros(ux.shape, bool); fh = hi.copy(); pv = .5
             for q in E:
-                q = float(q); x, y = P(q); h = (Z(x, y) <= q+T[2]) & ~ok; hi[h] = q; lo[h] = pv; ok |= h; pv = q
+                q = float(q); x, y = P(q); z = Z(x, y); g = q+T[2]; b_ = z <= g; h = b_ & (z >= g*th) & ~ok; hi[h] = q; lo[h] = pv; ok |= h; r = b_ & ~fb; fh[r] = q; fb |= r; pv = q                     # si el rayo pasa POR DETRÁS de algo fino, sigue de largo (no deja estelas)
                 if ok.all(): break
-            for _ in range(5): m = (lo+hi)*.5; x, y = P(m); h = Z(x, y) <= m+T[2]; hi = np.where(h, m, hi); lo = np.where(h, lo, m)
+            r = ~ok & fb; s.nod = r & (s.gy < s.hor()-6) if s.n in AIRE else None; hi[r] = fh[r]; lo[r] = fh[r]*.9
+            for _ in range(5): m = (lo+hi)*.5; x, y = P(m); z = Z(x, y); g = m+T[2]; h = (z <= g) & (z >= g*th); hi = np.where(h, m, hi); lo = np.where(h, lo, m)
             e = hi
         s.dq = np.maximum(e, .3).astype(f32); em = cv2.medianBlur(s.dq, 5); s.dq = em; x, y = P(em); return cv2.resize(cv2.merge([x*2+.5, y*2+.5]).astype(f32), (W, H), interpolation=cv2.INTER_LINEAR)
     def fondo(s, t, fk=1., fe=1.):
@@ -51,6 +59,7 @@ class Mundo:
         g = (np.exp(-r*3.4)*.42+np.exp(-(r*r)/.018)*.55)*L['ksol']*fk; hy = np.clip((s.gy-sy)/H+.5, 0, 1.2); S = L['cielo']*(1-.55*hy)[..., None]+L['horiz']*np.exp(-((s.gy-s.hor())/(H*.20))**2)[..., None]*.8+L['sol']*(g*(.72+.5*n))[..., None]+L['nube']*(n*(.35+1.3*np.exp(-r*2.2)))[..., None]
         s.atm = S.astype(f32); SS = cv2.resize(s.atm, (W, H), interpolation=cv2.INTER_LINEAR)
         im += k[..., None]*(L['key']*fk); im += e[..., None]*(L['emis']*fe); mk = np.clip(sk+fz, 0, 1)[..., None]; im = im*(1-sk[..., None])+SS*mk
+        if s.nod is not None and s.nod.any(): nd = cv2.resize(cv2.GaussianBlur(cv2.dilate(s.nod.astype(f32), np.ones((3, 3))), (0, 0), .8), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; im = im*(1-nd)+SS*nd
         if L['disco'] > 0:
             R = L['disco']*W*s.c.get('zoom', 1); x0, x1, y0, y1 = int(max(0, sx-R-3)), int(min(W, sx+R+3)), int(max(0, sy-R-3)), int(min(H, sy+R+3))
             if x1 > x0 and y1 > y0: yy, xx = np.mgrid[y0:y1, x0:x1].astype(f32); d = np.clip(R-np.hypot(xx-sx, yy-sy)+.5, 0, 1)*sk[y0:y1, x0:x1]; tx = .80+.35*_t(s.n2, 0, 0, .5, .5, (y1-y0, x1-x0)); im[y0:y1, x0:x1] = im[y0:y1, x0:x1]*(1-d[..., None])+(L['sol']*.95)*(d*tx)[..., None]
@@ -73,6 +82,7 @@ PPM, SUE = 900/2.62, (1.22+1.31)*900/2.62
 class Pieza:                                                 # secuencia o imagen reiluminable (R der, G izq, B frente, A)
     def __init__(s, n):
         d = KIT+'/piezas/'+n; F = sorted(glob.glob(d+'_[0-9][0-9].webp')) or [d+'.webp']; s.im = [cv2.imread(f, -1) for f in F]; m = json.load(open(d+'.json')); s.off = m['off']; s.box = m['box']; s.ppm = m['ppm']; s.org = m['org']; s.n = len(s.im); s.c = {}
+        if n == 'hierba': s.im = [np.dstack([a[..., :3], (a[..., 3]*np.clip((len(a)-1-np.arange(len(a)))/(len(a)*.30), 0, 1)[:, None]**.8).astype(np.uint8)]) for a in s.im]
     def get(s, i, L, tint):
         k = (i, tint)
         if k not in s.c:
@@ -198,7 +208,7 @@ class Onda:                                                  # onda expansiva / 
         if not 0 <= u < 2.2 or not q: return
         x, y, k, D = q
         if u < 1: e = 1-(1-u)**3; g = np.zeros((H//2, W//2), f32); R = e*s.r*k/2; cv2.ellipse(g, (int(x/2), int(y/2)), (int(R)+1, int(R*.22)+1), 0, 0, 360, 1., max(2, int(22*(1-u)*k/200)), cv2.LINE_AA); g = cv2.GaussianBlur(g, (0, 0), 7+16*u)*(.55+.9*_t(_n(2), t*90, u*200, 2.2, 1.2, (H//2, W//2))); im += cv2.resize(g, (W, H))[..., None]*(s.col*.42*(1-u)**1.4)
-        for i in range(int(34*s.polvo)): a = rnd(i*3.3)*6.283; v = .4+rnd(i*7.7); e = 1-math.exp(-u*2.2*v); h = rnd(i*5.1); X = x+math.cos(a)*e*s.r*.75*k; Y = y-(h*.9*e+.10)*k*s.r*.22+math.sin(a)*e*s.r*.13*k; halo(im, X, Y, (.18+.5*e)*k*(.6+h), s.col, .13*max(0, 1-u/2.2)**2*min(1.3, s.polvo))
+        for i in range(int(34*s.polvo)): a = rnd(i*3.3)*6.283; v = .4+rnd(i*7.7); e = 1-math.exp(-u*2.2*v); h = rnd(i*5.1); X = x+math.cos(a)*e*s.r*.75*k; Y = y-(h*.9*e+.10)*k*s.r*.22+math.sin(a)*e*s.r*.13*k; halo(im, X, Y, (.18+.5*e)*k*(.6+h), s.col, .13*max(0, 1-u/2.2)**2*min(1.3, s.polvo)*min(1, s.r/6))
 class Destello:
     def __init__(s, t, col='#ffffff', k=1.2, dur=.35): s.__dict__.update(t=t, col=rgb(col, k), dur=dur)
     def pinta(s, im, mu, t, fogim):
@@ -243,6 +253,12 @@ class Marco:                                                 # puerta con luz c�
         for i in range(11):
             if p > .2+.07*i: x = -.8+1.6*rnd(i*3.1); L = (.12+.42*rnd(i*5.3))*clamp((p-.2-.07*i)*3); cv2.line(m, P(x, 2.52), P(x, 2.50-L), 1., max(1, w//4), cv2.LINE_AA)
         m = cv2.resize(m, (W, H))[..., None]*(.72+.28*_t(_n(1), 0, 0, 2.5, 2.5, (H, W))[..., None]); im *= 1-.94*m; im += m*np.array([.005, .003, .20], f32)*(1+.35*f)
+def regado(n, k, y0, y1, ancho=6., pas=1.2, e=(.8, 1.2), seed=1, bate=0, abre=.34):
+    """siembra una pieza por el suelo (hierba, lanzas) con pasillo libre al centro"""
+    r = np.random.default_rng(seed); L = []
+    for i in range(k):
+        y = y0+(y1-y0)*r.random()**1.3; w = ancho+(y+15)*abre; x = r.uniform(pas, w)*r.choice([-1, 1]); L.append(A(n, x, y, e=r.uniform(*e), mira=int(r.choice([-1, 1])), ref=False, bate=bate, veloz=r.uniform(1.2, 2.2)))
+    return L
 class Multitud:                                              # muchas siluetas en filas, cada una con su ritmo
     def __init__(s, n, filas=8, y0=2, y1=30, ancho=1.15, pas=0., x0=0, mira=1, seed=1, vel=16, jit=.22, lados=False, camina=0., rim=None, cx=0.):
         r = np.random.default_rng(seed); ns = n if isinstance(n, (list, tuple)) else [n]; s.a = []
@@ -278,6 +294,7 @@ class Escena:
         for a, k in [(q if isinstance(q, tuple) else (q, 1.)) for q in s.tiembla]:
             d = t-a
             if 0 <= d < .8: e = 26*k*math.exp(-d*6); c['pan'] += e*math.sin(d*71); c['tilt'] += e*math.cos(d*83); c['rot'] += .035*e*math.sin(d*57)
+        c['y'] = max(c['y'], -.02-.22*max(0., c['z'])); falta = max(0., 1-abs(c['z'])/3.5); c['zoom'] = max(c['zoom'], 1.0)*(1.025+falta*(abs(c['tilt'])/900+abs(c['pan'])/520+abs(c['y'])*.075+abs(c['x'])*.10+abs(c['rot'])*.022))                    # nunca se ve el borde del lugar
         mu.cam(c); fk = 1+s.parp*(.5*math.sin(t*17)+.3*math.sin(t*31)); im = mu.fondo(t, kf(s.ck, t)[0] if s.ck else 1., fk*(kf(s.emk, t)[0] if s.emk else 1.)); mu.niebla(im, t, s.vapor); fog = cv2.resize(mu.atm*.8+mu.l['horiz']*.25, (W, H), interpolation=cv2.INTER_LINEAR); L = []
         for q in s.cosas: L += q.lista(t) if isinstance(q, Multitud) else [q]
         def yy(q): return (kf(q.camino, t)[1] if getattr(q, 'camino', None) and not isinstance(q, Orbe) else getattr(q, 'y', -99))

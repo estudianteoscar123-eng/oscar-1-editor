@@ -89,10 +89,21 @@ def tumba(m):
 def puerta(m):                                               # casa con marco: la abertura queda transparente
     def cj(x, z, a, c, b=.5, y=0): bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z)); o = bpy.context.object; o.scale = (a, b, c); bpy.ops.object.transform_apply(scale=True, location=False, rotation=False); w = o.modifiers.new('b', 'BEVEL'); w.width = .03; w.segments = 2; o.data.materials.append(m); return o
     return [cj(-1.55, 1.75, 1.7, 3.5), cj(1.55, 1.75, 1.7, 3.5), cj(0, 3.0, 1.5, 1.0), cj(0, 3.62, 5.1, .28, .7), cj(-.80, 1.25, .20, 2.5, .62, -.06), cj(.80, 1.25, .20, 2.5, .62, -.06), cj(0, 2.56, 1.95, .22, .62, -.06)]+[cj(-1.8+i*.9, 3.32, .14, .14, .9, -.1) for i in range(5)]
+def lanzas(m):
+    O = []
+    for i in range(6): x = -1.1+i*.44+R.gauss(0, .1); a, b, L = R.gauss(0, .24), R.gauss(0, .2), R.uniform(1.7, 2.8); e = V3(x+a*L, b*L, L); O += [T([(x, 0, -.05), V3(x, 0, 0).lerp(e, .5), e], [.024, .024, .02], 7), T([e, e+(e-V3(x, 0, 0)).normalized()*.10, e+(e-V3(x, 0, 0)).normalized()*.34], [.02, .045, .002], 6)]
+    e = V3(.35, 0, 2.7); v = [tuple(e+V3(u*1.15, .10*math.sin(u*5), -.06-w*.8-.14*u*u-.10*math.sin(u*4+w)-(.16*(w > .9)*math.sin(u*11)))) for w in [i/10 for i in range(11)] for u in [j/16 for j in range(17)]]; O += [T([(.35, 0, -.05), (.35, 0, 2.85)], [.028, .026], 7), mesh('b', v, [(j*17+i, j*17+i+1, (j+1)*17+i+1, (j+1)*17+i) for j in range(10) for i in range(16)], m)]; return O
+def hierba(m):
+    v = []; f = []
+    for i in range(420):
+        x, y = R.uniform(-1.5, 1.5), R.uniform(-.35, .35); h = R.uniform(.22, .75)*(1-.35*(abs(x)/1.5)**2); a = R.gauss(0, .30); w = R.uniform(.010, .020); k = len(v)
+        for q in range(5): u = q/4; c = (x+a*h*u*u, y, h*u); v += [(c[0]-w*(1-u), c[1], c[2]), (c[0]+w*(1-u), c[1], c[2])]
+        f += [(k+2*q, k+2*q+1, k+2*q+3, k+2*q+2) for q in range(4)]
+    return [mesh('h', v, f, m)]
 B = {  # nombre: (cuadros, función, tamaño m, centro z, az, px)
  'dragon_loop': (18, dragon, 10.4, 3.6, -34, 1000), 'dragon_frente_loop': (18, dragon, 9.0, 3.4, 58, 1000), 'leviatan_loop': (18, leviatan, 8.2, 2.2, -14, 1000), 'serpiente_loop': (16, serpiente, 3.6, 1.45, -24, 800), 'serpiente_frente_loop': (16, serpiente, 3.6, 1.45, 66, 800),
  'leon_quieto': (12, lambda m, q: cuadru('leon')(m, q, .06), 3.0, .85, -24, 760), 'leon_caminar': (18, cuadru('leon'), 3.0, .85, -24, 760), 'cordero_quieto': (12, lambda m, q: cuadru('cordero')(m, q, .04), 1.9, .55, -24, 640), 'cordero_caminar': (16, cuadru('cordero'), 1.9, .55, -24, 640), 'lobo_correr': (14, lambda m, q: cuadru('lobo')(m, q, 1.7), 2.8, .7, -20, 700), 'buey_caminar': (18, cuadru('buey'), 3.8, 1.0, -24, 700), 'caballo_correr': (14, lambda m, q: cuadru('caballo')(m, q, 1.6), 4.0, 1.3, -20, 800), 'jinete_correr': (14, jinete, 4.8, 1.7, -20, 900),
- 'ala': (1, ala_pluma, 8.4, 1.7, 0, 1100), 'espada_clavada': (1, obj(espada_o), 2.2, .95, -30, 600), 'cruz': (1, obj(cruz), 4.2, 1.9, -22, 800), 'arca_alianza': (1, obj(arca), 3.4, 1.05, -28, 900), 'trono': (1, obj(trono), 4.4, 2.0, -20, 900), 'barca': (1, obj(barca), 8.0, 1.5, -30, 1000), 'rollo': (1, obj(rollo), 2.2, .75, -12, 700), 'corona': (1, obj(corona), 1.6, .3, -20, 700), 'fruto': (1, obj(fruto), 1.6, .6, -20, 600), 'tumba': (1, obj(tumba), 7.0, 1.6, -14, 1000), 'puerta': (1, obj(puerta), 5.6, 1.9, 0, 1000),
+ 'ala': (1, ala_pluma, 8.4, 1.7, 0, 1100), 'espada_clavada': (1, obj(espada_o), 2.2, .95, -30, 600), 'cruz': (1, obj(cruz), 4.2, 1.9, -22, 800), 'arca_alianza': (1, obj(arca), 3.4, 1.05, -28, 900), 'trono': (1, obj(trono), 4.4, 2.0, -20, 900), 'barca': (1, obj(barca), 8.0, 1.5, -30, 1000), 'rollo': (1, obj(rollo), 2.2, .75, -12, 700), 'corona': (1, obj(corona), 1.6, .3, -20, 700), 'fruto': (1, obj(fruto), 1.6, .6, -20, 600), 'tumba': (1, obj(tumba), 7.0, 1.6, -14, 1000), 'puerta': (1, obj(puerta), 5.6, 1.9, 0, 1000), 'lanzas': (1, obj(lanzas), 4.2, 1.6, -12, 900), 'hierba': (1, obj(hierba), 3.4, .5, 0, 900),
 }
 if __name__ == '__main__':
     import json; out, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); flt = sys.argv[4:]; J = [(a, i) for a in B if not flt or any(q in a for q in flt) for i in range(B[a][0])][k::n]; last = None; os.makedirs(out, exist_ok=True)
