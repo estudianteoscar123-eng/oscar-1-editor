@@ -258,3 +258,5 @@ CORRECCIÓN: la columna "Compartidos" de la tabla de arriba estaba inflada. Real
 [94] servimos como ejemplo de cristo y subundad logrando cambiar los corazones incluso de
 [99] quienes llevaban una vida de odio pues el verdadero poder de un guerrero no está en
 [104] la violencia de su espada sino en la bondad de su corazón
+
+**22 dic. (usuario):** el referente PRINCIPAL de SL es mugix012: quiere su esencia, criterio, guion e ideas. Ver GUIONES_SL_22dic_mugix.md.
