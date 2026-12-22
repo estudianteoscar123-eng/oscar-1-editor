@@ -83,3 +83,5 @@
     1000 USD y nunca hecha por IA. La estrategia se presenta y se aprueba antes de producir.
 38. **SL: formato y cantidad (21 dic.; corrige la 37):** 2 videos diarios = **14 por semana** (14 ideas, 14 guiones). Formato: SOLO el usuario a cámara + escenas de anime;
     NO escenas 3D de cine en SL (no aprobado). NO usar ni pedir experiencias personales del usuario; nunca inventarlas. El foco es el contenido.
+    **Kit terminado y medido (22 dic.):** ensayo con reloj de 2 videos completos (80 s y 71 s, 60 escenas ya escritas): 15 min 13 s desde las voces hasta los 2 archivos.
+    NO incluye escribir las escenas de un guion nuevo: eso se hace ANTES de pedir la voz. Uso: `tools/cine3d/entrega.py`.

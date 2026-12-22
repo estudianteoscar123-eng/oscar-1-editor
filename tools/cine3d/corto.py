@@ -140,7 +140,7 @@ from cine import _n
 _n2 = lambda: _n(2)
 def carga(nom, js): sys.path.insert(0, AQ+'/videos'); m = importlib.import_module(nom); return m.corto(Voz(js))
 def _parte(a):
-    nom, js, d, f0, f1, out = a; c = carga(nom, js); c.S = Subs(c.F, d); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-crf', '15', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', out], stdin=subprocess.PIPE)
+    nom, js, d, f0, f1, out = a; c = carga(nom, js); c.S = Subs(c.F, d); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-crf', '21', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', out], stdin=subprocess.PIPE)
     if f0 == 0: x = c.cuadro(int(c.mini*FPS)).tobytes(); p.stdin.write(x); p.stdin.write(x)                                          # portada: 2 cuadros
     for f in range(f0, f1): p.stdin.write(c.cuadro(f).tobytes())
     p.stdin.close(); p.wait(); return out

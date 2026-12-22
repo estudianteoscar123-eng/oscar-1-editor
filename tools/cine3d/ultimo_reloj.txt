@@ -1,0 +1,8 @@
+[0:00] llegan las voces
+[0:21] palabras con su tiempo: 225 palabras (99% igual al guion), 177 palabras (99% igual al guion)
+[0:49] escenas acomodadas a la voz y subtítulos listos (60 escenas); render en marcha
+[8:05] ensayo_egipto: video terminado
+[14:11] ensayo_serpiente: video terminado
+[14:45] ensayo_egipto: 80.4 s, volumen -11.6 LUFS, pico -1.0 dB, voz 21.4 dB sobre efectos, negros: [('43.1667', '44.4667')]
+[15:13] ensayo_serpiente: 71.5 s, volumen -11.6 LUFS, pico -0.2 dB, voz 20.7 dB sobre efectos, negros: ninguno
+[15:13] LISTO
