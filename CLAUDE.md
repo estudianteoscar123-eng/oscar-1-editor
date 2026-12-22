@@ -90,3 +90,5 @@
     10 millones en UN video = misión cumplida (plazo del usuario: menos de 20 días desde el 22 dic.). 2 videos diarios = 2 oportunidades, cada uno se hace como si fuera el único.
 40. **Planos (22 dic., APROBADO):** todo video ZK usa 3 planos (cerca, medio, fondo), enfoque que cambia, primeros planos, detalles, contrapicado, picado y sobre el hombro.
     Dos tomas seguidas nunca tienen el mismo tamaño y ángulo. Cortometraje "dopamínico": el método de Víctor también manda en lo visual (escena, movimiento, dinamismo).
+41. **Sin render hasta que el usuario lo apruebe (22 dic.):** no se hace ningún video completo (ni de prueba) hasta que él lo diga. Para mostrar avances: SOLO capturas.
+    Fabricar piezas del kit sí se puede.
