@@ -372,3 +372,7 @@ Ley real: EL SER MÁS PODEROSO O ATERRADOR DE LA BIBLIA, como la Biblia lo descr
 Pierde: repetir tema (Leviatán 2 = 5k, un solo ángel 2 = 3k), portadas recargadas (diez cuernos, escorpión, querubines), humanos y objetos.
 
 - **Escenas ZK (21 dic.):** el usuario quiere dejar el estilo de "dibujitos". Va a subir al Drive referencias del estilo nuevo; al llegar, estudiarlas cuadro a cuadro y replicarlo antes del próximo video.
+
+## Resultados 22 dic. (captura FB)
+Un solo ángel 76,4 mil · dragón pierde 59,8 mil · "lo ve" (ángel blanco) 57,9 mil · Jacob 1.296 · Egipto/destructor 1.291 · serpiente del Edén 1.088 · querubines 931 · Nefilim 872 · Arca 650.
+Egipto y la serpiente llevaban ~1 día: aún sin veredicto, pero van como los que pierden. Portadas ganadoras: figura de luz blanca. El destructor era una capucha negra.
