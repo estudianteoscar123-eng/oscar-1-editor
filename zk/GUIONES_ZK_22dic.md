@@ -41,3 +41,8 @@ Si perdiste a alguien, o te da miedo perderlo, guarda esto:
 la Muerte es fuerte, pero no tiene la última palabra.
 La última la tiene Jesús.
 El único que entró en su casa… y salió con las llaves.
+
+## ENTREGADOS 22 dic. (aprobados por el usuario, voces 21 dic. 23:55)
+- ZK60 `angeles_eufrates` 55,8 s · ZK61 `muerte_jinete` 66,7 s. Reloj real desde las voces: ~52 min (incluye escribir 61 tomas, piezas nuevas del kit y correcciones; el render de los 2 = 11 min).
+- Para bajar de 30 min: escenas escritas y piezas nuevas listas ANTES de pedir la voz.
+- Revisar siempre: ángulos `_alta` empiezan con z ≥ 0 (si no, rayas abajo); T('palabra') busca la primera vez que aparece, usar el número si se repite; `parche.py` rehace solo los tramos con error.

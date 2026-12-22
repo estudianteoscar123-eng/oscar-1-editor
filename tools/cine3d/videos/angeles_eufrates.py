@@ -25,7 +25,7 @@ def corto(T):
         E.append((a, Escena(mundo, luz, L, cam, cosas, **k), tr, o)); return L
     W_ = lambda p, k=1: T(p, k)-N[i[0]]
     # 0 GANCHO · contrapicado: el ángel de luz tira de sus cadenas, empujón de cámara
-    e('rio_baja', noche(pos=(.5, .56), ksol=.6), [(0, dict(z=1.2, x=.3)), (.35, dict(z=5.2)), (1.4, dict(z=6.4))], ang(0, 9, 5.2, bate=9, k=1.15)+[Brasas(120, '#dfeaff', .8), Destello(.03, '#cfe0ff', .8, .3), Onda(.10, 0, 9, r=11, dur=1.1, col='#cfe0ff', polvo=0)], foco=22, tiembla=[(.04, 1.6), (.62, .7)], vapor=1.2)
+    e('rio_baja', noche(pos=(.5, .56), ksol=.6), [(0, dict(z=1.2, x=.3)), (.35, dict(z=5.2)), (1.4, dict(z=6.4))], ang(0, 9, 5.2, bate=9, k=1.15)+[Brasas(120, '#dfeaff', .8), Destello(.03, '#cfe0ff', .28, .22), Onda(.10, 0, 9, r=11, dur=1.1, col='#cfe0ff', polvo=0)], foco=22, tiembla=[(.04, 1.6), (.62, .7)], vapor=1.2)
     # 1 DETALLE · la muñeca encadenada, se tensa
     e('rio', noche(ksol=.3), (dict(z=2), dict(z=3.4)), ang(1.5, 12, 4.2), foco=[(0, 1.5), (1.1, 1.5), (1.7, 26)], cerca=[Cerca('grillete', .40, 1.02, .80, d=1.5, rim='#e6eeff', lum=('#dfe9ff', .16), va=[(0, 0, .10, 1), (.16, 0, 0, 1.03), (.30, .01, .02, 1.03), (.46, 0, -.01, 1.06), (2, .01, -.01, 1.08)])], vapor=1., tiembla=[(.14, .9), (.46, .6)])
     # 2 SOBRE EL HOMBRO · un hombre los descubre: son cuatro
@@ -33,7 +33,7 @@ def corto(T):
     # 3 DETALLE · el rollo del Apocalipsis se abre con luz
     e('cielo', oro(ksol=.55, ck=.4, horiz='#4a4a7a'), (dict(z=1, rot=-3), dict(z=4, rot=1)), [A('rollo', 0, 4.5, 3.4, 3.6, rim='#ffe6b0', lum=('#ffdca0', .42), brillo=.7, gira=[(0, -5), (1.4, 2)]), Brasas(130, '#ffe2a8', .7)], 'atravesar', foco=18, vapor=1.3)
     # 4 PICADO · vuelo sobre el río
-    e('rio_alta', noche(pos=(.5, .06), ck=1.1, cm=.9, nd=90), (dict(z=-1.5, x=-.5), dict(z=5.5, x=.3)), [Brasas(90, '#cfe0ff', .3)], 'atravesar', foco=20, vapor=1.2)
+    e('rio_alta', noche(pos=(.5, .06), ck=1.1, cm=.9, nd=90), (dict(z=.3, x=-.4), dict(z=6.0, x=.3)), [Brasas(90, '#cfe0ff', .3)], 'atravesar', foco=20, vapor=1.2)
     # 5 GENERAL · el nombre del río, gigante detrás de las ruinas
     e('rio', noche(disco=.17, pos=(.5, .40), ksol=.75), (dict(z=.4), dict(z=3.4)), [Brasas(90, '#cfe0ff', .4)]+regado('hierba', 16, -10, 2, 4.6, 3.6, (1.2, 2.0), 3, bate=1.6), gig=(45, 760), sub=250, foco=[(0, 9), (1.2, 26)], vapor=1.1)
     # 6 CONTRAPICADO EN EL CIELO · los ángeles de Dios vuelan libres
@@ -52,12 +52,12 @@ def corto(T):
     # 12 PICADO DIVINO · la voz: el cielo se abre sobre el río
     g = W_('la orden'); e('rio', oro(cielo='#0a1030', horiz='#4a5a9a', luna='#6a7ac8', pos=(.5, .20), ksol=.5), (dict(z=0, tilt=-90), dict(z=2.6, tilt=-170)), cuatro(6, k=.6)+[Orbe(0, 60, 34, 7, '#fff0d8', 1.5, op=[(.1, 0), (g, 1)]), Haz(0, 20, 3.4, '#fff0d8', .55, op=[(.1, 0), (g, 1)], alto=40), Onda(g, 0, 16, r=22, dur=1.4, col='#fff0d8', polvo=0)], foco=32, tiembla=[(g, 1.2)], rayos=.6, vapor=1.3)
     # 13 PRIMER PLANO · se rompen las cadenas y abre los ojos
-    g = W_('cuatro'); BL = ('#ffffff', [(.553, .243), (.607, .243)], .0048)
-    e('rio', noche(ksol=.35, rk=1.5), (dict(z=1), dict(z=3)), [Brasas(90, '#dfeaff', 1.)], foco=1.7, cerca=[Cerca('busto_profeta_fre', .46, 1.27, 1.0, d=1.7, rim='#dfe8ff', lum=('#cfdcff', .035), va=[(0, 0, .03, 1), (g, 0, .03, 1.02), (g+.12, 0, -.02, 1.12), (2, 0, -.02, 1.15)]), Cerca('busto_profeta_fre', .46, 1.27, 1.0, d=1.7, rim='#ffffff', lum=('#dfe8ff', .06), ojos=BL, op=[(g-.02, 0), (g+.05, 1)], va=[(g, 0, .03, 1.02), (g+.12, 0, -.02, 1.12), (2, 0, -.02, 1.15)])]+[Cerca('cadena', .5+m*.16, 1.12, 1.25, d=1.5, giro=m*24, mira=m, rim='#cfdcff', meneo=3, op=[(g+.24, 1), (g+.34, 0)], va=[(0, 0, 0, 1), (g-.04, 0, 0, 1), (g+.30, -m*.95, -.18, 1.4)]) for m in (-1, 1)], frente=[Destello(g, '#eaf2ff', 1.3, .4), Chispazo(g, -.4, -8, 2.2, '#dfe9ff', 3., 40), Chispazo(g+.03, .5, -8, 1.4, '#dfe9ff', 3., 40)], tiembla=[(g, 2.4)], rayos=0, vapor=1.)
+    g = W_('cuatro', 2); BL = ('#ffffff', [(.553, .243), (.607, .243)], .0048)
+    e('rio', noche(ksol=.35, rk=1.5), (dict(z=1), dict(z=3)), [Brasas(90, '#dfeaff', 1.)], foco=1.7, cerca=[Cerca('busto_profeta_fre', .46, 1.27, 1.0, d=1.7, rim='#dfe8ff', lum=('#cfdcff', .035), va=[(0, 0, .03, 1), (g, 0, .03, 1.02), (g+.12, 0, -.02, 1.12), (2, 0, -.02, 1.15)]), Cerca('busto_profeta_fre', .46, 1.27, 1.0, d=1.7, rim='#ffffff', lum=('#dfe8ff', .06), ojos=BL, op=[(g-.02, 0), (g+.05, 1)], va=[(g, 0, .03, 1.02), (g+.12, 0, -.02, 1.12), (2, 0, -.02, 1.15)])]+[Cerca('cadena', .47+m*.40, 1.12, 1.25, d=1.5, giro=-m*24, mira=m, rim='#cfdcff', meneo=3, op=[(g+.24, 1), (g+.34, 0)], va=[(0, 0, 0, 1), (g-.04, 0, 0, 1), (g+.30, m*.95, -.18, 1.4)]) for m in (-1, 1)], frente=[Destello(g, '#eaf2ff', .8, .35), Chispazo(g, -.4, -8, 2.2, '#dfe9ff', 3., 40), Chispazo(g+.03, .5, -8, 1.4, '#dfe9ff', 3., 40)], tiembla=[(g, 2.4)], rayos=0, vapor=1.)
     # 14 CONTRAPICADO · los cuatro, sueltos, y detrás el ejército
     e('batalla_baja', fuego(pos=(.5, .56), disco=.20), (dict(z=0), dict(z=4.2)), [p for x, y, q in CU for p in ang(x*.95, y-7, q*.78, cad=0, col='#ffd2b0', bate=9, k=.8, ala=.72, abre=-9, atras=2.6)]+[Multitud(['quimera_fre'], filas=5, y0=8, y1=30, ancho=2.8, vel=22, rim='#ff7a3a'), Brasas(200, '#ff8a3a', 1.4, viento=1.2)], 'fuego', foco=22, tiembla=[(.1, 1.2), (.8, .6)], vapor=1.9)
     # 15 PICADO · doscientos millones: hasta donde alcanza la vista
-    e('batalla_alta', fuego(pos=(.5, .05), ck=1.3, cm=.7, nd=70), (dict(z=-2, x=-.5), dict(z=3.4, x=.4)), [Multitud(['quimera'], filas=17, y0=-7, y1=60, ancho=2.5, vel=24, jit=.30, camina=1.6, rim='#ff8a4a'), Brasas(90, '#ff9a50', .5, viento=2.)], 'atravesar', foco=22, tiembla=[(.2, .5), (.9, .5)], vapor=1.2)
+    e('batalla_alta', fuego(pos=(.5, .05), ck=1.3, cm=.7, nd=70), (dict(z=.3, x=-.4), dict(z=4.6, x=.4)), [Multitud(['quimera'], filas=17, y0=-7, y1=60, ancho=2.5, vel=24, jit=.30, camina=1.6, rim='#ff8a4a'), Brasas(90, '#ff9a50', .5, viento=2.)], 'atravesar', foco=22, tiembla=[(.2, .5), (.9, .5)], vapor=1.2)
     # 16 PRIMER PLANO · la cabeza de león ruge
     e('batalla', fuego(pos=(.30, .34)), (dict(z=0), dict(z=2)), [Multitud(['quimera_fre'], filas=2, y0=6, y1=14, ancho=3.6, vel=22, rim='#ff7a3a'), Brasas(150, '#ff8a3a', 1.6, viento=1.5)], 'barrido', foco=2.0, cerca=[Cerca('quimera_cerca', -.19, 1.22, 1.20, d=2.0, vel=20, rim='#ffb070', lum=('#ff7a3a', .16), va=[(0, -.30, .03, .92), (.3, 0, 0, 1), (1.6, .04, -.01, 1.10)], meneo=5)], tiembla=[(.28, 1.4), (.9, .8)], vapor=1.7)
     # 17 CARGA · echan fuego hacia el lente

@@ -1,6 +1,7 @@
 {
 "c3_slam_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates"
 ],
 "steps_2.mp3": [
 "ensayo_egipto"
@@ -13,7 +14,8 @@
 ],
 "wind_1.mp3": [
 "ensayo_egipto",
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "cloth_2.mp3": [
 "ensayo_egipto"
@@ -23,24 +25,29 @@
 ],
 "crickets_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "jh_drone_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "desert_wind_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente"
 ],
 "boom_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates"
 ],
 "d2_night_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente"
 ],
 "qw_wind_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "air_swipe_1.mp3": [
 "ensayo_egipto"
@@ -50,20 +57,26 @@
 ],
 "wind_howl_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "boom_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "qw_wind_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "lw_sub_5.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "d2_gust_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "d2_impact_1.mp3": [
 "ensayo_egipto"
@@ -73,38 +86,48 @@
 "ensayo_serpiente"
 ],
 "d2_impact_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "water_3.mp3": [
 "ensayo_egipto"
 ],
 "s1_boom_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates"
 ],
 "qw_wind_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "a_shimmer_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "qb_wind_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "jh_fire_3.mp3": [
 "ensayo_egipto"
 ],
 "d2_stream_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates"
 ],
 "jh_fire_4.mp3": [
 "ensayo_egipto"
 ],
 "qb_drone_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "wind_soft_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "s1_torch_3.mp3": [
 "ensayo_egipto",
@@ -112,13 +135,15 @@
 ],
 "d2_gust_2.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "march_army_2.mp3": [
 "ensayo_egipto"
 ],
 "calm_sea_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "d2_whoosh_2.mp3": [
 "ensayo_egipto"
@@ -127,13 +152,16 @@
 "ensayo_egipto"
 ],
 "calm_sea_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "lw_boom_4.mp3": [
 "ensayo_egipto"
 ],
 "wind_howl_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "qb_crowd_2.mp3": [
 "ensayo_egipto"
@@ -142,22 +170,27 @@
 "ensayo_egipto"
 ],
 "s1_embers_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "sheep_2.mp3": [
 "ensayo_egipto"
 ],
 "footsteps_sand_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "wind_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "c3_thud_4.mp3": [
 "ensayo_egipto"
 ],
 "qb_drone_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "drone_low_1.mp3": [
 "ensayo_egipto"
@@ -173,21 +206,25 @@
 "ensayo_egipto"
 ],
 "s1_torch_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "d2_shimmer_4.mp3": [
 "ensayo_egipto"
 ],
 "d2_night_3.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "lw_boom_7.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"muerte_jinete"
 ],
 "gust_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "d2_crowdroar_2.mp3": [
 "ensayo_egipto"
@@ -200,7 +237,8 @@
 ],
 "wind_2.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "swell_1.mp3": [
 "ensayo_egipto"
@@ -228,28 +266,36 @@
 "ensayo_serpiente"
 ],
 "lw_boom_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "lv_roar_1.mp3": [
 "ensayo_serpiente"
 ],
 "d2_stream_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "d2_city_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "s1_torch_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "d2_flutter_4.mp3": [
 "ensayo_serpiente"
 ],
 "footsteps_sand_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "d2_stream_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "a_army_2.mp3": [
 "ensayo_serpiente"
@@ -261,13 +307,15 @@
 "ensayo_serpiente"
 ],
 "jh_drone_6.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "lw_flame_3.mp3": [
 "ensayo_serpiente"
 ],
 "c3_slam_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "s1_firewhoosh_4.mp3": [
 "ensayo_serpiente"
@@ -276,13 +324,15 @@
 "ensayo_serpiente"
 ],
 "s1_torch_4.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "s1_rumble_1.mp3": [
 "ensayo_serpiente"
 ],
 "n3_blast_5.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "jh_quake_2.mp3": [
 "ensayo_serpiente"
@@ -297,13 +347,16 @@
 "ensayo_serpiente"
 ],
 "jh_drone_5.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "wh_trans_2.mp3": [
 "ensayo_serpiente"
 ],
 "gust_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "sub_1.mp3": [
 "ensayo_serpiente"
@@ -321,28 +374,35 @@
 "ensayo_serpiente"
 ],
 "c3_slam_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "d2_thunder_3.mp3": [
 "ensayo_serpiente"
 ],
 "sparkle_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "steps_1.mp3": [
 "ensayo_serpiente"
 ],
 "c3_slam_5.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "qb_wind_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "d2_shimmer_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"muerte_jinete"
 ],
 "d2_stream_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "jh_swell_1.mp3": [
 "ensayo_serpiente"
@@ -351,10 +411,13 @@
 "ensayo_serpiente"
 ],
 "wind_soft_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates",
+"muerte_jinete"
 ],
 "n3_blast_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"angeles_eufrates"
 ],
 "deep_boom_1.mp3": [
 "ensayo_serpiente"
@@ -366,7 +429,8 @@
 "prueba_pelea"
 ],
 "lw_sub_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"angeles_eufrates"
 ],
 "body_fall_2.mp3": [
 "prueba_pelea"
@@ -375,7 +439,8 @@
 "prueba_pelea"
 ],
 "d2_impact_3.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "d2_bear_4.mp3": [
 "prueba_pelea"
@@ -393,10 +458,12 @@
 "prueba_pelea"
 ],
 "a_crows_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "impact_1.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"angeles_eufrates"
 ],
 "qw_rise_4.mp3": [
 "prueba_pelea"
@@ -408,13 +475,15 @@
 "prueba_pelea"
 ],
 "sub_3.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "d2_storm_4.mp3": [
 "prueba_pelea"
 ],
 "impact_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "thud_2.mp3": [
 "prueba_pelea"
@@ -432,7 +501,8 @@
 "prueba_pelea"
 ],
 "cine_hit_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
 ],
 "s1_swoosh_4.mp3": [
 "prueba_pelea"
@@ -462,6 +532,328 @@
 "prueba_pelea"
 ],
 "n3_blast_1.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"muerte_jinete"
+],
+"choir_ah_2.mp3": [
+"angeles_eufrates"
+],
+"zk_relincho_2.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"knees_1.mp3": [
+"angeles_eufrates"
+],
+"jh_swell_2.mp3": [
+"angeles_eufrates"
+],
+"sub_2.mp3": [
+"angeles_eufrates"
+],
+"jh_choir_2.mp3": [
+"angeles_eufrates"
+],
+"jh_swell_6.mp3": [
+"angeles_eufrates"
+],
+"cine_hit_3.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"lw_clang_7.mp3": [
+"angeles_eufrates"
+],
+"heartbeat_3.mp3": [
+"angeles_eufrates"
+],
+"n3_blast_2.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"wh_trans_1.mp3": [
+"angeles_eufrates"
+],
+"zk_cadenab_1.mp3": [
+"angeles_eufrates"
+],
+"swoosh_1.mp3": [
+"angeles_eufrates"
+],
+"qw_rise_3.mp3": [
+"angeles_eufrates"
+],
+"d2_whoosh_1.mp3": [
+"angeles_eufrates"
+],
+"chains_1.mp3": [
+"angeles_eufrates"
+],
+"lw_boom_1.mp3": [
+"angeles_eufrates"
+],
+"swoosh_2.mp3": [
+"angeles_eufrates"
+],
+"boom_2.mp3": [
+"angeles_eufrates"
+],
+"swish_1.mp3": [
+"angeles_eufrates"
+],
+"battle_cry_2.mp3": [
+"angeles_eufrates"
+],
+"jh_choir_1.mp3": [
+"angeles_eufrates"
+],
+"lw_boom_5.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"zk_cadena_2.mp3": [
+"angeles_eufrates"
+],
+"qb_river_1.mp3": [
+"angeles_eufrates"
+],
+"church_bell_2.mp3": [
+"angeles_eufrates"
+],
+"holy_drone_1.mp3": [
+"angeles_eufrates"
+],
+"swish_3.mp3": [
+"angeles_eufrates"
+],
+"lw_sub_1.mp3": [
+"angeles_eufrates"
+],
+"bell_hit_3.mp3": [
+"angeles_eufrates"
+],
+"zk_galope_3.mp3": [
+"angeles_eufrates"
+],
+"zk_cuerno_1.mp3": [
+"angeles_eufrates"
+],
+"air_swipe_2.mp3": [
+"angeles_eufrates"
+],
+"clock_tick_1.mp3": [
+"angeles_eufrates"
+],
+"cine_hit_1.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"d2_shimmer_2.mp3": [
+"angeles_eufrates"
+],
+"zk_cadenab_2.mp3": [
+"angeles_eufrates"
+],
+"bell_hit_2.mp3": [
+"angeles_eufrates"
+],
+"zk_cadena_1.mp3": [
+"angeles_eufrates"
+],
+"quake_2.mp3": [
+"angeles_eufrates"
+],
+"choir_ah_1.mp3": [
+"angeles_eufrates"
+],
+"lw_clang_4.mp3": [
+"angeles_eufrates"
+],
+"zk_galope_2.mp3": [
+"angeles_eufrates"
+],
+"bell_1.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"sub_boom_1.mp3": [
+"angeles_eufrates"
+],
+"whoosh_3.mp3": [
+"angeles_eufrates"
+],
+"zk_galope_4.mp3": [
+"angeles_eufrates"
+],
+"d2_flame_4.mp3": [
+"angeles_eufrates"
+],
+"deep_boom_2.mp3": [
+"angeles_eufrates"
+],
+"sub_boom_2.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"d2_impact_2.mp3": [
+"angeles_eufrates"
+],
+"s1_firewhoosh_2.mp3": [
+"angeles_eufrates"
+],
+"holy_drone_2.mp3": [
+"angeles_eufrates"
+],
+"lw_sub_3.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"n3_blast_4.mp3": [
+"angeles_eufrates"
+],
+"sparkle_1.mp3": [
+"angeles_eufrates"
+],
+"chains_3.mp3": [
+"angeles_eufrates"
+],
+"lw_sub_6.mp3": [
+"angeles_eufrates"
+],
+"d2_lion_2.mp3": [
+"angeles_eufrates"
+],
+"a_crows_1.mp3": [
+"angeles_eufrates",
+"muerte_jinete"
+],
+"s1_firewhoosh_1.mp3": [
+"angeles_eufrates"
+],
+"zk_galope_1.mp3": [
+"angeles_eufrates"
+],
+"march_army_1.mp3": [
+"muerte_jinete"
+],
+"zk_soplo_1.mp3": [
+"muerte_jinete"
+],
+"zk_soplo_4.mp3": [
+"muerte_jinete"
+],
+"zk_paso_1.mp3": [
+"muerte_jinete"
+],
+"lw_clang_6.mp3": [
+"muerte_jinete"
+],
+"d2_shimmer_1.mp3": [
+"muerte_jinete"
+],
+"n3_swish_1.mp3": [
+"muerte_jinete"
+],
+"cloth_1.mp3": [
+"muerte_jinete"
+],
+"jh_swell_5.mp3": [
+"muerte_jinete"
+],
+"s1_stone_3.mp3": [
+"muerte_jinete"
+],
+"breath_1.mp3": [
+"muerte_jinete"
+],
+"lv_thunder_1.mp3": [
+"muerte_jinete"
+],
+"qb_rumble_3.mp3": [
+"muerte_jinete"
+],
+"a_bigfire_2.mp3": [
+"muerte_jinete"
+],
+"soft_whoosh_1.mp3": [
+"muerte_jinete"
+],
+"s1_swoosh_2.mp3": [
+"muerte_jinete"
+],
+"jh_swell_3.mp3": [
+"muerte_jinete"
+],
+"zk_tierra_1.mp3": [
+"muerte_jinete"
+],
+"lw_thunder_2.mp3": [
+"muerte_jinete"
+],
+"jh_fire_1.mp3": [
+"muerte_jinete"
+],
+"zk_relincho_1.mp3": [
+"muerte_jinete"
+],
+"c3_flyby_5.mp3": [
+"muerte_jinete"
+],
+"swell_2.mp3": [
+"muerte_jinete"
+],
+"qb_heart_3.mp3": [
+"muerte_jinete"
+],
+"riser2_3.mp3": [
+"muerte_jinete"
+],
+"qb_rumble_2.mp3": [
+"muerte_jinete"
+],
+"church_bell_1.mp3": [
+"muerte_jinete"
+],
+"zk_llaves_2.mp3": [
+"muerte_jinete"
+],
+"air_swipe_3.mp3": [
+"muerte_jinete"
+],
+"s1_stone_1.mp3": [
+"muerte_jinete"
+],
+"steps_3.mp3": [
+"muerte_jinete"
+],
+"s1_shout_1.mp3": [
+"muerte_jinete"
+],
+"zk_soplo_2.mp3": [
+"muerte_jinete"
+],
+"bell_hit_1.mp3": [
+"muerte_jinete"
+],
+"s1_clink_1.mp3": [
+"muerte_jinete"
+],
+"a_shimmer_2.mp3": [
+"muerte_jinete"
+],
+"swish_2.mp3": [
+"muerte_jinete"
+],
+"fire_breath_1.mp3": [
+"muerte_jinete"
+],
+"d2_clash_3.mp3": [
+"muerte_jinete"
+],
+"n3_swish_2.mp3": [
+"muerte_jinete"
+],
+"war_horn_2.mp3": [
+"angeles_eufrates"
 ]
 }

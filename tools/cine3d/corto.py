@@ -128,7 +128,7 @@ class Corto:
                         elif 'leon' in nm: ad(ta+.3, 'leon', -9+near, pan=p)
                         elif 'cordero' in nm: ad(ta+.4, 'oveja', -16+near, pan=p)
                         elif 'quimera' in nm: ad(ta, 'galope', -12+near, loop=1, dur=L-ta, pan=p, ancla='inicio')
-                        elif 'muerte_' in nm: ad(ta, 'casco', -11+near, loop=1, dur=L-ta, pan=p, ancla='inicio')
+                        elif 'muerte_' in nm: (None if any(q_['cat'] == 'casco' and abs(q_['t']-t0-ta) < .01 for q_ in C) else ad(ta, 'casco', -12+near, loop=1, dur=L-ta, pan=p, ancla='inicio'))
                         elif 'jinete' in nm or 'caballo' in nm: ad(ta, 'ejercito', -13+near, dur=L-ta, pan=p, ancla='inicio')
         for f in s.F:
             if f['gig']: C.append(dict(t=f['tg'], cat='grave', g=-4)); C.append(dict(t=f['tg'], cat='golpe', g=-7))
