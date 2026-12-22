@@ -20,7 +20,7 @@ CORRECCIÓN: la columna "Compartidos" de la tabla de arriba estaba inflada. Real
 - **shinji.elinteligente** — sin cara, clips de cine/paisaje y poco anime. SERIE "Eventos canónicos de un hombre, parte N": le pone nombre a un momento que todos viven (mamá 5,3 M; hermano mayor 2,1 M; odiarte 1,4 M; tocar fondo 1,3 M). La misma serie también falla ("compararte" 84 k).
 - **benjamin_.gonzalez_.p** — EL ÚNICO A CÁMARA (micrófono, estudio) + anime + versículo. Es el formato más parecido al nuestro. Abre con una frase directa. Sus 2 mayores no son de anime: canción de Steven Universe 1,7 M y Hollow Knight 1,4 M.
 **Patrón común:** frase dura en los primeros 5 s → "te pasa a ti" → le da la vuelta (no es debilidad / no es tu culpa) → cierre con esperanza. Tema = emoción, el personaje es solo el ejemplo.
-**Hueco que ninguno llena:** los tres hablan en abstracto; casi nadie cuenta UNA ESCENA concreta ni deja algo concreto que hacer. Ahí entra SL: cámara (benjamin) + verdad universal (mugix) + serie con nombre (shinji) + escena de anime contada como historia.
+**(CORREGIDO, ver SL_REFERENTES_60.md)** **Hueco que ninguno llena:** los tres hablan en abstracto; casi nadie cuenta UNA ESCENA concreta ni deja algo concreto que hacer. Ahí entra SL: cámara (benjamin) + verdad universal (mugix) + serie con nombre (shinji) + escena de anime contada como historia.
 
 ### Transcripciones (automáticas, con errores)
 
