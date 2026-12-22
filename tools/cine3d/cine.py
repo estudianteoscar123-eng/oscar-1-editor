@@ -11,6 +11,7 @@ ease = lambda u: u*u*(3-2*u); clamp = lambda v, a=0., b=1.: max(a, min(b, v)); r
 CAMS = dict(desierto=(-15, 1.7, 6.2, 26), calle=(-15, 1.7, 6.6, 26), templo=(-15, 1.8, 6.4, 25), palacio=(-15, 1.7, 5.6, 25), mar=(-9.5, 2.0, 6.6, 26), tormenta=(-15, 3.2, 6.0, 26), cueva=(-15, 1.7, 4.6, 25), cima=(-15, 1.5, 6.0, 26), cielo=(-15, 3.2, 7.2, 26), abismo=(-15, 2.0, 5.6, 25), jardin=(-15, 1.7, 5.6, 26), batalla=(-15, 1.7, 5.6, 26), ciudad=(-15, 1.7, 7.4, 25), cuarto=(-7.6, 1.35, 2.3, 27), ciudadela=(-15, 1.7, 6.2, 26))
 BRILLA = dict(templo=.22, palacio=.24, ciudad=.30, mar=.10, cuarto=.10, calle=.06)
 
+for _b in list(CAMS): CAMS[_b+'_baja'] = (-15, .42, 10.2, 21); CAMS[_b+'_alta'] = (-15, 9.5, -3.2, 25)      # contrapicado (poder) y picado (pequeñez)
 AIRE = ('jardin', 'calle', 'desierto', 'batalla', 'ciudadela', 'ciudad', 'abismo', 'cima')          # lugares con cielo: lo que un árbol tapaba se rellena con cielo
 class Mundo:
     def __init__(s, n, luz, d=None):
@@ -18,7 +19,7 @@ class Mundo:
         a = cv2.resize(a, (PW, PH), interpolation=cv2.INTER_AREA if a.shape[1] > PW else cv2.INTER_CUBIC).astype(f32)/mx; a = np.clip(a, 0, 1); a = np.dstack([a[..., :3]**2, a[..., 3]]) if wb else a; al = a[..., 3]
         if p is None: yy = np.linspace(0, 1, PH, dtype=f32)[:, None]; z = np.repeat(np.clip(9/np.clip(np.abs(yy-.60), .05, 1), 14, 90), PW, 1).astype(f32); em = np.zeros_like(z)
         else: p = cv2.resize(p, (PW, PH), interpolation=cv2.INTER_NEAREST if p.shape[1] == PW else cv2.INTER_LINEAR).astype(f32)/65535; z = np.where(p[..., 3] > .5, p[..., 2]*160, 160).astype(f32); em = p[..., 1]*(p[..., 3] > .5)
-        y0, h, lk, ln = CAMS[n]; fw = np.array([0, 6-y0, lk-h], float); fw /= np.linalg.norm(fw); s.o = np.array([0, y0, h]); s.F = fw; s.R = np.array([1., 0, 0]); s.U = np.cross(s.R, fw); s.f = ln/36*PH; s.n = n; s.l = luz
+        y0, h, lk, ln = CAMS[n]; fw = np.array([0, 6-y0, lk-h], float); fw /= np.linalg.norm(fw); s.o = np.array([0, y0, h]); s.F = fw; s.R = np.array([1., 0, 0]); s.U = np.cross(s.R, fw); s.f = ln/36*PH; s.n = n.split('_')[0]; s.var = n.partition('_')[2]; s.l = luz
         s.z = z; L = luz; fog = 1-np.exp(-np.maximum(0, z-L['nz'])/L['nd']); s.fog = fog; al3 = al[..., None]
         s.base = ((a[..., 1:2]*L['lado']+a[..., 0:1]*L['luna'])*al3+al3*L['amb'])*(1-fog[..., None]); s.key = a[..., 2]*al*(1-fog); s.em = em*np.exp(-np.maximum(0, z-20)/90); s.sky = (1-al).astype(f32); s.fz = (fog*al).astype(f32)
         s.pack = cv2.merge([s.key.astype(f32), s.em.astype(f32), s.sky, s.fz]); s.base = s.base.astype(f32); s.zq = s.limpia_z(z)
@@ -92,7 +93,28 @@ class Pieza:                                                 # secuencia o image
         return s.c[k]
 @lru_cache(None)
 def pieza(n): return Pieza(n)
+PROF, BORR = [None], [0.]                                   # mapa de distancias vivo / desenfoque del objeto que se pinta
+@lru_cache(None)
+def _disco(r): R = int(math.ceil(r)); y, x = np.mgrid[-R:R+1, -R:R+1]; k = np.clip(r+.5-np.hypot(x, y), 0, 1).astype(f32); return k/k.sum()
+def desenfoca(im, dz, Df, ap):
+    """lente de cine: lo que está lejos del foco se vuelve suave, con círculos de luz"""
+    c = np.clip(ap*np.abs(1/np.maximum(dz, .5)-1/Df), 0, 34); c = cv2.GaussianBlur(cv2.dilate(c.astype(f32), np.ones((3, 3))), (0, 0), 2.0)
+    if c.max() < 1.6: return
+    q = cv2.resize(im, (W//Q, H//Q), interpolation=cv2.INTER_AREA); h = cv2.resize(im, (W//2, H//2), interpolation=cv2.INTER_AREA); L = [(0, None), (5, cv2.resize(cv2.filter2D(h, -1, _disco(2.5)), (W, H), interpolation=cv2.INTER_LINEAR))]+[(R, cv2.resize(cv2.filter2D(q, -1, _disco(R/Q)), (W, H), interpolation=cv2.INTER_LINEAR)) for R in ((14, 32) if c.max() > 5 else ())]
+    C = cv2.resize(c, (W, H), interpolation=cv2.INTER_LINEAR); o = im.copy()
+    for (a, _), (b, x) in zip(L, L[1:]): u = np.clip((C-a)/(b-a), 0, 1)[..., None]; o += (x-o)*u
+    im[:] = o
+def _ponb(im, spr, M, o, fog, ff, b):
+    g = 4 if b > 7 else 2; h, w = spr.shape[:2]; c = M@np.array([[0, w, 0, w], [0, 0, h, h], [1, 1, 1, 1]], float); m = int(b)+g*2; x0, y0, x1, y1 = [int(v)//g for v in (max(0, c[0].min()-m), max(0, c[1].min()-m), min(W, c[0].max()+m)+g-1, min(H, c[1].max()+m)+g-1)]; p = int(b/g)+2
+    if x1 <= x0 or y1 <= y0: return
+    q = M.copy()/g; q[:, 2] += .5/g-.5; q[0, 2] -= x0-p; q[1, 2] -= y0-p; e = math.hypot(M[0, 0], M[1, 0])/g
+    if e < .6: spr = cv2.resize(spr, None, fx=max(e, .1), fy=max(e, .1), interpolation=cv2.INTER_AREA); q = q@np.diag([1/max(e, .1), 1/max(e, .1), 1])
+    s = cv2.filter2D(cv2.warpAffine(spr, q, (x1-x0+2*p, y1-y0+2*p), flags=cv2.INTER_LINEAR), -1, _disco(b/g))[p:-p, p:-p]; X0, Y0 = x0*g, y0*g; X1, Y1 = min(W, x1*g), min(H, y1*g); s = cv2.resize(s, None, fx=g, fy=g, interpolation=cv2.INTER_LINEAR)[:Y1-Y0, :X1-X0]*o; a = s[..., 3:]; k = s[..., :3]
+    if ff > 0: k = k*(1-ff)+fog[Y0:Y1, X0:X1]*(ff*a)
+    r = im[Y0:Y1, X0:X1]; r *= 1-a; r += k
+    if FRENTE[0] is not None: FRENTE[0][Y0:Y1, X0:X1] *= 1-a[..., 0]
 def poner(im, spr, M, o=1., fog=None, ff=0., ocl=None, D=0., add=False, pie=None):
+    if BORR[0] > 2.2 and not add: return _ponb(im, spr, M, o, fog, ff, BORR[0])
     h, w = spr.shape[:2]; c = M@np.array([[0, w, 0, w], [0, 0, h, h], [1, 1, 1, 1]], float); x0, y0, x1, y1 = max(0, int(c[0].min())-1), max(0, int(c[1].min())-1), min(W, int(c[0].max())+2), min(H, int(c[1].max())+2)
     if x1 <= x0 or y1 <= y0: return
     q = M.copy(); q[0, 2] -= x0; q[1, 2] -= y0; s = cv2.warpAffine(spr, q, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR); a = s[..., 3:]*o
@@ -103,6 +125,7 @@ def poner(im, spr, M, o=1., fog=None, ff=0., ocl=None, D=0., add=False, pie=None
     if add: r += c; return
     if ff > 0: c = c*(1-ff)+fog[y0:y1, x0:x1]*(ff*a)
     r *= 1-a; r += c
+    if PROF[0] is not None and D > 0: ya, xa = -y0 % Q, -x0 % Q; b = a[ya::Q, xa::Q, 0]; z = PROF[0][(y0+ya)//Q:, (x0+xa)//Q:][:b.shape[0], :b.shape[1]]; b = b[:z.shape[0], :z.shape[1]]; z[b > .5] = D
     if FRENTE[0] is not None: FRENTE[0][y0:y1, x0:x1] *= 1-a[..., 0]
 FRENTE = [None]                                            # silueta de lo que queda delante de la palabra gigante
 class A:
@@ -128,6 +151,22 @@ class A:
         if z < .05: w2 = .42*k*e; sombra(im, sx, sy, w2, w2*.20, .55*o*(1-ff))
         if s.brillo: halo(im, sx, sy-.95*k*e, 1.15*k*e*(1+.03*math.sin(t*9)), mu.l['rim'], s.brillo*o)
         poner(im, spr, mat(), o, fogim, ff, None if D < 7 and z < .3 else mu.dq, Dz)
+class Cerca:
+    """plano cercano: busto, mano, arco, reja, rama... puesto en el CUADRO. x,y = centro/base (0..1), h = alto (1 = pantalla), d = metros al lente (decide desenfoque y paralaje)
+    sigue = cuánto acompaña a la cámara (1 = pegado). va=[(t,dx,dy,escala)]. ojos=(color,[(u,v)..],radio)"""
+    def __init__(s, n, x=.5, y=1.02, h=.8, mira=1, d=1.5, vel=6, t0=0, sigue=.93, osc=1., va=None, op=None, rim=None, giro=0, ojos=None, fijo=None, brillo=0, meneo=1.): s.__dict__.update(n=n, x=x, y=y, h=h, mira=mira, d=d, vel=vel, t0=t0, sigue=sigue, osc=osc, va=va, op=op, rim=rim, giro=giro, ojos=ojos, fijo=fijo, brillo=brillo, meneo=meneo)
+    def pinta(s, im, mu, t, fogim, Df=None, ap=0):
+        P = pieza(s.n); tt = t-s.t0; o = kf(s.op, t)[0] if s.op else 1.
+        if o <= 0: return
+        i = s.fijo if s.fijo is not None else int(clamp(tt*s.vel, 0, P.n-1)) if s.n.endswith('_mira') else int(tt*s.vel) % P.n if P.n > 1 else 0; c, c0 = mu.c, mu.c0; g = 1-s.sigue; dx, dy, k = kf(s.va, t) if s.va else (0, 0, 1); d = max(.3, s.d-(c['z']-c0['z'])*g); e = s.d/d*k*c['zoom']/c0['zoom']
+        X = W/2+(s.x+dx-.5)*W*e/k-(c['x']-c0['x'])*g*mu.k/d-(c['pan']-c0['pan'])*1.15; Y = H/2+(s.y+dy-.5)*H*e/k+(c['y']-c0['y'])*g*mu.k/d+(c['tilt']-c0['tilt'])*1.15; X += s.meneo*4*math.sin(t*1.1+s.x*9); Y += s.meneo*5*math.sin(t*1.5+s.y*7)
+        sc = s.h*H*e/P.org[1]; L = mu.l if not s.rim else {**mu.l, 'rim': rgb(s.rim, 1.5), 'rim2': rgb(s.rim, .7)}; spr = P.get(i, L, s.rim); spr = spr if s.osc == 1 else spr*f32([s.osc]*3+[1]); bx, by = P.box[i]; a = math.radians(s.giro+s.meneo*.35*math.sin(t*.9+s.x*5))+math.atan2(mu.sr, mu.cr); B = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])@np.diag([s.mira*sc, sc]); M = np.hstack([B, (np.array([X, Y])-B@np.array([P.org[0]-bx, P.org[1]-by]))[:, None]])
+        b = min(40, ap*abs(1/d-1/Df)) if Df else 0
+        if s.brillo: halo(im, X, Y-s.h*H*e*.55, s.h*H*e*.55, mu.l['rim'], s.brillo*o)
+        BORR[0] = b; poner(im, spr, M, o, None, 0); BORR[0] = 0
+        if s.ojos:
+            col, pts, R = s.ojos; q = rgb(col, 2.4)
+            for u, v in pts: ex, ey = M@np.array([u*P.org[0]*2-bx, v*P.org[1]-by, 1]); R_ = R*sc*P.org[1]+b; halo(im, ex, ey, R_, q, o); halo(im, ex, ey, R_*5, q, .20*o); halo(im, ex, ey, R_*.4, np.ones(3, f32), 1.6*o)
 def kf(K, t):
     """[(t, v...)] -> valores suavizados"""
     if t <= K[0][0]: return K[0][1:]
@@ -285,8 +324,8 @@ def acabado(im, mu, f, exp=1., bloom=1., rayos=.35, sat=1.04, tinte=None):
     im = cv2.transform(im, XT); im *= VIG*exp; ix = np.clip(im*(4095/6), 0, 4095).astype(np.uint16); o = LUT[ix]; g = cv2.cvtColor(o, cv2.COLOR_BGR2GRAY)[..., None]; o = g+(o-g)*sat; dx, dy = (f*37) % 64, (f*23) % 64; o += GR[dy:dy+H, dx:dx+W]*.85; return o
 class Escena:
     """un tramo del corto. t local en segundos. cam=[(t, dict)], cosas=[A/Fuego/...] pintadas de atrás hacia adelante"""
-    def __init__(s, mundo, luz, dur, cam, cosas=(), exp=1., bloom=1., rayos=.30, sat=1.04, late=0., tiembla=(), gig=None, vapor=1., parpadeo=0., t0=0., frente=(), lento=None, emk=None, ck=None):
-        s.__dict__.update(mn=mundo, luz=luz, dur=dur, camk=cam, cosas=cosas, exp=exp, bloom=bloom, rayos=rayos, sat=sat, tiembla=tiembla, gig=gig, vapor=vapor, parp=parpadeo, t0=t0, frente=frente, lento=lento, emk=emk, ck=ck); s.mu = None
+    def __init__(s, mundo, luz, dur, cam, cosas=(), exp=1., bloom=1., rayos=.30, sat=1.04, late=0., tiembla=(), gig=None, vapor=1., parpadeo=0., t0=0., frente=(), lento=None, emk=None, ck=None, foco=None, ap=70., cerca=()):
+        s.__dict__.update(mn=mundo, luz=luz, dur=dur, camk=cam, cosas=cosas, exp=exp, bloom=bloom, rayos=rayos, sat=sat, tiembla=tiembla, gig=gig, vapor=vapor, parp=parpadeo, t0=t0, frente=frente, lento=lento, emk=emk, ck=ck, foco=foco, ap=ap, cerca=cerca); s.mu = None
     def lista(s): s.mu = s.mu or Mundo(s.mn, s.luz)
     def cuadro(s, t, f, gigimg=None):
         s.lista(); mu = s.mu; t += s.t0; ks = ('x', 'y', 'z', 'pan', 'tilt', 'zoom', 'rot'); K = [(a, *[c.get(k, 1 if k == 'zoom' else 0) for k in ks]) for a, c in s.camk]; c = dict(zip(ks, kf(K, t)))
@@ -294,14 +333,26 @@ class Escena:
         for a, k in [(q if isinstance(q, tuple) else (q, 1.)) for q in s.tiembla]:
             d = t-a
             if 0 <= d < .8: e = 26*k*math.exp(-d*6); c['pan'] += e*math.sin(d*71); c['tilt'] += e*math.cos(d*83); c['rot'] += .035*e*math.sin(d*57)
-        c['y'] = max(c['y'], -.02-.22*max(0., c['z'])); falta = max(0., 1-abs(c['z'])/3.5); c['zoom'] = max(c['zoom'], 1.0)*(1.025+falta*(abs(c['tilt'])/900+abs(c['pan'])/520+abs(c['y'])*.075+abs(c['x'])*.10+abs(c['rot'])*.022))                    # nunca se ve el borde del lugar
-        mu.cam(c); fk = 1+s.parp*(.5*math.sin(t*17)+.3*math.sin(t*31)); im = mu.fondo(t, kf(s.ck, t)[0] if s.ck else 1., fk*(kf(s.emk, t)[0] if s.emk else 1.)); mu.niebla(im, t, s.vapor); fog = cv2.resize(mu.atm*.8+mu.l['horiz']*.25, (W, H), interpolation=cv2.INTER_LINEAR); L = []
+        baja = s.mn.endswith('_baja'); c['y'] = max(c['y'], -.04 if baja else -.02-.22*max(0., c['z'])); falta = max(0., 1-abs(c['z'])/3.5); c['zoom'] = max(c['zoom'], 1.0)*(1.025+falta*(abs(c['tilt'])/900+abs(c['pan'])/520+abs(c['y'])*.075+abs(c['x'])*.10+abs(c['rot'])*.022))                    # nunca se ve el borde del lugar
+        a0 = dict(zip(ks, K[0][1:])); a0['zoom'] = c['zoom']/max(1e-3, kf(K, t)[5])*a0['zoom']; mu.c0 = a0; mu.cam(c); fk = 1+s.parp*(.5*math.sin(t*17)+.3*math.sin(t*31)); im = mu.fondo(t, kf(s.ck, t)[0] if s.ck else 1., fk*(kf(s.emk, t)[0] if s.emk else 1.)); mu.niebla(im, t, s.vapor); fog = cv2.resize(mu.atm*.8+mu.l['horiz']*.25, (W, H), interpolation=cv2.INTER_LINEAR); L = []
         for q in s.cosas: L += q.lista(t) if isinstance(q, Multitud) else [q]
         def yy(q): return (kf(q.camino, t)[1] if getattr(q, 'camino', None) and not isinstance(q, Orbe) else getattr(q, 'y', -99))
         L.sort(key=lambda q: -yy(q)); g = s.gig; FRENTE[0] = None; pend = g is not None and gigimg is not None
+        dist = lambda q: yy(q)-mu.o[1]-c['z']; Df = None; PROF[0] = None
+        if s.foco != 0 and s.ap > 0:
+            if s.foco is None: R_ = [dist(q) for q in L if type(q).__name__ in ('A', 'Marco') and dist(q) > 1.2]; Df = min(R_) if R_ else 14.
+            else: Df = kf(s.foco, t)[0] if isinstance(s.foco, (list, tuple)) else float(s.foco)
+            PROF[0] = mu.dq.copy()
+        borrado = Df is None
+        def lente(): PROF[0], z = None, PROF[0]; desenfoca(im, z, Df, s.ap)
         for q in L:
+            dd = dist(q)
+            if not borrado and not (dd > Df and s.ap*abs(1/max(dd, .5)-1/Df) > 2.2): lente(); borrado = True
+            BORR[0] = s.ap*abs(1/max(dd, .5)-1/Df) if Df and borrado and .5 < dd < Df and isinstance(q, A) else 0.
             if pend and yy(q) < g[0]: FRENTE[0] = np.ones((H, W), f32); pend = False
-            q.pinta(im, mu, t, fog)
+            q.pinta(im, mu, t, fog); BORR[0] = 0.
+        if not borrado: lente()
+        for q in s.cerca: q.pinta(im, mu, t, fog, Df, s.ap)
         for q in s.frente: q.pinta(im, mu, t, fog)
         fr = FRENTE[0]; FRENTE[0] = None; o = acabado(im, mu, f, s.exp, s.bloom, s.rayos, s.sat)
         if g is not None and gigimg is not None:

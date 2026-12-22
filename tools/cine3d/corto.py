@@ -87,10 +87,10 @@ class Corto:
     def cues(s):
         C = []; px = lambda x, y: clamp(x/(1.2+(y+15)*.30), -1, 1)
         for i, (t0, e, *_) in enumerate(s.T):
-            L = e.fin-e.ini; m = e.mn; ad = lambda dt, cat, g=-9, **k: C.append(dict(t=t0+dt, cat=cat, g=g, eco=m, **k)); nuevo = i == 0 or s.T[i-1][1].mn != m
+            L = e.fin-e.ini; bn = lambda j: s.T[j][1].mn.split('_')[0]; m = bn(i); ad = lambda dt, cat, g=-9, **k: C.append(dict(t=t0+dt, cat=cat, g=g, eco=m, **k)); nuevo = i == 0 or bn(i-1) != m
             if nuevo:
                 k = i; 
-                while k+1 < len(s.T) and s.T[k+1][1].mn == m: k += 1
+                while k+1 < len(s.T) and bn(k+1) == m: k += 1
                 LL = s.T[k][1].fin-e.ini
                 for j, a in enumerate(AMB.get(m, 'viento').split()): C.append(dict(t=t0, cat=a, g=(-19 if j == 0 else -23)+e.op.get('amb', 0), loop=1, dur=LL+.3, ent=.25, sal=.35, ancla='inicio'))
             if e.tr in ('barrido', 'atravesar'): ad(0, 'aire', -11, pan=(-.6, .6))
@@ -130,7 +130,7 @@ class Corto:
                         elif 'jinete' in nm or 'caballo' in nm: ad(ta, 'ejercito', -13+near, dur=L-ta, pan=p, ancla='inicio')
         for f in s.F:
             if f['gig']: C.append(dict(t=f['tg'], cat='grave', g=-4)); C.append(dict(t=f['tg'], cat='golpe', g=-7))
-        for c in s.son: C.append(dict(c, eco=c.get('eco', s.cual(c['t'])[1].mn)))
+        for c in s.son: C.append(dict(c, eco=c.get('eco', s.cual(c['t'])[1].mn.split('_')[0])))
         U = []; 
         for c in sorted(C, key=lambda c: c['t']):                                                                                # que no se amontone: mismo tipo a menos de 0,12 s = uno solo
             if not c.get('loop') and any(u['cat'] == c.get('cat') and abs(u['t']-c['t']) < .12 for u in U[-8:] if 'cat' in u): continue

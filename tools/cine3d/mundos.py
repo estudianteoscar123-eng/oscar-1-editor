@@ -17,7 +17,10 @@ def cil(x, y, z0, z1, r0, r1, m, n=24, est=0):
     for i in range(9): q = i/8; r = r0+(r1-r0)*q; rg.append([(x+r*(1+est*math.cos(n/2*t*1.0))*math.cos(t), y+r*(1+est*math.cos(n/2*t))*math.sin(t), z0+(z1-z0)*q) for t in [2*math.pi*j/(n*3) for j in range(n*3)]])
     v, f = loft(rg); return mesh('c', v, f, m)
 def suelo(m, w=60, y0=-14, y1=120, amp=.12, fr=.6, nx=260, ny=380, fn=None): return grid(nx, ny, lambda u, v: ((u-.5)*w*(1+v*2.2), y0+(y1-y0)*v**1.7, amp*fbm((u-.5)*w*fr, (y0+(y1-y0)*v**1.7)*fr)+(fn((u-.5)*w*(1+v*2.2), y0+(y1-y0)*v**1.7) if fn else 0)), m)
-def cam(z=1.7, look=5.5, lens=26, y=-15): camera((0, y, z), (0, 6, look), lens)
+ANG = dict(baja=(.42, 10.2, 21), alta=(9.5, -3.2, 25)); VAR = [None]          # el mismo lugar visto desde el suelo (poder) o desde arriba (pequeñez)
+def cam(z=1.7, look=5.5, lens=26, y=-15):
+    if VAR[0]: z, look, lens = ANG[VAR[0]]
+    camera((0, y, z), (0, 6, look), lens)
 def luces(back=(0, 60, 22), kb=26000, side=(-16, -4, 9), ks=2600, fill=(3, -16, 14), kf=1300, sb=14, bl=None):
     light('AREA', back, kb, (1, 0, 0), bl or (0, 0, 2), sb); light('AREA', side, ks, (0, 1, 0), (0, 6, 2), 5); light('AREA', fill, kf, (0, 0, 1), (0, 8, 2), 10)
 def mont(m, y=90, h=22, w=170, seed=1, z0=-1): return grid(300, 60, lambda u, v: ((u-.5)*w, y+v*30-abs(u-.5)*24, z0+h*max(0, (.30+.75*abs(fbm(u*6, seed, 3))+.28*fbm(u*22, seed, 1)))*(1-abs(v*2-1)**1.4)), m)
@@ -165,10 +168,10 @@ def ciudadela():
     luces(back=(0, 82, 30), kb=36000)
 if __name__ == '__main__':
     for n in sys.argv[4:]:
-        R.seed(sum(map(ord, n))); s = start(sc, sm, (0, 0, 0), 0); s.render.resolution_x, s.render.resolution_y = 1440, 2560; s.view_settings.view_transform = 'Raw'; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; s.cycles.max_bounces = 3; s.cycles.diffuse_bounces = 2
+        bn, _, VAR[0] = n.partition('_'); R.seed(sum(map(ord, bn))); s = start(sc, sm, (0, 0, 0), 0); s.render.resolution_x, s.render.resolution_y = 1440, 2560; s.view_settings.view_transform = 'Raw'; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; s.cycles.max_bounces = 3; s.cycles.diffuse_bounces = 2
         try: s.view_settings.look = 'None'
         except Exception: pass
-        globals()[n](); E = bpy.data.materials.get('EMI')
+        globals()[bn](); E = bpy.data.materials.get('EMI')
         if E: E.node_tree.nodes['Emission' if 'Emission' in E.node_tree.nodes else [q.name for q in E.node_tree.nodes if q.type == 'EMISSION'][0]].inputs[1].default_value = 0
         render(f'{out}/{n}_luz.png')
         # segundo pase: profundidad (R) + brillo (G) con materiales planos, rapidísimo

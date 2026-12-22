@@ -36,9 +36,14 @@ def humano(p, rol, mat, phase=0.0, seed=1):
     hd = p['head']+th*.55; u2 = Vector((S(hd), 0, C(hd))); hc = H+up*.53+u2*.155; parts += [cyl([H+up*.47, hc], [.056, .052]), ell(hc, (.098, .078, .122), rot=math.radians(hd))]
     f2 = Vector((C(hd), 0, -S(hd))); K = r.get('cabeza', 'capucha')
     if K in ('capucha', 'velo'):
-        L = .30 if K == 'capucha' else .52; rr = [(-.0, .135, .115, -.012), (.06, .128, .108, -.018), (.11, .100, .085, -.030), (.150, .050, .045, -.055)]
+        L = .30 if K == 'capucha' else .52; rr = [(-.0, .135, .115, -.012), (.06, .128, .108, -.018), (.105, .108, .093, -.026), (.138, .080, .070, -.036), (.158, .050, .044, -.046), (.168, .018, .016, -.052)]
         low = [( -.10, .125, .118, -.022), (-.18, .135, .150, -.030), (-L, .150+.02, .185, -.055)]
         rg = [[tuple(hc+u2*z+f2*(ox+rx*math.cos(t))+Vector((0, ry*math.sin(t), 0))) for t in [2*math.pi*j/32 for j in range(32)]] for z, rx, ry, ox in low[::-1]+rr]; v, f = loft(rg); parts.append(mesh('cap', v, f))
+    if r.get('largo', 1) >= .6 and K != 'corto':            # manto sobre los hombros: caen en curva, sin esquinas
+        rg = []
+        for dz, rx, ry in ((-.20, .165, .292), (-.13, .158, .290), (-.06, .148, .280), (0, .136, .258), (.04, .120, .215), (.075, .098, .145), (.105, .074, .088), (.13, .060, .068)):
+            c = ch+up*dz; k_ = max(0, .06-dz)/.26; rg.append([tuple(c+fw*(rx*W*(1+k_*.10*math.sin(7*t+seed))*math.cos(t)-.008)+Vector((-S(tw), C(tw), 0))*(ry*W*(1+k_*.05*math.sin(9*t+seed))*math.sin(t))-up*(.035*k_*math.cos(2*t))) for t in [2*math.pi*j/56 for j in range(56)]])
+        v, f = loft(rg); parts.append(mesh('manto', v, f))
     if K == 'casco':
         parts.append(ell(hc+u2*.03-f2*.01, (.122, .100, .125), rot=math.radians(hd))); n = 14
         cr = [hc+u2*(.03+.155*math.sin(a))+f2*(.150*math.cos(a)-.01) for a in [math.radians(20+i*150/(n-1)) for i in range(n)]]; cr2 = [q+(q-hc).normalized()*.085 for q in cr]
