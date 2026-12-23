@@ -99,3 +99,5 @@
     Flujo: ideas validadas → guion → aprobación → el usuario graba a cámara y manda las escenas → capturas → aprobación → render.
 44. **SL: pausa del título y montaje "universo" (23 dic.):** la pausa después de la primera frase dura MÁXIMO 3 s (antes 6). El usuario da la canción de cada video (Cíclope = California; All Might = Jane).
     Montaje en `tools/sluni/` (edl, escenas, subs, captura.sh): cada toma ilustra la frase exacta, el nombre va gigante DETRÁS del personaje, y cada héroe tiene su color y su transición (Cíclope: rojo + rayo; All Might: dorado + ráfaga).
+45. **Final que conecta con el inicio también en el SONIDO (23 dic.):** la canción nunca se "destapa" de golpe al final (error en Cíclope y All Might: se quitó el efecto ahogado sin transición).
+    El último segundo mantiene el mismo efecto y volumen con que arranca el video, y se funde con su primer segundo para que al repetirse no se note el corte. Revisar siempre escuchando/midiendo final + inicio pegados.

@@ -376,3 +376,18 @@ Pierde: repetir tema (Leviatán 2 = 5k, un solo ángel 2 = 3k), portadas recarga
 ## Resultados 22 dic. (captura FB)
 Un solo ángel 76,4 mil · dragón pierde 59,8 mil · "lo ve" (ángel blanco) 57,9 mil · Jacob 1.296 · Egipto/destructor 1.291 · serpiente del Edén 1.088 · querubines 931 · Nefilim 872 · Arca 650.
 Egipto y la serpiente llevaban ~1 día: aún sin veredicto, pero van como los que pierden. Portadas ganadoras: figura de luz blanca. El destructor era una capucha negra.
+
+## Resultados 23 dic. (ZK60 y ZK61, FB a las 21 h, publicados a la MISMA hora: 10:48 a. m.)
+| | ZK60 cuatro ángeles (56 s) | ZK61 Muerte (67 s) |
+|---|---|---|
+| Vistas FB / IG | 6.006 / 2,6 mil | 974 / 321 |
+| Pasan 3 s | 47 % | 48 % |
+| Interacción / seguidores | 5,5 % / 25 | 6,2 % / 7 |
+| Siguen al final | ≈40 % | ≈29 % (borde bajo de lo típico) |
+Página: Un solo ángel 78.958 · "lo ve" (Jesús hoy) 63.197 · dragón pierde (Miguel) 61.940 · Leviatán 2 5.314 · serpiente 1.509 · Egipto 1.488 · Jacob 1.327 · Querubines 946 · Nefilim 901 · Arca 685.
+- **ZK60 no está muerto:** a ~1 día Jesús hoy llevaba 3,4 mil y terminó en 63 mil; Un solo ángel 17,6 mil → 79 mil; Leviatán 2 4,5 mil → 5,3 mil. ZK61 va como los que nunca despegaron (Nefilim 684, Querubines 632 a 1 día).
+- **El % que pasa 3 s NO separa ganadores de perdedores** (ganadores 42–48 %, perdedores 39–48 %). Tampoco la calidad visual: mismo estilo 3D, 6 veces de diferencia. Separan el TEMA y la figura del primer cuadro.
+- **Dónde se van:** (1) s 3–9: frases que no dan nada nuevo ("No es una leyenda, está en el Apocalipsis"; "Te enseñaron que la muerte es solo un momento" + corte a negro). El ganador en el s 3 ya daba el número: 185.000. (2) Al empezar la reflexión: "Ahora piensa en ti" (0:45) y "Si perdiste a alguien" (0:52).
+- **Primer cuadro:** los ganadores sostienen UNA figura de luz ~2,5 s mientras suena la pregunta. ZK60 la quitó al segundo 1 por un brazo gris; ZK61 no tenía figura de luz.
+- **Reglas propuestas (falta aprobación del usuario lo de la reflexión):** ángel o ser de luz siempre; pregunta de poder/tamaño/número; la figura se queda en pantalla toda la pregunta; respuesta o dato fuerte antes del s 4; 45–55 s; reflexión final ≤ 5 s, pegada al dato y no como sermón aparte; publicar los 2 separados (prueba).
+- Ideas sin usar (revisado en zk/): ángel gigante de Apocalipsis 10; cómo va a volver Jesús (Ap 19).

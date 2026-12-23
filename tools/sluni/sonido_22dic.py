@@ -1,5 +1,6 @@
 # (segundo, archivo, modo, nivel dB, duracion)  modo: 'p' el pico cae en ese segundo · 'i' empieza ahi · 'f' el final cae ahi
 # La letra manda: pocos sonidos, cada uno con motivo. Ningun archivo se repite.
+# OJO (23 dic., usuario): NO volver a abrir la cancion al final (los tramos (60.0,61,1) y (63.95,65,1)); el final debe quedar ahogado y fundirse con el inicio.
 MUS={'ciclope':(1.68,[(4.05,6.70,1),(55.3,57.5,.22),(60.0,61,1)]),'allmight':(None,[(2.86,5.55,1),(51.6,56.0,.22),(63.95,65,1)])}
 E={'ciclope':[
  (0.0,'n3_blast_3','p',-21,1.2),(0.02,'lw_sub_4','p',-19,1.3),(1.22,'qb_wind_2','i',-31,1.6),(2.55,'u_sollozo_2','i',-29,1.5),(4.05,'reverse_2','p',-24,1.6),
