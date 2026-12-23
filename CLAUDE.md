@@ -108,3 +108,5 @@
 48. **Ideas ZK con filtro más duro (23 dic.):** "¿Cómo es X según la Biblia?" le aburre al usuario. La idea debe ser una HISTORIA: pregunta que incomoda, detalle que casi nadie conoce y giro final que dé escalofrío. Si no deja con la boca abierta al leerla, no se presenta.
 49. **Cíclico = empalme, NO repetición (23 dic.):** el final nunca dice ni muestra lo mismo que el inicio (la persona siente que acabó y se va). La última frase queda abierta y se completa con la primera pregunta
     ("Entonces dime…" → "¿Por qué…?"). Igual con la imagen y el sonido: el último cuadro se transforma en el primero sin corte.
+50. **ZK = realismo de cine (23 dic.):** debe parecer FILMADO, con técnica de cine rigurosa, y sobre todo ENTRETENIDO (la gente entra por aburrimiento, no por valor; meta > 95 % de retención, cada video apunta a 10 millones).
+    TODO se hace en Blender por mí: **prohibido usar tomas, imágenes o generadores de afuera**. Motor: `tools/cine3d/real.py` (tela simulada, relieve, cielo físico), `real_gente.py`, `real_tomas.py`, `real_color.py`. Siempre capturas y aprobación antes de renderizar.
