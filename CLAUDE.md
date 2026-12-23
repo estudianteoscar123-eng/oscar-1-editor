@@ -101,3 +101,5 @@
     Montaje en `tools/sluni/` (edl, escenas, subs, captura.sh): cada toma ilustra la frase exacta, el nombre va gigante DETRÁS del personaje, y cada héroe tiene su color y su transición (Cíclope: rojo + rayo; All Might: dorado + ráfaga).
 45. **Final que conecta con el inicio también en el SONIDO (23 dic.):** la canción nunca se "destapa" de golpe al final (error en Cíclope y All Might: se quitó el efecto ahogado sin transición).
     El último segundo mantiene el mismo efecto y volumen con que arranca el video, y se funde con su primer segundo para que al repetirse no se note el corte. Revisar siempre escuchando/midiendo final + inicio pegados.
+46. **ZK vuelve al estilo que pegó (23 dic., decisión mía por encargo del usuario; reemplaza el estilo de las reglas 32, 36 y 40 hasta nuevo aviso):** dibujo simple con luz fuerte y subtítulos de caja roja, como Leviatán (1,07 M), Lucifer y Un solo ángel.
+    Un solo ser imponente que llena la pantalla y se queda quieto toda la pregunta; dato fuerte antes del s 4; 45–55 s; reflexión final ≤ 5 s. Cada día: 1 video "seguro" + 1 "bomba". El 3D se guarda para pruebas. Datos y control: final de `zk/METODO_VIRAL.md`.
