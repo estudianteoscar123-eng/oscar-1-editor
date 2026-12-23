@@ -1,32 +1,42 @@
 # ZK 23 dic. v2 — ideas TOP (los de zk/GUIONES_ZK_23dic.md: DESCARTADOS por el usuario, "me aburren"). PENDIENTES de aprobación
 Criterio nuevo: no describir un ser, contar una HISTORIA con pregunta que incomoda + detalle que casi nadie conoce + giro final que da escalofrío.
-## 1. BOMBA · título: Dios escondió esta tumba
+## 1. BOMBA · título: Dios escondió esta tumba  (v3: errores corregidos y final que empalma)
 ¿Por qué el diablo se peleó por un cadáver?
 No era cualquier muerto. Era Moisés.
 Murió en la cima de un monte, viendo la tierra prometida. Tan cerca… y Dios le dijo: "No vas a entrar."
-No hubo funeral. Lo enterró Dios mismo. Y escondió la tumba.
-¿De quién la escondía?
-Porque el diablo vino por el cuerpo. Y enfrente se encontró a Miguel, el jefe de los ángeles.
+No hubo funeral. Lo enterró Dios mismo. Y hasta hoy, nadie sabe dónde.
+Pero alguien más quería ese cuerpo.
+El diablo fue por él. Y enfrente se encontró a Miguel, el jefe de los ángeles.
 Y aquí viene lo raro. Miguel no lo atacó. Le dijo cuatro palabras: "El Señor te reprenda."
 ¿Para qué lo quería? La Biblia no lo dice. Pero mira lo que pasó después.
 Más de mil años más tarde, Jesús sube a un monte. Su cara empieza a brillar como el sol.
 Y a su lado aparecen dos hombres. Uno es Moisés.
-De pie. Hablando con él. Dentro de la tierra que nunca pudo pisar.
-El diablo peleaba por un cadáver.
-Dios todavía no había terminado con él.
-## 2. SEGURO · título: El sábado que nadie te contó
+De pie. Hablando con él. En la tierra que nunca pudo pisar.
+Lo dieron por acabado. Y Dios todavía no había terminado con él.
+Entonces dime…
+[EMPALMA con: ¿Por qué el diablo se peleó por un cadáver?]
+Imagen: la nube de luz del monte tapa todo; al abrirse ya es el primer cuadro.
+## 2. SEGURO · título: El sábado que nadie te contó  (v3)
 ¿Dónde estuvo Jesús los tres días que estuvo muerto?
 Su cuerpo, en la tumba. Él, no.
-Arriba, sus amigos lloraban escondidos. La piedra, sellada. Soldados en la puerta. Todos creían que había perdido.
+Afuera, sus amigos lloraban escondidos. La piedra, sellada. Soldados en la puerta. Todos creían que había perdido.
 Pero Pedro escribió algo que casi nadie lee.
-Jesús bajó a una cárcel. No de hombres. De espíritus.
-Encerrados ahí desde los días de Noé.
-Imagínalo. La oscuridad más vieja del mundo… y de pronto, una luz.
-¿Y sabes a qué fue? No fue a rogar. Fue a dar un anuncio.
-Y cuando salió, no salió solo.
-Se abrieron otras tumbas. Muertos de hace años caminaron por Jerusalén. Y mucha gente los vio.
+Jesús fue a una cárcel. No de hombres. De espíritus.
+Los que se rebelaron en los días de Noé.
+Imagínalo. Siglos de oscuridad… y de pronto, una luz.
+¿Y sabes a qué fue? No llegó como preso. Llegó a dar un anuncio.
+Y falta lo más fuerte.
+Cuando él murió, la tierra tembló y se abrieron otras tumbas.
+Y cuando resucitó, esos muertos salieron. Caminaron por Jerusalén. Y mucha gente los vio.
 La muerte creyó que se lo había tragado.
 No sabía que se estaba tragando la luz.
+Y todavía hoy, casi nadie se pregunta…
+[EMPALMA con: ¿Dónde estuvo Jesús los tres días que estuvo muerto?]
+Imagen: la luz que sale de la tumba llena la pantalla y se apaga dentro de la tumba cerrada (primer cuadro).
+# Errores corregidos
+- Moisés: "¿De quién la escondía?" hacía creer que Dios la escondió del diablo (la Biblia no lo dice). El final repetía "el diablo peleaba por un cadáver".
+- Jesús: las tumbas se abrieron al MORIR y los muertos salieron al RESUCITAR (Mt 27:51-53); se quitó "de hace años" (no lo dice); 1 P 3:19 dice "fue", no "bajó"; "encerrados desde Noé" → "los que se rebelaron en los días de Noé".
+- El monte de la transfiguración no tiene nombre en el texto; la tradición lo pone dentro de Israel (Tabor).
 # Textos: Judas 9 · Dt 34:1-6 · Mt 17:1-3 // 1 P 3:18-20 · Mt 27:52-53, 62-66 · Jn 20:19
 Cuidado: 1 P 3:19 tiene varias lecturas entre cristianos (cuándo y a quién anunció). Va a generar debate; en comentarios no discutir, citar el texto.
 # TikTok 23 dic. (mejor · otros)

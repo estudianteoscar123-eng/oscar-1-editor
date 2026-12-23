@@ -106,3 +106,5 @@
     45–55 s; cierre ≤ 5 s pegado a la historia, sin sermón aparte. Cada día: 1 "seguro" + 1 "bomba", publicados con horas de diferencia. Si tras 6 videos en 3D menos de 2 pasan de 50 mil, se le propone otra vez volver al dibujo. Datos: final de `zk/METODO_VIRAL.md`.
 47. **Honestidad siempre (23 dic.):** decirle la verdad al usuario aunque duela, incluido un "no" cuando haga falta.
 48. **Ideas ZK con filtro más duro (23 dic.):** "¿Cómo es X según la Biblia?" le aburre al usuario. La idea debe ser una HISTORIA: pregunta que incomoda, detalle que casi nadie conoce y giro final que dé escalofrío. Si no deja con la boca abierta al leerla, no se presenta.
+49. **Cíclico = empalme, NO repetición (23 dic.):** el final nunca dice ni muestra lo mismo que el inicio (la persona siente que acabó y se va). La última frase queda abierta y se completa con la primera pregunta
+    ("Entonces dime…" → "¿Por qué…?"). Igual con la imagen y el sonido: el último cuadro se transforma en el primero sin corte.
