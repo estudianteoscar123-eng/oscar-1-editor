@@ -7,7 +7,7 @@ def grada(a, lo, hi, con=1.0, sat=1.08):
     a = np.clip((a-lo*.85)/(max(hi, .55)-lo*.85), 0, 1.15); a = a*(1-.38*con)+.38*con*np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1)); l = a.mean(2, keepdims=True); a = l+(a-l)*sat; a += (1-np.clip(l*2.2, 0, 1))*f32([.016, .006, -.004])*(1-l); h = np.clip(a-.72, 0, 1)*2.2
     q = cv2.resize(h, (W//4, H//4), interpolation=cv2.INTER_AREA); b = cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.8)*.20+cv2.GaussianBlur(q, (0, 0), 9.5)*.26, (W, H))*f32([.72, .90, 1.12]); return (1-(1-np.clip(a, 0, 1))*(1-np.clip(b, 0, 1))).astype(f32)
 _y, _x = np.mgrid[0:H, 0:W].astype(f32); VIG = (1-np.clip(np.hypot((_x/W-.5)*.95, _y/H-.5)-.36, 0, 1)*.85)[..., None]
-_r = np.random.default_rng(1); SB = (.85*np.exp(-((np.arange(H//3)-330)/125)**2)*np.ones((W, 1))).T.astype(f32)
+_r = np.random.default_rng(1); SB = (.42*np.exp(-((np.arange(H//3)-320)/135)**2)*np.ones((W, 1))).T.astype(f32)
 GR = cv2.GaussianBlur(_r.normal(0, 1, (H+97, W+97)).astype(f32), (0, 0), .75)*.021
 def _nube(s, n=256):
     r = np.random.default_rng(s); a = np.zeros((n, n), f32)
@@ -38,25 +38,32 @@ class Clave:
         zz = np.minimum(s.z[0], 1e4); n = np.log(np.maximum(zz, .3)); a, b = np.percentile(n, [5, 95]); s.lejos = cv2.GaussianBlur(cv2.resize(np.clip((n-a)/max(b-a, .1), 0, 1).astype(f32), (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 2)
     def lleva(s, k, u):
         """mapa hacia atrás de la vista k movida u (0..1) por su recorrido"""
-        if u < 1e-4: return np.zeros((HH, WW, 2), f32), np.ones((HH, WW), f32)
+        if u < 1e-4: s.zt = np.minimum(s.z[k], 2e3).astype(f32)**.9+.01; return np.zeros((HH, WW, 2), f32), np.ones((HH, WW), f32)
         F = s.F[k]; o = s.o[k]; g = F.reshape(-1, 2)[o]; oy, ox = np.divmod(o, WW); x = ox+g[:, 0]*u; y = oy+g[:, 1]*u; B = np.zeros((HH+2, WW+2, 2), f32); V = np.zeros((HH+2, WW+2), f32)
-        xf = np.floor(x).astype(np.int32); yf = np.floor(y).astype(np.int32); n2 = ((0, 0), (1, 0), (0, 1), (1, 1)); I_ = np.stack([(np.clip(yf+b, -1, HH)+1)*(WW+2)+np.clip(xf+a, -1, WW)+1 for a, b in n2], 1).ravel(); B.reshape(-1, 2)[I_] = np.repeat(g, 4, 0); V.reshape(-1)[I_] = np.repeat(s.b[k], 4); V0 = np.zeros((HH+2, WW+2), f32); V0.reshape(-1)[I_] = 1      # de lejos a cerca: lo de adelante siempre tapa
-        V0 = V0[1:-1, 1:-1]; B = B[1:-1, 1:-1]*V0[..., None]; V = V[1:-1, 1:-1]; v0 = cv2.morphologyEx(V, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); b, v = B, V0
-        for n in (3, 7, 17, 45, 121):
+        xf = np.floor(x).astype(np.int32); yf = np.floor(y).astype(np.int32); n2 = ((0, 0), (1, 0), (0, 1), (1, 1)); I_ = np.stack([(np.clip(yf+b, -1, HH)+1)*(WW+2)+np.clip(xf+a, -1, WW)+1 for a, b in n2], 1).ravel(); B.reshape(-1, 2)[I_] = np.repeat(g, 4, 0); V.reshape(-1)[I_] = np.repeat(s.b[k], 4); V0 = np.zeros((HH+2, WW+2), f32); V0.reshape(-1)[I_] = np.repeat(np.minimum(s.z[k].reshape(-1)[o], 2e3).astype(f32)**.9+.01, 4)      # de lejos a cerca: lo de adelante siempre tapa
+        V0 = V0[1:-1, 1:-1]; B = B[1:-1, 1:-1]*(V0 > 0)[..., None]; V = V[1:-1, 1:-1]; v0 = cv2.morphologyEx(V, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); b, v = B*1, (V0 > 0).astype(f32); zb = V0*1; s.zt = V0*1
+        for n in (3, 7, 17, 45, 121):                        # los huecos se llenan con el movimiento de lo que está DETRÁS
             if v.min() > 0: break
-            q = cv2.blur(b, (n, n), borderType=cv2.BORDER_CONSTANT); w = cv2.blur(v, (n, n), borderType=cv2.BORDER_CONSTANT); h = v <= 0; b = np.where(h[..., None], q/np.maximum(w, 1e-6)[..., None], b); v = np.where(h, (w > 1e-6).astype(f32), v)
+            w = cv2.blur(zb, (n, n), borderType=cv2.BORDER_CONSTANT); q = cv2.blur(b*zb[..., None], (n, n), borderType=cv2.BORDER_CONSTANT); h = v <= 0; ok = h & (w > 1e-7); b = np.where(ok[..., None], q/np.maximum(w, 1e-7)[..., None], b); zb = np.where(ok, w, zb); v = np.where(ok, 1, v).astype(f32)
         return b*u, cv2.erode(v0, np.ones((3, 3), np.uint8))
     def en(s, u, c, tela=0, t=0, luzd=False):
         """imagen en el instante u del recorrido; c = cuánto pesa la segunda vista"""
-        Q = []; M = []; V = []
+        Q = []; M = []; V = []; BD = []; ZT = []; VV = []
         for k, uu in ((0, u), (1, 1-u)):
             pk = (1-c) if k == 0 else c
-            b, v = s.lleva(k, uu); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)*2; mx = _x-b[..., 0]; my = _y-b[..., 1]; m = cv2.remap(s.m[k], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            b, v = s.lleva(k, uu); ZT.append(s.zt); VV.append(v); gx = np.abs(np.diff(b, axis=1, append=b[:, -1:])).max(2)+np.abs(np.diff(b, axis=0, append=b[-1:])).max(2); BD.append(np.clip((gx-.6)*1.2, 0, 1)*(1-c if k == 0 else c)**.5); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)*2; mx = _x-b[..., 0]; my = _y-b[..., 1]; m = cv2.remap(s.m[k], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             if tela: q = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 5)*(nube(1, t*16, t*7, .7)-.5), (W, H)); mx = mx+q*tela*4; my = my+q*tela*1.5
             Q.append(cv2.remap(s.I[k], mx, my, cv2.INTER_CUBIC if uu < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)); M.append(m); BR_ = cv2.remap(ORL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=.0); V.append(BR_*cv2.resize(cv2.GaussianBlur(v, (0, 0), 1), (W, H))*(pk+.004)+2e-5*(pk+.02))
         if luzd:                                             # la vista que rellena copia la luz de la principal
             m_ = 0 if c < .5 else 1; o_ = 1-m_; sm = lambda q: cv2.resize(q, (W//24, H//24), interpolation=cv2.INTER_AREA); w = sm(np.minimum(V[m_]/max(V[m_].max(), 1e-6), 1))[..., None]*np.minimum(sm(V[o_])/max(V[o_].max(), 1e-6), 1)[..., None]; bl = lambda q: cv2.GaussianBlur(q, (0, 0), 6); g = (bl(sm(Q[m_])*w)+.004)/(bl(sm(Q[o_])*w)+.004); Q[o_] = Q[o_]*(1+(cv2.resize(np.clip(g, .05, 12).astype(f32), (W, H))-1)*abs(2*c-1))
-        a = V[0]/(V[0]+V[1]); return np.clip(Q[0]*a[..., None]+Q[1]*(1-a[..., None]), 0, 1.2), M[0]*(1-u)+M[1]*u
+        a = V[0]/(V[0]+V[1]); im = np.clip(Q[0]*a[..., None]+Q[1]*(1-a[..., None]), 0, 1.2); e = np.maximum(BD[0], BD[1]); D = (np.maximum(VV[0], VV[1]) < .5).astype(np.uint8)
+        if D.sum() > 40:                                     # nadie lo ve: se pinta con el fondo de alrededor
+            q4 = cv2.resize(im, (WW//2, HH//2), interpolation=cv2.INTER_AREA); d4 = cv2.resize(cv2.dilate(D, np.ones((5, 5), np.uint8)).astype(f32), (WW//2, HH//2), interpolation=cv2.INTER_AREA); z4 = cv2.resize(np.maximum(ZT[0]*VV[0], ZT[1]*VV[1]), (WW//2, HH//2), interpolation=cv2.INTER_AREA)**1.6*(d4 < .02); fi = np.zeros_like(q4); ti = np.zeros(z4.shape, f32)
+            for n in (27, 61, 131):
+                w = cv2.blur(z4, (n, n)); c4 = cv2.blur(q4*z4[..., None], (n, n)); ok = (ti == 0) & (w > 1e-6); fi[ok] = c4[ok]/w[ok][:, None]; ti[ok] = 1
+            m4 = np.clip(cv2.resize(cv2.GaussianBlur(cv2.dilate(D, np.ones((3, 3), np.uint8)).astype(f32), (0, 0), 1.3), (W, H))*1.25, 0, 1)[..., None]; im = im*(1-m4)+cv2.resize(cv2.GaussianBlur(fi, (0, 0), 1), (W, H))*m4
+        if e.max() > 0: e = cv2.GaussianBlur(cv2.dilate(e, np.ones((3, 3), np.uint8)), (0, 0), 1.2); e = np.clip(cv2.resize(e, (W, H)), 0, 1)[..., None]; im = im*(1-e)+cv2.GaussianBlur(im, (0, 0), 2.0)*e
+        return im, M[0]*(1-u)+M[1]*u
 SX, SY = -1., 1.                                              # sentido del pase de recorrido; el segundo cuadro va al revés
 def polvo(im, t, n, col, sube=.02, r=(1.2, 4), a=.5, sem=1, vx=.012, foco=1):
     g = np.random.default_rng(sem); P = g.random((n, 6))
