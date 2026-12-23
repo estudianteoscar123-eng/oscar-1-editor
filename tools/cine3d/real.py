@@ -83,7 +83,7 @@ def _tela(o, pin=None, masa=.32, rig=9, dobla=.35, aut=False, d=.008):
     c = o.modifiers.new('c', 'CLOTH'); s = c.settings; s.quality = 5; s.mass = masa; s.tension_stiffness = s.compression_stiffness = rig; s.shear_stiffness = rig*.4; s.bending_stiffness = dobla; s.air_damping = 1.5; s.tension_damping = s.compression_damping = 6
     if pin: s.vertex_group_mass = pin; s.pin_stiffness = 1
     k = c.collision_settings; k.collision_quality = 4; k.distance_min = d; k.use_self_collision = aut; k.self_distance_min = .006; return c
-def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, viento=(0, 0), ancho=1.0, nm=None, rol={}, tunica=True, lm=1.0, vuelo=1.0, tm=.03):
+def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, viento=(0, 0), ancho=1.0, nm=None, rol={}, tunica=True, lm=1.0, vuelo=1.0, tm=.03, bajo=.02, vl=1.0, camp=1.0):
     """devuelve los objetos; mats=(túnica, manto, velo, piel, madera). Mira hacia +x (como humano())."""
     t0 = time.time(); s = bpy.context.scene; o_, piv = humano(pose, dict(largo=0, cabeza='corto', manga=.3, arma='baston' if baston else None, ancho=ancho)|rol, mats[3], 0, seed); bpy.context.view_layer.update(); cu = o_[0]; ex = o_[1:]
     for q in ex: q.data.materials.clear(); q.data.materials.append(mats[4])
@@ -97,10 +97,10 @@ def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, v
     co = np.array([v.co[:] for v in me.vertices]); zt = co[:, 2].max(); cuello = zt-.30; hb = co[(co[:, 2] > zt-.18)]; hx, hy = hb[:, 0].mean(), hb[:, 1].mean(); r = np.random.default_rng(seed); telas = []
     tr = co[(co[:, 2] > zt-.75) & (co[:, 2] < zt-.70) & (abs(co[:, 1]-hy) < .19)]; tx, ty = tr[:, 0].mean(), tr[:, 1].mean()
     # túnica: tubo ancho fruncido en la cintura (cíngulo) y sujeto bajo los brazos
-    nx, ny = 150, 66; ztop, zb = zt-.62, .02; V = []
+    nx, ny = 150, 66; ztop, zb = zt-.62, bajo; V = []
     for j in range(ny):
-        q = j/(ny-1); z = ztop+(zb-ztop)*q; w = 1+.95*q
-        for i in range(nx): a = 2*math.pi*i/nx; f = 1+(.05+.10*q)*math.sin(11*a+seed)+(.03+.06*q)*math.sin(23*a+2*seed); V.append((tx+.150*w*f*math.cos(a), ty+.185*(1+.65*q)*f*math.sin(a), z))
+        q = j/(ny-1); z = ztop+(zb-ztop)*q; w = 1+.95*q*camp
+        for i in range(nx): a = 2*math.pi*i/nx; f = 1+((.05+.10*q)*math.sin(11*a+seed)+(.03+.06*q)*math.sin(23*a+2*seed))*min(1, camp*1.0); V.append((tx+.150*w*f*math.cos(a), ty+.185*(1+.65*q*camp)*f*math.sin(a), z))
     F = [(j*nx+i, j*nx+(i+1) % nx, (j+1)*nx+(i+1) % nx, (j+1)*nx+i) for j in range(ny-1) for i in range(nx)]; V = [(tx+(x-tx)*(1+(vuelo-1)*min(1, (ztop-z)/.5)), ty+(y-ty)*(1+(vuelo-1)*.3*min(1, (ztop-z)/.5)), z) for x, y, z in V]; tu = mesh('tunica', V, F, mats[0]); _uv(tu, nx, ny, 2.2); g = tu.vertex_groups.new(name='pin'); g.add(list(range(nx*3)), 1, 'REPLACE'); _tela(tu, 'pin', .35, 10, .5); telas.append(tu)
     if not tunica: telas.remove(tu); bpy.data.objects.remove(tu)
     def sabana(nm_, cx, cy, z, ax, ay, n, m, hueco=0, corr=0, caida=.0):
@@ -117,7 +117,9 @@ def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, v
     if manto:                                              # manto: paño con hueco para la cabeza que cae sobre hombros y brazos
         ma = sabana('manto', hx, hy, cuello+.035, 1.0*lm, .95*lm, int(116*lm), mats[1], .105, -.10, .10); g = ma.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ma.data.vertices) if math.hypot(v.co.x-hx, v.co.y-hy) < .128], 1, 'REPLACE'); _tela(ma, 'pin', .4, 12, 1.6, d=.014); telas.append(ma)
     if velo:                                               # paño sobre la cabeza, sujeto en la coronilla
-        ve = sabana('velo', hx, hy, zt+.024, .42, .36, 84, mats[2], 0, -.285, .55); g = ve.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ve.data.vertices) if math.hypot(v.co.x-hx-.02, (v.co.y-hy)*.9) < .075], 1, 'REPLACE'); _tela(ve, 'pin', .3, 12, 2.2, d=.022); telas.append(ve)
+        ve = sabana('velo', hx, hy, zt+.024, .42*vl, .36*vl, 84, mats[2], 0, -.285*vl-.12*(1-vl), .55)
+        for v in ve.data.vertices: d_ = math.hypot(v.co.x-hx+.01, v.co.y-hy); v.co.z = zt+.020-(.125-math.sqrt(max(0, .125**2-min(d_, .092)**2)))
+        g = ve.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ve.data.vertices) if math.hypot(v.co.x-hx-.02, (v.co.y-hy)*.9) < .088], 1, 'REPLACE'); _tela(ve, 'pin', .3, 12, 2.2, d=.022); telas.append(ve)
     if viento[0] or viento[1]:
         bpy.ops.object.effector_add(type='WIND', location=(-viento[0], -viento[1], 1)); w = bpy.context.object; w.rotation_euler = Vector((viento[0], viento[1], .05)).to_track_quat('Z', 'Y').to_euler(); w.field.strength = 260*math.hypot(*viento); w.field.noise = 3; w.field.flow = .4
     for q in telas: q.modifiers['c'].point_cache.frame_end = pasos+2

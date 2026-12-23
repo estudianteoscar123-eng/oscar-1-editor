@@ -14,6 +14,17 @@ def ojos_en(u, v, sep=.075, r=.0085, col=(1, .16, .03), k=160, sube=.012):
     t = min(x for _, x in D)-.02
     for q, (d, _) in zip((-1, 1), D): bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=o+d*t); w = bpy.context.object; w.scale = (1.5, 1, .62); w.data.materials.append(glow('ojo', col, k))
     [setattr(q, 'hide_viewport', False) for q in niebla]
+def rotas(L, mt):
+    """piedras con filo; L = [(x, y, z, tamaño)]; devuelve los objetos"""
+    B_ = []; rr = random.Random(3)
+    for k in range(6):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=(0, 0, -900)); o = bpy.context.object; P_ = [Vector((rr.gauss(0, 1), rr.gauss(0, 1), rr.gauss(0, 1))).normalized() for _ in range(9)]
+        for v in o.data.vertices:
+            c = v.co.normalized(); d = min([(.52+.3*((i*7+k) % 5)/5)/max(.12, c.dot(n)) for i, n in enumerate(P_)]+[1.15]); v.co = c*(d+.05*fbm(c.x*5+k, c.y*5, c.z*5))
+        o.data.materials.append(mt); B_.append(o.data); bpy.data.objects.remove(o)
+    O = []
+    for x, y, z, t in L: q = bpy.data.objects.new('rota', B_[rr.randrange(6)]); bpy.context.collection.objects.link(q); q.location = (x, y, z); q.scale = (t, t*rr.uniform(.6, 1), t*rr.uniform(.5, .9)); q.rotation_euler = [rr.uniform(0, 6) for _ in range(3)]; O.append(q)
+    return O
 def alas_luz(x, y, z, e=.36, sube=.30):
     pl = pbr('pluma', (.72, .72, .74), .7, 0, .25, 14, .12, .3, .4)
     for q in (1, -1): an = set(bpy.data.objects); bestias.ala_pluma(pl, 0); O = [w for w in bpy.data.objects if w not in an]; p = pone(O, x+.08*q, y, z, 0, e); p.scale = (e*q, e, e); p.rotation_euler = (0, -sube*q, -.12*q)
@@ -83,7 +94,7 @@ def m_rodillas():   # 7 cae de rodillas
 def m_nadie():      # 8 nadie vino
     inicio(); fondo((.010, .018, .042)); desierto(None, 9, -14, 70, amp=1.4, k=.07, r1=900); trae('yace_suelo', 1.2, 2, .12, 14, 1.15); disco(6.5, (-26, 240, 66), (.80, .88, 1), 6); spot((-26, 60, 34), (1, 2, 0), 60000, (.66, .78, 1), 30, 1, 2); spot((-5, 8, 7), (1.2, 2, .2), 1500, FRIO, 26, 1, .5); fog((160, 200, 14), (0, 60, 6), .006, FRIO, .4, .05); camera((.1, -5.2, 1.15), (.1, 6, 3.3), 30, 7.4, 3); return .7
 def m_vacio():      # 10 desierto infinito desde el aire
-    inicio(); fz = lambda X, Y: 9*nfbm(X*.018+.35*nfbm(X*.02, Y*.02, 4, 2), Y*.030, 3, 14, ridge=True)**1.6+.016*np.sin(X*2.2+9*nfbm(X*.06, Y*.06, 4, 3)*3); suelo(fz, roca('r', (.26, .20, .15), (.44, .35, .26), (.52, .41, .30), -1), 6, 2600, 1000, 800, -48, 48, 0, -20); fondo((.016, .024, .046)); spot((-300, 260, 120), (0, 60, 0), 4.2e6, (1, .86, .68), 60, 1, 6); disco(20, (120, 1500, 330), (.8, .88, 1), 6); fog((1800, 2600, 60), (0, 1200, 20), .0009, FRIO, .4, .01, False); camera((0, -20, 34), (6, 150, 0), 32, 90, 8); return .5
+    inicio(); fz = lambda X, Y: 9*nfbm(X*.018+.35*nfbm(X*.02, Y*.02, 4, 2), Y*.030, 3, 14, ridge=True)**1.6+.016*np.sin(X*2.2+9*nfbm(X*.06, Y*.06, 4, 3)*3); suelo(fz, roca('r', (.26, .20, .15), (.44, .35, .26), (.52, .41, .30), -1), 6, 2600, 1000, 800, -48, 48, 0, -20); fondo((.016, .024, .046)); spot((-300, 260, 120), (0, 60, 0), 4.2e6, (1, .86, .68), 60, 1, 6); disco(20, (120, 1500, 330), (.8, .88, 1), 6); fog((4200, 4200, 700), (0, 1900, 200), .00055, (.55, .68, 1), .35, .01, False); camera((0, -20, 34), (6, 150, 0), 32, 90, 8); return .5
 def m_ojos():       # 11 abre los ojos
     inicio(); fondo((.012, .002, .001)); trae('diablo', 0, 0, 0, -74, 1.0); spot((.7, 1.6, 2.6), (0, 0, 1.6), 260, ROJO, 60, 1, .3); spot((-1.6, .5, 2.2), (0, 0, 1.4), 420, (1, .22, .06), 60, 1, .3); fog((8, 8, 5), (0, 2, 1.8), .05, (1, .5, .4), .4, .8); camera((-.10, -1.15, 1.50), (.0, 0, 1.64), 50, 1.05, 1.8); ojos_en(.55, .47, .19, .0085); return .35
 def busca(nm):
@@ -97,10 +108,9 @@ def m_filo():       # 15 el filo y los ojos detrás
 def m_cara():       # 17 Miguel va a hablar
     inicio(); fondo((.010, .016, .036)); trae('miguel2', 0, 0, 0, -62, 1.0); x, y, z = busca('cuerpo'); trae_luz(x+.035, y-.055, z-.13, .064, (.90, .95, 1), 4); alas_luz(-.1, .9, .9, .33, .15); spot((1.8, 2.5, 3), (0, 0, 1.6), 900, FRIO, 50, 1, .4); punto((.35, -.6, 1.55), 9, FRIO, .15); fog((9, 9, 5), (0, 2.5, 2.4), .04, (.86, .93, 1), .4, .8); camera((-.22, -1.35, 1.46), (.03, 0, 1.58), 48, 1.3, 1.8); return .3
 def m_golpe():      # 18 cuatro palabras y sale despedido
-    inicio(); fondo((.012, .012, .024)); desierto(None, 6, -9, 70); difunto(0, .2, 0, -2); trae('miguel2', 1.35, .9, 0, -150, 1.3); alas_luz(1.4, 1.35, 1.15, .36, .28); trae_luz(1.22, .80, 2.05, .11, (.88, .94, 1), 60); r, O = trae('diablo', -1.35, 1.6, 1.15, 10, 1.3); r.rotation_euler = (math.radians(4), math.radians(-40), math.radians(8))
-    disco(.16, (.15, .5, 1.55), (.85, .93, 1), 200).data.materials[0] = luz_suave('est', (.85, .93, 1), 120); punto((.4, .3, 1.6), 600, (.78, .89, 1), .25); spot((-4, 6, 4), (-1.3, 1, 1.8), 11000, ROJO, 50, 1, .5)
-    rr = random.Random(5); a = bpy.data.materials['r']
-    for i in range(90): t = rr.uniform(0, 6.28); d = rr.uniform(.8, 3.6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rr.uniform(.012, .06), location=(.1-abs(d*math.cos(t))*.95+.7, .4+d*.7*math.sin(t), rr.uniform(.05, .5)+d*.45*rr.random())); bpy.context.object.data.materials.append(a)
+    inicio(); fondo((.012, .012, .024)); desierto(None, 6, -9, 70); difunto(0, .2, 0, -2); trae('miguel2', 1.35, .9, 0, -150, 1.3); alas_luz(1.4, 1.35, 1.15, .36, .28); trae_luz(1.22, .80, 2.05, .11, (.88, .94, 1), 60); r, O = trae('diablo_vuela', -.75, -.9, 1.05, 10, 1.15); r.rotation_euler = (math.radians(-22), math.radians(-58), math.radians(24))
+    disco(.16, (.15, .5, 1.55), (.85, .93, 1), 200).data.materials[0] = luz_suave('est', (.85, .93, 1), 120); punto((.4, .3, 1.6), 600, (.78, .89, 1), .25); spot((-5, 3, 4), (-1.0, -.9, 1.8), 5200, ROJO, 50, 1, .5)
+    rr = random.Random(5); rotas([(.2-rr.random()**.7*4.2, rr.uniform(-3.5, 2), .1+rr.random()*3.0, .010*(11**(rr.random()**2))) for i in range(190)], bpy.data.materials['r'])
     fog((40, 34, 14), (0, 6, 6.5), .012, (.85, .92, 1), .4, .5); camera((-.2, -8.0, .7), (-.2, .6, 1.9), 34, 8.2, 2.4); return .1
 def m_solo():       # 19 el cuerpo solo; dos brasas se alejan
     inicio(); fondo((.004, .006, .014)); desierto(None, 8, -7, 40); difunto(0, 0, 0, 5); ojos(-.9, 16, 3.0, .34, .055, k=90); punto((-.9, 15.4, 3), 22, ROJO, .1); spot((.4, 1.2, 7), (0, 0, .7), 700, FRIO, 22, 1, .3); fog((40, 40, 12), (0, 12, 5.5), .035, (.8, .88, 1), .4, .25); camera((-.4, -5.6, 1.25), (0, 1, 1.5), 34, 5.6, 2.2); return .5
@@ -143,7 +153,7 @@ def pasto(n, x0, x1, y0, y1, fz, h=(.05, .16), sem=3):
         d = b[i]*H[i]; V_.append((x[i]+d*s, y[i]-d*c, z[i]+H[i])); F += [(k, k+1, k+3, k+2), (k+2, k+3, k+5, k+4), (k+4, k+5, k+6)]
     return mesh('pasto', V_, F, m, False)
 def m_pies():       # 28 pisa la tierra que nunca pudo pisar
-    inicio(); fz = duna(.10, .4, 3); suelo(fz, roca('t', (.07, .045, .028), (.17, .115, .07), (.16, .11, .065)), .3, 400, 700, 600, -50, 50, 0, -2.2); pasto(26000, -1.9, 1.9, -1.0, 4.5, fz, (.03, .095)); pasto(9000, -8, 8, 4, 16, fz, (.10, .28), 5); trae('profeta', .05, 0, .02, 30); spot((-2.4, 2.2, 1.0), (0, 0, .1), 260, (1, .76, .44), 60, 1, .2); spot((-1.2, -2.6, 1.2), (0, 0, .1), 46, (1, .86, .66), 50, 1, .4); cielo(6, -8, .08, 3, 1, 1.6); fog((60, 80, 8), (0, 36, 3), .010, (1, .84, .58), .7, .1); camera((-.40, -1.75, .20), (.02, 0, .32), 38, 1.75, 1.9); return .35
+    inicio(); fz = duna(.10, .4, 3); suelo(fz, roca('t', (.07, .045, .028), (.17, .115, .07), (.16, .11, .065)), .3, 400, 700, 600, -50, 50, 0, -2.2); pasto(26000, -1.9, 1.9, -1.0, 4.5, fz, (.02, .060)); pasto(9000, -8, 8, 4, 16, fz, (.10, .28), 5); trae('pisa', 0, 0, .035, 30); spot((-2.4, 2.2, 1.0), (0, 0, .1), 260, (1, .76, .44), 60, 1, .2); spot((-1.2, -2.6, 1.2), (0, 0, .1), 46, (1, .86, .66), 50, 1, .4); cielo(6, -8, .08, 3, 1, 1.6); fog((60, 80, 8), (0, 36, 3), .010, (1, .84, .58), .7, .1); camera((-.42, -1.45, .16), (.03, 0, .26), 38, 1.45, 1.9); return .35
 def m_acabado():    # 29 lo dieron por acabado
     inicio(); fondo((.008, .013, .030)); desierto(None, 7, -4, 20); difunto(0, 0, 0, 68); spot((-1.4, 3.2, 3.6), (0, 0, .8), 700, FRIO, 36, 1, .3); spot((2, -2, 2), (0, 0, .7), 18, FRIO, 50, 1, .5); fog((14, 16, 6), (0, 3, 2.9), .03, FRIO, .4, .7); camera((-.5, -2.9, 1.12), (.02, 0, .92), 42, 2.0, 1.8); return .5
 def m_depie():      # 30 y él, de pie contra el sol
@@ -176,7 +186,7 @@ def j_cruz():       # 6 la cruz vacía al atardecer
         for i in range(40): u, v = i/39, j/69; q.append((-1.0+2.0*u, -.17-.05*math.sin(u*9)-.05*v, 2.9-.55*math.sin(math.pi*u)*1.1-v*.32*(1+.4*math.sin(u*14))-.02*math.sin(u*30)))
     o = mesh('lienzo', q, [(j*40+i, j*40+i+1, (j+1)*40+i+1, (j+1)*40+i) for j in range(69) for i in range(39)], lino); pone([o], 0, 3, z, 14, 1.15); disco(26, (12, 330, 48), (1, .22, .05), 7); fondo((.12, .022, .008)); spot((9, 34, 14), (0, 3, 4), 60000, (1, .26, .07), 60, 1, 3); fog((300, 400, 60), (0, 190, 28), .0028, (1, .5, .32), .5, .02); camera((-1.2, -6.4, .7), (.1, 3, 4.2), 32, 9.6, 3); return .1
 def j_rollo():      # 7 Pedro lo escribió
-    inicio(); fondo((.004, .004, .006)); mesa(); pergamino(0, .05, .0, -20); O = cerca.mano(piel(), 152, 0, 0, .30, .5, esp=1); O[0].data.materials.append(piel('pm', (.30, .17, .11))); O[1].data.materials.append(tela('mg', (.22, .17, .12), 1.2)); p = pone(O, .17, -.10, .085, 28, .95); p.rotation_euler = (math.radians(-62), 0, math.radians(20)); pl = cyl([(.075, -.055, .012), (.115, -.07, .10), (.19, -.10, .26)], [.0012, .0032, .0030], 8); pl.data.materials.append(pbr('pluma', (.6, .55, .45), .6)); llama(-.42, .38, .17, .85, 8); o = cyl([(-.42, .38, -.01), (-.42, .38, .03), (-.42, .38, .17)], [.05, .032, .028], 24); o.data.materials.append(pbr('cera', (.62, .52, .36), .5)); fog((4, 4, 2), (0, 0, 1), .06, CAL, .3, 1); camera((.05, -.88, .60), (.0, .02, .03), 45, .98, 1.9); return .7
+    inicio(); fondo((.004, .004, .006)); mesa(); pergamino(0, .05, .0, -20); ti = cyl([(.30, -.02, 0), (.30, -.02, .035), (.30, -.02, .062), (.30, -.02, .075)], [.050, .054, .034, .038], 28); ti.data.polygons.foreach_set('use_smooth', [True]*len(ti.data.polygons)); ti.data.materials.append(pbr('barro', (.16, .08, .045), .45, 0, .2, 20)); fe = feather(pbr('pluma', (.62, .56, .46), .7, 0, .2, 30, .15, .3, .4), .085, .20); fe.location = (.30, -.02, .045); fe.scale = (.40, .40, .40); fe.rotation_euler = (math.radians(-14), math.radians(20), math.radians(35)); llama(-.42, .38, .17, .85, 8); o = cyl([(-.42, .38, -.01), (-.42, .38, .03), (-.42, .38, .17)], [.05, .032, .028], 24); o.data.materials.append(pbr('cera', (.62, .52, .36), .5)); fog((4, 4, 2), (0, 0, 1), .06, CAL, .3, 1); camera((.05, -.88, .60), (.0, .02, .03), 45, .98, 1.9); return .7
 def j_grillete():   # 9 la mano encadenada
     inicio(); fondo((.002, .005, .006)); cueva(roca('r', (.07, .075, .075), (.19, .20, .20), (.16, .16, .15)), 3.2, 14, -5); O = cerca.grillete(None); h = pbr('hierro', (.16, .11, .08), .45, .85, .6, 40, .6); dale(O[:1], piel('pm', (.20, .16, .14))); dale(O[1:2], tela('mg', (.10, .085, .075), 1.8)); dale(O[2:], h); pone(O, 0, 0, 1.45, 0, 1.0); spot((.9, 1.2, 2.5), (0, 0, 1.5), 70, (.45, .95, .85), 50, 1, .15); spot((-1.2, -.4, 1.6), (0, 0, 1.5), 9, (1, .7, .45), 50, 1, .2); fog((6, 9, 5), (0, 2, 2.4), .05, (.7, 1, .93), .4, .8); camera((-.10, -.92, 1.38), (.02, 0, 1.46), 46, .92, 1.8); return .4
 def j_espiritus():  # 10 espíritus, hasta donde alcanza la vista
@@ -219,7 +229,7 @@ def j_linea():      # 18 falta lo más fuerte: una línea de luz
     inicio(); fondo((0, 0, 0)); a = roca('r', (.07, .06, .055), (.20, .17, .15), (.18, .15, .12)); losa(-1.96, 0, -.3, 0, a, (3.8, .7, 6)); losa(1.96, 0, -.3, 0, a, (3.8, .7, 6)); suelo(lambda X, Y: .03*nfbm(X*2, Y*2, 7, 2), a, .3, 30, 400, 400, -60, 60, 0, -6); disco(3.4, (0, 6, 1.6), (1, .86, .6), 14); spot((0, 4.5, 2), (0, -4, .2), 16000, (1, .80, .5), 40, 1, .1); fog((8, 12, 6), (0, -1, 3), .06, (1, .86, .64), .4, .8); camera((.25, -5.0, .9), (0, 0, 1.75), 36, 5, 2.4); return .5
 def j_tiembla():    # 20 tiembla la ciudad
     inicio(); fondo((.016, .022, .040)); casas(26, -11, 11, -4, 34, 8, .3, lambda x, y: 0, 1.0, lambda x, y, w: abs(x-.3*math.sin(y*.2)) < 1.0+w*.55); a = roca('cal2', (.22, .17, .12), (.46, .36, .26), (.46, .37, .27)); fz = lambda X, Y: .05*nfbm(X*2, Y*2, 7, 3)-.30*np.exp(-((X-.25*np.sin(Y*1.1)-.12*np.sin(Y*3.7+1))/.075)**2)*(Y < 9); suelo(fz, a, .4, 120, 1100, 900, -50, 50, 0, -6.4); piedras(fz, a, 160, -2.4, 2.4, -5, 9, .02, .26, 5); r = np.random.default_rng(4); m = bpy.data.materials['cal2']
-    for i in range(60): s = r.uniform(.02, .13); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=s, location=(r.choice([-1, 1])*r.uniform(.5, 2.2), r.uniform(-3, 8), r.uniform(.3, 4.5))); q = bpy.context.object; q.scale = (1, r.uniform(.6, 1), r.uniform(.5, 1)); q.rotation_euler = tuple(r.uniform(0, 3, 3)); q.data.materials.append(m)
+    rotas([(r.choice([-1, 1])*r.uniform(.5, 2.4), r.uniform(-3, 8), r.uniform(.3, 4.8), .015*(12**(r.random()**1.8))) for i in range(150)], m)
     trae('camina', -.55, 1.6, 0, 70, 1.0); trae('camina', .75, 4.2, 0, 110, 1.0); trae('sombra2', -.9, 6, 0, 90, 1.0); spot((3, 26, 13), (0, 0, 0), 60000, (.62, .74, 1), 50, 1, 1); llama(1.35, .6, 1.9, 1.8, 120); fog((26, 46, 14), (0, 14, 6), .022, (.92, .9, .88), .45, .5); c = camera((-.25, -5.6, .85), (0, 3, 1.9), 30, 6.6, 2.6); c.rotation_euler.rotate_axis('Z', math.radians(5)); return .35
 def j_tumbas():     # 21 se abren otras tumbas
     inicio(); noche(1.2); C = dict(c1=(.12, .11, .10), c2=(.32, .28, .24), arena=(.32, .27, .22)); a = roca('ro', (.12, .11, .10), (.32, .28, .24), (.32, .27, .22)); desierto(duna(.8, .10, 5), 5, -16, 110, C)
@@ -248,22 +258,17 @@ def j_muerte():     # 26 la Muerte, enorme, sobre una luz diminuta
 def j_estalla():    # 27 se estaba tragando la luz
     inicio(); fondo((.03, .012, .004)); suelo(duna(.3, .2, 5), roca('r', (.10, .07, .05), (.28, .20, .14), (.28, .20, .13)), .5, 90, 600, 500, -50, 50, 0, -7); trae('sombra1', .1, 2.4, -.1, -90, 2.7); [disco(q, (0, 1.2, 2.55), (1, .74, .40), 1).data.materials.__setitem__(0, luz_suave(f'e{q}', c, k)) for q, c, k in ((.30, (1, .92, .74), 120), (.75, (1, .72, .36), 9), (1.5, (1, .52, .20), 1.6))]
     punto((0, .7, 2.5), 2200, (1, .72, .38), .3); spot((0, 7, 4), (0, -2, 1.5), 26000, (1, .66, .32), 90, 1, .5); fog((26, 26, 14), (0, 5, 6.5), .016, (1, .82, .56), .5, .4); flecos(130, ((-2.4, 2.4), (-4, 1.5), (.3, 5.5)), (1, .6, .2), 50, .012); camera((-.3, -6.0, .6), (0, 1, 2.45), 29, 6.8, 2.2); return -.15
-def j_hoy():        # 28 hoy: nadie levanta la cabeza
-    LEVE[0] = True
-    inicio(); fondo((.018, .022, .040)); a = pbr('asf', (.030, .032, .036), .16, 0, .3, 9, .4, .7); suelo(lambda X, Y: .010*nfbm(X*3, Y*3, 6, 2), a, .5, 200, 400, 400, -50, 50, 0, -8); r = np.random.default_rng(6); vid = [glow('v1', (1, .52, .18), 1.5), glow('v2', (.35, .62, 1), 1.3), glow('v3', (1, .16, .24), 1.6), pbr('vn', (.02, .025, .03), .2)]; mu = pbr('muro', (.05, .05, .055), .6, 0, .2, 3); VV = [[] for _ in range(4)]; FF = [[] for _ in range(4)]
-    for s in (-1, 1):
-        for k in range(9):
-            h = r.uniform(12, 34); x, y = s*(6.2+r.uniform(0, 1.5)), 2+k*6; bpy.ops.mesh.primitive_cube_add(size=1, location=(x+s*2.5, y, h/2)); q = bpy.context.object; q.scale = (5, 5.7, h); q.data.materials.append(mu)
-            for z in np.arange(1.6, h-1, 1.5):
-                for u in np.arange(-2.3, 2.4, 1.15): X_, c = x-s*.02, r.choice(4, p=[.26, .12, .03, .59]); k0 = len(VV[c]); VV[c].extend([(X_, y+u-.36, z-.47), (X_, y+u+.36, z-.47), (X_, y+u+.36, z+.47), (X_, y+u-.36, z+.47)]); FF[c].append((k0, k0+1, k0+2, k0+3))
-    for c in range(4): mesh('vid', VV[c], FF[c], vid[c], False)
-    ph = glow('cel', (.62, .80, 1), 14)
-    for x, y, g in ((-.05, -1.7, -90), (-1.2, -.3, -80), (1.15, -.1, -100), (-.5, 1.8, -90), (.75, 2.3, -88), (-1.9, 2.8, -78), (2.0, 3.0, -100), (.05, 4.8, -90), (-1.2, 5.6, -86), (1.3, 6.2, -96)):
-        trae('moderno', x, y, 0, g); a_ = math.radians(g); bpy.ops.mesh.primitive_cube_add(size=1, location=(x+.42*math.cos(a_), y+.42*math.sin(a_), 1.24)); q = bpy.context.object; q.scale = (.075, .012, .15); q.rotation_euler = (-.75, 0, a_+math.pi/2); q.data.materials.append(vid[3]); bpy.ops.mesh.primitive_plane_add(size=1, location=(x+.405*math.cos(a_), y+.405*math.sin(a_), 1.25)); w = bpy.context.object; w.scale = (.068, .14, 1); w.rotation_euler = (math.pi/2-.75, 0, a_+math.pi/2); w.data.materials.append(ph); punto((x+.36*math.cos(a_), y+.36*math.sin(a_), 1.36), 3.2, (.62, .80, 1), .04)
-    spot((0, 40, 16), (0, 0, 1), 9000, (1, .62, .34), 50, 1, 1); fog((18, 70, 34), (0, 28, 16.5), .010, (.9, .9, 1), .5, .3); camera((-.25, -5.2, 1.15), (0, 3, 2.2), 32, 3.6, 2.0); return .4
+def j_hoy():        # 28 hoy: nadie levanta la cabeza (perfiles con la luz del celular)
+    inicio(); fondo((.012, .015, .030)); r = np.random.default_rng(9)
+    for i in range(190): x, y, z = r.uniform(-10, 10), r.uniform(9, 30), r.uniform(-1, 13); disco(r.uniform(.05, .15), (x, y, z), [(1, .5, .2), (1, .66, .36), (.45, .68, 1), (1, .2, .22)][r.choice(4, p=[.45, .2, .28, .07])], 20)
+    C_ = [((.055, .06, .075), 1.2), ((.13, .085, .055), 1.4), ((.10, .035, .035), 1.2), ((.09, .10, .11), 1.3), ((.06, .075, .06), 1.2)]; ph = glow('cel', (.55, .76, 1), 9)
+    for i, (x, y, m) in enumerate(((-.30, 0, 30), (.16, .62, 26), (-.52, 1.25, 33), (.42, 1.9, 28), (-.14, 2.6, 31))):
+        O = cerca.busto('moderno', i/5, m, None); ab = tela(f'ab{i}', C_[i][0], C_[i][1], C_[i][0]); [q.data.materials.append(ab) for q in O if not q.data.materials]; pone(O, x, y, r.uniform(-.05, .03), r.uniform(-7, 7), 1)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x+.31, y-.02, 1.335)); q = bpy.context.object; q.scale = (.010, .078, .155); q.rotation_euler = (0, -.62, 0); q.data.materials.append(pbr('neg', (.01, .01, .012), .3)); bpy.ops.mesh.primitive_plane_add(size=1, location=(x+.304, y-.02, 1.340), rotation=(0, -.62-math.pi/2, 0)); q = bpy.context.object; q.scale = (.145, .070, 1); q.data.materials.append(ph); punto((x+.25, y-.03, 1.42), 5.5, (.55, .76, 1), .05)
+    spot((-2.5, 3.5, 3.2), (0, .8, 1.5), 260, (1, .62, .34), 60, 1, .3); fog((9, 9, 6), (0, 3, 2.6), .02, (.9, .93, 1), .4, .6); camera((-.05, -1.75, 1.46), (.02, .3, 1.52), 38, 1.80, 2.2); return .35
 def j_levanta():    # 29 uno solo levanta la cabeza
     inicio(); fondo((.018, .022, .040)); r = np.random.default_rng(9)
     for i in range(170): x, y, z = r.uniform(-9, 9), r.uniform(9, 30), r.uniform(0, 13); disco(r.uniform(.05, .15), (x, y, z), [(1, .6, .28), (1, .72, .42), (.55, .75, 1), (1, .3, .3)][r.choice(4, p=[.5, .25, .2, .05])], 26)
-    trae('mira', -.10, 0, 0, -24, 1.0); spot((2.6, 1.2, 4.6), (0, 0, 1.6), 460, (1, .84, .58), 40, 1, .2); spot((-1.8, 1.6, 2), (0, 0, 1.5), 40, (.5, .66, 1), 50, 1, .3); fog((9, 8, 6), (0, 3, 2.6), .02, (1, .92, .85), .4, .6); punto((.75, -.75, 1.95), 9, (1, .86, .62), .1); camera((-.02, -1.75, 1.42), (.02, 0, 1.58), 40, 1.72, 1.5); return .4
+    O = cerca.busto('moderno', 0, -20, None); ab = tela('abrigo', (.10, .085, .07), 1.4, (.10, .085, .07)); [q.data.materials.append(ab) for q in O if not q.data.materials]; pone(O, -.12, 0, 0, -8, 1); spot((2.6, 1.2, 4.6), (0, 0, 1.6), 460, (1, .84, .58), 40, 1, .2); spot((-1.8, 1.6, 2), (0, 0, 1.5), 40, (.5, .66, 1), 50, 1, .3); fog((9, 8, 6), (0, 3, 2.6), .02, (1, .92, .85), .4, .6); punto((.75, -.75, 1.95), 9, (1, .86, .62), .1); camera((-.02, -1.75, 1.42), (.02, 0, 1.58), 40, 1.72, 1.5); return .4
 if __name__ == '__main__':
     nm, out = sys.argv[1:3]; esc = int(sys.argv[3]) if len(sys.argv) > 3 else 40; sm = int(sys.argv[4]) if len(sys.argv) > 4 else 32; t = time.time(); e = globals()[nm](); print(nm, 'armada', round(time.time()-t, 1), flush=True); foto(out, esc, sm, e)
