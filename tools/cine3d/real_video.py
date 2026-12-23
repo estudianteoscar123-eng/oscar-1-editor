@@ -34,7 +34,7 @@ class Clave:
             v = z[f'v{f}']*k*.5; d = z[f'z{f}']; v = np.nan_to_num(v); R = Mb[:3, :3].T@Ma[:3, :3]; t = Mb[:3, :3].T@(Ma[:3, 3]-Mb[:3, 3])
             if v.shape[:2] != (HH, WW): v = cv2.resize(v, (WW, HH), interpolation=cv2.INTER_NEAREST); d = cv2.resize(d, (WW, HH), interpolation=cv2.INTER_NEAREST)
             lej = d > 1e5; x = ((Xh+.5)/WW*2-1)*hx; y = (1-(Yh+.5)/HH*2)*hy; P = np.stack([x, y, -np.ones_like(x)], -1)*np.where(lej, 1, np.minimum(d, 1e5))[..., None]; Q = P@R.T+np.where(lej[..., None], 0, t); q = np.stack([(Q[..., 0]/-Q[..., 2]/hx+1)/2*WW-Xh-.5, (1-Q[..., 1]/-Q[..., 2]/hy)/2*HH-Yh-.5], -1)
-            v = v*f32([SX, SY])*(1 if f == 1 else -1); fl = np.where(lej[..., None], q, v).astype(f32); s.F.append(fl); s.z.append(d); mn = cv2.erode(np.minimum(d, 1e5).astype(f32), np.ones((9, 9), np.uint8)); s.b = getattr(s, 'b', []); s.b.append((np.minimum(d, 1e5) < mn*1.22+.03).reshape(-1).astype(f32)[s_o(d)]); s.o.append(s_o(d)); i = z[f'i{f}'].astype(f32); i = i if i.shape == (H, W) else cv2.resize(i, (W, H)); s.m.append(cv2.GaussianBlur(i, (0, 0), 1.1)); s.cq = q if f == 1 else s.cq
+            v = v*f32([SX, SY])*(1 if f == 1 else -1); fl = np.where(lej[..., None], q, v).astype(f32); s.F.append(fl); s.z.append(d); mn = cv2.erode(np.minimum(d, 1e5).astype(f32), np.ones((5, 5), np.uint8)); s.b = getattr(s, 'b', []); s.b.append((np.minimum(d, 1e5) < mn*1.22+.03).reshape(-1).astype(f32)[s_o(d)]); s.o.append(s_o(d)); i = z[f'i{f}'].astype(f32); i = i if i.shape == (H, W) else cv2.resize(i, (W, H)); s.m.append(cv2.GaussianBlur(i, (0, 0), 1.1)); s.cq = q if f == 1 else s.cq
         zz = np.minimum(s.z[0], 1e4); n = np.log(np.maximum(zz, .3)); a, b = np.percentile(n, [5, 95]); s.lejos = cv2.GaussianBlur(cv2.resize(np.clip((n-a)/max(b-a, .1), 0, 1).astype(f32), (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 2)
     def lleva(s, k, u):
         """mapa hacia atrás de la vista k movida u (0..1) por su recorrido"""
@@ -48,17 +48,18 @@ class Clave:
         return b*u, cv2.erode(v0, np.ones((3, 3), np.uint8))
     def en(s, u, c, tela=0, t=0, luzd=False):
         """imagen en el instante u del recorrido; c = cuánto pesa la segunda vista"""
-        Q = []; M = []; V = []; BD = []; ZT = []; VV = []
+        Q = []; M = []; V = []; BD = []; ZT = []; VV = []; FU = []; una = luzd and abs(2*c-1) > .6; m_ = 0 if c < .5 else 1
         for k, uu in ((0, u), (1, 1-u)):
             pk = (1-c) if k == 0 else c
             b, v = s.lleva(k, uu); ZT.append(s.zt); VV.append(v); gx = np.abs(np.diff(b, axis=1, append=b[:, -1:])).max(2)+np.abs(np.diff(b, axis=0, append=b[-1:])).max(2); BD.append(np.clip((gx-.6)*1.2, 0, 1)*(1-c if k == 0 else c)**.5); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)*2; mx = _x-b[..., 0]; my = _y-b[..., 1]; m = cv2.remap(s.m[k], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             if tela: q = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 5)*(nube(1, t*16, t*7, .7)-.5), (W, H)); mx = mx+q*tela*4; my = my+q*tela*1.5
-            Q.append(cv2.remap(s.I[k], mx, my, cv2.INTER_CUBIC if uu < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)); M.append(m); BR_ = cv2.remap(ORL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=.0); V.append(BR_*cv2.resize(cv2.GaussianBlur(v, (0, 0), 1), (W, H))*(pk+.004)+2e-5*(pk+.02))
+            Q.append(cv2.remap(s.I[k], mx, my, cv2.INTER_CUBIC if uu < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)); M.append(m); FU.append((mx < 0) | (my < 0) | (mx > W-1) | (my > H-1)); BR_ = cv2.remap(ORL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=.0); V.append(BR_*cv2.resize(cv2.GaussianBlur(v, (0, 0), 1), (W, H))*(pk+.004)+2e-5*(pk+.02))
+        if una: V[m_] = np.maximum(V[m_], FU[m_].astype(f32))      # fuera del cuadro: refleja la propia vista, no mezcla luces
         if luzd:                                             # la vista que rellena copia la luz de la principal
             m_ = 0 if c < .5 else 1; o_ = 1-m_; sm = lambda q: cv2.resize(q, (W//24, H//24), interpolation=cv2.INTER_AREA); w = sm(np.minimum(V[m_]/max(V[m_].max(), 1e-6), 1))[..., None]*np.minimum(sm(V[o_])/max(V[o_].max(), 1e-6), 1)[..., None]; bl = lambda q: cv2.GaussianBlur(q, (0, 0), 6); g = (bl(sm(Q[m_])*w)+.004)/(bl(sm(Q[o_])*w)+.004); Q[o_] = Q[o_]*(1+(cv2.resize(np.clip(g, .05, 12).astype(f32), (W, H))-1)*abs(2*c-1))
-        a = V[0]/(V[0]+V[1]); im = np.clip(Q[0]*a[..., None]+Q[1]*(1-a[..., None]), 0, 1.2); e = np.maximum(BD[0], BD[1]); D = (np.maximum(VV[0], VV[1]) < .5).astype(np.uint8)
+        a = V[0]/(V[0]+V[1]); im = np.clip(Q[0]*a[..., None]+Q[1]*(1-a[..., None]), 0, 1.2); e = np.maximum(BD[0], BD[1]); D = (np.maximum(VV[0], VV[1]) < .5).astype(np.uint8) if not una else ((VV[m_] < .5) & (FU[m_][::2, ::2] == 0)).astype(np.uint8)
         if D.sum() > 40:                                     # nadie lo ve: se pinta con el fondo de alrededor
-            q4 = cv2.resize(im, (WW//2, HH//2), interpolation=cv2.INTER_AREA); d4 = cv2.resize(cv2.dilate(D, np.ones((5, 5), np.uint8)).astype(f32), (WW//2, HH//2), interpolation=cv2.INTER_AREA); z4 = cv2.resize(np.maximum(ZT[0]*VV[0], ZT[1]*VV[1]), (WW//2, HH//2), interpolation=cv2.INTER_AREA)**1.6*(d4 < .02); fi = np.zeros_like(q4); ti = np.zeros(z4.shape, f32)
+            q4 = cv2.resize(im, (WW//2, HH//2), interpolation=cv2.INTER_AREA); d4 = cv2.resize(cv2.dilate(D, np.ones((5, 5), np.uint8)).astype(f32), (WW//2, HH//2), interpolation=cv2.INTER_AREA); z4 = cv2.resize((np.maximum(ZT[0]*VV[0], ZT[1]*VV[1]) if not una else ZT[m_]*VV[m_]), (WW//2, HH//2), interpolation=cv2.INTER_AREA)**1.6*(d4 < .02); fi = np.zeros_like(q4); ti = np.zeros(z4.shape, f32)
             for n in (27, 61, 131):
                 w = cv2.blur(z4, (n, n)); c4 = cv2.blur(q4*z4[..., None], (n, n)); ok = (ti == 0) & (w > 1e-6); fi[ok] = c4[ok]/w[ok][:, None]; ti[ok] = 1
             m4 = np.clip(cv2.resize(cv2.GaussianBlur(cv2.dilate(D, np.ones((3, 3), np.uint8)).astype(f32), (0, 0), 1.3), (W, H))*1.25, 0, 1)[..., None]; im = im*(1-m4)+cv2.resize(cv2.GaussianBlur(fi, (0, 0), 1), (W, H))*m4

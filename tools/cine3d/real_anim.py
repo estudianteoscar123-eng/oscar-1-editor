@@ -16,12 +16,12 @@ def an(*n):
     def d(f): [A.__setitem__(q, f) for q in n]; return f
     return d
 # cam(lado, alto, avance; giro=°, mx, mz = corrimiento del punto de mira)  — en fracciones de la distancia de foco
-an('m_diablo')(lambda k: k.cam(.02, .03, .13).m(k.P[-1], (0, 0, .07)))
+an('m_diablo')(lambda k: k.cam(.01, .02, .075).m(k.P[-1], (0, 0, .025)))
 an('m_garra')(lambda k: k.cam(.05, 0, .10).m(k.G[-1], (-.10, 0, -.085), (0, -5, 3)))
 an('m_mar')(lambda k: k.cam(-.04, -.02, .14, mz=.05).m(k.P[0], (0, .22, 0)))
 an('m_general')(lambda k: k.cam(.03, .01, .16))
 an('m_cima')(lambda k: k.cam(.10, .04, .10))
-an('m_prometida')(lambda k: [k.cam(0, 0, 0), k.m(bpy.context.scene.camera, (-.22, .10, .06), (0, 0, 0))][0])
+an('m_prometida')(lambda k: [k.cam(0, 0, 0), k.m(bpy.context.scene.camera, (-.045, .06, .02), (0, 0, 0))][0])
 an('m_mano')(lambda k: k.cam(.03, 0, .04).m(k.G[-1], (.055, 0, .04), (0, -5, 0)))
 an('m_habla')(lambda k: k.cam(-.03, .01, -.07, mz=.10).luz(.12, 0))
 an('m_rodillas')(lambda k: k.cam(.10, -.02, .10).m(k.P[0], (0, 0, -.05), (3, 0, 0)))
@@ -112,7 +112,7 @@ def hace(nm, dirr, esc, sm):
         llave(c, 1); L1 = L0+R_@Vector((a[0]*d, a[1]*d, -a[2]*d)); m2 = mira+R_@Vector((o.get('mx', 0)*d, o.get('mz', 0)*d, 0)); c.location = L1; E = (m2-L1).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler = E; o.get('giro') and c.rotation_euler.rotate_axis('Z', math.radians(o['giro'])); fd = (m2-L1).length; llave(c, 2)
         if c.data.dof.use_dof and c.data.dof.focus_distance <= 60: c.data.dof.keyframe_insert('focus_distance', frame=1); c.data.dof.focus_distance = fd; c.data.dof.keyframe_insert('focus_distance', frame=2)
     for q, dl, dr, es in k.mv: llave(q, 1); q.location = q.location+Vector(dl); r = q.rotation_euler; q.rotation_euler = (r[0]+math.radians(dr[0]), r[1]+math.radians(dr[1]), r[2]+math.radians(dr[2])); llave(q, 2)
-    s.render.resolution_percentage = esc; s.cycles.samples = sm; s.cycles.adaptive_threshold = .05; s.cycles.volume_biased = True; s.cycles.volume_step_rate = 5.0; s.cycles.max_bounces = 3; s.cycles.volume_bounces = 0; s.view_settings.exposure = e; E0 = [(q, q.data.energy) for q, _ in k.lz]; im = None; D = {}; print(nm, 'armada', round(time.time()-t0, 1), flush=True)
+    s.render.resolution_percentage = esc; s.cycles.samples = sm; s.cycles.adaptive_threshold = .10; s.cycles.volume_biased = True; s.cycles.volume_step_rate = 5.0; s.cycles.max_bounces = 3; s.cycles.volume_bounces = 0; s.view_settings.exposure = e; E0 = [(q, q.data.energy) for q, _ in k.lz]; im = None; D = {}; print(nm, 'armada', round(time.time()-t0, 1), flush=True)
     for f in (1, 2):
         s.frame_set(f); [setattr(q, 'hide_render', f == 1) for q in k.on]; [setattr(q.data, 'energy', w*(g if f == 1 else 1)) for (q, w), (_, g) in zip(E0, k.lz)]
         q = s.render.image_settings; cy = s.cycles; t = time.time(); vl.use_pass_vector = vl.use_pass_z = vl.use_pass_object_index = False; bpy.ops.render.render()
