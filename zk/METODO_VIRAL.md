@@ -399,3 +399,5 @@ Estilo dibujo (22 videos): Leviatán 1.075.060 · Ofanim 260.750 · Lucifer 129.
 - Mismo tema, mismo estilo: "un solo ángel" 3.292 → 78.965 al rehacer pregunta e imagen inicial. La primera imagen + pregunta valen ×24 (un solo caso).
 **Plan:** estilo dibujo + subtítulos con caja roja (receta completa del ganador, no cambiar nada que ya pegó). Mejorar solo sonido, fluidez y errores visuales. 1 video "seguro" (ángel o Jesús) + 1 "bomba" (ser aterrador o gigante + reto). El 3D se guarda; vuelve como prueba cuando haya racha, con un tema ya probado.
 Control a las 24 h: > 3 mil FB = vivo · < 1.500 = tema descartado. Revisión tras 6 videos: si menos de 2 pasan de 50 mil, se cambia la estrategia.
+
+**Cambio (23 dic., más tarde):** el usuario decide seguir con el formato 3D aplicándole la receta ganadora (regla 46). La comparación con el dibujo queda como referencia.

@@ -101,5 +101,7 @@
     Montaje en `tools/sluni/` (edl, escenas, subs, captura.sh): cada toma ilustra la frase exacta, el nombre va gigante DETRÁS del personaje, y cada héroe tiene su color y su transición (Cíclope: rojo + rayo; All Might: dorado + ráfaga).
 45. **Final que conecta con el inicio también en el SONIDO (23 dic.):** la canción nunca se "destapa" de golpe al final (error en Cíclope y All Might: se quitó el efecto ahogado sin transición).
     El último segundo mantiene el mismo efecto y volumen con que arranca el video, y se funde con su primer segundo para que al repetirse no se note el corte. Revisar siempre escuchando/midiendo final + inicio pegados.
-46. **ZK vuelve al estilo que pegó (23 dic., decisión mía por encargo del usuario; reemplaza el estilo de las reglas 32, 36 y 40 hasta nuevo aviso):** dibujo simple con luz fuerte y subtítulos de caja roja, como Leviatán (1,07 M), Lucifer y Un solo ángel.
-    Un solo ser imponente que llena la pantalla y se queda quieto toda la pregunta; dato fuerte antes del s 4; 45–55 s; reflexión final ≤ 5 s. Cada día: 1 video "seguro" + 1 "bomba". El 3D se guarda para pruebas. Datos y control: final de `zk/METODO_VIRAL.md`.
+46. **ZK sigue en el formato 3D, pero con la receta ganadora (23 dic., decisión del usuario; yo había recomendado volver al dibujo):** se mantienen las reglas 32, 36 y 40 y se cambia TODO lo demás:
+    un solo ser imponente que llena la pantalla, brilla y se queda ahí toda la pregunta (nada de cortar al segundo 1); dato fuerte antes del s 4; nada de frases que no den algo nuevo ("no es una leyenda…");
+    45–55 s; cierre ≤ 5 s pegado a la historia, sin sermón aparte. Cada día: 1 "seguro" + 1 "bomba", publicados con horas de diferencia. Si tras 6 videos en 3D menos de 2 pasan de 50 mil, se le propone otra vez volver al dibujo. Datos: final de `zk/METODO_VIRAL.md`.
+47. **Honestidad siempre (23 dic.):** decirle la verdad al usuario aunque duela, incluido un "no" cuando haga falta.
