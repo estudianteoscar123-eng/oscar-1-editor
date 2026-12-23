@@ -55,7 +55,7 @@ def j_luz():
     fog((12, 27, 12), (0, 4, 4), .017, (1, .80, .6), .3, .5); camera((-.15, -7.4, 1.25), (0, 2.5, 1.65), 34, 10.8, 2.4); return .3
 def j_tumba():
     inicio(); fondo((.10, .13, .20), .5); a = roca('r', (.13, .10, .08), (.34, .27, .21), (.28, .21, .16)); cv = cueva(a, 3.4, 11, -6.5, None, True); bpy.ops.mesh.primitive_cylinder_add(radius=.70, depth=5, location=(2.2, 3.75, 3.45), vertices=40); c = bpy.context.object; c.rotation_euler = (Vector((3.2, 5.4, 4.6))-Vector((-.1, 0, .8))).to_track_quat('Z', 'Y').to_euler(); b = cv.modifiers.new('b', 'BOOLEAN'); b.object = c; b.operation = 'DIFFERENCE'; c.hide_render = True; difunto(0, 0, 0, -4)
-    spot((3.2, 5.4, 4.6), (-.35, 0, .85), 60000, (1, .80, .54), 22, .3, .10); punto((-2.4, -2.4, 2.6), 110, (.45, .6, 1), .5); fog((8, 13, 8), (0, 0, 3), .045, (1, .92, .82), .4, .3); camera((-1.3, -4.3, 1.35), (.12, 0, 1.0), 36, 4.3, 1.8); return .5
+    spot((3.2, 5.4, 4.6), (-.35, 0, .85), 5200, (1, .80, .54), 20, .5, .10); punto((-2.4, -2.4, 2.6), 110, (.45, .6, 1), .5); fog((8, 13, 8), (0, 0, 3), .026, (1, .92, .82), .3, .3); camera((-1.3, -4.3, 1.35), (.12, 0, 1.0), 36, 4.3, 1.8); return .5
 def j_carcel():
     inicio(); fondo((.002, .002, .003)); a = roca('r', (.09, .075, .065), (.24, .20, .17), (.20, .16, .13)); cueva(a, 3.6, 20, -6); h = pbr('hierro', (.10, .065, .045), .62, .75, .9, 26, .6)
     for i in range(9):
