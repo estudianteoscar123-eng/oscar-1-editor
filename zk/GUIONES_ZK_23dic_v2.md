@@ -48,3 +48,7 @@ Cuidado: 1 P 3:19 tiene varias lecturas entre cristianos (cuándo y a quién anu
 ZK62 `cadaver_moises` 53 s · ZK63 `tres_dias` 52 s. Voces en `tools/cine3d/voces/`. `bucle=True`: sin fundido final; imagen y sonido empalman. Ningún sonido repetido dentro de cada video.
 Lección: T('palabra') toma la PRIMERA vez que aparece ("una" caía en "una cárcel" y la luz salía 8 s antes): usar frase única y revisar con el listado de repetidas antes de rendir.
 Control a las 24 h (regla 46): > 3 mil FB = vivo; < 1.500 = tema descartado. Van 2 de los 6 videos de prueba en 3D con receta completa.
+
+# ZK62 REALISTA ENTREGADO 23 dic., 23:57 UTC (último 3D, regla 51: si no llega a 100 mil → volver al dibujo)
+Título: Dios escondió esta tumba. 53 s. Motor `tools/cine3d/real_*.py`; claves (no guardadas en git) se rehacen con `real_anim.py`. ZK63 "Los tres días": 30 tomas armadas en `real_tomas2.py`, sin renderizar; decidir con el usuario si va en dibujo.
+Lección: ~2 min por vista a resolución completa; el video completo costó horas: no sirve para 2 diarios.
