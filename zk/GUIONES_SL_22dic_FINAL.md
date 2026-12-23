@@ -32,3 +32,5 @@ Porque a veces nadie les pregunta cómo están… solo porque aprendieron demasi
 # SISTEMA SL (aprobado el estándar de guion el 22 dic. con el ejemplo Peter Parker)
 1. Dolor que casi todos vivieron. 2. Validar en TikTok (dolor y personaje, por separado) y mirar qué es tendencia esta semana. 3. Frase de 8–13 palabras que duela sin conocer al personaje. 4. Personaje famoso en su momento más frágil. 5. Historia contada en ACCIONES, no explicaciones. 6. "Es el reflejo de los que…" con 2 cosas que la gente HACE. 7. Cero consejos. 8. La última frase responde a la primera. 9. 60–70 s con la pausa. 10. Los 2 del día: distinto dolor, distinto universo, distinta forma de abrir.
 Flujo: ideas validadas → guion → aprobación → el usuario graba y manda escenas → capturas → aprobación → render.
+
+# ENTREGADO 23 dic.: SL-Ciclope.mp4 (1:01) y SL-AllMight.mp4 (1:05). Desde la aprobación: ≈40 min (se perdieron ≈8 por disco lleno al rendir de un tirón; ya se rinde por tramos). Escenas y subtítulos ya estaban hechos para las capturas. Pendiente: resultados (vistas y % que pasa de 3 s).
