@@ -20,3 +20,4 @@
 - 22 dic. (tarde): cuenta completa de mugix (lista, búsquedas y perfil) ≈0,107. Saldo estimado ≈0,59.
 - 22 dic. (tarde): 23 búsquedas + 8 fichas TikTok para los 2 guiones SL (≈0,031). Saldo estimado ≈0,56.
 - 23 dic.: 8 búsquedas TikTok ZK (0,008). Saldo estimado ≈0,55.
+- 23 dic.: 13 búsquedas TikTok ZK, segunda ronda (≈0,013). Saldo estimado ≈0,54.
