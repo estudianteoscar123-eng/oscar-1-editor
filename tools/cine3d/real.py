@@ -83,12 +83,15 @@ def _tela(o, pin=None, masa=.32, rig=9, dobla=.35, aut=False, d=.008):
     c = o.modifiers.new('c', 'CLOTH'); s = c.settings; s.quality = 5; s.mass = masa; s.tension_stiffness = s.compression_stiffness = rig; s.shear_stiffness = rig*.4; s.bending_stiffness = dobla; s.air_damping = 1.5; s.tension_damping = s.compression_damping = 6
     if pin: s.vertex_group_mass = pin; s.pin_stiffness = 1
     k = c.collision_settings; k.collision_quality = 4; k.distance_min = d; k.use_self_collision = aut; k.self_distance_min = .006; return c
-def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, viento=(0, 0), ancho=1.0, nm=None, rol={}):
+def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, viento=(0, 0), ancho=1.0, nm=None, rol={}, tunica=True, lm=1.0, vuelo=1.0, tm=.03):
     """devuelve los objetos; mats=(túnica, manto, velo, piel, madera). Mira hacia +x (como humano())."""
     t0 = time.time(); s = bpy.context.scene; o_, piv = humano(pose, dict(largo=0, cabeza='corto', manga=.3, arma='baston' if baston else None, ancho=ancho)|rol, mats[3], 0, seed); bpy.context.view_layer.update(); cu = o_[0]; ex = o_[1:]
     for q in ex: q.data.materials.clear(); q.data.materials.append(mats[4])
     dg = bpy.context.evaluated_depsgraph_get(); dm = cu.modifiers.new('dm', 'DECIMATE'); dm.ratio = .25; dg = bpy.context.evaluated_depsgraph_get(); print('cuerpo', round(time.time()-t0, 1), flush=True); me = bpy.data.meshes.new_from_object(cu.evaluated_get(dg)); print('verts', len(me.vertices)); me.transform(cu.matrix_world); cu2 = bpy.data.objects.new('cuerpo', me); bpy.context.collection.objects.link(cu2); bpy.data.objects.remove(cu)
     for q in ex: mw = q.matrix_world.copy(); q.parent = None; q.matrix_world = mw
+    if velo or rol.get('cara', 1) == 0:                    # la cara queda en sombra total
+        import cerca; me.materials.append(cerca.negro()); zz = max(v.co.z for v in me.vertices)
+        for q in me.polygons: q.material_index = len(me.materials)-1 if q.center.z > zz-.27 else q.material_index
     k = cu2.modifiers.new('k', 'COLLISION'); cu2.collision.thickness_outer = .012; cu2.collision.cloth_friction = 14; cu2.collision.damping = .6
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, .0)); fl = bpy.context.object; fl.modifiers.new('k', 'COLLISION'); fl.collision.cloth_friction = 30; fl.hide_render = True
     co = np.array([v.co[:] for v in me.vertices]); zt = co[:, 2].max(); cuello = zt-.30; hb = co[(co[:, 2] > zt-.18)]; hx, hy = hb[:, 0].mean(), hb[:, 1].mean(); r = np.random.default_rng(seed); telas = []
@@ -98,7 +101,8 @@ def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, v
     for j in range(ny):
         q = j/(ny-1); z = ztop+(zb-ztop)*q; w = 1+.95*q
         for i in range(nx): a = 2*math.pi*i/nx; f = 1+(.05+.10*q)*math.sin(11*a+seed)+(.03+.06*q)*math.sin(23*a+2*seed); V.append((tx+.150*w*f*math.cos(a), ty+.185*(1+.65*q)*f*math.sin(a), z))
-    F = [(j*nx+i, j*nx+(i+1) % nx, (j+1)*nx+(i+1) % nx, (j+1)*nx+i) for j in range(ny-1) for i in range(nx)]; tu = mesh('tunica', V, F, mats[0]); _uv(tu, nx, ny, 2.2); g = tu.vertex_groups.new(name='pin'); g.add(list(range(nx*3)), 1, 'REPLACE'); _tela(tu, 'pin', .35, 10, .5); telas.append(tu)
+    F = [(j*nx+i, j*nx+(i+1) % nx, (j+1)*nx+(i+1) % nx, (j+1)*nx+i) for j in range(ny-1) for i in range(nx)]; V = [(tx+(x-tx)*(1+(vuelo-1)*min(1, (ztop-z)/.5)), ty+(y-ty)*(1+(vuelo-1)*.3*min(1, (ztop-z)/.5)), z) for x, y, z in V]; tu = mesh('tunica', V, F, mats[0]); _uv(tu, nx, ny, 2.2); g = tu.vertex_groups.new(name='pin'); g.add(list(range(nx*3)), 1, 'REPLACE'); _tela(tu, 'pin', .35, 10, .5); telas.append(tu)
+    if not tunica: telas.remove(tu); bpy.data.objects.remove(tu)
     def sabana(nm_, cx, cy, z, ax, ay, n, m, hueco=0, corr=0, caida=.0):
         V = []; 
         for j in range(n):
@@ -111,9 +115,9 @@ def persona(pose, mats, seed=1, manto=True, velo=True, pasos=46, baston=False, v
                 F.append((j*n+i, j*n+i+1, (j+1)*n+i+1, (j+1)*n+i))
         q = mesh(nm_, V, F, m); _uv(q, n, n, 2.6); return q
     if manto:                                              # manto: paño con hueco para la cabeza que cae sobre hombros y brazos
-        ma = sabana('manto', hx, hy, cuello+.035, 1.0, .95, 116, mats[1], .105, -.10, .10); g = ma.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ma.data.vertices) if math.hypot(v.co.x-hx, v.co.y-hy) < .128], 1, 'REPLACE'); _tela(ma, 'pin', .4, 12, 1.6, d=.014); telas.append(ma)
+        ma = sabana('manto', hx, hy, cuello+.035, 1.0*lm, .95*lm, int(116*lm), mats[1], .105, -.10, .10); g = ma.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ma.data.vertices) if math.hypot(v.co.x-hx, v.co.y-hy) < .128], 1, 'REPLACE'); _tela(ma, 'pin', .4, 12, 1.6, d=.014); telas.append(ma)
     if velo:                                               # paño sobre la cabeza, sujeto en la coronilla
-        ve = sabana('velo', hx, hy, zt+.022, .44, .34, 72, mats[2], 0, -.17, .55); g = ve.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ve.data.vertices) if math.hypot(v.co.x-hx-.03, (v.co.y-hy)*.8) < .06], 1, 'REPLACE'); _tela(ve, 'pin', .3, 12, 2.2, d=.022); telas.append(ve)
+        ve = sabana('velo', hx, hy, zt+.024, .42, .36, 84, mats[2], 0, -.285, .55); g = ve.vertex_groups.new(name='pin'); g.add([i for i, v in enumerate(ve.data.vertices) if math.hypot(v.co.x-hx-.02, (v.co.y-hy)*.9) < .075], 1, 'REPLACE'); _tela(ve, 'pin', .3, 12, 2.2, d=.022); telas.append(ve)
     if viento[0] or viento[1]:
         bpy.ops.object.effector_add(type='WIND', location=(-viento[0], -viento[1], 1)); w = bpy.context.object; w.rotation_euler = Vector((viento[0], viento[1], .05)).to_track_quat('Z', 'Y').to_euler(); w.field.strength = 260*math.hypot(*viento); w.field.noise = 3; w.field.flow = .4
     for q in telas: q.modifiers['c'].point_cache.frame_end = pasos+2
@@ -136,9 +140,48 @@ def yacente(lino, losa=True):
     dg = bpy.context.evaluated_depsgraph_get(); m2 = bpy.data.meshes.new_from_object(t.evaluated_get(dg)); u = bpy.data.objects.new('sabana_f', m2); bpy.context.collection.objects.link(u); [bpy.data.objects.remove(w) for w in (t, q, b)]; m2.polygons.foreach_set('use_smooth', [True]*len(m2.polygons)); y = u.modifiers.new('g', 'SOLIDIFY'); y.thickness = .006; y = u.modifiers.new('s', 'SUBSURF'); y.levels = y.render_levels = 1; s.frame_set(1); pv = bpy.data.objects.new('persona', None); bpy.context.collection.objects.link(pv); u.parent = pv
 def foto(p, esc=50, sm=48, expo=0):
     s = bpy.context.scene; s.render.resolution_percentage = esc; s.cycles.samples = sm; s.view_settings.exposure = expo; s.render.filepath = p; s.render.image_settings.file_format = 'PNG'; t = time.time(); bpy.ops.render.render(write_still=True); print('foto', round(time.time()-t, 1), 's', flush=True)
+def cuero_ala():
+    m = bpy.data.materials.new('membrana'); nt, n, l, p = nodo(m); g = n.new('ShaderNodeTexCoord').outputs['Object']; a = ruido(n, l, g, 5, 10, .7); l.new(rampa(n, l, a, (.3, (.018, .007, .006)), (.7, (.075, .028, .02))), p.inputs['Base Color']); p.inputs['Roughness'].default_value = .48; q = bump(n, l, a, .03, .8); q = bump(n, l, ruido(n, l, g, 38, 8, .7), .006, .8, q); l.new(q, p.inputs['Normal'])
+    t = n.new('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value = (.30, .035, .015, 1); mx = n.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .22; o = n.get('Material Output'); l.new(p.outputs[0], mx.inputs[1]); l.new(t.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], o.inputs[0]); return m
+def alas_cuero(mh, mm, ab=1.0, sube=0.0, e=1.0):
+    """alas de murciélago con dedos curvos, membrana tensa con arrugas y borde roto. Cuerpo mirando a +x"""
+    O = []; bz = lambda a, b, c, u: a.lerp(b, u).lerp(b.lerp(c, u), u); rr = np.random.default_rng(6)
+    for sd in (-1, 1):
+        v = lambda x, y, z: Vector((x, sd*y*ab, 1.42+(z-1.42)*(1+.0*sube)+sube*y*.45))*e
+        B_, C_, W_ = v(-.10, .10, 1.42), v(-.24, .72, 1.88), v(-.20, 1.22, 2.55); tip = [v(-.10, 2.75, 2.95), v(-.22, 2.72, 1.85), v(-.30, 2.15, .95), v(-.30, 1.35, .42), v(-.16, .22, .72)]; mid = [v(-.05, 2.05, 3.12), v(-.12, 2.25, 2.62), v(-.18, 1.92, 1.95), v(-.20, 1.42, 1.55), v(-.22, .62, 1.35)]
+        ray = [[bz(W_, m, t, k/30) for k in range(31)] for m, t in zip(mid[:4], tip[:4])]+[[bz(C_, mid[4], tip[4], k/30) for k in range(31)]]
+        for q, r0 in zip(ray[:4], (.034, .030, .027, .024)): o = cyl(q[::2], [r0*(1-.80*k/15)*(1+.35*(k in (5, 10)))*e for k in range(16)], 12); o.data.materials.append(mh); O.append(o); d = (q[-1]-q[-3]).normalized(); o = cyl([q[-1], q[-1]+d*.06*e, q[-1]+d*.13*e+Vector((0, 0, -.04*e))], [.010*e, .007*e, .001], 8); o.data.materials.append(mh); O.append(o)
+        o = cyl([bz(B_, v(-.2, .35, 1.80), C_, k/8) for k in range(9)]+[bz(C_, v(-.3, .85, 2.3), W_, k/8) for k in range(1, 9)], [(.060-.0016*k)*(1.3 if k == 8 else 1)*e for k in range(17)], 14); o.data.materials.append(mh); O.append(o); o = cyl([W_, W_+Vector((.03, sd*.02, .10))*e, W_+Vector((.12, sd*.02, .17))*e], [.026*e, .016*e, .001], 8); o.data.materials.append(mh); O.append(o)
+        for a, b in zip(ray, ray[1:]):
+            nu, nv = 60, 40; V = []
+            for i in range(nu):
+                u = i/(nu-1)
+                for j in range(nv):
+                    w = j/(nv-1); k = u*(1-.20*math.sin(math.pi*w)**.8-(.05*fbm(w*7, u*2+sd, a[5].z*3)+.035*fbm(w*23, 1, a[9].z*5))*u*math.sin(math.pi*w)**.5); x = max(0, min(29.999, k*30)); i0 = int(x); f = x-i0; p0 = a[i0].lerp(a[i0+1], f); p1 = b[i0].lerp(b[i0+1], f); q = p0.lerp(p1, w)
+                    V.append(tuple(q+Vector((-.20*math.sin(math.pi*w)*u*e+.018*math.sin(w*26+u*5)*u*math.sin(math.pi*w)*e, 0, 0))))
+            o = mesh('memb', V, [(i*nv+j, i*nv+j+1, (i+1)*nv+j+1, (i+1)*nv+j) for i in range(nu-1) for j in range(nv-1)], mm); O.append(o)
+    return O
 def guarda(nm): bpy.ops.wm.save_as_mainfile(filepath=f'{KIT}/{nm}.blend', compress=True)
+LEVE = [False]                                               # True: gente de fondo con malla ligera
 def trae(nm, x=0, y=0, z=0, giro=90, e=1.0, ruta=None):
-    """trae una persona ya vestida del kit. giro=90: de espaldas a la cámara; -90: de frente; 0: mira a la derecha"""
-    with bpy.data.libraries.load(ruta or f'{KIT}/{nm}.blend') as (a, b): b.objects = [q for q in a.objects if q not in ('cam',) and not q.startswith(('Area', 'AREA', 'l'))]
-    O = [q for q in b.objects if q and q.type in ('MESH', 'EMPTY')]; [bpy.context.collection.objects.link(q) for q in O if q.name not in bpy.context.collection.objects]
-    r = next(q for q in O if q.type == 'EMPTY'); r.location = (x, y, z); r.rotation_euler = (0, 0, math.radians(giro)); r.scale = (e,)*3; return r, O
+    """trae una persona ya vestida del kit (las repetidas comparten malla: casi no gastan memoria). giro=90: de espaldas; -90: de frente; 0: mira a la derecha"""
+    M_ = bpy.context.scene.get('_kit_'+nm)
+    if not M_:
+        with bpy.data.libraries.load(ruta or f'{KIT}/{nm}.blend') as (a, b): b.objects = [q for q in a.objects if q != 'cam' and not q.startswith(('Area', 'AREA', 'l'))]
+        O = [q for q in b.objects if q and q.type in ('MESH', 'EMPTY')]; [bpy.context.collection.objects.link(q) for q in O if q.name not in bpy.context.collection.objects]; r = next(q for q in O if q.type == 'EMPTY'); r.location = (0, 0, 0); r.rotation_euler = (0, 0, 0); r.scale = (1, 1, 1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); L = []
+        if LEVE[0]:
+            for q in O: [q.modifiers.remove(k) for k in list(q.modifiers) if k.type == 'SUBSURF']
+            for q in O:
+                if q.type == 'MESH': [q.modifiers.remove(k) for k in list(q.modifiers) if k.type == 'SOLIDIFY']; q.modifiers.new('dc', 'DECIMATE').ratio = .45
+            bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        for q in O:
+            if q.type != 'MESH' or q.hide_render: continue
+            me = bpy.data.meshes.new_from_object(q.evaluated_get(dg)); me.transform(q.matrix_world); me.name = '_k_'+nm+'|'+q.name.split('.')[0]; me.use_fake_user = True; L.append(me.name)
+        [bpy.data.objects.remove(q) for q in O]; bpy.context.scene['_kit_'+nm] = '#'.join(L); M_ = '#'.join(L)
+    if LEVE[0]:                                            # multitud: copias de una misma colección
+        c = bpy.data.collections.get('col_'+nm)
+        if not c: c = bpy.data.collections.new('col_'+nm); [c.objects.link(bpy.data.objects.new('i_'+k.split('|')[1], bpy.data.meshes[k])) for k in M_.split('#')]
+        r = bpy.data.objects.new('persona', None); r.instance_type = 'COLLECTION'; r.instance_collection = c; bpy.context.collection.objects.link(r); r.location = (x, y, z); r.rotation_euler = (0, 0, math.radians(giro)); r.scale = (e,)*3; return r, [r]
+    r = bpy.data.objects.new('persona', None); bpy.context.collection.objects.link(r); O = [r]
+    for k in M_.split('#'): q = bpy.data.objects.new(k.split('|')[1], bpy.data.meshes[k]); bpy.context.collection.objects.link(q); q.parent = r; O.append(q)
+    r.location = (x, y, z); r.rotation_euler = (0, 0, math.radians(giro)); r.scale = (e,)*3; return r, O

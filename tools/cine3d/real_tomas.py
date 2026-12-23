@@ -6,8 +6,11 @@ def inicio(expo=0): s = start(100, 32, (0, 0, 0), 1); s.render.threads_mode = 'F
 def fondo(c, k=1): b = bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value = (*c, 1); b.inputs[1].default_value = k
 def spot(loc, a, w, col, ang=30, sua=.6, r=.15): L = bpy.data.lights.new('s', 'SPOT'); L.energy = w; L.color = col; L.spot_size = math.radians(ang); L.spot_blend = sua; L.shadow_soft_size = r; o = bpy.data.objects.new('s', L); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(a)-Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
 def punto(loc, w, col, r=.1): L = bpy.data.lights.new('p', 'POINT'); L.energy = w; L.color = col; L.shadow_soft_size = r; o = bpy.data.objects.new('p', L); bpy.context.collection.objects.link(o); o.location = loc; return o
+def luz_suave(nm, col, k):
+    """luz sin borde: intensa al centro y se deshace hacia afuera (nunca parece una bombilla)"""
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); n = nt.nodes; l = nt.links; w = n.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .5; i = n.new('ShaderNodeMath'); i.operation = 'SUBTRACT'; i.inputs[0].default_value = 1; l.new(w.outputs['Facing'], i.inputs[1]); q = n.new('ShaderNodeMath'); q.operation = 'POWER'; q.inputs[1].default_value = 4.5; l.new(i.outputs[0], q.inputs[0]); e = n.new('ShaderNodeEmission'); e.inputs[0].default_value = (*col, 1); mu = n.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = k; l.new(q.outputs[0], mu.inputs[0]); gb = n.new('ShaderNodeNewGeometry'); m2 = n.new('ShaderNodeMath'); m2.operation = 'SUBTRACT'; m2.inputs[0].default_value = 1; l.new(gb.outputs['Backfacing'], m2.inputs[1]); m3 = n.new('ShaderNodeMath'); m3.operation = 'MULTIPLY'; l.new(q.outputs[0], m3.inputs[0]); l.new(m2.outputs[0], m3.inputs[1]); l.new(m3.outputs[0], mu.inputs[0]); l.new(mu.outputs[0], e.inputs[1]); t = n.new('ShaderNodeBsdfTransparent'); a = n.new('ShaderNodeAddShader'); l.new(e.outputs[0], a.inputs[0]); l.new(t.outputs[0], a.inputs[1]); o = n.new('ShaderNodeOutputMaterial'); l.new(a.outputs[0], o.inputs[0]); return m
 def trae_luz(x, y, z, r, col, k):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r, location=(x, y, z)); o = bpy.context.object; o.data.materials.append(glow('faz', col, k)); return o
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1, location=(x, y, z)); o = bpy.context.object; o.scale = (r*1.22, r*1.22, r*1.62); o.data.polygons.foreach_set('use_smooth', [True]*len(o.data.polygons)); o.data.materials.append(luz_suave('faz', col, k*.35)); o.visible_shadow = False; return o
 def halo(x, y, z, e, w, col=(1, .74, .42)):
     """ser de luz: la cara es luz pura y la túnica brilla suave"""
     trae_luz(x, y-.10*e, z+1.60*e, .115*e, (1, .90, .72), 45); punto((x, y-.75*e, z+1.5*e), w*.35, col, .3); punto((x, y+.6, z+1.6*e), w, col, .4)
@@ -21,9 +24,12 @@ def losa(x, y, z, g, mat, a=(2.5, .98, .72)):
     q.data.polygons.foreach_set('use_smooth', [True]*len(q.data.polygons)); q.data.materials.append(mat); q.location = (x, y, z+a[2]/2); q.rotation_euler = (0, 0, math.radians(g)); return q
 def difunto(x, y, z, g=0, e=1): trae('yace', x, y, z, g); return losa(x, y, z, g, roca('losa', (.10, .082, .068), (.27, .23, .19), (.27, .23, .19), 2))
 def duna(a=.35, k=.12, s=3): return lambda X, Y: a*(nfbm(X*k+s, Y*k, 6, s)-.5)*np.clip(np.hypot(X, Y)/3, 0, 1)+.012*np.sin(X*9+6*nfbm(X*.5, Y*.5, 3, 5)*6)*np.clip(np.hypot(X, Y)/2, 0, 1)
-def cueva(mat, r=5.5, largo=26, y0=-9, boca=None, cierra=False):
+def cueva(mat, r=5.5, largo=26, y0=-9, boca=None, cierra=False, puerta=None):
     """túnel de roca con relieve; boca=(y,radio): abertura redonda al fondo"""
-    u = np.linspace(0, 2*np.pi, 520); v = np.linspace(0, 1, 620); V_, U_ = np.meshgrid(v, u, indexing='ij'); Y = y0+largo*V_; n = nfbm(np.cos(U_)*2.2+Y*.35, np.sin(U_)*2.2+Y*.22+9, 8, 11, ridge=True)+.35*nfbm(np.cos(U_)*7+Y, np.sin(U_)*7, 6, 14); rr = r*(1.25-.62*n)*((1-np.clip((V_-.55)/.45, 0, 1)**2.2)**.5 if cierra else (1-.35*np.clip((V_-.6)/.4, 0, 1))); X = rr*np.cos(U_)*.95; Z = 1.9+rr*np.sin(U_)*1.05; Z = np.maximum(Z, -.05+.16*(nfbm(X*.9, Y*.9, 7, 3)-.5)); return malla('cueva', X, Y, Z, mat)
+    u = np.linspace(0, 2*np.pi, 520); v = np.linspace(0, 1, 620); V_, U_ = np.meshgrid(v, u, indexing='ij'); Y = y0+largo*V_; n = nfbm(np.cos(U_)*2.2+Y*.35, np.sin(U_)*2.2+Y*.22+9, 8, 11, ridge=True)+.35*nfbm(np.cos(U_)*7+Y, np.sin(U_)*7, 6, 14); rr = r*(1.25-.62*n)*((1-np.clip((V_-.55)/.45, 0, 1)**2.2)**.5 if cierra else (1-.35*np.clip((V_-.6)/.4, 0, 1))); X = rr*np.cos(U_)*.95; Z = 1.9+rr*np.sin(U_)*1.05; Z = np.maximum(Z, -.05+.16*(nfbm(X*.9, Y*.9, 7, 3)-.5)); o = malla('cueva', X, Y, Z, mat)
+    if puerta:                                             # abertura: (x, z, radio)
+        import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.y > 1.2 and math.hypot(v.co.x-puerta[0], v.co.z-puerta[1]) < puerta[2]*(1+.10*fbm(v.co.x*3, 1, v.co.z*3)) and v.co.z > .06], context='VERTS'); b.to_mesh(o.data); b.free()
+    return o
 
 def m_cima():
     inicio(); trae('profeta', 0, 0, 0, 90); rk = roca('r')
@@ -47,7 +53,7 @@ def m_luz():
     trae('yace_suelo', 0, 0, .03, 4); spot((1.2, 3.5, 24), (0, 0, 0), 60000, (1, .90, .74), 9, .35, .12); fog((40, 40, 26), (0, 6, 12.5), .030, (.92, .94, 1), .35, .3); camera((-.6, -9.4, 1.5), (.05, 0, 2.9), 34, 9.5, 2.4); return .4
 def m_espada():
     inicio(); fondo((.012, .018, .034)); a = roca('r', **ARENA); fz = duna(.25, .2, 4); suelo(fz, a, .35, 90, 900, 700, -48, 48, 0, -2.3); piedras(fz, a, 120, -2, 2, -1.8, 2, .008, .09, 8, lambda x, y, q: math.hypot(x, y) < .12)
-    ac = pbr('acero', (.60, .61, .64), .20, 1, .12, 22, .25); pone(bestias.espada_o(ac), 0, 0, -.12, 24, .62); trae('miguel', .55, 3.6, 0, -104, 1.05); trae_luz(.62, 3.45, 1.70, .12, (.86, .92, 1), 40); spot((1.5, 8.5, 6.5), (.2, 1, .7), 3600, (.75, .86, 1), 50, 1, .5); spot((-2.2, -.5, 1.8), (0, 0, .6), 60, (1, .75, .5), 40, 1, .3); fog((24, 24, 9), (0, 6, 4), .018, (.85, .9, 1), .5, .5); camera((-.35, -2.0, .38), (.06, .3, .66), 45, 2.0, 1.6); return .2
+    ac = pbr('acero', (.60, .61, .64), .20, 1, .12, 22, .25); pone(bestias.espada_o(ac), 0, 0, -.12, 24, .62); trae('jesus', .40, 3.6, 0, -92, 1.05); trae_luz(.41, 3.46, 1.62, .11, (.86, .92, 1), 40); spot((1.5, 8.5, 6.5), (.2, 1, .7), 3600, (.75, .86, 1), 50, 1, .5); spot((-2.2, -.5, 1.8), (0, 0, .6), 60, (1, .75, .5), 40, 1, .3); fog((24, 24, 9), (0, 6, 4), .018, (.85, .9, 1), .5, .5); camera((-.35, -2.0, .38), (.06, .3, .66), 45, 2.0, 1.6); return .2
 def j_luz():
     inicio(); fondo((.002, .002, .003)); a = roca('r', (.10, .075, .055), (.26, .19, .14), (.22, .16, .12)); cueva(a); r = np.random.default_rng(4)
     p, O = trae('jesus', 0, 3.4, .0, -90, 1.22); halo(0, 3.4, 0, 1.22, 260); spot((0, 8.5, 5.2), (0, 0, 0), 2200, (1, .66, .34), 70, 1, .4)
