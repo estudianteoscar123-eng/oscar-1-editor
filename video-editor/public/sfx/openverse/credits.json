@@ -6658,5 +6658,215 @@
   "creator": "vmgraw",
   "source": "https://freesound.org/people/vmgraw/sounds/235614",
   "duration_ms": 8408
+ },
+ {
+  "file": "u_moto_1.mp3",
+  "role": "u_moto",
+  "query": "motorcycle pass by",
+  "title": "Motorcycle Passing By",
+  "license": "cc0",
+  "creator": "sebnx",
+  "source": "https://freesound.org/people/sebnx/sounds/536173",
+  "duration_ms": 23676
+ },
+ {
+  "file": "u_moto_2.mp3",
+  "role": "u_moto",
+  "query": "motorcycle pass by",
+  "title": "Motorcycle Pass 2",
+  "license": "cc0",
+  "creator": "cliftonmcarlson",
+  "source": "https://freesound.org/people/cliftonmcarlson/sounds/251969",
+  "duration_ms": 8059
+ },
+ {
+  "file": "u_moto_3.mp3",
+  "role": "u_moto",
+  "query": "motorcycle pass by",
+  "title": "Motorcycle Pass 1",
+  "license": "cc0",
+  "creator": "cliftonmcarlson",
+  "source": "https://freesound.org/people/cliftonmcarlson/sounds/251965",
+  "duration_ms": 10802
+ },
+ {
+  "file": "u_estacion_1.mp3",
+  "role": "u_estacion",
+  "query": "train station ambience",
+  "title": "Underground Train Station Ambience",
+  "license": "cc0",
+  "creator": "florianreichelt",
+  "source": "https://freesound.org/people/florianreichelt/sounds/451720",
+  "duration_ms": 21654
+ },
+ {
+  "file": "u_estacion_2.mp3",
+  "role": "u_estacion",
+  "query": "train station ambience",
+  "title": "Steam Train In Motion 1.wav",
+  "license": "cc0",
+  "creator": "lolamadeus",
+  "source": "https://freesound.org/people/lolamadeus/sounds/179349",
+  "duration_ms": 15135
+ },
+ {
+  "file": "u_estacion_3.mp3",
+  "role": "u_estacion",
+  "query": "train station ambience",
+  "title": "Victoria Train Station Announcement and Ambience",
+  "license": "cc0",
+  "creator": "hyderpotter",
+  "source": "https://freesound.org/people/hyderpotter/sounds/245047",
+  "duration_ms": 37291
+ },
+ {
+  "file": "u_tos_1.mp3",
+  "role": "u_tos",
+  "query": "man cough",
+  "title": "Man Coughing Cough",
+  "license": "cc0",
+  "creator": "deleted_user_7146007",
+  "source": "https://freesound.org/people/deleted_user_7146007/sounds/383783",
+  "duration_ms": 5041
+ },
+ {
+  "file": "u_tos_2.mp3",
+  "role": "u_tos",
+  "query": "man cough",
+  "title": "Man Coughing Into Hands Sick Cough",
+  "license": "cc0",
+  "creator": "deleted_user_7146007",
+  "source": "https://freesound.org/people/deleted_user_7146007/sounds/383782",
+  "duration_ms": 7250
+ },
+ {
+  "file": "u_tos_3.mp3",
+  "role": "u_tos",
+  "query": "man cough",
+  "title": "Man Coughing",
+  "license": "cc0",
+  "creator": "ckvoiceover",
+  "source": "https://freesound.org/people/ckvoiceover/sounds/401334",
+  "duration_ms": 3459
+ },
+ {
+  "file": "u_lentes_1.mp3",
+  "role": "u_lentes",
+  "query": "glasses put down table",
+  "title": "Glass cup pick up put down on wood table.wav",
+  "license": "cc0",
+  "creator": "SpliceSound",
+  "source": "https://freesound.org/people/SpliceSound/sounds/218333",
+  "duration_ms": 15359
+ },
+ {
+  "file": "u_lentes_2.mp3",
+  "role": "u_lentes",
+  "query": "glasses put down table",
+  "title": "puttingdownaglass.wav",
+  "license": "cc0",
+  "creator": "BiancaDrey",
+  "source": "https://freesound.org/people/BiancaDrey/sounds/543575",
+  "duration_ms": 2500
+ },
+ {
+  "file": "u_laser_1.mp3",
+  "role": "u_laser",
+  "query": "laser beam",
+  "title": "laser beam",
+  "license": "cc0",
+  "creator": "peepholecircus",
+  "source": "https://freesound.org/people/peepholecircus/sounds/169991",
+  "duration_ms": 14747
+ },
+ {
+  "file": "u_laser_2.mp3",
+  "role": "u_laser",
+  "query": "laser beam",
+  "title": "Game - Style Laser Beam",
+  "license": "cc0",
+  "creator": "Jofae",
+  "source": "https://freesound.org/people/Jofae/sounds/352852",
+  "duration_ms": 2159
+ },
+ {
+  "file": "u_laser_3.mp3",
+  "role": "u_laser",
+  "query": "laser beam",
+  "title": "laser beams",
+  "license": "cc0",
+  "creator": "Podcapocalipsis",
+  "source": "https://freesound.org/people/Podcapocalipsis/sounds/577383",
+  "duration_ms": 1551
+ },
+ {
+  "file": "u_sollozo_1.mp3",
+  "role": "u_sollozo",
+  "query": "man crying sob",
+  "title": "Man Sniffling",
+  "license": "cc0",
+  "creator": "SteveOShore",
+  "source": "https://freesound.org/people/SteveOShore/sounds/157163",
+  "duration_ms": 8869
+ },
+ {
+  "file": "u_sollozo_2.mp3",
+  "role": "u_sollozo",
+  "query": "man crying sob",
+  "title": "Man sobbing, crying, or whimpering.mp3",
+  "license": "cc0",
+  "creator": "SnowFightStudios",
+  "source": "https://freesound.org/people/SnowFightStudios/sounds/643669",
+  "duration_ms": 6199
+ },
+ {
+  "file": "u_lago_1.mp3",
+  "role": "u_lago",
+  "query": "lake waves shore",
+  "title": "060516 lake biwa.mp3",
+  "license": "cc0",
+  "creator": "pflanigan",
+  "source": "https://freesound.org/people/pflanigan/sounds/390287",
+  "duration_ms": 23419
+ },
+ {
+  "file": "u_estadio_1.mp3",
+  "role": "u_estadio",
+  "query": "stadium crowd chanting",
+  "title": "crowd large cheer arena stadium hockey game Montreal Canadiens Habs chant applause whistle.flac",
+  "license": "cc0",
+  "creator": "kyles",
+  "source": "https://freesound.org/people/kyles/sounds/629884",
+  "duration_ms": 24041
+ },
+ {
+  "file": "u_estadio_2.mp3",
+  "role": "u_estadio",
+  "query": "stadium crowd chanting",
+  "title": "cut back.wav",
+  "license": "cc0",
+  "creator": "Samsarad",
+  "source": "https://freesound.org/people/Samsarad/sounds/508125",
+  "duration_ms": 9476
+ },
+ {
+  "file": "u_estadio_3.mp3",
+  "role": "u_estadio",
+  "query": "stadium crowd chanting",
+  "title": "under attack.wav",
+  "license": "cc0",
+  "creator": "Samsarad",
+  "source": "https://freesound.org/people/Samsarad/sounds/507898",
+  "duration_ms": 13281
+ },
+ {
+  "file": "u_puno_1.mp3",
+  "role": "u_puno",
+  "query": "heavy punch impact",
+  "title": "ANI Big Pipe Hit",
+  "license": "cc0",
+  "creator": "ani_music",
+  "source": "https://freesound.org/people/ani_music/sounds/244983",
+  "duration_ms": 1000
  }
 ]

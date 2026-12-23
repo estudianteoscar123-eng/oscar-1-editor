@@ -21,16 +21,20 @@ def grab(src,t):
 def shot(n,t):
     S=ESC[n]; i=max(k for k,s in enumerate(S) if t>=s[0]-1e-6); a=S[i]; b=S[i+1][0] if i+1<len(S) else plan(n)[2]; return i,a,b
 def frame(n,t):
-    i,s,b=shot(n,t); t0,src,ti,x0,x1,z0,z1,v=s; p=(t-t0)/(b-t0); e=p*p*(3-2*p); z=z0+(z1-z0)*e; fx=x0+(x1-x0)*e
+    i,s,b=shot(n,t); t0,src,ti,x0,x1,z0,z1,v=s
     if src=='yo':
         for f,a,bb,o in reversed(plan(n)[0]):
             if t>=o-.02: break
-        g=grab(f,min(bb,a+max(0,t-o))); cy=.42
+        g=grab(f,min(bb,a+max(0,t-o)))
     else:
-        g=grab(src,ti+(t-t0)*v); cy=.5
+        g=grab(src,ti+(t-t0)*v)
         if g is None: raise SystemExit(f'sin cuadro {n} {t} {src}')
         g=franjas(g); fijo=grab(src,ti+.35*(b-t0)*v) if (n,i) not in GAM else None
         if fijo is not None: luz(n,i,franjas(fijo))
+    return comp(n,i,s,b,t,g)
+def comp(n,i,s,b,t,g):                                                   # encuadre, movimiento, luz y nitidez de un cuadro ya leido
+    t0,src,ti,x0,x1,z0,z1,v=s; p=min(1,max(0,(t-t0)/(b-t0))); e=p*p*(3-2*p); z=z0+(z1-z0)*e; fx=x0+(x1-x0)*e; cy=.42 if src=='yo' else .5
+    if src!='yo':
         g=luz(n,i,g)
         if src=='california': g=g[:int(g.shape[0]*.93)]
         if src=='cyc_pack':                                              # el pack trae los rojos en magenta: los devuelve a rojo
