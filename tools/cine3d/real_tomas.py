@@ -77,7 +77,7 @@ def j_cruces():
         L = [p]
         while p.z > fin and len(L) < 90: p = p+Vector((rr.gauss(dx, .5), rr.gauss(0, .2), -rr.uniform(.3, 1.0))); L.append(p)
         q = cyl(L, [max(.006, r0*(1-.6*k/len(L))) for k in range(len(L))], 6); q.data.materials.append(gl)
-        if prof < 2: [rayo(L[k], L[k].z-rr.uniform(2, 6), r0*.42, rr.choice((-1, 1))*rr.uniform(.2, .45), prof+1) for k in rr.sample(range(3, len(L)-2), 5-2*prof)]
+        if prof < 2: [rayo(L[k], L[k].z-rr.uniform(2, 6), r0*.42, rr.choice((-1, 1))*rr.uniform(.2, .45), prof+1) for k in rr.sample(range(min(3, len(L)-1), max(4, len(L)-2)), min(5-2*prof, max(1, len(L)-6)))]
     rayo(Vector((3.4, 26, 52)), 1, .055, -.045)
     spot((3, 22, 15), (0, 2, 4), 30000, (.62, .74, 1), 70, 1, 3); spot((-6, -4, 9), (0, 3, 3), 700, (.5, .62, .9), 60, 1, 1); fog((90, 60, 34), (0, 20, 16), .009, (.72, .80, 1), .2, .09); camera((-1.1, -7.6, .9), (.1, 3, 5.0), 30, 11, 3.2); return .3
 def j_vacia():

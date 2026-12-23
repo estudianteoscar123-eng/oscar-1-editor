@@ -23,20 +23,20 @@ an('m_general')(lambda k: k.cam(.03, .01, .16))
 an('m_cima')(lambda k: k.cam(.10, .04, .10))
 an('m_prometida')(lambda k: [k.cam(0, 0, 0), k.m(bpy.context.scene.camera, (-.22, .10, .06), (0, 0, 0))][0])
 an('m_mano')(lambda k: k.cam(.03, 0, .04).m(k.G[-1], (.055, 0, .04), (0, -5, 0)))
-an('m_habla')(lambda k: k.cam(-.03, .02, .10, mz=.10).luz(.12, 0))
+an('m_habla')(lambda k: k.cam(-.03, .01, -.07, mz=.10).luz(.12, 0))
 an('m_rodillas')(lambda k: k.cam(.10, -.02, .10).m(k.P[0], (0, 0, -.05), (3, 0, 0)))
 an('m_nadie')(lambda k: k.cam(.12, .02, .05))
-an('m_luz')(lambda k: k.cam(.02, .05, .12).luz(.02, 0))
+an('m_luz')(lambda k: k.cam(.02, .03, -.08).luz(.02, 0))
 an('m_vacio')(lambda k: [k.cam(0, 0, 0), k.m(bpy.context.scene.camera, (5, 13, -4))][0])
 an('m_ojos')(lambda k: k.cam(.03, 0, .10).prende('ojo'))
 an('m_vuelo')(lambda k: k.cam(0, 0, -.04).m(k.P[0], (-.25, -1.5, -1.25), (6, -9, 5)))
 an('m_duelo')(lambda k: k.cam(.03, .02, .11).m(k.P[-1], (.16, -.12, 0)).m(k.G[-2], (0, 0, .03), (0, -7, 0)).m(k.G[-1], (0, 0, .03), (0, 7, 0)))
-an('m_jefe')(lambda k: k.cam(0, -.02, .10, mz=.04).m(k.G[-2], (0, 0, .04), (0, -12, 0)).m(k.G[-1], (0, 0, .04), (0, 12, 0)).luz(.35))
+an('m_jefe')(lambda k: k.cam(0, -.01, -.07, mz=.04).m(k.G[-2], (0, 0, .04), (0, -12, 0)).m(k.G[-1], (0, 0, .04), (0, 12, 0)).luz(.35))
 an('m_filo')(lambda k: k.cam(.02, 0, .05).m(k.G[0], (.03, 0, .05), (0, -11, 6)))
 an('m_espada')(lambda k: k.cam(.06, -.01, .10).m(k.G[0], (0, 0, -.13)))
 an('m_cara')(lambda k: k.cam(.04, 0, .13).luz(.45))
 def _golpe(k):
-    d = k.P[-1]; k.cam(-.02, -.01, -.05).m(d, (-1.05, -1.7, .55), (-14, -30, 26)); r = random.Random(2)
+    d = k.P[-1]; k.cam(-.02, -.01, -.05).m(d, (-.62, -.35, .85), (8, -46, -14)); r = random.Random(2)
     for q in [q for q in bpy.data.objects if nombre(q, 'rota')]: x, y, z = q.location; f = r.uniform(.5, 1.3); k.m(q, ((x-.6)*.55*f, (y-.4)*.35*f-.25*f, (z*.25+.12)*f), (r.uniform(-90, 90), r.uniform(-90, 90), 0))
     k.m(k.G[-2], (0, 0, .05), (0, -13, 0)).m(k.G[-1], (0, 0, .05), (0, 13, 0)); return k.luz(.25, 0)
 an('m_golpe')(_golpe)
@@ -51,7 +51,7 @@ an('m_ciudad')(lambda k: [k.cam(0, 0, 0), k.m(bpy.context.scene.camera, (.6, 5.5
 an('m_sube')(lambda k: k.cam(.03, .06, .06).m(k.P[0], (.05, .75, .27)))
 an('m_sol')(lambda k: k.cam(-.03, 0, .13).luz(.22).prende('faz'))
 an('m_tres')(lambda k: k.cam(.02, .03, .12).m(k.P[1], (.10, 0, 0)).m(k.P[2], (-.10, 0, 0)))
-an('m_esel')(lambda k: k.cam(-.16, .01, .07).m(k.P[0], (0, 0, 0), (0, 0, -9)))
+an('m_esel')(lambda k: k.cam(-.07, .01, .05).m(k.P[0], (0, 0, 0), (0, 0, -9)))
 an('m_hablan')(lambda k: k.cam(.12, .02, .08))
 an('m_pies')(lambda k: k.cam(.06, .01, .05).m(k.P[0], (.17, .11, 0)))
 an('m_acabado')(lambda k: k.cam(.09, .03, .09))
@@ -61,17 +61,17 @@ an('j_luz')(lambda k: k.cam(.01, .03, .12).m(k.P[0], (0, -.30, .03)).m(con_mat('
 an('j_tumba')(lambda k: k.cam(.10, .02, .08))
 an('j_sale')(lambda k: [k.cam(.02, .06, .04)]+[k.m(q, (.06*((i*7) % 5-2)*.4, 0, .16+.05*(i % 4))) for i, q in enumerate(con_mat('fl'))]+[k.m(q, (.03, 0, .30)) for q in con_mat('faz')]+[k.m(luces()[0], (.03, 0, .30))] and k)
 an('j_amigos')(lambda k: k.cam(.10, .01, .15))
-def _piedra(k): s = [q for q in bpy.data.objects if nombre(q, 'd')][-1]; k.cam(.03, 0, .06).m(s, (-1.18, 0, 0), (0, -62, 0)); return k
+def _piedra(k): s = [q for q in bpy.data.objects if nombre(q, 'd')][-1]; c_ = sum((v.co for v in s.data.vertices), Vector())/len(s.data.vertices); s.data.transform(__import__('mathutils').Matrix.Translation(-c_)); s.location += c_; s.location.x += .75; k.cam(.02, 0, -.04).m(s, (-1.47, 0, 0), (0, -75, 0)); return k
 an('j_piedra')(_piedra)
-an('j_guardia')(lambda k: k.cam(.09, .01, .06))
+an('j_guardia')(lambda k: k.cam(.035, .01, .05))
 an('j_cruz')(lambda k: k.cam(.09, .03, .10))
 an('j_rollo')(lambda k: k.cam(-.15, .02, .10, mx=-.08))
 an('j_carcel')(lambda k: k.cam(.02, 0, .10).m(k.P[0], (0, -.9, .0)).m(con_mat('faz')[0], (0, -.9, 0)).m(luces()[0], (0, -.9, 0)).m(luces()[1], (0, -.9, 0)))
 an('j_grillete')(lambda k: [k.cam(.05, 0, .06), k.m(k.G[-1], (.02, 0, .035), (0, -8, 4))][0])
 an('j_espiritus')(lambda k: k.cam(.02, .06, -.14))
-an('j_arca')(lambda k: k.cam(.02, .03, .08).m(k.G[0], (.4, 0, .75), (0, 9, -3)).prende('rayo').luz(.35, 0))
+an('j_arca')(lambda k: k.cam(.02, .02, -.05).m(k.G[0], (.4, 0, .75), (0, 9, -3)).prende('rayo').luz(.35, 0))
 an('j_rostro')(lambda k: k.cam(-.08, 0, .11).luz(.4, 0))
-an('j_cadenas')(lambda k: k.cam(-.07, .03, .12))
+an('j_cadenas')(lambda k: k.cam(-.025, .03, .08))
 an('j_unaluz')(lambda k: k.cam(0, .01, .07).luz(.004).prende('disco'))
 an('j_mira')(lambda k: k.cam(-.09, .02, .08).luz(.30))
 def _camina(k):
@@ -79,16 +79,16 @@ def _camina(k):
     for q in [k.P[0]]+con_mat('faz')+luces()[:3]: k.m(q, (0, -.75, 0))
     return k
 an('j_camina')(_camina)
-an('j_anuncio')(lambda k: k.cam(.03, .05, .08).luz(.45, 0, 1))
+an('j_anuncio')(lambda k: k.cam(.02, .03, -.06).luz(.45, 0, 1))
 def _linea(k): L = [q for q in bpy.data.objects if q.type == 'MESH' and nombre(q, 'Cube')][:2]; k.cam(0, 0, .06).m(L[0], (-.42, 0, 0)).m(L[1], (.42, 0, 0)); return k
 an('j_linea')(_linea)
-an('j_cruces')(lambda k: k.cam(.03, .03, .10).prende('rayo').luz(.30, 0))
+an('j_cruces')(lambda k: k.cam(.03, .02, -.07).prende('rayo').luz(.30, 0))
 def _tiembla(k):
     k.cam(.03, .01, .06, giro=-7); r = random.Random(3)
     for q in [q for q in bpy.data.objects if nombre(q, 'rota')]: k.m(q, (r.uniform(-.1, .1), r.uniform(-.1, .1), -min(q.location.z, 1.9)*r.uniform(.8, 1)), (r.uniform(-60, 60), r.uniform(-60, 60), 0))
     return k.m(k.P[0], (.05, .35, 0), (0, 5, 0)).m(k.P[1], (0, .4, 0))
 an('j_tiembla')(_tiembla)
-an('j_tumbas')(lambda k: k.cam(.08, .02, .12).luz(.02, *range(10)))
+an('j_tumbas')(lambda k: k.cam(.04, .02, -.08).luz(.02, *range(10)))
 an('j_sabana')(lambda k: k.cam(.11, .02, .08))
 def _van(d):
     def f(k): k.cam(.02, .02, .03); [k.m(q, (0, d*(.8+.12*(i % 3)), 0)) for i, q in enumerate(k.P)]; return k
@@ -115,15 +115,17 @@ def hace(nm, dirr, esc, sm):
     s.render.resolution_percentage = esc; s.cycles.samples = sm; s.cycles.adaptive_threshold = .05; s.view_settings.exposure = e; E0 = [(q, q.data.energy) for q, _ in k.lz]; im = None; D = {}; print(nm, 'armada', round(time.time()-t0, 1), flush=True)
     for f in (1, 2):
         s.frame_set(f); [setattr(q, 'hide_render', f == 1) for q in k.on]; [setattr(q.data, 'energy', w*(g if f == 1 else 1)) for (q, w), (_, g) in zip(E0, k.lz)]
-        q = s.render.image_settings
-        try: q.media_type = 'MULTI_LAYER_IMAGE'
-        except Exception: pass
-        q.file_format = 'OPEN_EXR_MULTILAYER'; q.color_depth = '32'; x = f'{dirr}/{nm}_{f}.exr'; s.render.filepath = x; t = time.time(); bpy.ops.render.render(write_still=True)
+        q = s.render.image_settings; cy = s.cycles; t = time.time(); vl.use_pass_vector = vl.use_pass_z = vl.use_pass_object_index = False; bpy.ops.render.render()
         try: q.media_type = 'IMAGE'
         except Exception: pass
-        q.file_format = 'PNG'; q.color_depth = '16'; q.color_mode = 'RGB'; bpy.data.images['Render Result'].save_render(f'{dirr}/{nm}_{f}.png', scene=s)
+        q.file_format = 'PNG'; q.color_depth = '16'; q.color_mode = 'RGB'; bpy.data.images['Render Result'].save_render(f'{dirr}/{nm}_{f}.png', scene=s); t1 = time.time()
+        # recorrido limpio: sin niebla, sin luces difusas, sin desenfoque, una muestra
+        vl.use_pass_vector = vl.use_pass_z = vl.use_pass_object_index = True; oc = [w for w in con_mat('fog', 'faz', 'est', 'e0', 'e1', 'll0', 'll1', 'll2') if not w.hide_render and w.data.materials[0].name[:3] != 'faZ']; oc = [w for w in oc if not (w.data.materials[0].name.startswith('faz') and nm == 'j_sale')]; [setattr(w, 'hide_render', True) for w in oc]; dof = c.data.dof.use_dof; c.data.dof.use_dof = False; cy.samples = 1; cy.use_denoising = False; ad = cy.use_adaptive_sampling; cy.use_adaptive_sampling = False; fw = cy.filter_width; cy.filter_width = .01; mb = cy.max_bounces; cy.max_bounces = 0
+        try: q.media_type = 'MULTI_LAYER_IMAGE'
+        except Exception: pass
+        q.file_format = 'OPEN_EXR_MULTILAYER'; q.color_depth = '32'; x = f'{dirr}/{nm}_{f}.exr'; s.render.filepath = x; bpy.ops.render.render(write_still=True); [setattr(w, 'hide_render', False) for w in oc]; c.data.dof.use_dof = dof; cy.samples = sm; cy.use_denoising = True; cy.use_adaptive_sampling = ad; cy.filter_width = fw; cy.max_bounces = mb
         ch = {kk: v for pt in OpenEXR.File(x, separate_channels=True).parts for kk, v in pt.channels.items()}; g = lambda n: next(v.pixels for kk, v in ch.items() if kk.endswith(n)); w = ('.Vector.Z', '.Vector.W') if f == 1 else ('.Vector.X', '.Vector.Y')
-        D[f'v{f}'] = np.stack([g(w[0])[::2, ::2], g(w[1])[::2, ::2]], -1).astype(np.float32); D[f'z{f}'] = g('Depth.Z' if any(kk.endswith('Depth.Z') for kk in ch) else '.Z')[::2, ::2].astype(np.float32); ix = next((v.pixels for kk, v in ch.items() if 'Object Index' in kk), None); D[f'i{f}'] = (ix > .5).astype(np.uint8) if ix is not None else np.zeros(g(w[0]).shape, np.uint8); os.remove(x); print(nm, f, 'render', round(time.time()-t, 1), sorted(ch) if f == 1 and '-v' in sys.argv else '', flush=True)
+        D[f'v{f}'] = np.stack([g(w[0])[::2, ::2], g(w[1])[::2, ::2]], -1).astype(np.float32); D[f'z{f}'] = g('Depth.Z' if any(kk.endswith('Depth.Z') for kk in ch) else '.Z')[::2, ::2].astype(np.float32); ix = next((v.pixels for kk, v in ch.items() if 'Object Index' in kk), None); D[f'i{f}'] = (ix > .5).astype(np.uint8) if ix is not None else np.zeros(g(w[0]).shape, np.uint8); os.remove(x); print(nm, f, 'render', round(t1-t, 1), 'recorrido', round(time.time()-t1, 1), flush=True)
     mc = c.data; h = 18/mc.lens; s.frame_set(1); M1 = np.array(c.matrix_world); s.frame_set(2); M2 = np.array(c.matrix_world); np.savez_compressed(f'{dirr}/{nm}.npz', M1=M1, M2=M2, hy=h, esc=esc, **D)
 if __name__ == '__main__':
     dirr, esc, sm = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); os.makedirs(dirr, exist_ok=True)

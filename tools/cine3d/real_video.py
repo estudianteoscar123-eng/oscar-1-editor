@@ -7,7 +7,8 @@ def grada(a, lo, hi, con=1.0, sat=1.08):
     a = np.clip((a-lo*.85)/(max(hi, .55)-lo*.85), 0, 1.15); a = a*(1-.38*con)+.38*con*np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1)); l = a.mean(2, keepdims=True); a = l+(a-l)*sat; a += (1-np.clip(l*2.2, 0, 1))*f32([.016, .006, -.004])*(1-l); h = np.clip(a-.72, 0, 1)*2.2
     q = cv2.resize(h, (W//4, H//4), interpolation=cv2.INTER_AREA); b = cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.8)*.20+cv2.GaussianBlur(q, (0, 0), 9.5)*.26, (W, H))*f32([.72, .90, 1.12]); return (1-(1-np.clip(a, 0, 1))*(1-np.clip(b, 0, 1))).astype(f32)
 _y, _x = np.mgrid[0:H, 0:W].astype(f32); VIG = (1-np.clip(np.hypot((_x/W-.5)*.95, _y/H-.5)-.36, 0, 1)*.85)[..., None]
-_r = np.random.default_rng(1); GR = cv2.GaussianBlur(_r.normal(0, 1, (H+97, W+97)).astype(f32), (0, 0), .75)*.021
+_r = np.random.default_rng(1); SB = (.85*np.exp(-((np.arange(H//3)-330)/125)**2)*np.ones((W, 1))).T.astype(f32)
+GR = cv2.GaussianBlur(_r.normal(0, 1, (H+97, W+97)).astype(f32), (0, 0), .75)*.021
 def _nube(s, n=256):
     r = np.random.default_rng(s); a = np.zeros((n, n), f32)
     for k in range(5): g = r.random((4*2**k,)*2).astype(f32); g = np.pad(g, 2, mode='wrap'); f = n/(4*2**k); b = cv2.resize(g, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC); o = int(2*f); a += b[o:o+n, o:o+n]*.55**k
@@ -15,6 +16,8 @@ def _nube(s, n=256):
 NB = [_nube(k) for k in range(4)]
 def nube(k, dx, dy, esc=1.): h, w = H//8, W//8; x = (np.arange(w)*esc+dx) % 256; y = (np.arange(h)*esc+dy) % 256; a = NB[k][np.ix_(y.astype(int), x.astype(int))]; return cv2.GaussianBlur(a, (0, 0), 1.2)
 HH, WW = H//2, W//2; Yh, Xh = np.mgrid[0:HH, 0:WW]
+def s_o(d): return np.argsort(-d, axis=None, kind='stable')
+ORL = np.clip(np.minimum(np.minimum(_x, W-1-_x), np.minimum(_y, H-1-_y))/70, 0, 1)*.98+.02
 class Clave:
     mem = {}
     @classmethod
@@ -31,28 +34,30 @@ class Clave:
             v = z[f'v{f}']*k*.5; d = z[f'z{f}']; v = np.nan_to_num(v); R = Mb[:3, :3].T@Ma[:3, :3]; t = Mb[:3, :3].T@(Ma[:3, 3]-Mb[:3, 3])
             if v.shape[:2] != (HH, WW): v = cv2.resize(v, (WW, HH), interpolation=cv2.INTER_NEAREST); d = cv2.resize(d, (WW, HH), interpolation=cv2.INTER_NEAREST)
             lej = d > 1e5; x = ((Xh+.5)/WW*2-1)*hx; y = (1-(Yh+.5)/HH*2)*hy; P = np.stack([x, y, -np.ones_like(x)], -1)*np.where(lej, 1, np.minimum(d, 1e5))[..., None]; Q = P@R.T+np.where(lej[..., None], 0, t); q = np.stack([(Q[..., 0]/-Q[..., 2]/hx+1)/2*WW-Xh-.5, (1-Q[..., 1]/-Q[..., 2]/hy)/2*HH-Yh-.5], -1)
-            v = v*f32([SX, SY]); fl = np.where(lej[..., None], q, v).astype(f32); s.F.append(fl); s.z.append(d); s.o.append(np.argsort(-d, axis=None, kind='stable')); i = z[f'i{f}'].astype(f32); i = i if i.shape == (H, W) else cv2.resize(i, (W, H)); s.m.append(cv2.GaussianBlur(i, (0, 0), 1.1)); s.cq = q if f == 1 else s.cq
+            v = v*f32([SX, SY])*(1 if f == 1 else -1); fl = np.where(lej[..., None], q, v).astype(f32); s.F.append(fl); s.z.append(d); mn = cv2.erode(np.minimum(d, 1e5).astype(f32), np.ones((9, 9), np.uint8)); s.b = getattr(s, 'b', []); s.b.append((np.minimum(d, 1e5) < mn*1.22+.03).reshape(-1).astype(f32)[s_o(d)]); s.o.append(s_o(d)); i = z[f'i{f}'].astype(f32); i = i if i.shape == (H, W) else cv2.resize(i, (W, H)); s.m.append(cv2.GaussianBlur(i, (0, 0), 1.1)); s.cq = q if f == 1 else s.cq
         zz = np.minimum(s.z[0], 1e4); n = np.log(np.maximum(zz, .3)); a, b = np.percentile(n, [5, 95]); s.lejos = cv2.GaussianBlur(cv2.resize(np.clip((n-a)/max(b-a, .1), 0, 1).astype(f32), (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 2)
     def lleva(s, k, u):
         """mapa hacia atrás de la vista k movida u (0..1) por su recorrido"""
         if u < 1e-4: return np.zeros((HH, WW, 2), f32), np.ones((HH, WW), f32)
         F = s.F[k]; o = s.o[k]; g = F.reshape(-1, 2)[o]; oy, ox = np.divmod(o, WW); x = ox+g[:, 0]*u; y = oy+g[:, 1]*u; B = np.zeros((HH+2, WW+2, 2), f32); V = np.zeros((HH+2, WW+2), f32)
-        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)) if u > .02 else ((0, 0),): xi = np.clip(np.floor(x).astype(int)+dx, -1, WW)+1; yi = np.clip(np.floor(y).astype(int)+dy, -1, HH)+1; B[yi, xi] = g; V[yi, xi] = 1
-        B = B[1:-1, 1:-1]*V[1:-1, 1:-1, None]; V = V[1:-1, 1:-1]; v0 = cv2.morphologyEx(V, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); b, v = B, V
+        xf = np.floor(x).astype(np.int32); yf = np.floor(y).astype(np.int32); n2 = ((0, 0), (1, 0), (0, 1), (1, 1)); I_ = np.stack([(np.clip(yf+b, -1, HH)+1)*(WW+2)+np.clip(xf+a, -1, WW)+1 for a, b in n2], 1).ravel(); B.reshape(-1, 2)[I_] = np.repeat(g, 4, 0); V.reshape(-1)[I_] = np.repeat(s.b[k], 4); V0 = np.zeros((HH+2, WW+2), f32); V0.reshape(-1)[I_] = 1      # de lejos a cerca: lo de adelante siempre tapa
+        V0 = V0[1:-1, 1:-1]; B = B[1:-1, 1:-1]*V0[..., None]; V = V[1:-1, 1:-1]; v0 = cv2.morphologyEx(V, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); b, v = B, V0
         for n in (3, 7, 17, 45, 121):
             if v.min() > 0: break
             q = cv2.blur(b, (n, n), borderType=cv2.BORDER_CONSTANT); w = cv2.blur(v, (n, n), borderType=cv2.BORDER_CONSTANT); h = v <= 0; b = np.where(h[..., None], q/np.maximum(w, 1e-6)[..., None], b); v = np.where(h, (w > 1e-6).astype(f32), v)
         return b*u, cv2.erode(v0, np.ones((3, 3), np.uint8))
-    def en(s, u, c, tela=0, t=0):
+    def en(s, u, c, tela=0, t=0, luzd=False):
         """imagen en el instante u del recorrido; c = cuánto pesa la segunda vista"""
         Q = []; M = []; V = []
         for k, uu in ((0, u), (1, 1-u)):
             pk = (1-c) if k == 0 else c
             b, v = s.lleva(k, uu); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)*2; mx = _x-b[..., 0]; my = _y-b[..., 1]; m = cv2.remap(s.m[k], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             if tela: q = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 5)*(nube(1, t*16, t*7, .7)-.5), (W, H)); mx = mx+q*tela*4; my = my+q*tela*1.5
-            Q.append(cv2.remap(s.I[k], mx, my, cv2.INTER_CUBIC if uu < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)); M.append(m); V.append(cv2.resize(cv2.GaussianBlur(v, (0, 0), 1), (W, H))*pk+.012*pk+1e-4)
+            Q.append(cv2.remap(s.I[k], mx, my, cv2.INTER_CUBIC if uu < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)); M.append(m); BR_ = cv2.remap(ORL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=.0); V.append(BR_*cv2.resize(cv2.GaussianBlur(v, (0, 0), 1), (W, H))*(pk+.004)+2e-5*(pk+.02))
+        if luzd:                                             # la vista que rellena copia la luz de la principal
+            m_ = 0 if c < .5 else 1; o_ = 1-m_; sm = lambda q: cv2.resize(q, (W//24, H//24), interpolation=cv2.INTER_AREA); w = sm(np.minimum(V[m_]/max(V[m_].max(), 1e-6), 1))[..., None]*np.minimum(sm(V[o_])/max(V[o_].max(), 1e-6), 1)[..., None]; bl = lambda q: cv2.GaussianBlur(q, (0, 0), 6); g = (bl(sm(Q[m_])*w)+.004)/(bl(sm(Q[o_])*w)+.004); Q[o_] = Q[o_]*(1+(cv2.resize(np.clip(g, .05, 12).astype(f32), (W, H))-1)*abs(2*c-1))
         a = V[0]/(V[0]+V[1]); return np.clip(Q[0]*a[..., None]+Q[1]*(1-a[..., None]), 0, 1.2), M[0]*(1-u)+M[1]*u
-SX, SY = -1., 1.                                              # sentido del pase de recorrido (se verifica con prueba())
+SX, SY = -1., 1.                                              # sentido del pase de recorrido; el segundo cuadro va al revés
 def polvo(im, t, n, col, sube=.02, r=(1.2, 4), a=.5, sem=1, vx=.012, foco=1):
     g = np.random.default_rng(sem); P = g.random((n, 6))
     for x, y, z, p, q, w in P:
@@ -68,8 +73,8 @@ FX = {
  'm_ojos': dict(peso=('en', .75, .10), tela=4, nb=.24, pv=(36, BR, .05, (1.2, 4), .7), g=[(.78, 7)]), 'm_vuelo': dict(ease='cae', tela=7, nb=.20, pv=(80, BR, .12, (1.4, 5), .9), g=[(1.12, 12)]), 'm_duelo': dict(tela=5, nb=.20, pv=(40, AZ, .02, (1, 3), .4), g=[(1.1, 8)]), 'm_jefe': dict(peso=('en', .1, .7), tela=4, nb=.20, pv=(56, AZ, .03, (1, 3.4), .6), pulso=.05), 'm_filo': dict(nb=.22, tela=4, pv=(36, BR, .04, (1.2, 4), .6)), 'm_espada': dict(ease='golpe', tela=4, nb=.18, pv=(36, AZ, .02, (1, 3), .4), g=[(.24, 13)]),
  'm_cara': dict(peso=('en', .5, 1.0), tela=3, nb=.22, pv=(34, AZ, .02, (1, 3), .5), pulso=.05), 'm_golpe': dict(ease='estalla', peso=('en', .03, .10), nb=.26, pv=(90, AZ, .10, (1.2, 4), .7), g=[(.05, 26)], fl=[(.03, .9, AZ)]), 'm_solo': dict(tela=2, nb=.22, pv=(18, AZ, .01, (1, 2.5), .3)), 'm_rollo': dict(vela=.10, pv=(26, ORO, .03, (1, 3.4), .5)), 'm_tiempo': dict(rep=2, nb=.10), 'm_ciudad': dict(nb=.10, pv=(30, ORO, .01, (1, 3), .4)),
  'm_sube': dict(tela=6, nb=.08, pv=(40, ORO, .015, (1, 3), .5)), 'm_sol': dict(peso=('en', .35, 1.1), tela=3, nb=.20, pv=(90, ORO, .05, (1.2, 4.2), .8), pulso=.05), 'm_tres': dict(tela=5, nb=.14, pv=(60, ORO, .04, (1, 3.4), .6), pulso=.03), 'm_esel': dict(tela=5, nb=.08, pv=(40, ORO, .02, (1, 3.4), .5)), 'm_hablan': dict(tela=6, nb=.08, pv=(50, ORO, .02, (1, 3.2), .5)), 'm_pies': dict(tela=4, pv=(40, ORO, .02, (1, 3.4), .5), g=[(.9, 5)]), 'm_acabado': dict(tela=2, nb=.18, pv=(18, AZ, .01, (1, 2.6), .3)), 'm_depie': dict(tela=6, nb=.06, pv=(70, ORO, .03, (1.2, 4), .6), pulso=.03),
- 'j_luz': dict(tela=6, nb=.24, pv=(80, ORO, .05, (1.2, 4), .7), pulso=.06), 'j_tumba': dict(tela=1, nb=.28, pv=(60, ORO, .01, (1, 3), .5)), 'j_sale': dict(nb=.18, pv=(60, ORO, .10, (1, 3.4), .8), pulso=.08), 'j_amigos': dict(vela=.14, tela=3, nb=.14, pv=(20, ORO, .03, (1, 2.6), .4)), 'j_piedra': dict(ease='sella', vela=.05, nb=.12, g=[(.95, 20)], pv=(40, AZ, -.02, (1, 3), .3)), 'j_guardia': dict(vela=.06, tela=5, nb=.12, pv=(22, ORO, .05, (1, 3), .5)), 'j_cruz': dict(tela=0, nb=.12, pv=(40, BR, .03, (1, 3.6), .6)), 'j_rollo': dict(vela=.10, pv=(30, ORO, .03, (1, 3.4), .5)), 'j_carcel': dict(tela=5, nb=.24, pv=(56, ORO, .03, (1, 3.4), .6), pulso=.07), 'j_grillete': dict(nb=.24, pv=(26, VE, -.02, (1, 3), .4), g=[(.2, 6)]), 'j_espiritus': dict(tela=5, nb=.30, pv=(40, VE, .02, (1, 3.4), .5), g=[(.05, 8)]),
- 'j_arca': dict(peso=('rayo', .95), tela=0, nb=.14, lluvia=1, g=[(.98, 12)], agua=4), 'j_rostro': dict(peso=('en', .2, .8), tela=4, nb=.26, pv=(24, VE, .01, (1, 3), .4)), 'j_cadenas': dict(tela=4, nb=.30, pv=(30, VE, .01, (1, 3), .4)), 'j_unaluz': dict(peso=('en', .04, .07), tela=4, nb=.26, pv=(70, ORO, .03, (1.2, 4), .7), g=[(.05, 18)], fl=[(.05, .85, ORO)]), 'j_mira': dict(peso=('en', .2, .9), tela=4, nb=.16, pv=(60, ORO, .02, (1.2, 4), .7)), 'j_camina': dict(tela=6, nb=.20, pv=(60, ORO, .05, (1, 3.6), .7), pulso=.06), 'j_anuncio': dict(peso=('en', .5, .5), tela=6, nb=.24, pv=(80, ORO, .05, (1, 3.6), .7), pulso=.06, g=[(.55, 8)]),
+ 'j_luz': dict(tela=6, nb=.24, pv=(80, ORO, .05, (1.2, 4), .7), pulso=.06), 'j_tumba': dict(tela=1, nb=.28, pv=(60, ORO, .01, (1, 3), .5)), 'j_sale': dict(nb=.18, pv=(60, ORO, .10, (1, 3.4), .8), pulso=.08), 'j_amigos': dict(vela=.14, tela=3, nb=.14, pv=(20, ORO, .03, (1, 2.6), .4)), 'j_piedra': dict(ease='sella', peso=('en', 0, .10), vela=.05, nb=.12, g=[(.95, 20)], pv=(40, AZ, -.02, (1, 3), .3)), 'j_guardia': dict(vela=.06, tela=5, nb=.12, pv=(22, ORO, .05, (1, 3), .5)), 'j_cruz': dict(tela=0, nb=.12, pv=(40, BR, .03, (1, 3.6), .6)), 'j_rollo': dict(vela=.10, pv=(30, ORO, .03, (1, 3.4), .5)), 'j_carcel': dict(tela=5, nb=.24, pv=(56, ORO, .03, (1, 3.4), .6), pulso=.07), 'j_grillete': dict(nb=.24, pv=(26, VE, -.02, (1, 3), .4), g=[(.2, 6)]), 'j_espiritus': dict(tela=5, nb=.30, pv=(40, VE, .02, (1, 3.4), .5), g=[(.05, 8)]),
+ 'j_arca': dict(peso=('rayo', .95), tela=0, nb=.14, lluvia=1, g=[(.98, 12)], agua=4), 'j_rostro': dict(peso=('en', .2, .8), tela=4, nb=.26, pv=(24, VE, .01, (1, 3), .4)), 'j_cadenas': dict(tela=4, nb=.30, pv=(30, VE, .01, (1, 3), .4)), 'j_unaluz': dict(peso=('en', .96, .07), tela=4, nb=.26, pv=(70, ORO, .03, (1.2, 4), .7), g=[(.97, 18)], fl=[(.97, .85, ORO)]), 'j_mira': dict(peso=('en', .2, .9), tela=4, nb=.16, pv=(60, ORO, .02, (1.2, 4), .7)), 'j_camina': dict(tela=6, nb=.20, pv=(60, ORO, .05, (1, 3.6), .7), pulso=.06), 'j_anuncio': dict(peso=('en', .5, .5), tela=6, nb=.24, pv=(80, ORO, .05, (1, 3.6), .7), pulso=.06, g=[(.55, 8)]),
  'j_linea': dict(ease='sella', nb=.10, pv=(40, ORO, .01, (1, 3), .5)), 'j_cruces': dict(peso=('rayo', .30), nb=.18, g=[(.32, 16)], pv=(20, AZ, .02, (1, 3), .3)), 'j_tiembla': dict(ease='cae', tela=5, nb=.24, tiembla=8, vela=.05, pv=(90, AZ, -.10, (1, 3.4), .35)), 'j_tumbas': dict(peso=('en', .45, .35), nb=.18, pv=(50, ORO, .04, (1, 3), .5), g=[(.45, 9)]), 'j_sabana': dict(nb=.26, tela=2, pv=(60, ORO, .01, (1, 3.4), .6)), 'j_salen': dict(tela=6, nb=.16, pv=(56, ORO, .02, (1, 3.4), .5)), 'j_calle': dict(tela=6, vela=.05, nb=.20, pv=(40, AZ, .01, (1, 3), .4)), 'j_vieron': dict(tela=5, nb=.22, pv=(40, ORO, .01, (1, 3), .4)), 'j_muerte': dict(tela=5, nb=.28, pv=(36, VE, .02, (1, 3), .4), pulso=.05), 'j_estalla': dict(peso=('en', .05, .22), ease='estalla', nb=.22, pv=(140, ORO, .16, (1.4, 5), .9), g=[(.06, 24)], fl=[(.05, .9, ORO)], pulso=.06), 'j_hoy': dict(nb=.12, pv=(20, ORO, .01, (1, 3), .3)), 'j_levanta': dict(peso=('en', .3, .7), nb=.10, pv=(40, ORO, .02, (1.2, 4), .5)),
 }
 def ease(k, x):
@@ -90,7 +95,7 @@ class Real:
             if p == 't': c = u
             elif p[0] == 'en': c = clamp((d-p[1])/p[2]); c = c*c*(3-2*c)
             else: q = d-p[1]; c = 0 if q < 0 else (1 if q < .07 else .15 if q < .12 else .9*math.exp(-(q-.12)*5)*(1 if q < .2 or q > .26 else .4))
-        im, m = K_.en(u, c, x.get('tela', 0), tt); im = im.astype(f32)
+        im, m = K_.en(u, c, x.get('tela', 0), tt, x.get('peso', 't') != 't'); im = im.astype(f32)
         if x.get('agua'): pass
         if x.get('nb'): n = nube(0, tt*9+7, tt*2, .55)*.6+nube(2, -tt*13, tt*3, .9)*.4-.42; q = cv2.resize(n*K_.lejos*x['nb']*2.2, (W, H))[..., None]; l = im.mean(2, keepdims=True); im = im*(1+q*np.clip(l*3, .25, 1))+np.clip(q, 0, 1)*l*.12
         if x.get('pulso'): im *= 1+x['pulso']*math.sin(tt*2.6)*np.clip(im.max(2, keepdims=True)*1.4-.3, 0, 1)
@@ -109,10 +114,11 @@ class Real:
             if d >= t0: sh += k*math.exp(-(d-t0)*7)
         if sh > .3: dx, dy = sh*math.sin(d*71+1), sh*math.sin(d*93); im = cv2.warpAffine(im, f32([[1, 0, dx], [0, 1, dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         if s.lazo: q = clamp(1-dt/(s.L*.92))**1.25; im = im+(1-np.clip(im, 0, 1))*q*f32([.80, .93, 1.])
+        q = cv2.resize(im[:H//3], (W//16, H//48), interpolation=cv2.INTER_AREA).mean(2); q = cv2.resize(cv2.GaussianBlur(np.clip(q-.45, 0, 1), (0, 0), 5), (W, H//3))*SB; im[:H//3] *= 1-q[..., None]      # cielo muy claro: baja un poco detrás del texto
         im = im*VIG; l = np.clip(im.mean(2), 0, 1); ox, oy = (f*37) % 97, (f*61) % 97; return im+(GR[oy:oy+H, ox:ox+W]*(1-.6*l))[..., None]
 MAPA = {
  'cadaver_moises': (['diablo', 'garra', 'mar', ('general', 'cima', .52), 'prometida', 'mano', 'habla', 'rodillas', 'nadie', 'luz', 'vacio', 'ojos', 'vuelo', 'duelo', 'jefe', 'filo', 'espada', 'cara', 'golpe', 'solo', 'rollo', 'tiempo', 'ciudad', 'sube', 'sol', 'tres', 'esel', 'hablan', 'pies', 'acabado', 'depie'], 'm_', {2: 1075, 13: 690}),
- 'tres_dias': (['luz', 'tumba', 'sale', 'amigos', 'piedra', 'guardia', 'cruz', 'rollo', 'carcel', 'grillete', 'espiritus', 'arca', 'rostro', 'cadenas', 'unaluz', 'mira', 'camina', 'anuncio', 'linea', 'cruces', 'tiembla', 'tumbas', 'sabana', 'salen', 'calle', 'vieron', 'muerte', 'estalla', 'hoy', 'levanta'], 'j_', {10: 930}),
+ 'tres_dias': (['luz', 'tumba', 'sale', 'amigos', 'piedra', 'guardia', 'cruz', 'rollo', 'carcel', 'grillete', 'espiritus', 'arca', 'rostro', 'cadenas', 'unaluz', 'mira', 'camina', 'anuncio', 'linea', 'cruces', 'tiembla', 'tumbas', 'sabana', 'salen', 'calle', 'vieron', 'muerte', 'estalla', 'hoy', 'levanta'], 'j_', {10: 850}),
 }
 def carga(nom, js):
     c = C.carga(nom, js); L, pre, G = MAPA[nom]; assert len(c.T) == len(L)+1, (len(c.T), len(L)); T = []
