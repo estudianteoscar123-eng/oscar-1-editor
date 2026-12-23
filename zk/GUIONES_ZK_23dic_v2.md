@@ -44,6 +44,7 @@ Cuidado: 1 P 3:19 tiene varias lecturas entre cristianos (cuándo y a quién anu
 - Jesús tres días: 583 · 534 · 312 mil. Mediana "bajó al infierno" 30 mil.
 - Reserva: Legión y los cerdos (396 y 253 mil; "¿cuántos demonios…?" mediana 34 mil) · dos testigos Ap 11 (1,62 M; el mundo se hace regalos por su muerte) · mano en la pared (601 mil). Floja: bruja de Endor (mediana 0,6 mil).
 - Miguel ya mencionó en una línea la disputa por Moisés (18 dic.); aquí es la historia completa y otro final.
-# ESTADO 23 dic., 14:35 UTC: escenas listas y capturas enviadas; FALTA aprobación para hacer los videos
-`cadaver_moises` (53,0 s, 32 tomas) y `tres_dias` (51,6 s, 31 tomas). Voces recortadas en `tools/cine3d/voces/zk62.*` y `zk63.*`. Piezas nuevas: `mortaja`, `mortaja_suelo`, `mortaja_pies`, `heroe_guardia_fre`.
-Para hacerlos: `cd tools/cine3d; python3 rinde2.py cadaver_moises voces/zk62.json voces/zk62.mp3 SALIDA1 tres_dias voces/zk63.json voces/zk63.mp3 SALIDA2`. `bucle=True`: sin fundido final y el sonido del final se funde con el inicio.
+# ENTREGADOS 23 dic. (≈24 min desde la aprobación; ≈15 min de escenas desde las voces)
+ZK62 `cadaver_moises` 53 s · ZK63 `tres_dias` 52 s. Voces en `tools/cine3d/voces/`. `bucle=True`: sin fundido final; imagen y sonido empalman. Ningún sonido repetido dentro de cada video.
+Lección: T('palabra') toma la PRIMERA vez que aparece ("una" caía en "una cárcel" y la luz salía 8 s antes): usar frase única y revisar con el listado de repetidas antes de rendir.
+Control a las 24 h (regla 46): > 3 mil FB = vivo; < 1.500 = tema descartado. Van 2 de los 6 videos de prueba en 3D con receta completa.

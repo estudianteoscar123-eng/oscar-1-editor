@@ -4,7 +4,9 @@
 "angeles_eufrates"
 ],
 "steps_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises",
+"tres_dias"
 ],
 "thunder_3.mp3": [
 "ensayo_egipto"
@@ -15,71 +17,95 @@
 "wind_1.mp3": [
 "ensayo_egipto",
 "prueba_pelea",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "cloth_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "c3_slam_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "crickets_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias",
+"cadaver_moises"
 ],
 "jh_drone_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "desert_wind_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises",
+"tres_dias"
 ],
 "boom_3.mp3": [
 "ensayo_egipto",
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "d2_night_1.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises",
+"tres_dias"
 ],
 "qw_wind_1.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "air_swipe_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "d2_whoosh_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "wind_howl_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "boom_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "qw_wind_2.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "lw_sub_5.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "d2_gust_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_impact_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises",
+"tres_dias"
 ],
 "sheep_1.mp3": [
 "ensayo_egipto",
@@ -87,7 +113,8 @@
 ],
 "d2_impact_4.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "water_3.mp3": [
 "ensayo_egipto"
@@ -99,132 +126,170 @@
 "qw_wind_3.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "a_shimmer_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "qb_wind_2.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "jh_fire_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "d2_stream_4.mp3": [
 "ensayo_egipto",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "jh_fire_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "qb_drone_2.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "wind_soft_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "s1_torch_3.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_gust_2.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "march_army_2.mp3": [
 "ensayo_egipto"
 ],
 "calm_sea_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "d2_whoosh_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "lw_boom_6.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "calm_sea_2.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "lw_boom_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "wind_howl_2.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "qb_crowd_2.mp3": [
 "ensayo_egipto"
 ],
 "cloth_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "s1_embers_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "sheep_2.mp3": [
 "ensayo_egipto"
 ],
 "footsteps_sand_2.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "wind_3.mp3": [
 "ensayo_egipto",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "c3_thud_4.mp3": [
 "ensayo_egipto"
 ],
 "qb_drone_1.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "drone_low_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias",
+"cadaver_moises"
 ],
 "d2_flame_2.mp3": [
 "ensayo_egipto"
 ],
 "jh_drone_4.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias"
 ],
 "wh_trans_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "s1_torch_2.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_shimmer_4.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "d2_night_3.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "lw_boom_7.mp3": [
 "ensayo_egipto",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "gust_1.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "d2_crowdroar_2.mp3": [
 "ensayo_egipto"
@@ -233,15 +298,18 @@
 "ensayo_egipto"
 ],
 "d2_whoosh_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"tres_dias"
 ],
 "wind_2.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "swell_1.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises"
 ],
 "crowd_1.mp3": [
 "ensayo_egipto"
@@ -250,47 +318,59 @@
 "ensayo_egipto"
 ],
 "jh_drone_3.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_night_2.mp3": [
 "ensayo_egipto",
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises",
+"tres_dias"
 ],
 "qb_chime_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises"
 ],
 "lw_sub_7.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias"
 ],
 "qb_cloth_1.mp3": [
 "ensayo_serpiente"
 ],
 "lw_boom_3.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "lv_roar_1.mp3": [
 "ensayo_serpiente"
 ],
 "d2_stream_3.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "d2_city_1.mp3": [
 "ensayo_serpiente",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "s1_torch_1.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "d2_flutter_4.mp3": [
 "ensayo_serpiente"
 ],
 "footsteps_sand_1.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_stream_1.mp3": [
 "ensayo_serpiente",
@@ -308,14 +388,16 @@
 ],
 "jh_drone_6.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "lw_flame_3.mp3": [
 "ensayo_serpiente"
 ],
 "c3_slam_1.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "s1_firewhoosh_4.mp3": [
 "ensayo_serpiente"
@@ -325,10 +407,13 @@
 ],
 "s1_torch_4.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "s1_rumble_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias",
+"cadaver_moises"
 ],
 "n3_blast_5.mp3": [
 "ensayo_serpiente",
@@ -341,14 +426,17 @@
 "ensayo_serpiente"
 ],
 "jh_drone_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias"
 ],
 "fire_2.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias"
 ],
 "jh_drone_5.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "wh_trans_2.mp3": [
 "ensayo_serpiente"
@@ -356,16 +444,19 @@
 "gust_2.mp3": [
 "ensayo_serpiente",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "sub_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"tres_dias"
 ],
 "d2_bear_1.mp3": [
 "ensayo_serpiente"
 ],
 "impact_3.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises"
 ],
 "d2_demon_4.mp3": [
 "ensayo_serpiente"
@@ -375,26 +466,33 @@
 ],
 "c3_slam_3.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "d2_thunder_3.mp3": [
 "ensayo_serpiente"
 ],
 "sparkle_2.mp3": [
 "ensayo_serpiente",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "steps_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises",
+"tres_dias"
 ],
 "c3_slam_5.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "qb_wind_1.mp3": [
 "ensayo_serpiente",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "d2_shimmer_3.mp3": [
 "ensayo_serpiente",
@@ -402,25 +500,31 @@
 ],
 "d2_stream_2.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "jh_swell_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises"
 ],
 "jh_swell_4.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises"
 ],
 "wind_soft_2.mp3": [
 "ensayo_serpiente",
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "n3_blast_3.mp3": [
 "ensayo_serpiente",
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "deep_boom_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"cadaver_moises"
 ],
 "d2_demon_3.mp3": [
 "ensayo_serpiente"
@@ -455,7 +559,8 @@
 "prueba_pelea"
 ],
 "d2_growl_4.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "a_crows_2.mp3": [
 "prueba_pelea",
@@ -479,23 +584,29 @@
 "muerte_jinete"
 ],
 "d2_storm_4.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"tres_dias",
+"cadaver_moises"
 ],
 "impact_2.mp3": [
 "prueba_pelea",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "thud_2.mp3": [
 "prueba_pelea"
 ],
 "sub_boom_3.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "d2_bear_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "lw_boom_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"tres_dias"
 ],
 "lv_roar_2.mp3": [
 "prueba_pelea"
@@ -505,10 +616,12 @@
 "muerte_jinete"
 ],
 "s1_swoosh_4.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "d2_demon_2.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "qb_fireroar_2.mp3": [
 "prueba_pelea"
@@ -523,7 +636,8 @@
 "prueba_pelea"
 ],
 "lw_sub_4.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"cadaver_moises"
 ],
 "swing_3.mp3": [
 "prueba_pelea"
@@ -533,33 +647,43 @@
 ],
 "n3_blast_1.mp3": [
 "prueba_pelea",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "choir_ah_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "zk_relincho_2.mp3": [
 "angeles_eufrates",
 "muerte_jinete"
 ],
 "knees_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "jh_swell_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "sub_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "jh_choir_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "jh_swell_6.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "cine_hit_3.mp3": [
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "lw_clang_7.mp3": [
 "angeles_eufrates"
@@ -569,7 +693,8 @@
 ],
 "n3_blast_2.mp3": [
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "wh_trans_1.mp3": [
 "angeles_eufrates"
@@ -578,7 +703,8 @@
 "angeles_eufrates"
 ],
 "swoosh_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "qw_rise_3.mp3": [
 "angeles_eufrates"
@@ -587,16 +713,21 @@
 "angeles_eufrates"
 ],
 "chains_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "lw_boom_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "swoosh_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "boom_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "swish_1.mp3": [
 "angeles_eufrates"
@@ -605,7 +736,8 @@
 "angeles_eufrates"
 ],
 "jh_choir_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "lw_boom_5.mp3": [
 "angeles_eufrates",
@@ -615,19 +747,22 @@
 "angeles_eufrates"
 ],
 "qb_river_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "church_bell_2.mp3": [
 "angeles_eufrates"
 ],
 "holy_drone_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "swish_3.mp3": [
 "angeles_eufrates"
 ],
 "lw_sub_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "bell_hit_3.mp3": [
 "angeles_eufrates"
@@ -639,32 +774,40 @@
 "angeles_eufrates"
 ],
 "air_swipe_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "clock_tick_1.mp3": [
 "angeles_eufrates"
 ],
 "cine_hit_1.mp3": [
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "d2_shimmer_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "zk_cadenab_2.mp3": [
 "angeles_eufrates"
 ],
 "bell_hit_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "zk_cadena_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "quake_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "choir_ah_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "lw_clang_4.mp3": [
 "angeles_eufrates"
@@ -677,7 +820,8 @@
 "muerte_jinete"
 ],
 "sub_boom_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "whoosh_3.mp3": [
 "angeles_eufrates"
@@ -689,43 +833,53 @@
 "angeles_eufrates"
 ],
 "deep_boom_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "sub_boom_2.mp3": [
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "d2_impact_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "s1_firewhoosh_2.mp3": [
 "angeles_eufrates"
 ],
 "holy_drone_2.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"tres_dias"
 ],
 "lw_sub_3.mp3": [
 "angeles_eufrates",
 "muerte_jinete"
 ],
 "n3_blast_4.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "sparkle_1.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises",
+"tres_dias"
 ],
 "chains_3.mp3": [
 "angeles_eufrates"
 ],
 "lw_sub_6.mp3": [
-"angeles_eufrates"
+"angeles_eufrates",
+"cadaver_moises"
 ],
 "d2_lion_2.mp3": [
 "angeles_eufrates"
 ],
 "a_crows_1.mp3": [
 "angeles_eufrates",
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "s1_firewhoosh_1.mp3": [
 "angeles_eufrates"
@@ -749,16 +903,21 @@
 "muerte_jinete"
 ],
 "d2_shimmer_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "n3_swish_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "cloth_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "jh_swell_5.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "s1_stone_3.mp3": [
 "muerte_jinete"
@@ -776,22 +935,28 @@
 "muerte_jinete"
 ],
 "soft_whoosh_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "s1_swoosh_2.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "jh_swell_3.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "zk_tierra_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias",
+"cadaver_moises"
 ],
 "lw_thunder_2.mp3": [
 "muerte_jinete"
 ],
 "jh_fire_1.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "zk_relincho_1.mp3": [
 "muerte_jinete"
@@ -800,7 +965,8 @@
 "muerte_jinete"
 ],
 "swell_2.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"tres_dias"
 ],
 "qb_heart_3.mp3": [
 "muerte_jinete"
@@ -824,7 +990,9 @@
 "muerte_jinete"
 ],
 "steps_3.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises",
+"tres_dias"
 ],
 "s1_shout_1.mp3": [
 "muerte_jinete"
@@ -839,7 +1007,8 @@
 "muerte_jinete"
 ],
 "a_shimmer_2.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"cadaver_moises"
 ],
 "swish_2.mp3": [
 "muerte_jinete"
@@ -855,5 +1024,222 @@
 ],
 "war_horn_2.mp3": [
 "angeles_eufrates"
+],
+"qw_heart_6.mp3": [
+"cadaver_moises"
+],
+"jh_sword_2.mp3": [
+"cadaver_moises"
+],
+"qw_rise_7.mp3": [
+"cadaver_moises"
+],
+"s1_cloth_4.mp3": [
+"cadaver_moises"
+],
+"n3_swish_3.mp3": [
+"cadaver_moises"
+],
+"lw_thunder2_4.mp3": [
+"cadaver_moises"
+],
+"s1_swoosh_1.mp3": [
+"cadaver_moises"
+],
+"swoosh_3.mp3": [
+"cadaver_moises"
+],
+"leather_2.mp3": [
+"cadaver_moises"
+],
+"battle_cry_1.mp3": [
+"cadaver_moises"
+],
+"qw_wings_1.mp3": [
+"cadaver_moises"
+],
+"s1_swoosh_3.mp3": [
+"cadaver_moises"
+],
+"knees_2.mp3": [
+"cadaver_moises"
+],
+"clock_tick_2.mp3": [
+"cadaver_moises"
+],
+"soft_whoosh_2.mp3": [
+"cadaver_moises",
+"tres_dias"
+],
+"d2_bear_3.mp3": [
+"cadaver_moises"
+],
+"s1_firewhoosh_3.mp3": [
+"cadaver_moises"
+],
+"d2_growl_2.mp3": [
+"cadaver_moises"
+],
+"leather_1.mp3": [
+"cadaver_moises"
+],
+"d2_growl_1.mp3": [
+"cadaver_moises"
+],
+"jh_sword_5.mp3": [
+"cadaver_moises"
+],
+"n3_swish_4.mp3": [
+"cadaver_moises"
+],
+"d2_roar_3.mp3": [
+"cadaver_moises"
+],
+"c3_thud_2.mp3": [
+"cadaver_moises"
+],
+"s1_cloth_1.mp3": [
+"cadaver_moises"
+],
+"jh_quake_3.mp3": [
+"cadaver_moises",
+"tres_dias"
+],
+"sea_waves_1.mp3": [
+"cadaver_moises"
+],
+"lw_breath_2.mp3": [
+"cadaver_moises"
+],
+"heartbeat_slow_1.mp3": [
+"cadaver_moises"
+],
+"d2_growl_3.mp3": [
+"cadaver_moises"
+],
+"jh_sword_1.mp3": [
+"cadaver_moises"
+],
+"lw_throw_6.mp3": [
+"cadaver_moises"
+],
+"lw_thunder2_7.mp3": [
+"tres_dias"
+],
+"d2_flame_1.mp3": [
+"tres_dias"
+],
+"lv_thunder_2.mp3": [
+"tres_dias"
+],
+"quake_1.mp3": [
+"tres_dias"
+],
+"breath_2.mp3": [
+"tres_dias"
+],
+"d2_breath_1.mp3": [
+"tres_dias"
+],
+"s1_rumble_3.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"zk_cadenab_3.mp3": [
+"tres_dias"
+],
+"d2_storm_2.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"lw_throw_3.mp3": [
+"tres_dias"
+],
+"deep_rumble_1.mp3": [
+"tres_dias"
+],
+"d2_breath_3.mp3": [
+"tres_dias"
+],
+"jh_heart_2.mp3": [
+"tres_dias"
+],
+"s1_heavydoor_4.mp3": [
+"tres_dias"
+],
+"lw_thunder2_1.mp3": [
+"tres_dias"
+],
+"s1_heavydoor_2.mp3": [
+"tres_dias"
+],
+"s1_rumble_2.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"jh_quake_1.mp3": [
+"tres_dias"
+],
+"qb_heart_2.mp3": [
+"tres_dias"
+],
+"s1_shout_4.mp3": [
+"tres_dias"
+],
+"s1_cloth_2.mp3": [
+"tres_dias"
+],
+"flood_1.mp3": [
+"tres_dias"
+],
+"chains_2.mp3": [
+"tres_dias"
+],
+"s1_heavydoor_3.mp3": [
+"tres_dias"
+],
+"zk_cadena_3.mp3": [
+"tres_dias"
+],
+"qb_rumble_1.mp3": [
+"tres_dias"
+],
+"d2_storm_1.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"campfire_1.mp3": [
+"tres_dias"
+],
+"a_bigfire_1.mp3": [
+"tres_dias"
+],
+"fire_1.mp3": [
+"tres_dias"
+],
+"u_estacion_3.mp3": [
+"tres_dias"
+],
+"d2_storm_3.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"jh_fire_2.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"rain_2.mp3": [
+"tres_dias"
+],
+"crowd_3.mp3": [
+"tres_dias"
+],
+"s1_rumble_4.mp3": [
+"tres_dias",
+"cadaver_moises"
+],
+"leaves_1.mp3": [
+"tres_dias",
+"cadaver_moises"
 ]
 }
