@@ -113,11 +113,32 @@ def hierba(m):
         for q in range(5): u = q/4; c = (x+a*h*u*u, y, h*u); v += [(c[0]-w*(1-u), c[1], c[2]), (c[0]+w*(1-u), c[1], c[2])]
         f += [(k+2*q, k+2*q+1, k+2*q+3, k+2*q+2) for q in range(4)]
     return [mesh('h', v, f, m)]
+def mortaja(m, losa=1):                                      # cuerpo cubierto con una sábana que cae: cabeza, pecho, manos cruzadas y pies se adivinan
+    z0 = .74 if losa else .03; EL = ((-.86, .15, .135, .265), (-.70, .12, .10, .17), (-.46, .27, .27, .285), (-.20, .26, .23, .27), (-.16, .13, .15, .335), (.12, .30, .20, .235), (.46, .32, .16, .205), (.78, .26, .13, .175), (1.00, .085, .115, .315))
+    def alt(x, y):
+        h = 0
+        for cx, rx, ry, hz in EL: q = 1-((x-cx)/rx)**2-(y/ry)**2; h = max(h, hz*math.sqrt(q)) if q > 0 else h
+        return h
+    nx, ny = 190, 90; G = [[alt(-1.30+2.6*i/nx, -.62+1.24*j/ny) for j in range(ny+1)] for i in range(nx+1)]
+    for _ in range(9): G = [[max(G[i][j]*.985, .25*(G[max(0, i-1)][j]+G[min(nx, i+1)][j]+G[i][max(0, j-1)]+G[i][min(ny, j+1)])) for j in range(ny+1)] for i in range(nx+1)]      # la tela se tensa entre los bultos
+    v = []
+    for i in range(nx+1):
+        for j in range(ny+1):
+            x, y = -1.30+2.6*i/nx, -.62+1.24*j/ny; h = G[i][j]; pl = .012*math.sin(y*34+3*math.sin(x*5)+x*7)*min(1, h*5+.25)+.010*fbm(x*7, y*9, 1); z = z0+h+pl; e = abs(y)-.44
+            if losa and e > 0: z -= e*3.3*(1+.03*math.sin(x*4+1)+.03*fbm(x*3, 2, 0)); y = math.copysign(.44+e*.30+(.020*math.sin(x*21+2*math.sin(x*4))+.018*fbm(x*8, 3, 1))*min(1, e*8), y)
+            v.append((x, y, max(z, .01)))
+    O = [mesh('sab', v, [(i*(ny+1)+j, i*(ny+1)+j+1, (i+1)*(ny+1)+j+1, (i+1)*(ny+1)+j) for i in range(nx) for j in range(ny)], m)]; O[0].modifiers.new('g', 'SOLIDIFY').thickness = .012
+    for x in (-.70, .30, .90): O.append(T([V3(x+.02*math.sin(u*3), u, z0+G[int((x+1.30)/2.6*nx)][int((u+.62)/1.24*ny)]+.012) for u in [k/30*.46-.23 for k in range(31)]], [.016]*31, 7))
+    if losa:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, .05, .35)); q = bpy.context.object; q.scale = (3.0, 1.0, .72); bpy.ops.object.transform_apply(scale=True, location=False, rotation=False); w = q.modifiers.new('b', 'BEVEL'); w.width = .05; w.segments = 3; bpy.ops.object.modifier_apply(modifier='b'); g = q.modifiers.new('s', 'SUBSURF'); g.subdivision_type = 'SIMPLE'; g.levels = g.render_levels = 5; bpy.ops.object.modifier_apply(modifier='s')
+        for k in q.data.vertices: c = k.co; k.co = c*(1+.035*fbm(c.x*2.2+4, c.y*2.2, c.z*2.2)+.015*fbm(c.x*9, c.y*9, c.z*9))
+        O.append(q)
+    return O
 B = {  # nombre: (cuadros, función, tamaño m, centro z, az, px)
  'dragon_loop': (18, dragon, 10.4, 3.6, -34, 1000), 'dragon_frente_loop': (18, dragon, 9.0, 3.4, 58, 1000), 'leviatan_loop': (18, leviatan, 8.2, 2.2, -14, 1000), 'serpiente_loop': (16, serpiente, 3.6, 1.45, -24, 800), 'serpiente_frente_loop': (16, serpiente, 3.6, 1.45, 66, 800),
  'leon_quieto': (12, lambda m, q: cuadru('leon')(m, q, .06), 3.0, .85, -24, 760), 'leon_caminar': (18, cuadru('leon'), 3.0, .85, -24, 760), 'cordero_quieto': (12, lambda m, q: cuadru('cordero')(m, q, .04), 1.9, .55, -24, 640), 'cordero_caminar': (16, cuadru('cordero'), 1.9, .55, -24, 640), 'lobo_correr': (14, lambda m, q: cuadru('lobo')(m, q, 1.7), 2.8, .7, -20, 700), 'buey_caminar': (18, cuadru('buey'), 3.8, 1.0, -24, 700), 'caballo_correr': (14, lambda m, q: cuadru('caballo')(m, q, 1.6), 4.0, 1.3, -20, 800), 'jinete_correr': (14, jinete, 4.8, 1.7, -20, 900),
  'jinete_quimera': (14, jinete_q, 4.8, 1.7, -20, 900), 'jinete_quimera_fre': (14, jinete_q, 4.4, 1.6, 52, 900), 'muerte_paso': (18, muerte, 4.4, 1.6, -22, 1000), 'muerte_paso_fre': (18, muerte, 4.2, 1.6, 50, 1000), 'piedra': (1, obj(piedra), 2.8, 1.15, -10, 800), 'sepulcro': (1, obj(sepulcro), 9.0, 2.2, -14, 1500),
- 'ala': (1, ala_pluma, 12.0, 1.7, 0, 1600), 'espada_clavada': (1, obj(espada_o), 2.2, .95, -30, 600), 'cruz': (1, obj(cruz), 4.2, 1.9, -22, 800), 'arca_alianza': (1, obj(arca), 3.4, 1.05, -28, 900), 'trono': (1, obj(trono), 4.4, 2.0, -20, 900), 'barca': (1, obj(barca), 8.0, 1.5, -30, 1000), 'rollo': (1, obj(rollo), 2.2, .75, -12, 700), 'corona': (1, obj(corona), 1.6, .3, -20, 700), 'fruto': (1, obj(fruto), 1.6, .6, -20, 600), 'tumba': (1, obj(tumba), 7.0, 1.6, -14, 1000), 'puerta': (1, obj(puerta), 5.6, 1.9, 0, 1000), 'lanzas': (1, obj(lanzas), 4.2, 1.6, -12, 900), 'hierba': (1, obj(hierba), 3.4, .5, 0, 900),
+ 'ala': (1, ala_pluma, 12.0, 1.7, 0, 1600), 'espada_clavada': (1, obj(espada_o), 2.2, .95, -30, 600), 'cruz': (1, obj(cruz), 4.2, 1.9, -22, 800), 'arca_alianza': (1, obj(arca), 3.4, 1.05, -28, 900), 'trono': (1, obj(trono), 4.4, 2.0, -20, 900), 'barca': (1, obj(barca), 8.0, 1.5, -30, 1000), 'rollo': (1, obj(rollo), 2.2, .75, -12, 700), 'mortaja': (1, obj(mortaja), 3.6, .75, -22, 1200), 'mortaja_suelo': (1, obj(lambda m: mortaja(m, 0)), 2.7, .30, -26, 1200), 'mortaja_pies': (1, obj(mortaja), 3.0, .75, 58, 1200), 'corona': (1, obj(corona), 1.6, .3, -20, 700), 'fruto': (1, obj(fruto), 1.6, .6, -20, 600), 'tumba': (1, obj(tumba), 7.0, 1.6, -14, 1000), 'puerta': (1, obj(puerta), 5.6, 1.9, 0, 1000), 'lanzas': (1, obj(lanzas), 4.2, 1.6, -12, 900), 'hierba': (1, obj(hierba), 3.4, .5, 0, 900),
 }
 if __name__ == '__main__':
     import json; out, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); flt = sys.argv[4:]; J = [(a, i) for a in B if not flt or any(q in a for q in flt) for i in range(B[a][0])][k::n]; last = None; os.makedirs(out, exist_ok=True)

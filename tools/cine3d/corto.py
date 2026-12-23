@@ -63,7 +63,8 @@ class Subs:
                 return al, q[..., :3]*min(1, u*2+.3)+al*(1-e)*.35, b*np.array([.06, .05, .80], f32)*(.9+1.2*(1-e))
 class Corto:
     """tomas: [(inicio s, Escena, transición, dict(sub=y, gig=(profundidad, base)))]"""
-    def __init__(s, voz, tomas, rojo=(), gigante=(), sub=330, mini=1.0, cola=.9, sonidos=()):
+    def __init__(s, voz, tomas, rojo=(), gigante=(), sub=330, mini=1.0, cola=.9, sonidos=(), bucle=False):
+        s.bucle = bucle; cola = .10 if bucle else cola                # bucle: sin fundido final; el último cuadro empalma con el primero
         s.v = voz; s.T = sorted(tomas, key=lambda q: q[0]); s.rojo, s.gig, s.sub, s.mini = rojo, gigante, sub, mini; s.dur = voz.fin+cola; s.n = int(round(s.dur*FPS)); s.F = frases(voz, rojo, gigante); s.son = list(sonidos)
         for i, q in enumerate(s.T): q[1].ini = q[0]; q[1].fin = s.T[i+1][0] if i+1 < len(s.T) else s.dur; q[1].op = q[3] if len(q) > 3 else {}; q[1].tr = q[2] if len(q) > 2 else 'corte'
     def cual(s, t): i = max(k for k, q in enumerate(s.T) if q[0] <= t+1e-6); return i, s.T[i][1]
@@ -82,7 +83,7 @@ class Corto:
                 for q in range(m): zz = z*(1+.16*u*q/m); acc = acc+cv2.warpAffine(x, f32([[zz, 0, W/4*(1-zz)], [0, zz, H/4*(1-zz)]]), (W//2, H//2), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)/m
                 im = cv2.resize(acc, (W, H))*(1-.5*u*u)
             elif tr == 'fuego': g = cv2.resize(_t(_n2(), t*40, t*260, 1.1, .8), (W, H)); yy = np.linspace(1, 0, H, dtype=f32)[:, None]; a = np.clip((g*.55+yy*.75-(1.25-1.35*u))*6, 0, 1)[..., None]; b = np.clip((g*.55+yy*.75-(1.25-1.35*u))*2.6, 0, 1)[..., None]; hot = np.clip(1-b*1.6, 0, 1); im = im*(1-a)+a*(np.array([.02, .06, .30], f32)*(.4+g[..., None])+hot*np.array([.16, .52, 1.], f32)*(.65+.5*g[..., None]))
-        s.S.pinta(im, t, e.op.get('sub', s.sub)); fd = clamp((s.n-2-f)/9); return (np.clip(im*(1 if fd >= 1 else fd), 0, 1)*255+.5).astype(np.uint8)
+        s.S.pinta(im, t, e.op.get('sub', s.sub)); fd = 1 if s.bucle else clamp((s.n-2-f)/9); return (np.clip(im*(1 if fd >= 1 else fd), 0, 1)*255+.5).astype(np.uint8)
     # --- sonido automático ---
     def cues(s):
         C = []; px = lambda x, y: clamp(x/(1.2+(y+15)*.30), -1, 1)
@@ -92,7 +93,7 @@ class Corto:
                 k = i; 
                 while k+1 < len(s.T) and bn(k+1) == m: k += 1
                 LL = s.T[k][1].fin-e.ini
-                for j, a in enumerate(AMB.get(m, 'viento').split()): C.append(dict(t=t0, cat=a, g=(-19 if j == 0 else -23)+e.op.get('amb', 0), loop=1, dur=LL+.3, ent=.25, sal=.35, ancla='inicio'))
+                for j, a in enumerate(AMB.get(m, 'viento').split()): C.append(dict(t=t0, cat=a, g=(-19 if j == 0 else -23)+e.op.get('amb', 0), loop=1, dur=LL+(1.0 if s.bucle and k == len(s.T)-1 else .3), ent=.25, sal=.8 if s.bucle and k == len(s.T)-1 else .35, ancla='inicio'))
             if e.tr in ('barrido', 'atravesar'): ad(0, 'aire', -11, pan=(-.6, .6))
             if e.tr == 'luz': ad(0, 'brillo', -13)
             if e.tr == 'fuego': ad(0, 'llamarada', -10)
@@ -150,7 +151,7 @@ def prepara(nom, js): d = f'{TMP}/{nom}'; os.makedirs(d, exist_ok=True); [os.rem
 def rinde(nom, js, voz, sal, P=None):
     """un video completo. P = pool compartido; devuelve tiempos"""
     T0 = time.time(); c, d = prepara(nom, js); t1 = time.time(); from sonido import mezcla
-    n = c.n; K = 12; st = [n*i//K for i in range(K+1)]; J = [(nom, js, d, st[i], st[i+1], f'{d}/p{i:02d}.mp4') for i in range(K)]; r = P.map_async(_parte, J, chunksize=1); q = P.apply_async(mezcla, (c.cues(), c.dur, voz, d+'/audio.wav', nom)); return dict(c=c, d=d, r=r, q=q, sal=sal, prep=t1-T0)
+    n = c.n; K = 12; st = [n*i//K for i in range(K+1)]; J = [(nom, js, d, st[i], st[i+1], f'{d}/p{i:02d}.mp4') for i in range(K)]; r = P.map_async(_parte, J, chunksize=1); q = P.apply_async(mezcla, (c.cues(), c.dur, voz, d+'/audio.wav', nom, c.bucle)); return dict(c=c, d=d, r=r, q=q, sal=sal, prep=t1-T0)
 def cierra(x):
     L = x['r'].get(); x['q'].get(); d = x['d']; open(d+'/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in L)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', d+'/l.txt', '-itsoffset', '0.0667', '-i', d+'/audio.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', x['sal']], check=True); return x['sal']
 if __name__ == '__main__':

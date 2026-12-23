@@ -30,7 +30,7 @@ A = {
  'moderno_quieto': (12, quieto()), 'moderno_caminar': (20, paso(24, 44, 3, 0)), 'moderno_mira': (16, K((0, P()), (1, P(head=-32, lean=-7, a1=4, a2=-6)))), 'moderno_rodillas': (20, K((0, P(head=12)), (.5, P(lean=20, h1=66, k1=78, h2=-4, k2=60, head=20)), (1, P(**{**KN, 'a1': 26, 'e1': 20, 'a2': 24, 'e2': 20, 'head': 34})))), 'moderno_sentado': (12, lambda q: P(lean=24+1.2*math.sin(6.283*q), h1=92, k1=88, h2=86, k2=80, a1=46, e1=74, a2=44, e2=78, head=30)), 'celular_quieto': (12, quieto(a1=38, e1=74, head=24, lean=6)), 'celular_baja': (18, K((0, P(a1=38, e1=74, head=24, lean=6)), (1, P(a1=6, e1=10, head=-24, lean=-4)))), 'muchacha_quieta': (12, quieto(head=6)), 'muchacha_caminar': (20, paso(24, 44, 3, 0)),
 }
 VISTAS = {'esp': (-104, 'profeta_quieto profeta_alza profeta_caminar hombre_quieto hombre_caminar pueblo_quieto pueblo_mira pueblo_caminar lancero_firme rey_quieto moderno_quieto moderno_mira moderno_caminar nino_quieto soldado_guardia hombre_arrodilla'.split()),
-          'fre': (76, 'rey_quieto demonio_guardia profeta_quieto lancero_firme lancero_marcha hombre_quieto pueblo_quieto celular_quieto soldado_correr'.split())}
+          'fre': (76, 'rey_quieto demonio_guardia profeta_quieto lancero_firme lancero_marcha hombre_quieto pueblo_quieto celular_quieto soldado_correr heroe_guardia'.split())}
 AZ = {a: -28 for a in A}
 for v, (az, L) in VISTAS.items():
     for a in L: A[a+'_'+v] = A[a]; AZ[a+'_'+v] = az

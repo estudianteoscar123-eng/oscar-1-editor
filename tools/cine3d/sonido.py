@@ -26,7 +26,7 @@ class Caja:
         for f in set(s.usa): s.reg.setdefault(f, []); s.v in s.reg[f] or s.reg[f].append(s.v)
         json.dump(s.reg, open(REG, 'w'), indent=0)
 def ir(seg, seed=1): n = int(SR*seg); r = np.random.default_rng(seed); t = np.arange(n)/SR; h = r.normal(0, 1, (n, 2))*np.exp(-t*6.9/seg)[:, None]; k = np.exp(-np.arange(64)/9.); h = np.stack([np.convolve(h[:, i], k/k.sum(), 'same') for i in (0, 1)], 1); h[:int(.012*SR)] *= .2; return (h/np.sqrt((h**2).sum(0))).astype(np.float32)
-def mezcla(cues, dur, voz, out, vid):
+def mezcla(cues, dur, voz, out, vid, bucle=False):
     """cues: dict(t, cat|f, g dB, pan -1..1 o (a,b), ancla 'pico'|'inicio', dur, ent, sal, eco lugar, vel)"""
     N = int((dur+1.0)*SR); seco = np.zeros((N, 2), np.float32); buses = {}; C = Caja(vid); rep = []
     for c in sorted(cues, key=lambda c: c['t']):
@@ -54,6 +54,8 @@ def mezcla(cues, dur, voz, out, vid):
         if e in ECO: buses.setdefault(e, np.zeros((N, 2), np.float32))[t0:t0+len(a)] += a*ECO[e][1]*c.get('mojado', 1.)
         rep.append((round(c['t'], 2), c.get('cat'), os.path.basename(f), c.get('g', -8)))
     for e, b in buses.items(): h = ir(ECO[e][0]); seco += np.stack([fftconvolve(b[:, i], h[:, i])[:N] for i in (0, 1)], 1).astype(np.float32)
+    if bucle:                                                # regla 45: lo que suena después del final se suma al principio; el ambiente no se corta al repetir
+        n0 = int(dur*SR); x = min(N-n0, int(.95*SR)); w = np.linspace(1, 0, x)[:, None]**1.3; seco[:x] += seco[n0:n0+x]*w; k = int(.03*SR); seco[n0:] = 0
     V = lee(voz); v = np.zeros((N, 2), np.float32); v[:min(N, len(V))] = V[:N]; m = np.abs(v).max(1); e = np.sqrt(np.convolve(m[::48]**2, np.ones(120)/120, 'same')); hay = float(e.max()) > 1e-4; r = float(np.sqrt((e[e > e.max()*.15]**2).mean())) if hay else 1.; v *= .16/max(r, 1e-4)
     k = np.clip(e/(max(float(e.max()), 1e-4)*.30), 0, 1) if hay else np.zeros_like(e); d = np.zeros_like(k); q = 0.                                                                   # la voz siempre por encima: el sonido baja ~5 dB cuando hablas
     for i, x in enumerate(k): q = x if x > q else q+(x-q)*.0045; d[i] = q
@@ -66,5 +68,5 @@ def mezcla(cues, dur, voz, out, vid):
             if r_ < 11: ex[max(0, int(a_*100)-3):int(b_*100)+4] = np.maximum(ex[max(0, int(a_*100)-3):int(b_*100)+4], min(17., 11-r_))
         if ex.max() > 0: ex = np.convolve(ex, np.hanning(9)/np.hanning(9).sum(), 'same'); bd = bd*db(-np.interp(np.arange(N), np.arange(len(ex))*480, ex))[:, None]; q = mide()
         q.sort(); CL = (round(float(np.median([x[0] for x in q])), 1), [(round(x[0], 1), x[1], x[2]) for x in q[:6]])
-    mx = v+bd; mx = np.tanh(mx*1.05)/1.05; mx = mx.astype(np.float32)
+    mx = (v+bd)[:int(dur*SR)] if bucle else v+bd; mx = np.tanh(mx*1.05)/1.05; mx = mx.astype(np.float32)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'highpass=f=28,loudnorm=I=-11:TP=-1.2:LRA=9,alimiter=limit=0.84:level=false', '-ar', '48000', '-c:a', 'pcm_s16le', out], input=mx.tobytes(), check=True); C.guarda(); json.dump(rep, open(out[:-4]+'_sonidos.json', 'w'), ensure_ascii=False, indent=0); json.dump(CL, open(out[:-4]+'_claridad.json', 'w'), ensure_ascii=False); return rep
