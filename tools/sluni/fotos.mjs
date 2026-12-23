@@ -1,0 +1,5 @@
+import { createRequire } from "module"; import fs from "fs"; const r = createRequire("/home/user/oscar-1-editor/video-editor/package.json");
+const { bundle } = r("@remotion/bundler"); const { selectComposition, renderStill, openBrowser } = r("@remotion/renderer");
+const [C, v, U, O, B, ...T] = process.argv.slice(2); const url = await bundle({ entryPoint: "/home/user/oscar-1-editor/video-editor/src/uni.index.tsx", publicDir: U, enableCaching: false, outDir: `/tmp/claude-0/s/180036947712/scratchpad/sl23/bun_${v}` });
+const inputProps = { v, fijo: true }; const br = await openBrowser("chrome", { browserExecutable: B }); const composition = await selectComposition({ serveUrl: url, id: C, inputProps, puppeteerInstance: br, browserExecutable: B });
+const q = [...T]; await Promise.all([0, 1, 2].map(async () => { while (q.length) { const t = q.shift(); await renderStill({ composition, serveUrl: url, frame: Math.round(+t * 30), output: `${O}/${v}_${(+t).toFixed(2).padStart(5, "0")}.png`, inputProps, puppeteerInstance: br, browserExecutable: B }); } })); await br.close({ silent: true }); console.log("ok", T.length); process.exit(0);

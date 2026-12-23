@@ -97,3 +97,5 @@
     Nivel de más de 1000 USD en todo: idea, guion, subtítulos, edición.
 43. **SL: estándar de guion APROBADO (22 dic.):** el ejemplo de Peter Parker (`zk/SL_EJEMPLO_PETER.md`) es el nivel y el molde a repetir. Sistema paso a paso al final de `zk/GUIONES_SL_22dic_FINAL.md`.
     Flujo: ideas validadas → guion → aprobación → el usuario graba a cámara y manda las escenas → capturas → aprobación → render.
+44. **SL: pausa del título y montaje "universo" (23 dic.):** la pausa después de la primera frase dura MÁXIMO 3 s (antes 6). El usuario da la canción de cada video (Cíclope = California; All Might = Jane).
+    Montaje en `tools/sluni/` (edl, escenas, subs, captura.sh): cada toma ilustra la frase exacta, el nombre va gigante DETRÁS del personaje, y cada héroe tiene su color y su transición (Cíclope: rojo + rayo; All Might: dorado + ráfaga).

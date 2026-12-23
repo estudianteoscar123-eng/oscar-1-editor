@@ -1,0 +1,73 @@
+import React from "react";
+import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/fonts";
+import ciclope from "./uni_ciclope.json";
+import allmight from "./uni_allmight.json";
+
+// SL "universo" (23 dic.): preset aprobado + palabra gigante DETRAS del personaje + transicion propia de cada heroe
+// (rayo rojo para Ciclope, rafaga dorada para All Might). El fondo ya llega montado y con el filtro (tools/sluni/base.py).
+const lf = delayRender("letras");
+Promise.all([
+  loadFont({ family: "PI8", url: staticFile("fonts/inter-latin-800-normal.woff2"), weight: "800" }),
+  loadFont({ family: "PI9", url: staticFile("fonts/inter-latin-900-normal.woff2"), weight: "900" }),
+  loadFont({ family: "PPF", url: staticFile("fonts/rowan-semibold-italic.woff2"), weight: "600" }),
+]).then(() => continueRender(lf));
+const FPS = 30;
+type It = { t: number; txt: string; k: string; a: string; x: number; y: number; size: any; anchor?: string };
+const D: Record<string, any> = { ciclope, allmight };
+const AC: Record<string, { c: string; g: string }> = { ciclope: { c: "#E0101A", g: "232,16,26" }, allmight: { c: "#FFC21C", g: "255,176,20" } };
+const RAYO: Record<string, number[]> = { ciclope: [4.07, 6.78, 10.7, 23.65, 35.7, 44.2, 51.5, 56.35], allmight: [2.88, 5.63, 16.3, 18.4, 26.95, 38.7, 44.7, 58.75] };
+const cl = (v: number) => Math.min(1, Math.max(0, v)); const ease = (v: number) => 1 - Math.pow(1 - cl(v), 3);
+const an = (a: string, f: number) => {
+  if (a === "grow") { const p = ease(f / 5); return { tr: `scale(${0.3 + 0.7 * p})`, b: 0, o: 1 }; }
+  if (a === "zoomblur") { const p = ease(f / 5); return { tr: `scale(${1.45 - 0.45 * p})`, b: 16 * (1 - p), o: 0.4 + 0.6 * p }; }
+  if (a === "rise") { const p = ease(f / 7); return { tr: `translateY(${150 * (1 - p)}px) scale(${1.12 - 0.12 * p})`, b: 24 * (1 - p), o: 1 }; }
+  if (a === "slide") { const p = ease(f / 4); return { tr: `translateX(${-140 * (1 - p)}px)`, b: 9 * (1 - p), o: 0.5 + 0.5 * p }; }
+  if (a === "focus") { const p = ease(f / 3); return { tr: "", b: 10 * (1 - p), o: 0.25 + 0.75 * p }; }
+  return { tr: "", b: 0, o: 1 };
+};
+const Gig: React.FC<{ txt: string; f: number; c: string; g: string; y: number; z: number[]; blanco?: boolean }> = ({ txt, f, c, g, y, z, blanco }) => {
+  const p = ease(f / 7); const L = txt.split(" ");
+  return <div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", transform: `scale(${1.3 - 0.3 * p + f * 0.0006})`, opacity: cl(f / 3), filter: p < 0.98 ? `blur(${18 * (1 - p)}px)` : undefined }}>
+    {L.map((w, i) => <div key={i} style={{ fontFamily: "PI9", fontSize: z[i], lineHeight: 0.84, letterSpacing: "-0.06em", whiteSpace: "nowrap", color: blanco ? "#F4F3F6" : c, textShadow: blanco ? `0 0 60px rgba(0,0,0,.35)` : `0 0 8px rgba(${g},.9), 0 0 70px rgba(${g},.45), 0 0 220px rgba(${g},.5)` }}>{w}</div>)}
+  </div>;
+};
+export const SLUni: React.FC<{ v: string; fijo?: boolean }> = ({ v, fijo }) => {
+  const f0 = useCurrentFrame(); const t = f0 / FPS; const d = D[v]; const { c, g } = AC[v];
+  const id = String(f0).padStart(5, "0"); const src = (k: string) => staticFile(`uni/${v}/${k}${id}.png`);
+  const b = d.blocks.find((x: any) => t >= x.s && t < x.e); const [ta, tb, tt, tz] = d.title;
+  const gi = b?.items.find((i: It) => i.k === "g" && t >= i.t); const tit = t >= ta && t < tb;
+  let si = 0; d.cuts.forEach((q: any, i: number) => { if (t >= q[0] - 0.001) si = i; }); const yo = d.cuts[si][1] === "yo";
+  const golpe = b?.items.filter((i: It) => i.k === "r" && t >= i.t && t < i.t + 0.3)[0]; const s = golpe ? 1 - (t - golpe.t) / 0.3 : 0;
+  const sh = `translate(${Math.sin(f0 * 2.9) * 10 * s}px, ${Math.cos(f0 * 3.7) * 8 * s}px) scale(${1 + 0.02 * s})`;
+  const cut = RAYO[v].find((q) => Math.abs(t - q) < 0.2); const q = cut === undefined ? 0 : (t - cut + 0.2) / 0.4; const w = Math.sin(Math.PI * q);
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: sh }}>
+        {fijo ? <Img src={src("f")} style={{ width: 1080, height: 1920 }} /> : <OffthreadVideo src={staticFile(`uni/${v}/base.mp4`)} style={{ width: 1080, height: 1920 }} />}
+        {(tit || gi) && <>
+          {tit && <Gig txt={tt} f={(t - ta) * FPS} c={c} g={g} z={tz} y={tt.includes(" ") ? 110 : 225} />}
+          {gi && <Gig txt={gi.txt} f={(t - gi.t) * FPS} c={c} g={g} z={gi.size as any} y={v === "allmight" ? 50 : 200} />}
+          <Img src={src("m")} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
+        </>}
+      </AbsoluteFill>
+      {!yo && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 50%, rgba(0,0,0,.36) 72%, rgba(0,0,0,.42) 100%)" }} />}
+      {b && b.items.filter((i: It) => i.k !== "g" && t >= i.t).map((i: It, n: number) => {
+        const m = an(i.a, (t - i.t) * FPS); const R = i.k === "r", I = i.k === "i";
+        return <div key={n} style={{ position: "absolute", left: i.x, top: i.y, whiteSpace: "nowrap", lineHeight: 1 }}>
+          <div style={{ fontFamily: R ? "PI9" : I ? "PPF" : "PI8", fontSize: i.size, color: R ? c : "#F4F3F6", letterSpacing: R ? "-0.068em" : I ? "-0.01em" : i.k === "w" ? "-0.062em" : "-0.058em",
+            textShadow: R ? `0 0 6px rgba(${g},1), 0 0 60px rgba(${g},.35), 0 0 220px rgba(${g},.5), 0 4px 30px rgba(0,0,0,.45)` : "0 0 42px rgba(0,0,0,.42), 0 2px 14px rgba(0,0,0,.35)",
+            transform: m.tr, transformOrigin: "50% 60%", filter: m.b > 0.05 ? `blur(${m.b}px)` : undefined, opacity: m.o }}>{i.txt}</div></div>;
+      })}
+      {cut !== undefined && v === "ciclope" && <AbsoluteFill style={{ mixBlendMode: "screen" }}>
+        <div style={{ position: "absolute", left: -1700 + 1900 * ease(q * 1.3), width: 2600, top: 760 - 330 * w, height: 60 + 660 * w, transform: "rotate(-9deg)", filter: `blur(${16 + 22 * w}px)`, opacity: w,
+          background: "linear-gradient(180deg, rgba(255,0,20,0), rgba(255,10,30,.95) 26%, #fff 46%, #fff 54%, rgba(255,10,30,.95) 74%, rgba(255,0,20,0))" }} />
+        <AbsoluteFill style={{ background: "rgba(255,0,24,.5)", opacity: w }} /></AbsoluteFill>}
+      {cut !== undefined && v === "allmight" && <AbsoluteFill style={{ mixBlendMode: "screen", opacity: w }}>
+        <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 42%, #fff 0%, rgba(255,214,90,.9) 14%, rgba(255,150,10,.45) 42%, rgba(255,120,0,.12) 75%)" }} />
+        <svg width={1080} height={1920}>{Array.from({ length: 46 }, (_, k) => { const a = k * 2.399 + cut, r = 260 + ((k * 97) % 300) * (1 - 0.6 * q), h = 0.012 + ((k * 31) % 10) * 0.0016;
+          const P = (z: number, e: number) => `${540 + Math.cos(a + e) * z},${806 + Math.sin(a + e) * z}`; return <polygon key={k} points={`${P(r, 0)} ${P(1700, -h)} ${P(1700, h)}`} fill={k % 3 ? "#FFD86A" : "#fff"} opacity={0.85} />; })}</svg></AbsoluteFill>}
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 240px rgba(0,0,0,.42)" }} />
+    </AbsoluteFill>
+  );
+};
