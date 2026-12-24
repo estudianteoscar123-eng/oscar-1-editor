@@ -111,3 +111,5 @@
 50. **ZK = realismo de cine (23 dic.):** debe parecer FILMADO, con técnica de cine rigurosa, y sobre todo ENTRETENIDO (la gente entra por aburrimiento, no por valor; meta > 95 % de retención, cada video apunta a 10 millones).
     TODO se hace en Blender por mí: **prohibido usar tomas, imágenes o generadores de afuera**. Motor: `tools/cine3d/real.py` (tela simulada, relieve, cielo físico), `real_gente.py`, `real_tomas.py`, `real_color.py`. Siempre capturas y aprobación antes de renderizar.
 51. **Último 3D (23 dic., decisión del usuario):** se publica el video realista (Moisés, "Dios escondió esta tumba") como el ÚLTIMO en 3D. Si no llega a **100 mil vistas**, ZK vuelve al formato anterior (dibujo). Reemplaza la condición de 6 videos de la regla 46.
+52. **Sistema viejo de SL que daba vistas (24 dic., contado por el usuario):** escoger un video que ya funcionó y le gusta → transcribirlo → reescribir la misma temática con otras palabras → gancho, curiosidad, emoción y final cíclico.
+    El usuario elige la temática/video, revisa y da feedback; yo desarrollo la estrategia narrativa y el guion. Cada segundo tiene una razón para seguir mirando.
