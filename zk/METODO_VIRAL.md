@@ -411,3 +411,19 @@ Control a las 24 h: > 3 mil FB = vivo · < 1.500 = tema descartado. Revisión tr
 | Tres días (ZK63) | 501 | 739 |
 Ninguno de los 4 pasa de 10 mil; con dibujo, 8 de 22 pasaron de 50 mil. ZK62 y ZK63 son muy recientes y pueden subir. Últimos dibujos: serpiente 1.551, destructor 1.529 (FB). IG @ozpc.7: 2.791 seguidores, 3,2 M de visualizaciones en 30 días.
 Ideas propuestas (sin validar ni aprobar): ángel de Ap 10 y los siete truenos sellados; Legión (Mr 5).
+
+## RETENCIÓN DE LOS 6 GANADORES, segundo a segundo (24 dic., capturas FB 12:00; curvas en zk/datos/retencion_ganadores_24dic.json)
+| | Vistas | s 5 | s 12 | s 30 | final | dura |
+|---|---|---|---|---|---|---|
+| Leviatán | 1,1 M | 87 | 70 | 60 | 49 | 53 s |
+| Ofanim | 266 mil | 94 | 68 | 57 | 44 | 63 s |
+| Lucifer | 138 mil | 89 | 76 | 65 | 52 | 57 s |
+| Cuántos ángeles | 93 mil | 85 | 73 | 68 | 47 | 62 s |
+| Un solo ángel | 81 mil | 85 | 70 | 55 | 40 | 74 s |
+| Jesús hoy | 70 mil | 87 | 74 | 65 | 42 | 82 s |
+- **La curva de FB cuenta desde los que pasan 3 s** (reproducciones de 1 min ÷ de 3 s = 47–51 %, igual que la curva en s 60). No multiplicar mal: del total de vistas llega al final ≈ la mitad de eso.
+- **"Más de la mitad se va antes de 3 s" es por VISTA. Por PERSONA, 3 s ÷ espectadores = 62–72 %** (cada persona suma ≈1,4–1,5 vistas; es un máximo, puede haber repetidos).
+- **Se van en la frase seca:** cita, fecha o ambientación entre s 8 y 13. Caída por segundo en esa frase contra los 2 s de antes: Un solo ángel "Año 701 a. C." 3,4 contra 1,1 · Lucifer "Ezequiel 28 habla de…" 3,1 contra 1,5 · Leviatán "Job 41 dice…" 2,5 contra 1,5 · Cuántos ángeles "Era de noche en Getsemaní" 2,3 contra 1,1 · Ofanim "Isaías vio a los serafines" 3,7 contra 3,3 (ya venía cayendo). Excepción: Jesús hoy, 0,8 contra 1,0: antes de la cita ya había dicho "cayó al suelo como muerto".
+- **El cuerpo es plano** (0,3–0,4 por segundo). **El cierre-reflexión pierde 2–4 veces más rápido** (0,6–1,6): Cuántos ángeles tiene 16 s de cierre y pierde 16 puntos; Leviatán 4 s y pierde 3.
+- La retención NO explica por qué Leviatán hizo 1,1 M (es de las intermedias): eso lo da el tema. Faltan curvas de perdedores.
+**Reglas:** (1) nada de capítulo, fecha, lugar ni "era de noche" antes del s 15; primero lo impactante, la cita después y dentro de la acción; (2) cierre ≤4 s; (3) la promesa en s 3–8 debe subir la apuesta.
