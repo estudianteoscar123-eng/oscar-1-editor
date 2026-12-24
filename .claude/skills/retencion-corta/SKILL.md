@@ -32,3 +32,9 @@ Pasan del inicio: ~70 % normal, 80–85 % muy bueno. Retención: ≥90 % en 30�
 Comentar con otra cuenta fingiendo ser público, errores a propósito, pedir compartir, copiar videos casi iguales, inventar "puntaje de confianza" del algoritmo.
 ## No encaja con lo nuestro
 "Usa lo que todos conocen" (45 canales): en ZK, Arca y Jacob son conocidos y perdieron. Solo sirve si hay un ser enorme.
+## GitHub (24 dic.)
+- `references/`: 5 guías de vyralcontent/content-skills (MIT): Reels de prueba, diagnóstico de un fracaso, métricas, tácticas y errores de gancho.
+- `tools/atencion/mira.py` (UNISAL, Apache-2.0; instalar con `tools/atencion/instalar.sh`): a dónde va el ojo en los primeros 3 s.
+- **Prueba con 20 videos propios (7 ganadores >50 mil, 13 perdedores):** foco de atención, brillo, contraste y zona clara NO los separan (AUC 0,44–0,60). Pista: los ganadores se mueven menos en los 2 primeros segundos (4,4 contra 7,1; en dibujo AUC 0,14, p 0,017 sin corregir por 7 medidas, ≈0,12 corregido). Sirve para detectar un cuadro confuso, NO para predecir vistas.
+- **Visto en los 20:** en el cuadro 1 la pregunta no se lee: solo la primera palabra está encendida y el resto casi invisible. Es igual en ganadores y perdedores, así que puede ser parte de por qué todos pierden más de la mitad antes de 3 s. PROBAR: pregunta completa legible desde el cuadro 1, con Reel de prueba.
+- Descartados: remotion-bits (genérico, ya lo tenemos), predictores de enganche con modelos grandes (necesitan tarjeta gráfica), base SnapUGC (descarga bloqueada), @remotion/effects (sin probar; lo visual no es lo que falla).
