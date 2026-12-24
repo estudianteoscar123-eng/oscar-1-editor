@@ -113,3 +113,5 @@
 51. **Último 3D (23 dic., decisión del usuario):** se publica el video realista (Moisés, "Dios escondió esta tumba") como el ÚLTIMO en 3D. Si no llega a **100 mil vistas**, ZK vuelve al formato anterior (dibujo). Reemplaza la condición de 6 videos de la regla 46.
 52. **Sistema viejo de SL que daba vistas (24 dic., contado por el usuario):** escoger un video que ya funcionó y le gusta → transcribirlo → reescribir la misma temática con otras palabras → gancho, curiosidad, emoción y final cíclico.
     El usuario elige la temática/video, revisa y da feedback; yo desarrollo la estrategia narrativa y el guion. Cada segundo tiene una razón para seguir mirando.
+53. **ZK vuelve al DIBUJO (24 dic., decisión del usuario; cierra la 51 y reemplaza el estilo de las 32, 46 y 50):** 2D con la receta de los ganadores: un solo ser imponente que llena la pantalla + pregunta de reto, poder o número
+    + subtítulos con caja roja. El 3D queda guardado. El dibujo solo no basta (serpiente y destructor ≈1,5 mil): manda la idea. Las reglas 48 y 49 siguen.

@@ -401,3 +401,13 @@ Estilo dibujo (22 videos): Leviatán 1.075.060 · Ofanim 260.750 · Lucifer 129.
 Control a las 24 h: > 3 mil FB = vivo · < 1.500 = tema descartado. Revisión tras 6 videos: si menos de 2 pasan de 50 mil, se cambia la estrategia.
 
 **Cambio (23 dic., más tarde):** el usuario decide seguir con el formato 3D aplicándole la receta ganadora (regla 46). La comparación con el dibujo queda como referencia.
+
+## Resultados 24 dic. (capturas 9:42 a. m.) y cierre del 3D
+| 3D | FB | IG |
+|---|---|---|
+| Cuatro ángeles (ZK60) | 7.133 | tapado |
+| Muerte (ZK61) | 3.455 (antes 974) | 3.850 (antes 321) |
+| Moisés / cadáver (ZK62) | 1.203 | 1.725 |
+| Tres días (ZK63) | 501 | 739 |
+Ninguno de los 4 pasa de 10 mil; con dibujo, 8 de 22 pasaron de 50 mil. ZK62 y ZK63 son muy recientes y pueden subir. Últimos dibujos: serpiente 1.551, destructor 1.529 (FB). IG @ozpc.7: 2.791 seguidores, 3,2 M de visualizaciones en 30 días.
+Ideas propuestas (sin validar ni aprobar): ángel de Ap 10 y los siete truenos sellados; Legión (Mr 5).
