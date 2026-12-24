@@ -118,6 +118,8 @@
 54. **ZK y SL se hablan por separado (24 dic.):** si el tema es ZK, solo ZK; si es SL, solo SL. **ZK: 4 reels diarios de máximo 1 minuto** (reemplaza los 2 diarios en ZK). SL sin cambio de cantidad.
 55. **Retención corta (24 dic.):** 20 videos de creadores + páginas oficiales de Meta estudiados; skill `.claude/skills/retencion-corta` (prueba sin sonido, gancho + promesa, mecanismo de avance, última línea primero, 3 continuaciones con otro ser, Reels de prueba). Se aplica a todo ZK y SL.
 56. **ZK dibujo + subtítulos del 3D (24 dic.; corrige la caja roja de la 53):** se usa el preset BÁSICO de `zk/PRESET_SUBS_ZK.md` (blanco, rojo solo en lo esencial), SIN palabras gigantes detrás ni delante del personaje.
-    Todo lo demás, como el dibujo de antes. En el cuadro 1 la pregunta debe leerse completa (prueba pendiente con Reel de prueba).
+    Todo lo demás, como el dibujo de antes. (La pregunta completa en el cuadro 1 quedó anulada: ver regla 58.)
 57. **Objetivo por video (24 dic.):** cada video, él solo, apunta a 10 millones (100 mil = regular, 1 millón = bien, 10 millones = misión cumplida). 4 ideas y 4 guiones por día, cada uno hecho como si fuera el único.
     Calidad antes que cantidad. Si dudo, le pregunto. Medida clave: retención en el segundo 5 (ver final de `zk/METODO_VIRAL.md`).
+58. **Inicio con poco texto y letras animadas (24 dic., decisión del usuario):** el inicio NUNCA muestra la pregunta entera: máximo 2–4 palabras a la vez, al ritmo de la voz, en una sola línea. La miniatura lleva UNA frase corta
+    (la más fuerte). Todos los subtítulos van animados para que se sientan caros: cada palabra nace justo cuando se dice (sube desenfocada y se enfoca), la roja entra con golpe y la cruza un destello, y la frase sale con desenfoque (`Subs` en `ZD.tsx`).

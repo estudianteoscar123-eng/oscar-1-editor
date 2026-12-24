@@ -215,23 +215,29 @@ export const Stars: React.FC<{ t: number; n?: number; h?: number; c?: string }> 
 // ---------- subtítulos: preset básico aprobado (Inter blanco, rojo solo en lo esencial) ----------
 const h = typeof document !== "undefined" ? delayRender("inter") : 0;
 if (typeof document !== "undefined") Promise.all([800, 900].map((w) => new FontFace("InterZK", `url(${staticFile(`fonts/inter-latin-${w}-normal.woff2`)})`, { weight: String(w) }).load().then((f) => (document as any).fonts.add(f)))).then(() => continueRender(h)).catch(() => continueRender(h));
-export type Sub = { s: number; e: number; l: string[]; r?: string[]; z?: number };
-const Subs: React.FC<{ t: number; subs: Sub[]; y: number }> = ({ t, subs, y }) => {
-  const b = subs.find((q) => t >= q.s && t < q.e); if (!b) return null; const a = b.s <= 0 ? 1 : cl((t - b.s) / 0.1), z = b.z ?? 86;
-  return (<div style={{ position: "absolute", left: 40, width: 1000, top: y, transform: `translateY(${(1 - a) * 14}px) scale(${0.96 + 0.04 * a})`, opacity: a, textAlign: "center", fontFamily: "InterZK", fontWeight: 800, fontSize: z, lineHeight: 1.06, letterSpacing: "-0.045em", color: "#F4F3F6", textShadow: "0 3px 10px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.65)" }}>
-    {b.l.map((ln, i) => <div key={i} style={{ whiteSpace: "nowrap" }}>{ln.split(" ").map((w, j) => { const red = (b.r ?? []).includes(w.toLowerCase().replace(/[^a-záéíóúñü0-9]/g, "")); return <span key={j} style={red ? { color: "#FF2A24", fontWeight: 900, textShadow: "0 2px 5px rgba(0,0,0,.9), 0 0 26px rgba(208,10,14,.6)" } : undefined}>{w}{j < ln.split(" ").length - 1 ? " " : ""}</span>; })}</div>)}
+export type Sub = { s: number; e: number; l: string[]; r?: string[]; z?: number; t?: number[] };
+// subtítulos: cada palabra nace con la voz (sube desenfocada y se enfoca); la roja golpea y la cruza un destello. `full` = frase quieta y completa (miniatura)
+const Subs: React.FC<{ t: number; subs: Sub[]; y: number; full?: number }> = ({ t, subs, y, full }) => {
+  const b = full !== undefined ? subs[full] : subs.find((q) => t >= q.s - 0.07 && t < q.e - 0.07) ?? undefined; if (!b) return null; const z = b.z ?? 86, still = full !== undefined;
+  const nx = subs[subs.indexOf(b) + 1], gap = !nx || nx.s - b.e > 0.05, end = b.e - 0.07, out = still ? 0 : ei(t, end - (gap ? 0.16 : 0.09), end); const life = still ? 0.5 : cl((t - b.s) / Math.max(0.6, b.e - b.s));
+  let k = -1; const SH = "0 3px 10px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.65)";
+  return (<div style={{ position: "absolute", left: 40, width: 1000, top: y, transform: `translateY(${f1(-26 * out)}px) scale(${(0.985 + 0.035 * life + 0.03 * out).toFixed(4)})`, transformOrigin: "50% 50%", opacity: 1 - out, filter: out > 0.02 ? `blur(${f1(9 * out)}px)` : undefined, textAlign: "center", fontFamily: "InterZK", fontWeight: 800, fontSize: z, lineHeight: 1.06, letterSpacing: "-0.045em", color: "#F4F3F6", textShadow: SH }}>
+    {b.l.map((ln, i) => { const ws = ln.split(" "); return <div key={i} style={{ whiteSpace: "nowrap" }}>{ws.map((w, j) => { k++; const red = (b.r ?? []).includes(w.toLowerCase().replace(/[^a-záéíóúñü0-9]/g, "")), t0 = (b.t?.[k] ?? b.s) - 0.07, d = red ? 0.3 : 0.24; const u = still ? 1 : cl((t - t0) / d), e = u >= 1 ? 1 : 1 - Math.pow(2, -9 * u), hit = still ? 1 : back(t, t0, t0 + 0.34);
+      const sc = red ? mx(1.34, 1, hit) : mx(0.9, 1, e), ty = red ? 0 : (1 - e) * z * 0.62, bl = (1 - e) * (red ? 20 : 13), op = cl(u * (red ? 3.2 : 2.6)), fl = still ? 0 : pulse(t, t0 + 0.1, 0.55), sw = still ? 2 : (t - t0 - 0.16) / 0.5;
+      return <React.Fragment key={j}><span style={{ display: "inline-block", position: "relative", transform: `translateY(${f1(ty)}px) scale(${sc.toFixed(4)}) rotate(${f1((1 - e) * (red ? 0 : 3))}deg)`, transformOrigin: "50% 80%", opacity: op, filter: bl > 0.3 ? `blur(${f1(bl)}px)` : undefined, ...(red ? { color: "#FF2A24", fontWeight: 900, textShadow: `0 2px 5px rgba(0,0,0,.9), 0 0 ${f1(26 + 34 * fl)}px rgba(${Math.round(208 + 47 * fl)},${Math.round(10 + 40 * fl)},14,${(0.6 + 0.4 * fl).toFixed(2)})` } : {}) }}>{w}
+        {red && sw > 0 && sw < 1 && <span aria-hidden style={{ position: "absolute", left: 0, top: 0, color: "transparent", textShadow: "none", backgroundImage: "linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,244,226,.95) 50%, rgba(255,255,255,0) 60%)", backgroundSize: "300% 100%", backgroundPosition: `${f1(100 - 100 * sw)}% 0`, WebkitBackgroundClip: "text", backgroundClip: "text" }}>{w}</span>}</span>{j < ws.length - 1 ? " " : ""}</React.Fragment>; })}</div>; })}
   </div>);
 };
 
 // ---------- película ----------
 export type Shot = { at: number; tr?: "cut" | "fade" | "flash" | "whip" | "push" | "iris" | "dark"; c?: string; v?: number; draw: (t: number, lt: number) => React.ReactNode };
-export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string }) => {
+export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string }) => {
   const total = Math.round(o.end * FPS), sh = o.shots;
   const Fc: React.FC = () => {
     const f = useCurrentFrame(); const pr = getInputProps() as any; const t = f < 2 && !pr.raw ? o.cover : f / FPS;
     let i = 0; while (i < sh.length - 1 && t >= sh[i + 1].at) i++; const c = sh[i], p = sh[i - 1], lt = t - c.at, tr = i ? c.tr ?? "cut" : "cut";
     const D = tr === "fade" ? 0.4 : tr === "iris" ? 0.5 : 0.24, u = cl(lt / D), ov = p && u < 1; const e = 1 - Math.pow(1 - u, 3);
-    if (pr.onlyCap) return <AbsoluteFill><Subs t={t} subs={o.subs} y={o.subY ?? 250} /></AbsoluteFill>;
+    if (pr.onlyCap) return <AbsoluteFill><Subs t={t} subs={o.subs} y={o.subY ?? 250} full={f < 2 && !pr.raw ? o.tapa : undefined} /></AbsoluteFill>;
     const q = (o.hits ?? []).reduce((a, [ht, g]) => a + pulse(t, ht, 0.45) * g, 0);
     const A = c.draw(t, lt), B = ov && tr !== "cut" && tr !== "flash" ? p.draw(t, t - p.at) : null;
     return (<AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
@@ -248,7 +254,7 @@ export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; cover: number
       {ov && (tr === "flash" || tr === "dark") && <AbsoluteFill style={{ background: tr === "dark" ? "#000" : c.c ?? "#FFF6E0", opacity: Math.pow(1 - u, 1.6) * 0.92 }} />}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,.62) 100%)", opacity: c.v ?? 1 }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 36%)" }} />
-      {pr.noCap ? null : <Subs t={t} subs={o.subs} y={o.subY ?? 250} />}
+      {pr.noCap ? null : <Subs t={t} subs={o.subs} y={o.subY ?? 250} full={f < 2 && !pr.raw ? o.tapa : undefined} />}
       {o.audio && !pr.mute ? <Audio src={staticFile(o.audio)} /> : null}
     </AbsoluteFill>);
   };

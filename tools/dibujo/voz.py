@@ -6,6 +6,8 @@ G=[' '.join(b.split('# Primeros')[0].strip().split('\n')[1:]) for b in txt]
 n=lambda t: re.sub(r'[^a-záéíóúñü0-9]','',t.lower())
 PAUSA={1:[('se muere',.35),('Nada más',.25),('Y eso',.45),('Y verán',.75),('La misma cara',.55),('un día',.3)],2:[('estaba él',.3),('¿Y sabes',.4),('A Job',.25)],3:[('Dios no apagó',.35),('Pero hay algo',.3)],4:[('Mil años encerrado',.2),('un ángel',.45),('lo sueltan',.35),('Lo que a',.5)]}
 ROJO={1:['cara','muere','espalda','rostro'],2:['satanás','job','permiso','peleando'],3:['cuatro','arrodillar','tres','siguiente'],4:['encadenar','solo','sueltan','cadena']}
+# el inicio va en frases de 2-4 palabras al ritmo de la voz (regla 24 dic.); la primera línea de TAPA es la frase de la miniatura
+INICIO={1:['¿Por qué nadie','puede ver','la cara de Dios…','y seguir vivo?'],2:['¿Por qué Satanás','entró a hablar','con Dios…','y Dios no lo echó?'],3:['Echaron a tres','hombres al fuego.','¿Por qué adentro…','se veían cuatro?'],4:['¿Quién es el único','capaz de encadenar','al diablo?']}
 CORTA=set('a al ante con de del el en la las lo los le les no o para pero por que se su sus un una uno y ni es muy sin mi te me tan hasta fue más está sobre'.split())
 for i in (1,2,3,4):
     O=[dict(w=a,s=s,e=e) for a,s,e in json.load(open(f'{W}/v{i}.json'))]; g=re.sub(r'…',' … ',G[i-1]).split(); T=[]; 
@@ -39,8 +41,11 @@ for i in (1,2,3,4):
             ls=[' '.join(ws[a:b]) for a,b in zip((0,)+c,c+(len(ws),))]; s=max(map(len,ls))+sum(.8 for l in ls[:-1] if n(l.split()[-1]) in CORTA)*2
             if m is None or s<m[0]: m=(s,ls)
         return m[1]
-    H=lineas(q,20,3) if i!=3 else ['Echaron a tres','hombres al fuego.','¿Por qué adentro…','se veían cuatro?']; z=min(92,int(1000/(max(map(len,H))*.535))); fs=out[fin+1]['s']
-    subs=[dict(s=0,e=round(fs-.02,2),l=H,z=z,r=[v for v in ROJO[i] if v in [n(t) for t in q]])]; k=fin+1; usado={}
+    H=INICIO[i]; fs=out[fin+1]['s']; subs=[]; k=0
+    for h in H:
+        m=len(h.split()); assert [n(v) for v in h.split()]==[n(o['w']) for o in out[k:k+m]],h
+        subs.append(dict(s=out[k]['s'] if k else 0,e=round((out[k+m]['s'] if k+m<=fin else min(fs,out[fin]['e']+.7))-.0,2),l=[h],z=min(104,int(1000/(len(h)*.535))),r=[v for v in ROJO[i] if v in [n(o) for o in h.split()]])); k+=m
+    k=fin+1; usado={}
     while k<len(out):
         j=k; 
         while True:
@@ -58,5 +63,7 @@ for i in (1,2,3,4):
             if v in [n(t) for t in ws] and usado.get(v,0)<2: red.append(v); usado[v]=usado.get(v,0)+1
         subs.append(dict(s=out[k]['s'],e=round(out[j]['e']+.4,2),l=L,r=red,z=min(90,int(1000/(m*.535))))); k=j+1
     for a,b in zip(subs,subs[1:]): a['e']=min(a['e'],b['s']) if b['s']-a['e']>-1 and b['s']-a['e']<.35 else a['e']; a['e']=b['s'] if 0<b['s']-a['e']<.35 else a['e']
+    c=0
+    for q in subs: m=sum(len(l.split()) for l in q['l']); q['t']=[o['s'] for o in out[c:c+m]]; assert [n(o['w']) for o in out[c:c+m]]==[n(v) for l in q['l'] for v in l.split()]; c+=m
     dur=len(x)/SR; json.dump(dict(w=out,subs=subs,dur=round(dur,2),fin=out[-1]['e']),open(f'{PUB}/z{i}/voz.json','w'),ensure_ascii=False)
-    print(i,f'{r:.0%}',round(dur,2),'fin',out[-1]['e'],H,z); print('   ',' | '.join('/'.join(b['l'])+('*' if b['r'] else '') for b in subs[1:]))
+    print(i,f'{r:.0%}',round(dur,2),'fin',out[-1]['e'],H); print('   ',' | '.join('/'.join(b['l'])+('*' if b['r'] else '') for b in subs[1:]))
