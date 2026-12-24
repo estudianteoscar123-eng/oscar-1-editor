@@ -427,3 +427,20 @@ Ideas propuestas (sin validar ni aprobar): ángel de Ap 10 y los siete truenos s
 - **El cuerpo es plano** (0,3–0,4 por segundo). **El cierre-reflexión pierde 2–4 veces más rápido** (0,6–1,6): Cuántos ángeles tiene 16 s de cierre y pierde 16 puntos; Leviatán 4 s y pierde 3.
 - La retención NO explica por qué Leviatán hizo 1,1 M (es de las intermedias): eso lo da el tema. Faltan curvas de perdedores.
 **Reglas:** (1) nada de capítulo, fecha, lugar ni "era de noche" antes del s 15; primero lo impactante, la cita después y dentro de la acción; (2) cierre ≤4 s; (3) la promesa en s 3–8 debe subir la apuesta.
+
+## GANADORES CONTRA PERDEDORES, 6 y 6 (24 dic., 12:07; curvas en zk/datos/retencion_12_24dic.json)
+**El segundo 5 los separa sin cruzarse:** ganadores 85–94 % (media 88), perdedores 79–83 % (media 82). En el s 12: 68–76 contra 61–74 (se cruzan). % de la curva de FB (los que ya pasaron 3 s). Son 12 videos y el margen es corto (83 contra 85); Moisés y Tres días tienen muestra pequeña.
+| Perdedor | Vistas | s 5 | s 12 | s 30 | final | dura |
+|---|---|---|---|---|---|---|
+| Cuatro ángeles | 7.208 | 83 | 67 | 60 | 42 | 55 |
+| Muerte | 3.491 | 81 | 63 | 53 | 29 | 66 |
+| Serpiente | 1.554 | 83 | 74 | 64 | 29 | 71 |
+| Egipto | 1.530 | 79 | 61 | 49 | 30 | 81 |
+| Moisés (15 h) | 1.520 | 81 | 70 | 64 | 59 | 53 |
+| Tres días (15 h) | 623 | 82 | 71 | 61 | 56 | 51 |
+- Cuatro, Moisés y Tres días pierden 11 puntos en UN segundo (el 3→4). Cuatro: ahí entra "No es una leyenda, está en el Apocalipsis".
+- **El cierre nuevo funciona:** Moisés y Tres días terminan con 59 y 56 %, más que cualquier ganador (40–52). Sin sermón y con empalme. Mantener.
+- **"Mándaselo a alguien…" mata el final:** Serpiente pierde ≈14 puntos en los últimos 3 s y Egipto ≈10. Prohibido (regla 33).
+- Publicar 2 en el mismo minuto no condena: Leviatán y Ofanim salieron con 4 min de diferencia y los 2 ganaron.
+- Pago por mil vistas: 0,06–0,10 USD en los de 51–57 s; 0,07–0,14 en los de 62–82 s. Meta avisa que en esta página los de más de 60 s rinden 796 % más (lo inflan pocos éxitos). Propuesta: 1:01–1:05.
+**Meta por video:** s 5 ≥ 88 · s 12 ≥ 76 · final ≥ 55.
