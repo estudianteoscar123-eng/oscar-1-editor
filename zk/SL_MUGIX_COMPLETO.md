@@ -20,6 +20,13 @@ El primero del estilo nuevo (Reigen, 10 jul.) hizo 376 mil. No publica desde el 
 ## Reglas para SL
 Elegir en este orden: dolor → frase → personaje famoso EN SU MOMENTO MÁS FRÁGIL → imágenes. Nada de peleas, villanos "explicados" ni niveles de poder. Cero consejos. Universo propio: anime + Marvel + DC + películas con la misma voz, subtítulos y color. El cuadro 1 nunca en negro (decisión del usuario).
 Herramienta barata para listar un perfil completo: SCRAPECREATORS_LIST_TIKTOK_PROFILE_VIDEOS (0,001 por página de 10).
+## CÓMO DECIDE (24 dic., relectura en orden de publicación; es lo que se ve en lo publicado, no lo que él pensó)
+1. **Pasó del personaje al tema.** Julio: casi todo personajes. Desde el 2 ago. mete temas puros: 6 videos de tema (mediana ≈459 mil; 5 de 6 ≥100 mil) contra 28 de personaje u obra (mediana ≈31 mil; 9 de 28). El de 2 M es el último.
+2. **Los ganadores abren con una frase que ya oíste toda la vida** ("los hombres no lloran", "nunca es tarde para empezar", "el peor enemigo es la mente"). Los que pierden abren con una frase ingeniosa inventada ("El extremismo no nace de la maldad…").
+3. **Habla desde "nosotros".** "nos/nuestro": 21,8 por mil palabras en ≥100 mil contra 9,3 en <50 mil. No señala: se incluye.
+4. Despacio: 125–140 palabras por minuto. Sin giros teatrales.
+5. Palabras de poder y batalla: 9,3 en los que pierden contra 6,1.
+**Error mío en los guiones del 24 dic.:** frases ingeniosas, "no es X, es Y" repetido, tríos de frases y "tú" acusador = suena a IA. Prohibido.
 # Los 65, de más a menos vistos
 
 **1,998,153 v · 54 s · 22-08 · guardan 3.9 % · La batalla contra uno mismo. #anime #reflexion #hopecore**
