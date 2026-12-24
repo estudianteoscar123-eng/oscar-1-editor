@@ -117,3 +117,5 @@
     + subtítulos con caja roja. El 3D queda guardado. El dibujo solo no basta (serpiente y destructor ≈1,5 mil): manda la idea. Las reglas 48 y 49 siguen.
 54. **ZK y SL se hablan por separado (24 dic.):** si el tema es ZK, solo ZK; si es SL, solo SL. **ZK: 4 reels diarios de máximo 1 minuto** (reemplaza los 2 diarios en ZK). SL sin cambio de cantidad.
 55. **Retención corta (24 dic.):** 20 videos de creadores + páginas oficiales de Meta estudiados; skill `.claude/skills/retencion-corta` (prueba sin sonido, gancho + promesa, mecanismo de avance, última línea primero, 3 continuaciones con otro ser, Reels de prueba). Se aplica a todo ZK y SL.
+56. **ZK dibujo + subtítulos del 3D (24 dic.; corrige la caja roja de la 53):** se usa el preset BÁSICO de `zk/PRESET_SUBS_ZK.md` (blanco, rojo solo en lo esencial), SIN palabras gigantes detrás ni delante del personaje.
+    Todo lo demás, como el dibujo de antes. En el cuadro 1 la pregunta debe leerse completa (prueba pendiente con Reel de prueba).
