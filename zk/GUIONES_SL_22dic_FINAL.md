@@ -34,3 +34,14 @@ Porque a veces nadie les pregunta cómo están… solo porque aprendieron demasi
 Flujo: ideas validadas → guion → aprobación → el usuario graba y manda escenas → capturas → aprobación → render.
 
 # ENTREGADO 23 dic.: SL-Ciclope.mp4 (1:01) y SL-AllMight.mp4 (1:05). Desde la aprobación: ≈40 min (se perdieron ≈8 por disco lleno al rendir de un tirón; ya se rinde por tramos). Escenas y subtítulos ya estaban hechos para las capturas. Pendiente: resultados (vistas y % que pasa de 3 s).
+
+# RESULTADOS (Facebook, ≈36 h; curva medida sobre las capturas del usuario, 24 dic.)
+| segundo | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 15 | 30 | final |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cíclope (724 v, pasan de 3 s 35 %) | 86 | 67 | 41 | 28 | 19 | 15 | 10 | 7 | 5 | 3 |
+| All Might (904 v, 36 %) | 84 | 64 | 40 | 29 | 20 | 15 | 12 | 9 | 7 | 5 |
+- El problema son los segundos 0–10, no el cuerpo: de los que llegan al s 15, cerca de la mitad termina.
+- Las 2 curvas son casi iguales aunque el inicio es distinto → lo común: frase abstracta, imagen casi quieta, pausa de título (s 4–7) y paso a cámara (s 6–7).
+- Los 2 se publicaron en el mismo minuto (22 dic., 10:27 p. m.). TikTok e Instagram: 212/294 y 1.432/2.137 al 24 dic.; sin curva todavía.
+- Facebook: +25 % y +57 % sobre la publicación típica de la cuenta (la base de la cuenta está baja).
+PROPUESTA (pendiente de aprobación): Cíclope versión 2 con la voz ya grabada: abre con "Una sola mirada suya podía destruir a quien tuviera enfrente", nombre sin pausa, cámara después del s 10. Mismo cuerpo = prueba limpia del inicio.
