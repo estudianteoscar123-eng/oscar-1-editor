@@ -23,3 +23,4 @@
 - 23 dic.: 13 búsquedas TikTok ZK, segunda ronda (≈0,013). Saldo estimado ≈0,54.
 - 24 dic.: 14 búsquedas TikTok (≈0,014). Saldo estimado ≈0,525. Quedan ≈25 búsquedas antes de la reserva.
 - 24 dic.: lectura de la cuenta propia de Instagram: sin cobro visible. Saldo estimado ≈0,525.
+- 24 dic.: 7 búsquedas de YouTube (0,00175) + 20 transcripciones (≈0,008) + 8 búsquedas TikTok interrumpidas (hasta 0,008). Saldo estimado ≈0,507. NO gastar más hasta recarga.
