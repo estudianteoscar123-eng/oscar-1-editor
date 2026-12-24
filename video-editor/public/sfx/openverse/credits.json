@@ -6868,5 +6868,255 @@
   "creator": "ani_music",
   "source": "https://freesound.org/people/ani_music/sounds/244983",
   "duration_ms": 1000
+ },
+ {
+  "file": "zd_chaindrop_1.mp3",
+  "role": "zd_chaindrop",
+  "query": "chain drop metal",
+  "title": "Hard steel chain plate drop",
+  "license": "cc0",
+  "creator": "ani_music",
+  "source": "https://freesound.org/people/ani_music/sounds/167917",
+  "duration_ms": 3278
+ },
+ {
+  "file": "zd_chaindrop_2.mp3",
+  "role": "zd_chaindrop",
+  "query": "chain drop metal",
+  "title": "chain drop",
+  "license": "cc0",
+  "creator": "satanicupsman",
+  "source": "https://freesound.org/people/satanicupsman/sounds/147589",
+  "duration_ms": 13251
+ },
+ {
+  "file": "zd_chaindrop_3.mp3",
+  "role": "zd_chaindrop",
+  "query": "chain drop metal",
+  "title": "Steel - Chain drop",
+  "license": "cc0",
+  "creator": "ldezem",
+  "source": "https://freesound.org/people/ldezem/sounds/386213",
+  "duration_ms": 750
+ },
+ {
+  "file": "zd_chainpull_1.mp3",
+  "role": "zd_chainpull",
+  "query": "heavy chain dragging",
+  "title": "RATTLING CHAIN.wav",
+  "license": "cc0",
+  "creator": "genel",
+  "source": "https://freesound.org/people/genel/sounds/611669",
+  "duration_ms": 5308
+ },
+ {
+  "file": "zd_padlock_1.mp3",
+  "role": "zd_padlock",
+  "query": "padlock lock key",
+  "title": "Padlock locking and unlocking",
+  "license": "cc0",
+  "creator": "eizzof",
+  "source": "https://freesound.org/people/eizzof/sounds/190035",
+  "duration_ms": 11053
+ },
+ {
+  "file": "zd_padlock_2.mp3",
+  "role": "zd_padlock",
+  "query": "padlock lock key",
+  "title": "Mechanical Key",
+  "license": "cc0",
+  "creator": "Raclure",
+  "source": "https://freesound.org/people/Raclure/sounds/483605",
+  "duration_ms": 227
+ },
+ {
+  "file": "zd_padlock_3.mp3",
+  "role": "zd_padlock",
+  "query": "padlock lock key",
+  "title": "opening Padlock",
+  "license": "cc0",
+  "creator": "NachtmahrTV",
+  "source": "https://freesound.org/people/NachtmahrTV/sounds/553258",
+  "duration_ms": 5041
+ },
+ {
+  "file": "zd_page_1.mp3",
+  "role": "zd_page",
+  "query": "book page flip",
+  "title": "turnPage.mp3",
+  "license": "cc0",
+  "creator": "partheeban",
+  "source": "https://freesound.org/people/partheeban/sounds/457767",
+  "duration_ms": 708
+ },
+ {
+  "file": "zd_page_2.mp3",
+  "role": "zd_page",
+  "query": "book page flip",
+  "title": "Paper Flap",
+  "license": "cc0",
+  "creator": "amholma",
+  "source": "https://freesound.org/people/amholma/sounds/344356",
+  "duration_ms": 8882
+ },
+ {
+  "file": "zd_page_3.mp3",
+  "role": "zd_page",
+  "query": "book page flip",
+  "title": "Page Turn (2)",
+  "license": "cc0",
+  "creator": "OwlStorm",
+  "source": "https://freesound.org/people/OwlStorm/sounds/151221",
+  "duration_ms": 1809
+ },
+ {
+  "file": "zd_monster_1.mp3",
+  "role": "zd_monster",
+  "query": "monster roar creature",
+  "title": "Monster Short Roar.wav",
+  "license": "cc0",
+  "creator": "ecfike",
+  "source": "https://freesound.org/people/ecfike/sounds/132874",
+  "duration_ms": 1312
+ },
+ {
+  "file": "zd_monster_2.mp3",
+  "role": "zd_monster",
+  "query": "monster roar creature",
+  "title": "Monster Roar 02",
+  "license": "cc0",
+  "creator": "zerokingfull",
+  "source": "https://freesound.org/people/zerokingfull/sounds/347410",
+  "duration_ms": 4804
+ },
+ {
+  "file": "zd_monster_3.mp3",
+  "role": "zd_monster",
+  "query": "monster roar creature",
+  "title": "Monster growl.mp3",
+  "license": "cc0",
+  "creator": "cylon8472",
+  "source": "https://freesound.org/people/cylon8472/sounds/366671",
+  "duration_ms": 8182
+ },
+ {
+  "file": "zd_candle_1.mp3",
+  "role": "zd_candle",
+  "query": "blow out candle",
+  "title": "Man Blowing Candle Out.wav",
+  "license": "cc0",
+  "creator": "bbrocer",
+  "source": "https://freesound.org/people/bbrocer/sounds/382667",
+  "duration_ms": 11784
+ },
+ {
+  "file": "zd_candle_2.mp3",
+  "role": "zd_candle",
+  "query": "blow out candle",
+  "title": "Candle lighting.wav",
+  "license": "cc0",
+  "creator": "mfearnley",
+  "source": "https://freesound.org/people/mfearnley/sounds/434145",
+  "duration_ms": 6720
+ },
+ {
+  "file": "zd_candle_3.mp3",
+  "role": "zd_candle",
+  "query": "blow out candle",
+  "title": "StrikeMatchLightCandle.mp3",
+  "license": "cc0",
+  "creator": "shelbyshark",
+  "source": "https://freesound.org/people/shelbyshark/sounds/464099",
+  "duration_ms": 12248
+ },
+ {
+  "file": "zd_whooshbig_1.mp3",
+  "role": "zd_whooshbig",
+  "query": "cinematic whoosh deep",
+  "title": "Massive Hit 1.wav",
+  "license": "cc0",
+  "creator": "Reg1n0ld",
+  "source": "https://freesound.org/people/Reg1n0ld/sounds/500654",
+  "duration_ms": 8322
+ },
+ {
+  "file": "zd_whooshbig_2.mp3",
+  "role": "zd_whooshbig",
+  "query": "cinematic whoosh deep",
+  "title": "Whoosh.wav",
+  "license": "cc0",
+  "creator": "Reg1n0ld",
+  "source": "https://freesound.org/people/Reg1n0ld/sounds/500660",
+  "duration_ms": 13808
+ },
+ {
+  "file": "zd_whooshbig_3.mp3",
+  "role": "zd_whooshbig",
+  "query": "cinematic whoosh deep",
+  "title": "Jingle Riser.wav",
+  "license": "cc0",
+  "creator": "Reg1n0ld",
+  "source": "https://freesound.org/people/Reg1n0ld/sounds/500656",
+  "duration_ms": 6066
+ },
+ {
+  "file": "zd_hitbig_1.mp3",
+  "role": "zd_hitbig",
+  "query": "cinematic impact boom",
+  "title": "Cinematic Impact Boom Metalic",
+  "license": "cc0",
+  "creator": "EminYILDIRIM",
+  "source": "https://freesound.org/people/EminYILDIRIM/sounds/535413",
+  "duration_ms": 8400
+ },
+ {
+  "file": "zd_hitbig_2.mp3",
+  "role": "zd_hitbig",
+  "query": "cinematic impact boom",
+  "title": "Low impact.wav",
+  "license": "cc0",
+  "creator": "AudioPapkin",
+  "source": "https://freesound.org/people/AudioPapkin/sounds/430978",
+  "duration_ms": 5223
+ },
+ {
+  "file": "zd_hitbig_3.mp3",
+  "role": "zd_hitbig",
+  "query": "cinematic impact boom",
+  "title": "Cinematic Alarm Hit",
+  "license": "cc0",
+  "creator": "Rizzard",
+  "source": "https://freesound.org/people/Rizzard/sounds/560157",
+  "duration_ms": 5000
+ },
+ {
+  "file": "zd_choirpad_1.mp3",
+  "role": "zd_choirpad",
+  "query": "heavenly choir",
+  "title": "AHHHH",
+  "license": "cc0",
+  "creator": "random_intruder",
+  "source": "https://freesound.org/people/random_intruder/sounds/392172",
+  "duration_ms": 7485
+ },
+ {
+  "file": "zd_choirpad_2.mp3",
+  "role": "zd_choirpad",
+  "query": "heavenly choir",
+  "title": "cluster chord reverb.aiff",
+  "license": "cc0",
+  "creator": "bevibeldesign",
+  "source": "https://freesound.org/people/bevibeldesign/sounds/315852",
+  "duration_ms": 12248
+ },
+ {
+  "file": "zd_choirpad_3.mp3",
+  "role": "zd_choirpad",
+  "query": "heavenly choir",
+  "title": "Heavens Reprise",
+  "license": "cc0",
+  "creator": "magnuswaker",
+  "source": "https://freesound.org/people/magnuswaker/sounds/581166",
+  "duration_ms": 15528
  }
 ]

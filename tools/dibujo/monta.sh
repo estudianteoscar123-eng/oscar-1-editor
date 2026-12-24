@@ -1,0 +1,4 @@
+#!/bin/bash
+# monta.sh N salida [-ss a -t b] -> brillo de cine + subtítulos + sonido
+W=${W:-/tmp/claude-0/s/180036947712/scratchpad/z4}; N=$1; O=$2; shift 2
+ffmpeg -loglevel error -y "$@" -i $W/i$N.mp4 "$@" -i $W/c$N.mov "$@" -i $W/a$N.wav -filter_complex "[0:v]format=gbrp,split[a][b];[b]scale=270:480:flags=area,lutrgb=r='clip(1.7*val-252,0,255)':g='clip(1.7*val-252,0,255)':b='clip(1.7*val-252,0,255)',gblur=sigma=6.5:steps=3,scale=1080:1920:flags=bicubic,format=gbrp[g];[a][g]blend=all_mode=screen:all_opacity=0.8,noise=alls=3:allf=t,format=yuv444p[m];[1:v]format=yuva444p[c];[m][c]overlay=0:0:format=yuv444,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -map 2:a -c:v libx264 -preset ${PR:-medium} -crf ${CRF:-16} -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart -shortest $O
