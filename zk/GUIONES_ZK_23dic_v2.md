@@ -52,3 +52,7 @@ Control a las 24 h (regla 46): > 3 mil FB = vivo; < 1.500 = tema descartado. Van
 # ZK62 REALISTA ENTREGADO 23 dic., 23:57 UTC (último 3D, regla 51: si no llega a 100 mil → volver al dibujo)
 Título: Dios escondió esta tumba. 53 s. Motor `tools/cine3d/real_*.py`; claves (no guardadas en git) se rehacen con `real_anim.py`. ZK63 "Los tres días": 30 tomas armadas en `real_tomas2.py`, sin renderizar; decidir con el usuario si va en dibujo.
 Lección: ~2 min por vista a resolución completa; el video completo costó horas: no sirve para 2 diarios.
+
+# ZK63 REALISTA ENTREGADO 24 dic. (30 min exactos desde el pedido, con escenas ya armadas)
+Título: El sábado que nadie te contó. 52 s. Una vista por toma (`real_anim.py ... -uno`, 2 muestras, ~40 s por toma) + acercar/alejar, rayos y luces por código (`real_video.py`); arreglos sueltos con `real_parche.py`.
+Los DOS (ZK62 y ZK63) son los últimos en 3D salvo que lleguen a 100 mil (regla 51).
