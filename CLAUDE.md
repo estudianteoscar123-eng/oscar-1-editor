@@ -115,3 +115,4 @@
     El usuario elige la temática/video, revisa y da feedback; yo desarrollo la estrategia narrativa y el guion. Cada segundo tiene una razón para seguir mirando.
 53. **ZK vuelve al DIBUJO (24 dic., decisión del usuario; cierra la 51 y reemplaza el estilo de las 32, 46 y 50):** 2D con la receta de los ganadores: un solo ser imponente que llena la pantalla + pregunta de reto, poder o número
     + subtítulos con caja roja. El 3D queda guardado. El dibujo solo no basta (serpiente y destructor ≈1,5 mil): manda la idea. Las reglas 48 y 49 siguen.
+54. **ZK y SL se hablan por separado (24 dic.):** si el tema es ZK, solo ZK; si es SL, solo SL. **ZK: 4 reels diarios de máximo 1 minuto** (reemplaza los 2 diarios en ZK). SL sin cambio de cantidad.
