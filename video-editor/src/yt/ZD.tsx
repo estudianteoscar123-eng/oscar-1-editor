@@ -46,7 +46,7 @@ export const Z: React.FC<{ d?: number; children: React.ReactNode; o?: number }> 
 
 // ---------- gente: silueta con túnica, manto en la cabeza, sin cara ----------
 export type Pose = { lean?: number; bow?: number; kneel?: number; f?: P2; b?: P2; walk?: number; hold?: number };
-export const Man: React.FC<{ x: number; y: number; s?: number; p?: Pose; t: number; rim?: string; base?: string; side?: 1 | -1; flip?: boolean; r?: number; bare?: boolean; crown?: boolean; helm?: boolean; spear?: boolean; ro?: number; wind?: number; tint?: string; o?: number }> = ({ x, y, s = 1, p = {}, t, rim = "#BFD6FF", base = "#07090F", side = 1, flip, r = 0, bare, crown, helm, spear, ro = 1, wind = 0, tint, o = 1 }) => {
+export const Man: React.FC<{ x: number; y: number; s?: number; p?: Pose; t: number; rim?: string; base?: string; side?: 1 | -1; flip?: boolean; r?: number; bare?: boolean; crown?: boolean; helm?: boolean; spear?: boolean; ro?: number; wind?: number; tint?: string; o?: number; band?: string; belt?: string }> = ({ band, belt, x, y, s = 1, p = {}, t, rim = "#BFD6FF", base = "#07090F", side = 1, flip, r = 0, bare, crown, helm, spear, ro = 1, wind = 0, tint, o = 1 }) => {
   const { lean = 0, bow = 0, kneel = 0, f = [12, 4], b = [-14, -6], walk = 0 } = p; const w = S(walk);
   const hy = -218 + kneel * 104, sh = rot(0, -172, lean), sx = sh[0], sy = hy + sh[1], hd = rot(0, -64, lean + bow); const hx = sx + hd[0], hY = sy + hd[1];
   const wv = (i: number) => S(t * 2.1 + i * 1.3) * 5 + wind * (10 + 6 * S(t * 5 + i)); const spread = 76 + Math.abs(w) * 26 + kneel * 40, off = -kneel * 30;
@@ -62,6 +62,7 @@ export const Man: React.FC<{ x: number; y: number; s?: number; p?: Pose; t: numb
     <g opacity={ro} transform={`translate(${side * 5} -3)`}>{G(rim, 1)}</g>{G(base)}
     <path d={robe} fill={`url(#${id})`} opacity={0.42 * ro} />
     <g stroke={rim} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.28 * ro}>{[-0.5, -0.1, 0.35, 0.72].map((u, i) => <path key={i} d={`M${f1(u * 40 + sx * 0.5)} ${f1(hy + 14)} C ${f1(u * 60)} ${f1(hy * 0.6)} ${f1(u * 84 + wv(i))} ${f1(hy * 0.3)} ${f1(u * 92 + wv(i))} -12`} />)}<path d={`M-48 ${hy + 6} Q 0 ${hy + 22} 50 ${hy + 4}`} strokeWidth={6} opacity={0.9} /></g>
+    {belt && <g fill={belt}><path d={`M-53 ${hy - 6} Q 0 ${hy + 14} 54 ${hy - 6} L 54 ${hy + 22} Q 0 ${hy + 42} -54 ${hy + 22}Z M10 ${hy + 26} L 34 ${hy + 22} L 42 ${hy + 130} L 16 ${hy + 134}Z`} /></g>}{band && <g transform={`translate(${f1(hx)} ${f1(hY)}) rotate(${ha})`}><path d="M-46 -8 C -54 -66 44 -74 44 -12 C 30 -28 -26 -28 -46 -8Z" fill={band} stroke={base} strokeWidth={3} /><path d="M-42 -20 C -10 -46 20 -46 40 -26 M-34 -42 C -8 -58 16 -58 32 -44" stroke={base} strokeWidth={3} fill="none" opacity={0.5} /></g>}
   </g>);
 };
 
