@@ -47,5 +47,8 @@ Comentar con otra cuenta fingiendo ser público, errores a propósito, pedir com
 - **Semáforo:** se saltan <50 % Y comparten ≥2,5 % → 62 % pasó de 100 mil. Con salto >60 % casi ninguno. `python3 tools/medir/semaforo.py <salto> <compartidos>`. Es de SL: en ZK falta medirlo.
 - Hora, día, brillo, volumen y movimiento no separan ganadores. Predecir por el texto casi no se puede: se prueba con Reel de prueba.
 - Gancho de 1–8 palabras; historia o escena antes que explicar a cámara (dato de afuera, solo entre virales).
-- Rehacer ganadores propios rindió mucho más que un guion nuevo (muestra elegida).
+- **Repetir ganadores:** un guion que ya pasó de 30 mil volvió a pasar de 50 mil el 30–47 % de las veces (normal 3 %); si la primera versión fue floja, 0 de 58. Rehacer con imagen y voz nuevas, nunca resubir. No insistir con lo flojo.
+- Temas SL: sí entrenador, Dios, amor/ruptura; no dinero/éxito ni insultos. Público SL: México, Argentina, Chile; EE. UU. 6 %.
+- Ritmo: ≈12 tomas por minuto rinden más que 24 (15.692 videos). ZK usa ≈28: probar menos cortes con más movimiento DENTRO de la toma.
+- Antes de publicar no se predice; a las horas sí. Publicar, medir, repetir lo que prende.
 - Meta: con clips ajenos, el creador debe salir en pantalla aportando algo nuevo.
