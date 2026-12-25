@@ -237,7 +237,7 @@ export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number
     const f = useCurrentFrame(); const pr = getInputProps() as any; const t = f < 2 && !pr.raw ? o.cover : f / FPS;
     let i = 0; while (i < sh.length - 1 && t >= sh[i + 1].at) i++; const c = sh[i], p = sh[i - 1], lt = t - c.at, tr = i ? c.tr ?? "cut" : "cut";
     const D = tr === "fade" ? 0.4 : tr === "iris" ? 0.5 : 0.24, u = cl(lt / D), ov = p && u < 1; const e = 1 - Math.pow(1 - u, 3);
-    if (pr.onlyCap) return <AbsoluteFill><Subs t={t} subs={o.subs} y={o.subY ?? 250} full={f < 2 && !pr.raw ? o.tapa : undefined} /></AbsoluteFill>;
+    if (pr.onlyCap) return <AbsoluteFill><Subs t={t} subs={o.subs} y={(o.subY ?? 250) - (pr.franja ?? 0)} full={f < 2 && !pr.raw ? o.tapa : undefined} /></AbsoluteFill>;
     const q = (o.hits ?? []).reduce((a, [ht, g]) => a + pulse(t, ht, 0.45) * g, 0);
     const A = c.draw(t, lt), B = ov && tr !== "cut" && tr !== "flash" ? p.draw(t, t - p.at) : null;
     return (<AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
