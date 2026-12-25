@@ -48,7 +48,7 @@ Comentar con otra cuenta fingiendo ser público, errores a propósito, pedir com
 - Hora, día, brillo, volumen y movimiento no separan ganadores. Predecir por el texto casi no se puede: se prueba con Reel de prueba.
 - Gancho de 1–8 palabras; historia o escena antes que explicar a cámara (dato de afuera, solo entre virales).
 - **Repetir ganadores:** un guion que ya pasó de 30 mil volvió a pasar de 50 mil el 30–47 % de las veces (normal 3 %); si la primera versión fue floja, 0 de 58. Rehacer con imagen y voz nuevas, nunca resubir. No insistir con lo flojo.
-- Temas SL: sí entrenador, Dios, amor/ruptura; no dinero/éxito ni insultos. Público SL: México, Argentina, Chile; EE. UU. 6 %.
+- Temas SL: sí entrenador, Dios, amor/ruptura; no dinero/éxito ni insultos. Público objetivo SIEMPRE: EE. UU. (hoy solo 6 % de SL; México 32 %): subir ese número.
 - Ritmo: ≈12 tomas por minuto rinden más que 24 (15.692 videos). ZK usa ≈28: probar menos cortes con más movimiento DENTRO de la toma.
 - Antes de publicar no se predice; a las horas sí. Publicar, medir, repetir lo que prende.
 - Meta: con clips ajenos, el creador debe salir en pantalla aportando algo nuevo.

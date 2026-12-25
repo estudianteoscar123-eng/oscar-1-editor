@@ -11,7 +11,7 @@
 5. **Sin música de fondo** en los videos (decisión del usuario, 10 dic.). Solo voz + diseño de sonido.
 6. **Efectos siempre frescos**: en cada video se buscan sonidos nuevos (Openverse) para que nunca suene igual que el
    anterior ni se repita nada dentro del mismo video; que suene profesional, nunca barato ni sintético.
-7. **Público: EE. UU. primero, luego México** (10 dic.). Videos en ESPAÑOL (hispanos de EE. UU. + México). Validar ideas en TikTok US y MX; elegir solo las que ganan en
+7. **Público: EE. UU. primero, luego México** (10 dic.). **Prioridad SIEMPRE, en ZK y SL (confirmado 25 dic.), aunque hoy SL tenga solo 6 % de seguidores en EE. UU.: ese % se mide cada mes y debe subir.** Videos en ESPAÑOL (hispanos de EE. UU. + México). Validar ideas en TikTok US y MX; elegir solo las que ganan en
    ambos (o al menos en US). Lógica Hormozi: apilar todas las probabilidades a favor antes de producir — tema probado,
    gancho probado, primer cuadro probado, duración y hora de publicación pensadas para EE. UU.
 8. **Miniatura dentro del video**: no se entrega aparte. El cuadro de más CTR SACADO DEL PROPIO VIDEO tal cual, con sus subtítulos de ese momento (no se crea ni se le agrega texto; regla 11 dic.) va en los 2 primeros

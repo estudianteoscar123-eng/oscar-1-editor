@@ -24,7 +24,7 @@ Hora, día de la semana y cuántos se publican al día (1 a 6): diferencias de �
 - **Temas (inicio del guion, ponderado; % que pasó de 50 mil, normal 2,6):** entrenador/boxeo 7,3 · Dios/fe 6,6 · amor/ruptura 5,8 · rendirse/levantarse 4,1 · pregunta 3,7 · miedo 2,5 · excusas 2,3 · soledad 2,0 · talento 1,8 · **insultos 1,1 · dinero/éxito 0,8**.
 - **Predecir por el texto casi no se puede** (r 0,25 con las vistas). Se predice con una prueba real: Reel de prueba y semáforo.
 ## El público (25 dic., datos de Instagram)
-- 51.371 seguidores: México 32 %, Argentina 14, Chile 9, Colombia 7, Perú 7, **EE. UU. 6**. Hombres 81 %. 18–24: 32 %, 25–34: 42 %. Alcanzados y activos: casi igual, algo más jóvenes. **Contradice la regla 7 (EE. UU. primero): propuesta, SL para México y Cono Sur, en "tú".**
+- 51.371 seguidores: México 32 %, Argentina 14, Chile 9, Colombia 7, Perú 7, **EE. UU. 6**. Hombres 81 %. 18–24: 32 %, 25–34: 42 %. Alcanzados y activos: casi igual, algo más jóvenes. **EE. UU. sigue siendo la prioridad SIEMPRE (decisión del usuario, 25 dic.): el 6 % es el punto de partida a subir, no el público objetivo.**
 - Vistas cada 28 días: 247 mil (jul.) → 122 (sept.) → 81 mil (dic.). El 61–76 % son de seguidores: la cuenta está encerrada. Lo bueno: los desconocidos subieron de 22 a 39 % de las vistas.
 - **Comentarios (2.279 de los 34 más vistos):** "lo necesitaba" (438 me gusta), "me acaba de dar en mi madre" (440), "háganme volver con un like" (200, 45, 29: lo usan como recordatorio), "¿cómo se llama el anime?" en casi todos, "¿de dónde es el diálogo?" (208). Frases que la gente repite: "Dios no concede deseos, concede procesos" (478). → cada guion necesita UNA frase para repetir y una escena que den ganas de preguntar de dónde es.
 ## Formato universo
