@@ -24,3 +24,8 @@ Orden de fuerza según el crítico (no predice vistas): cadena, cara, cuarto, di
 - Caer "rostro en tierra" = boca abajo y de perfil. De frente o desde arriba no se entiende.
 - Silueta oscura nunca sobre madera u objeto oscuro (parece sin cabeza). Piernas siempre con el borde de la túnica.
 - Cada personaje, su silueta: el sacerdote común no lleva pectoral; "un hombre" lleva hombros anchos, barba y cinturón.
+
+## Puerta 4 (25 dic.): los 4 pasan sin GRAVES
+- Siempre dos ladrones junto a la cruz de Jesús (Mt 27:38). Cabeza siempre unida por el cuello.
+- Revisar el pico del audio después de montar (≤ −1 dBFS): La piedra salió a 0,0 y se corrigió.
+- Pendiente para el kit: base irregular en el fuego del árbol; contorno en la mano que levanta la espada.
