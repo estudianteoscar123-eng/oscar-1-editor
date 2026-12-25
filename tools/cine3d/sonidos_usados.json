@@ -11,7 +11,8 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "thunder_3.mp3": [
 "ensayo_egipto"
@@ -27,7 +28,8 @@
 ],
 "cloth_2.mp3": [
 "ensayo_egipto",
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "c3_slam_2.mp3": [
 "ensayo_egipto",
@@ -92,7 +94,8 @@
 "boom_1.mp3": [
 "ensayo_egipto",
 "muerte_jinete",
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "qw_wind_2.mp3": [
 "ensayo_egipto",
@@ -104,7 +107,8 @@
 "lw_sub_5.mp3": [
 "ensayo_egipto",
 "muerte_jinete",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "d2_gust_1.mp3": [
 "ensayo_egipto",
@@ -127,7 +131,8 @@
 "d2_impact_4.mp3": [
 "ensayo_egipto",
 "muerte_jinete",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "water_3.mp3": [
 "ensayo_egipto"
@@ -150,7 +155,8 @@
 "muerte_jinete",
 "cadaver_moises",
 "zd1_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "qb_wind_2.mp3": [
 "ensayo_egipto",
@@ -257,7 +263,8 @@
 "tres_dias",
 "zd1_24dic",
 "zd2_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "wind_3.mp3": [
 "ensayo_egipto",
@@ -302,14 +309,16 @@
 "cadaver_moises",
 "zd1_24dic",
 "zd2_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "d2_night_3.mp3": [
 "ensayo_egipto",
 "ensayo_serpiente",
 "muerte_jinete",
 "cadaver_moises",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "lw_boom_7.mp3": [
 "ensayo_egipto",
@@ -326,7 +335,8 @@
 "ensayo_egipto"
 ],
 "qb_cloth_2.mp3": [
-"ensayo_egipto"
+"ensayo_egipto",
+"zd5_25dic"
 ],
 "d2_whoosh_3.mp3": [
 "ensayo_egipto",
@@ -340,7 +350,8 @@
 ],
 "swell_1.mp3": [
 "ensayo_egipto",
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "crowd_1.mp3": [
 "ensayo_egipto"
@@ -358,7 +369,8 @@
 "ensayo_serpiente",
 "cadaver_moises",
 "tres_dias",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "qb_chime_1.mp3": [
 "ensayo_serpiente",
@@ -370,10 +382,12 @@
 "lw_sub_7.mp3": [
 "ensayo_serpiente",
 "tres_dias",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "qb_cloth_1.mp3": [
-"ensayo_serpiente"
+"ensayo_serpiente",
+"zd5_25dic"
 ],
 "lw_boom_3.mp3": [
 "ensayo_serpiente",
@@ -403,7 +417,8 @@
 ],
 "d2_flutter_4.mp3": [
 "ensayo_serpiente",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "footsteps_sand_1.mp3": [
 "ensayo_serpiente",
@@ -413,7 +428,8 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "d2_stream_1.mp3": [
 "ensayo_serpiente",
@@ -477,7 +493,8 @@
 ],
 "jh_drone_2.mp3": [
 "ensayo_serpiente",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "fire_2.mp3": [
 "ensayo_serpiente",
@@ -541,7 +558,8 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "c3_slam_5.mp3": [
 "ensayo_serpiente",
@@ -576,7 +594,8 @@
 "jh_swell_4.mp3": [
 "ensayo_serpiente",
 "cadaver_moises",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "wind_soft_2.mp3": [
 "ensayo_serpiente",
@@ -624,7 +643,8 @@
 "zd2_24dic"
 ],
 "d2_breath_4.mp3": [
-"prueba_pelea"
+"prueba_pelea",
+"zd5_25dic"
 ],
 "d2_clash_4.mp3": [
 "prueba_pelea"
@@ -665,7 +685,8 @@
 "d2_storm_4.mp3": [
 "prueba_pelea",
 "tres_dias",
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "impact_2.mp3": [
 "prueba_pelea",
@@ -700,7 +721,8 @@
 "muerte_jinete",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "s1_swoosh_4.mp3": [
 "prueba_pelea",
@@ -718,7 +740,8 @@
 ],
 "wings_flap_2.mp3": [
 "prueba_pelea",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "war_horn_1.mp3": [
 "prueba_pelea"
@@ -743,7 +766,8 @@
 "choir_ah_2.mp3": [
 "angeles_eufrates",
 "cadaver_moises",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "zk_relincho_2.mp3": [
 "angeles_eufrates",
@@ -762,12 +786,14 @@
 "sub_2.mp3": [
 "angeles_eufrates",
 "tres_dias",
-"zd2_24dic"
+"zd2_24dic",
+"zd5_25dic"
 ],
 "jh_choir_2.mp3": [
 "angeles_eufrates",
 "cadaver_moises",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "jh_swell_6.mp3": [
 "angeles_eufrates",
@@ -779,7 +805,8 @@
 "muerte_jinete",
 "cadaver_moises",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "lw_clang_7.mp3": [
 "angeles_eufrates"
@@ -818,7 +845,8 @@
 "lw_boom_1.mp3": [
 "angeles_eufrates",
 "cadaver_moises",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "swoosh_2.mp3": [
 "angeles_eufrates",
@@ -844,7 +872,8 @@
 "lw_boom_5.mp3": [
 "angeles_eufrates",
 "muerte_jinete",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "zk_cadena_2.mp3": [
 "angeles_eufrates",
@@ -888,7 +917,8 @@
 ],
 "clock_tick_1.mp3": [
 "angeles_eufrates",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "cine_hit_1.mp3": [
 "angeles_eufrates",
@@ -901,7 +931,8 @@
 "angeles_eufrates",
 "cadaver_moises",
 "tres_dias",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "zk_cadenab_2.mp3": [
 "angeles_eufrates"
@@ -922,7 +953,8 @@
 "choir_ah_1.mp3": [
 "angeles_eufrates",
 "tres_dias",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "lw_clang_4.mp3": [
 "angeles_eufrates"
@@ -958,7 +990,8 @@
 "sub_boom_2.mp3": [
 "angeles_eufrates",
 "muerte_jinete",
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "d2_impact_2.mp3": [
 "angeles_eufrates",
@@ -992,7 +1025,8 @@
 "cadaver_moises",
 "tres_dias",
 "zd2_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "chains_3.mp3": [
 "angeles_eufrates",
@@ -1029,14 +1063,16 @@
 "zk_soplo_4.mp3": [
 "muerte_jinete",
 "zd2_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "zk_paso_1.mp3": [
 "muerte_jinete",
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "lw_clang_6.mp3": [
 "muerte_jinete"
@@ -1045,7 +1081,8 @@
 "muerte_jinete",
 "cadaver_moises",
 "tres_dias",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "n3_swish_1.mp3": [
 "muerte_jinete",
@@ -1058,7 +1095,8 @@
 ],
 "jh_swell_5.mp3": [
 "muerte_jinete",
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "s1_stone_3.mp3": [
 "muerte_jinete"
@@ -1120,7 +1158,8 @@
 "muerte_jinete"
 ],
 "qb_rumble_2.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"zd5_25dic"
 ],
 "church_bell_1.mp3": [
 "muerte_jinete"
@@ -1129,7 +1168,8 @@
 "muerte_jinete"
 ],
 "air_swipe_3.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"zd5_25dic"
 ],
 "s1_stone_1.mp3": [
 "muerte_jinete"
@@ -1141,7 +1181,8 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "s1_shout_1.mp3": [
 "muerte_jinete"
@@ -1163,7 +1204,8 @@
 "cadaver_moises",
 "zd1_24dic",
 "zd2_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "swish_2.mp3": [
 "muerte_jinete",
@@ -1176,7 +1218,8 @@
 "muerte_jinete"
 ],
 "n3_swish_2.mp3": [
-"muerte_jinete"
+"muerte_jinete",
+"zd5_25dic"
 ],
 "war_horn_2.mp3": [
 "angeles_eufrates"
@@ -1192,10 +1235,12 @@
 ],
 "s1_cloth_4.mp3": [
 "cadaver_moises",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "n3_swish_3.mp3": [
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "lw_thunder2_4.mp3": [
 "cadaver_moises"
@@ -1209,7 +1254,8 @@
 ],
 "leather_2.mp3": [
 "cadaver_moises",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "battle_cry_1.mp3": [
 "cadaver_moises"
@@ -1219,7 +1265,8 @@
 "zd3_24dic"
 ],
 "s1_swoosh_3.mp3": [
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "knees_2.mp3": [
 "cadaver_moises",
@@ -1228,7 +1275,8 @@
 ],
 "clock_tick_2.mp3": [
 "cadaver_moises",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "soft_whoosh_2.mp3": [
 "cadaver_moises",
@@ -1247,7 +1295,8 @@
 ],
 "leather_1.mp3": [
 "cadaver_moises",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "d2_growl_1.mp3": [
 "cadaver_moises"
@@ -1265,7 +1314,8 @@
 "cadaver_moises"
 ],
 "s1_cloth_1.mp3": [
-"cadaver_moises"
+"cadaver_moises",
+"zd5_25dic"
 ],
 "jh_quake_3.mp3": [
 "cadaver_moises",
@@ -1307,7 +1357,8 @@
 "tres_dias"
 ],
 "d2_breath_1.mp3": [
-"tres_dias"
+"tres_dias",
+"zd5_25dic"
 ],
 "s1_rumble_3.mp3": [
 "tres_dias",
@@ -1361,7 +1412,8 @@
 ],
 "s1_cloth_2.mp3": [
 "tres_dias",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "flood_1.mp3": [
 "tres_dias"
@@ -1391,7 +1443,8 @@
 ],
 "campfire_1.mp3": [
 "tres_dias",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "a_bigfire_1.mp3": [
 "tres_dias",
@@ -1428,10 +1481,12 @@
 "leaves_1.mp3": [
 "tres_dias",
 "cadaver_moises",
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "qb_harp_2.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "qw_heart_2.mp3": [
 "zd1_24dic"
@@ -1449,7 +1504,8 @@
 ],
 "wings_flap_1.mp3": [
 "zd1_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "qb_wings_1.mp3": [
 "zd1_24dic",
@@ -1458,7 +1514,8 @@
 "zd_choirpad_3.mp3": [
 "zd1_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "c3_rise_4.mp3": [
 "zd1_24dic"
@@ -1468,18 +1525,21 @@
 ],
 "zd_whooshbig_1.mp3": [
 "zd1_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "zd_choirpad_2.mp3": [
 "zd1_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "s1_stone_4.mp3": [
 "zd1_24dic",
 "zd4_24dic"
 ],
 "s1_cloth_3.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "qw_heart_5.mp3": [
 "zd1_24dic"
@@ -1491,20 +1551,24 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "whoosh_deep_1.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "reverse_3.mp3": [
 "zd1_24dic",
 "zd2_24dic"
 ],
 "tape_rewind_1.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "breath_3.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "zd_page_1.mp3": [
 "zd1_24dic"
@@ -1518,7 +1582,8 @@
 "zd3_24dic"
 ],
 "reverse_1.mp3": [
-"zd1_24dic"
+"zd1_24dic",
+"zd5_25dic"
 ],
 "lw_thunder2_2.mp3": [
 "zd1_24dic"
@@ -1531,7 +1596,8 @@
 ],
 "qb_cloth_3.mp3": [
 "zd1_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "riser_3.mp3": [
 "zd1_24dic"
@@ -1540,13 +1606,15 @@
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "zd_hitbig_1.mp3": [
 "zd1_24dic",
 "zd2_24dic",
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "market_1.mp3": [
 "zd1_24dic"
@@ -1568,7 +1636,8 @@
 ],
 "zd_whooshbig_2.mp3": [
 "zd2_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "s1_heavydoor_1.mp3": [
 "zd2_24dic"
@@ -1583,7 +1652,8 @@
 ],
 "whoosh_deep_2.mp3": [
 "zd2_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "s1_stone_2.mp3": [
 "zd2_24dic"
@@ -1601,7 +1671,8 @@
 "zd2_24dic"
 ],
 "d2_flutter_1.mp3": [
-"zd2_24dic"
+"zd2_24dic",
+"zd5_25dic"
 ],
 "lw_flame_4.mp3": [
 "zd2_24dic"
@@ -1644,7 +1715,8 @@
 ],
 "tape_rewind_2.mp3": [
 "zd2_24dic",
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "d2_dragon_3.mp3": [
 "zd2_24dic"
@@ -1705,7 +1777,8 @@
 ],
 "d2_flutter_3.mp3": [
 "zd3_24dic",
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "thud_1.mp3": [
 "zd3_24dic"
@@ -1735,7 +1808,8 @@
 "zd3_24dic"
 ],
 "c3_flyby_4.mp3": [
-"zd3_24dic"
+"zd3_24dic",
+"zd5_25dic"
 ],
 "lw_throw_7.mp3": [
 "zd3_24dic"
@@ -1775,7 +1849,8 @@
 "zd4_24dic"
 ],
 "gasp_1.mp3": [
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "sword_draw_2.mp3": [
 "zd4_24dic"
@@ -1805,7 +1880,8 @@
 "zd4_24dic"
 ],
 "lw_throw_2.mp3": [
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "qw_heart_7.mp3": [
 "zd4_24dic"
@@ -1823,7 +1899,8 @@
 "zd4_24dic"
 ],
 "qb_harp_3.mp3": [
-"zd4_24dic"
+"zd4_24dic",
+"zd5_25dic"
 ],
 "stone_hit_2.mp3": [
 "zd4_24dic"
@@ -1845,5 +1922,41 @@
 ],
 "lw_breath_3.mp3": [
 "zd4_24dic"
+],
+"qb_harp_1.mp3": [
+"zd5_25dic"
+],
+"zd_candle_2.mp3": [
+"zd5_25dic"
+],
+"s1_clink_3.mp3": [
+"zd5_25dic"
+],
+"heartbeat_slow_2.mp3": [
+"zd5_25dic"
+],
+"qw_heart_3.mp3": [
+"zd5_25dic"
+],
+"s1_thud_3.mp3": [
+"zd5_25dic"
+],
+"n3_zap_3.mp3": [
+"zd5_25dic"
+],
+"ag_potbreak_2.mp3": [
+"zd5_25dic"
+],
+"s1_gate_2.mp3": [
+"zd5_25dic"
+],
+"qw_rise_6.mp3": [
+"zd5_25dic"
+],
+"d2_thunder_4.mp3": [
+"zd5_25dic"
+],
+"d2_crowdroar_4.mp3": [
+"zd5_25dic"
 ]
 }

@@ -124,4 +124,4 @@ video-editor/public/slv/
 __pycache__/
 tools/cine3d/kit/mundos/*_luz.png
 tools/cine3d/sonidos_usados.json.tmp
-video-editor/public/z[1-4]/voz.wav
+video-editor/public/z[1-9]*/voz.wav
