@@ -19,3 +19,18 @@ Cara de Dios 11.063 (s 5: 75) · **La cadena 2.281 (74)** · Diablo 2.251 (70) �
 El crítico puso primero La cadena: no acertó. Sirve para errores, no para predecir.
 ## Regla propuesta
 Metas (esta fuente): s 5 ≥ 80, s 8 ≥ 73, s 12 ≥ 66. De cada 4: 3 de ángeles o seres del cielo y 1 bestia o Jesús. Ideas sobre la muerte solo si el protagonista es un ángel y la palabra "ángel" va en el título.
+
+# Actualización 25 dic., 18:12 UTC (≈18,7 h de los 4 del 24 dic.)
+| Video | 9 h | 18,7 h | s 3 | s 5 | s 30 | Medio | Comp. | Seg. |
+|---|---|---|---|---|---|---|---|---|
+| Diablo y Job | 2.251 | **78.193** | 88 | 79 | 59 | 40,3 s | 75 | 192 |
+| Cara de Dios | 11.063 | **69.917** | 87 | 77 | 59 | 35,6 s | 112 | 182 |
+| La cadena (título cruzado) | 2.281 | 9.917 | 86 | 78 | 55 | 34,1 s | 9 | 9 |
+| El cuarto (título cruzado) | 375 | 808 | 89 | 76 | 54 | 29,3 s | 0 | 2 |
+**Correcciones a lo dicho antes:**
+- **A las 9 h no se puede juzgar.** Diablo iba en 2.251 (s 5: 70) y acabó primero. La retención de las primeras horas sale baja y luego sube (70 → 79). Esperar 24 h antes de dar por muerto un video.
+- "Humanos: 0 de 4" y "la palabra ángel en el título" quedan más débiles: Job (ángeles y diablo en escena, sin "ángel" en el título) es el mejor. Lo que comparten los dos: ser enorme + secreto de una conversación o encuentro con Dios.
+- La meta s 5 ≥ 80 no es obligatoria: pegaron con 77 y 79. Los que no pegaron tenían 76 y 78: el s 5 solo NO separa a estos cuatro. Lo que más separa: s 30 (59 contra 54–55), tiempo medio y compartidos.
+- Los dos con título cruzado son los dos que no pegaron. Puede ser causa o casualidad: no se puede saber.
+- El crítico había puesto Diablo último. No sirve para predecir.
+Publicados el 25 dic. 17:29–17:31 UTC, los 4 casi a la vez. **El de Josué (55,4 s) salió con el título de Gabriel.** Seguidores: 16.109 (+609 desde la mañana).
