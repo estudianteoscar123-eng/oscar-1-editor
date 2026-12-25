@@ -60,3 +60,13 @@ Así que antes de pedirle a Dios que gane tu pelea, pregúntate:
 
 # Fuera: EL MENDIGO (Lc 16)
 Repite ZK31 ("Lo que pidió un hombre desde el infierno", 549 vistas). Tema muerte 0 de 10. Y el cierre llevaba a alguien solo a pensar en su muerte: nunca hacer eso.
+
+# Validación de cada HISTORIA en YouTube (25 dic., vistas de videos con la misma historia; búsqueda en español, EE. UU.)
+- **Josué: FUERTE.** 5,53 M · 1,27 M · 730 mil · 482 mil.
+- **La piedra: FUERTE.** 2,03 M · 1,40 M · 828 mil (mismo ángel y misma tumba). Además es prima de "¿Cuántos ángeles podía llamar Jesús?" (99,6 mil propio).
+- **La burra: FLOJA.** Ninguno llega a 1 M; los cortos, máximo 132 mil y 72 mil. Mediana 1,3 mil.
+- **El desconocido: FLOJA.** Con esa misma historia, máximo 46 mil; la pregunta casi idéntica, 2.337 y 1.099. El dato de 25,9 M era de una pregunta parecida, no de esta historia.
+- **Gabriel (reemplazo posible, nunca hecho como protagonista): FUERTE.** "Tiene una apariencia temible" 1,79 M · 486 mil (dic. 2026) · 225 mil.
+- Descartado: Pedro y la cárcel (máximo 2,5 mil).
+Límite: solo se ven los videos que YouTube devuelve; muestra que el tema PUEDE llegar, no que el nuestro llegará.
+REGLA: validar la historia exacta ANTES de escribir el guion, no solo el tema.
