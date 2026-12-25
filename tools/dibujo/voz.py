@@ -73,6 +73,6 @@ for i in D.IDS:
         subs.append(dict(s=out[k]['s'],e=round(out[j]['e']+.4,2),l=L,r=red,z=min(90,int(1000/(m*.535))))); k=j+1
     for a,b in zip(subs,subs[1:]): a['e']=min(a['e'],b['s']) if b['s']-a['e']>-1 and b['s']-a['e']<.35 else a['e']; a['e']=b['s'] if 0<b['s']-a['e']<.35 else a['e']
     c=0
-    for q in subs: m=sum(len(l.split()) for l in q['l']); q['t']=[o['s'] for o in out[c:c+m]]; q['t'][0]=q['t'][1] if m>1 and n(out[c]['w']) in CORTA|{'ni','así'} and q['t'][1]-q['t'][0]<.6 else q['t'][0]; assert [n(o['w']) for o in out[c:c+m]]==[n(v) for l in q['l'] for v in l.split()]; c+=m
+    for q in subs: m=sum(len(l.split()) for l in q['l']); q['t']=[o['s'] for o in out[c:c+m]]; q['t'][0]=q['t'][1] if m>1 and n(out[c]['w']) in CORTA|{'ni','así'} and q['t'][1]-q['t'][0]<.6 else max(q['t'][0],round(q['t'][1]-.3,2)) if m>1 and q['t'][1]-q['t'][0]>=.6 and len(n(out[c]['w']))<=3 else q['t'][0]; assert [n(o['w']) for o in out[c:c+m]]==[n(v) for l in q['l'] for v in l.split()]; c+=m
     dur=len(x)/SR; json.dump(dict(w=out,subs=subs,dur=round(dur,2),fin=out[-1]['e']),open(f'{PUB}/z{i}/voz.json','w'),ensure_ascii=False)
     print(i,f'{r:.0%}',round(dur,2),'fin',out[-1]['e'],H); print('   ',' | '.join('/'.join(b['l'])+('*' if b['r'] else '') for b in subs[1:]))

@@ -17,3 +17,10 @@
 4. En capturas, sin texto, se debe entender el VERBO de las 3 escenas más importantes (agarrar = puño en el cuerno; cadena = rodea y aprieta).
 5. Palabras de enlace ("y") salen junto a la siguiente. Rojo nunca sobre rojo o claro. Últimos 0,4 s al mismo volumen que el inicio. Cierre ≤4 s. Máximo ≈1:02.
 Orden de fuerza según el crítico (no predice vistas): cadena, cara, cuarto, diablo.
+
+## Puerta 3 de los 4 videos de ángeles: lecciones nuevas
+- La portada se lee sola: "ángel salvó" sobre la cruz decía lo contrario del video.
+- "Una de cada tres", "parte de": contar en pantalla. Un tercio es un tercio.
+- Caer "rostro en tierra" = boca abajo y de perfil. De frente o desde arriba no se entiende.
+- Silueta oscura nunca sobre madera u objeto oscuro (parece sin cabeza). Piernas siempre con el borde de la túnica.
+- Cada personaje, su silueta: el sacerdote común no lleva pectoral; "un hombre" lleva hombros anchos, barba y cinturón.
