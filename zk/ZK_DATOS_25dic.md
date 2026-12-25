@@ -1,0 +1,21 @@
+# ZK: lo que dicen los datos de su propia página (Facebook "Gyugygy", 25 dic. 2026)
+Conexión propia de solo lectura. 193 videos (jun.–24 dic.) con retención segundo a segundo: `zk/datos/zk_fb_193_25dic.json`; análisis `tools/medir/zk_facebook.py`. 87 son bíblicos. Estos números de retención salen unos puntos más bajos que los de las capturas: comparar siempre con la misma fuente. Facebook no dio el país.
+## Qué pega (videos bíblicos desde el 11 dic., cuando empezó el dibujo)
+| Tema del título | Pasaron de 25 mil | Mediana |
+|---|---|---|
+| **Ángel o Lucifer** | **6 de 7** (268, 144, 99, 82, 66, 30 mil) | 82 mil |
+| Bestia o criatura | 2 de 6 (1,13 M y 54 mil) | 5,3 mil |
+| Jesús | 1 de 1 (75 mil) | — |
+| Personaje humano | 0 de 4 | 1,2 mil |
+**Muerte, alma, infierno: 0 de 10 en toda la historia de la página (mediana 1.076)**, aunque en YouTube sea lo que más pega. Manda el dato propio.
+## Qué los separa (40 videos de 45 s o más desde el 1 dic.; 9 pegaron)
+- **Segundo 5: pegaron 75–86 (mediana 80); no pegaron 54–81 (mediana 71). Con menos de 75, ninguno. Con 80 o más, 5 de 6.** También s 8 (73 contra 62) y s 12 (66 contra 57).
+- Compartidos, duración: no separan aquí. Seguidores por alcance: no claro.
+- **La misma idea rehecha SÍ puede explotar:** un solo ángel, 24 nov. 1.930 → 12 dic. 3.300 → **19 dic. 81.980** (resuelve la duda anterior: el de 82 mil es el último). Lucifer, 15 nov. 6.185 → **14 dic. 144 mil**. Gigantes, tres intentos sin pegar.
+- Todos los éxitos salieron del 11 al 19 dic. (menos Noé, 93 mil, 25 nov.). Después cambiamos a humanos, objetos y 3D. No se puede separar el tema del momento de la página.
+## Los 4 del 24 dic. a las ≈9 h
+Cara de Dios 11.063 (s 5: 75) · **La cadena 2.281 (74)** · Diablo 2.251 (70) · **El cuarto 375 (68)**.
+**TÍTULOS CRUZADOS al publicar:** La cadena (64 s) salió como "El que nunca salió del fuego" y El cuarto (71 s) como "Ni siquiera dicen su nombre". Desde ahora el archivo se entrega con el título en el nombre.
+El crítico puso primero La cadena: no acertó. Sirve para errores, no para predecir.
+## Regla propuesta
+Metas (esta fuente): s 5 ≥ 80, s 8 ≥ 73, s 12 ≥ 66. De cada 4: 3 de ángeles o seres del cielo y 1 bestia o Jesús. Ideas sobre la muerte solo si el protagonista es un ángel y la palabra "ángel" va en el título.
