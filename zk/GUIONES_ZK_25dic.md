@@ -17,8 +17,8 @@ Así que piensa en ese extraño que un día te ayudó, y nunca volviste a ver:
 ## 2. LA BURRA · título: El ángel que él no podía ver
 ¿Por qué un ángel quiso matar a este hombre… y a su burra no? [Nm 22:33]
 La burra lo vio primero. Estaba parado en el camino, con la espada en la mano. [22:23]
-Se salió del camino. Y el hombre, que no veía nada, le pegó. [22:23]
-Otra vez. Le aplastó el pie contra la pared. Otro golpe. [22:24-25]
+Ella se salió del camino. Y el hombre, que no veía nada, le pegó. [22:23]
+Otra vez. Ella le aplastó el pie contra la pared. Otro golpe. [22:24-25]
 A la tercera ya no había paso. Se echó al suelo. Y él, con un palo. [22:26-27]
 Entonces Dios hizo hablar a la burra: "¿Qué te hice, para que me pegues tres veces?" [22:28]
 Y él le gritó: "Si tuviera una espada, ya te habría matado". [22:29]
