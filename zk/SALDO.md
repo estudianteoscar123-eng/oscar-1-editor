@@ -25,3 +25,4 @@
 - 24 dic.: lectura de la cuenta propia de Instagram: sin cobro visible. Saldo estimado ≈0,525.
 - 24 dic.: 7 búsquedas de YouTube (0,00175) + 20 transcripciones (≈0,008) + 8 búsquedas TikTok interrumpidas (hasta 0,008). Saldo estimado ≈0,507. NO gastar más hasta recarga.
 - 24 dic.: 3 búsquedas TikTok (0,003) + 10 de YouTube (0,0025). Saldo estimado ≈0,501: EN LA RESERVA, no gastar.
+- 25 dic.: lectura de la cuenta propia de Instagram (1.660 reels) y páginas públicas: sin cobro visible. YouTube oficial: cuota del día agotada. Saldo estimado ≈0,501: no gastar.

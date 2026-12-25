@@ -43,3 +43,9 @@ Comentar con otra cuenta fingiendo ser público, errores a propósito, pedir com
 - Cierre ≤4 s: la reflexión pierde gente 2–4 veces más rápido que el cuerpo.
 - La curva de FB empieza en los que pasan 3 s; por persona pasan 62–72 %, no 45 %.
 - **El segundo 5 separa a los 6 ganadores (85–94 %) de los 6 perdedores (79–83 %).** Los primeros 5 s son UNA sola toma: el mismo ser enorme, la pregunta que termina de caer en el s 4–5 y algo que cambia en él cada segundo. Nada de corte ni frase de relleno al 3. Metas: s 5 ≥ 88, s 12 ≥ 76, final ≥ 55.
+## Datos propios de SL, 1.660 reels (25 dic.; detalle en zk/SL_DATOS_25dic.md)
+- **Semáforo:** se saltan <50 % Y comparten ≥2,5 % → 62 % pasó de 100 mil. Con salto >60 % casi ninguno. `python3 tools/medir/semaforo.py <salto> <compartidos>`. Es de SL: en ZK falta medirlo.
+- Hora, día, brillo, volumen y movimiento no separan ganadores. Predecir por el texto casi no se puede: se prueba con Reel de prueba.
+- Gancho de 1–8 palabras; historia o escena antes que explicar a cámara (dato de afuera, solo entre virales).
+- Rehacer ganadores propios rindió mucho más que un guion nuevo (muestra elegida).
+- Meta: con clips ajenos, el creador debe salir en pantalla aportando algo nuevo.
