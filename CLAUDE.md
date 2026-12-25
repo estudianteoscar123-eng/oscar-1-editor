@@ -123,3 +123,4 @@
     Calidad antes que cantidad. Si dudo, le pregunto. Medida clave: retención en el segundo 5 (ver final de `zk/METODO_VIRAL.md`).
 58. **Inicio con poco texto y letras animadas (24 dic., decisión del usuario):** el inicio NUNCA muestra la pregunta entera: máximo 2–4 palabras a la vez, al ritmo de la voz, en una sola línea. La miniatura lleva UNA frase corta
     (la más fuerte). Todos los subtítulos van animados para que se sientan caros: cada palabra nace justo cuando se dice (sube desenfocada y se enfoca), la roja entra con golpe y la cruza un destello, y la frase sale con desenfoque (`Subs` en `ZD.tsx`).
+59. **Crítico aparte (25 dic., pedido del usuario):** todo video de ZK pasa por el agente `.claude/agents/critico-zk.md` en 4 puertas: idea, guion, capturas y video final. No se le muestra nada al usuario con una falla GRAVE abierta. Se corrige lo que tenga prueba; si no estoy de acuerdo con una falla, se lo digo al usuario con mi razón en vez de callarla.
