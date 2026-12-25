@@ -57,3 +57,6 @@ Desde el 2 dic. 2026: contenido realista hecho con IA y sin etiqueta no se recom
 1. Gancho de 1–8 palabras con el que uno se identifique. 2. El usuario sale en pantalla ACTUANDO (el entrenador, la voz de la conciencia), no explicando: cumple Meta y es escena. 3. De cada 4 videos, 2 son ganadores propios rehechos. 4. Dos inicios por guion en Reel de prueba; se publica el que tenga menos salto. 5. Metas: salto <50 y comparten ≥2,5 %.
 ## Descartado
 Trucos de brillo, volumen u hora; "la escena siempre gana"; predecir vistas exactas.
+## Estado el 25 dic. (22 últimos reels, 12 nov.–23 dic.)
+Vistas 911–4.577; salto 63,7–83,5 (la meta es <50); 0 en verde. Los dos últimos (formato universo, 23 dic.) son los mejores señalados: Cíclope salto 63,7; All Might comparten 22 de 1.432 alcanzados (1,54 %). Página de Facebook de SL: 262.699 seguidores y 445–2.800 vistas por reel en los últimos 25.
+Plan propuesto (PENDIENTE): el usuario ACTÚA en los primeros 3 s; 4 videos = 2 ganadores propios rehechos + 2 nuevos; Reel de prueba antes de publicar.
