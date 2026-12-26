@@ -29,3 +29,7 @@ Orden de fuerza según el crítico (no predice vistas): cadena, cara, cuarto, di
 - Siempre dos ladrones junto a la cruz de Jesús (Mt 27:38). Cabeza siempre unida por el cuello.
 - Revisar el pico del audio después de montar (≤ −1 dBFS): La piedra salió a 0,0 y se corrigió.
 - Pendiente para el kit: base irregular en el fuego del árbol; contorno en la mano que levanta la espada.
+
+# 26 dic. · puerta 3
+Graves corregidas: mano que parecía atacar (74 hombres), palma de "alto" cuando debía invitar, pergamino que tapaba los ojos del diablo en la portada, palabras que salían del ojo de Jesús.
+Medias corregidas: trono en la ciudad visible, diablo con dos brazos, guerra con dos figuras grandes, rostro de luz en vez de ojo suelto, Jesús grande al nombrarlo, templo con columnas, dragón de siete cabezas, sombra de letras teñida.

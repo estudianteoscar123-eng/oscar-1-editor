@@ -140,9 +140,9 @@ export const Satan: React.FC<{ x: number; y: number; s?: number; t: number; rim?
   return (<g transform={`translate(${f1(x)} ${f1(y)}) rotate(${r}) scale(${flip ? -s : s} ${s})`} opacity={o}>
     <Soft cx={0} cy={-560} rx={640} ry={760} c={rim} o={0.2} />
     {wings > 0 && <g opacity={wings}>{[-1, 1].map(wg)}</g>}
+    {f && arm(f)}{f && <g transform="scale(-1 1)">{arm([f[0] * 0.8, f[1] * 0.72])}</g>}
     <path d={cloak} fill="#080305" stroke={rim} strokeWidth={5} strokeOpacity={0.85} strokeLinejoin="round" />
     <g stroke={rim} fill="none" opacity={0.22} strokeWidth={5}>{[-0.7, -0.3, 0.12, 0.5].map((u, i) => <path key={i} d={`M${u * 100} -620 C ${u * 150} -420 ${u * 200} -220 ${u * 250 + w(i)} -60`} />)}</g>
-    {f && arm(f)}
     <g transform={`translate(0 -770) rotate(${bow})`}>
       <path d="M-44 -62 C -110 -96 -150 -170 -128 -262 C -112 -190 -72 -148 -14 -118Z M44 -62 C 110 -96 150 -170 128 -262 C 112 -190 72 -148 14 -118Z" fill="#12060A" stroke={rim} strokeWidth={4} strokeLinejoin="round" />
       <path d="M0 -128 C 56 -128 76 -78 66 -22 C 60 22 34 74 0 96 C -34 74 -60 22 -66 -22 C -76 -78 -56 -128 0 -128Z" fill="#080305" stroke={rim} strokeWidth={4} />
@@ -232,7 +232,7 @@ const Subs: React.FC<{ t: number; subs: Sub[]; y: number; full?: number }> = ({ 
 
 // ---------- película ----------
 export type Shot = { at: number; tr?: "cut" | "fade" | "flash" | "whip" | "push" | "iris" | "dark"; c?: string; v?: number; draw: (t: number, lt: number) => React.ReactNode };
-export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string }) => {
+export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string; vin?: string }) => {
   const total = Math.round(o.end * FPS), sh = o.shots;
   const Fc: React.FC = () => {
     const f = useCurrentFrame(); const pr = getInputProps() as any; const t = f < 2 && !pr.raw ? o.cover : f / FPS;
@@ -253,8 +253,8 @@ export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number
         </g>
       </svg>
       {ov && (tr === "flash" || tr === "dark") && <AbsoluteFill style={{ background: tr === "dark" ? "#000" : c.c ?? "#FFF6E0", opacity: Math.pow(1 - u, 1.6) * 0.92 }} />}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,.62) 100%)", opacity: c.v ?? 1 }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 36%)" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(${o.vin ?? "0,0,0"},0) 52%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.6 : 0.62}) 100%)`, opacity: c.v ?? 1 }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.5 : 0.42}) 0%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.3 : 0.18}) 24%, rgba(${o.vin ?? "0,0,0"},0) 38%)` }} />
       {pr.noCap ? null : <Subs t={t} subs={o.subs} y={o.subY ?? 250} full={f < 2 && !pr.raw ? o.tapa : undefined} />}
       {o.audio && !pr.mute ? <Audio src={staticFile(o.audio)} /> : null}
     </AbsoluteFill>);

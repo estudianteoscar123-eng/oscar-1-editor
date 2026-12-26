@@ -41,7 +41,7 @@ for i in D.IDS:
     parts.append(x[p:]); x=np.concatenate(parts); act=x[np.abs(x)>.01]; x=x*(.13/np.sqrt((act**2).mean())); x=np.tanh(x*1.15)/1.15
     d=f'{PUB}/z{i}'; subprocess.run(['mkdir','-p',d]); w=wave.open(d+'/voz.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x,-.98,.98)*32767).astype(np.int16).tobytes()); w.close()
     # subtítulos: la pregunta entera desde el cuadro 1; luego frases de 2–5 palabras
-    fin=next(k for k in range(len(out)) if out[k]['w'].endswith('?')); 
+    fin=sum(len(h.split()) for h in INICIO[i])-1; 
     q=[z['w'] for z in out[:fin+1]]; best=None
     def lineas(ws,mxl,nl):
         m=None

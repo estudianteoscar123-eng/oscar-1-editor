@@ -10,3 +10,7 @@ El brillo va en ffmpeg, no en el render (dentro del render lo hace 3 veces más 
 - Render: con las 4 CPU libres, ≈5–6 min por video de 1 min (imagen + letras) + ≈2 de montaje. Montar mientras se renderiza alarga las dos cosas.
 - Openverse: pedir de uno en uno, con 1,5 s de pausa. 11 a la vez = bloqueo de un día.
 - Antes de animar: portada en `tapa`/`cover` con la frase más fuerte y nunca una que diga lo contrario del video.
+- 26 dic.: kit nuevo en `ZDm.tsx` (trono, ciudad de hoy, león, reloj de arena, rejas, rollo, zafiro, pies de luz, mesa, arca, ola, corazón, cama, Jesús con manto rojo). `film({vin:"r,g,b"})` tiñe la sombra de las letras con el color del video (la negra ensuciaba la luz de Dios).
+- Las manos de Dios dicen algo: dedos hacia abajo y quietos sobre gente = amenaza; de frente = "alto"; desde arriba y con la gente subiendo = invitación. Mirarlas sin sonido.
+- El ser del título nunca lleva nada delante de los ojos en el inicio ni en la portada.
+- Lo que alguien sostiene se coloca con la cuenta exacta de su mano (hombro + 2 tramos), no a ojo.
