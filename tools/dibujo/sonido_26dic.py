@@ -83,4 +83,6 @@ r=S.mezcla(C,END,f'{W}/m{N}.wav',f'{W}/a{N}.wav',f'zd{N}_26dic',bucle=True); pri
 import numpy as np,wave
 q=wave.open(f'{W}/a{N}.wav','rb'); sr,nch,nf=q.getframerate(),q.getnchannels(),q.getnframes(); x=np.frombuffer(q.readframes(nf),np.int16).reshape(-1,nch).astype(np.float32)/32768; q.close()
 r=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-9); n=int(.4*sr); a0,a1=r(x[:n]),r(x[-n:]); g=min(9,max(0,a0-a1-2)); m=int(.6*sr); k=np.ones(len(x)); k[-m:]=10**(g*np.clip(np.arange(m)/(.35*sr),0,1)/20); x=x*k[:,None]; x[-m:]=np.tanh(x[-m:]*1.05)/1.05*.95 if g>0 else x[-m:]
+# las dos últimas décimas no se apagan: mismo nivel que el arranque
+b=int(.04*sr); env=np.array([np.sqrt((x[len(x)-(i+1)*b:len(x)-i*b]**2).mean())+1e-6 for i in range(14)])[::-1]; ob=10**((a0-1)/20); gg=np.clip(ob/env,.8,3.2); gg[:3]=np.linspace(1,gg[3],3); gg=np.interp(np.arange(14*b),np.arange(14)*b+b/2,gg); x[-14*b:]=np.tanh(x[-14*b:]*gg[:,None])*.98
 q=wave.open(f'{W}/a{N}.wav','wb'); q.setnchannels(nch); q.setsampwidth(2); q.setframerate(sr); q.writeframes((np.clip(x,-.95,.95)*32767).astype(np.int16).tobytes()); q.close(); print('inicio',round(a0,1),'final',round(a1,1),'->',round(r(x[-n:]),1),'dB; pico',round(float(np.abs(x).max()),2))
