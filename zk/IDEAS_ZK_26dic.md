@@ -1,0 +1,5 @@
+# Ideas ZK 26 dic. (puerta 1 pendiente). Sin validar afuera: cupo de YouTube agotado
+1. **"¿Quién vio a Dios… y se sentó a comer?"** Éx 24:1, 9-11: Moisés, Aarón, Nadab, Abiú y 70 ancianos ven al Dios de Israel, bajo sus pies como un piso de zafiro, y comen y beben; no extendió su mano contra ellos. Giro: dos de ellos, Nadab y Abiú, mueren después por fuego ante Dios (Lv 10:1-2). Continúa Cara de Dios (173 mil). Ser: Dios enorme sobre un piso de zafiro visto desde abajo.
+2. **"¿Por qué el diablo se sabe la Biblia?"** Mt 4:1-11: cita el Salmo 91:11-12 desde lo alto del templo y omite "en todos tus caminos"; el versículo siguiente (91:13) dice que pisarás al dragón. Ser: el diablo con un rollo. Continúa Diablo y Job (106 mil).
+3. **"Después de Job, ¿a quién más pidió el diablo?"** Lc 22:31-34, 60-62; Jn 21:15-17: pidió zarandear a Pedro y a los otros como a trigo; Jesús no dice que se lo negó, dice que rogó por él. Pedro niega; Jesús lo mira. Continúa Diablo y Job. Ojo: ZK37 ya contó la negación (802 vistas).
+4. **"¿Qué dos palabras tumbaron a los soldados?"** Jn 18:3-9: "Yo soy", retroceden y caen; y luego se deja arrestar. Continúa Doce legiones (110 mil).

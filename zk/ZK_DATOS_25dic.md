@@ -34,3 +34,15 @@ Metas (esta fuente): s 5 ≥ 80, s 8 ≥ 73, s 12 ≥ 66. De cada 4: 3 de ángel
 - Los dos con título cruzado son los dos que no pegaron. Puede ser causa o casualidad: no se puede saber.
 - El crítico había puesto Diablo último. No sirve para predecir.
 Publicados el 25 dic. 17:29–17:31 UTC, los 4 casi a la vez. **El de Josué (55,4 s) salió con el título de Gabriel.** Seguidores: 16.109 (+609 desde la mañana).
+
+# Actualización 26 dic., 15:56 UTC
+**Los del 24 dic. (≈40 h):** Cara de Dios **172.819** · Diablo y Job **106.030** · La cadena 21.568 · El cuarto 1.015.
+**Los del 25 dic. (≈22 h):** Gabriel 17.921 (s 5 79, s 30 54) · Las trompetas 7.871 (74, 51) · Josué 6.500 (84, 61; publicado con el título de Gabriel) · La piedra 1.799 (79, 58). Siguen subiendo.
+Seguidores 17.103 (+994 en 22 h). Los que pasaron de 100 mil en Facebook: Leviatán 1,13 M · "no tengas miedo" 268 mil · Cara de Dios 173 · Lucifer 144 · Doce legiones 110 · Diablo y Job 106.
+## Conclusiones
+1. **Qué comparten 5 de esos 6 (interpretación, son pocos):** el protagonista es Dios, el diablo/Lucifer, Jesús o la bestia más temida, y la pregunta es una que cualquiera se ha hecho. Los cuatro de ayer tenían ángeles poco conocidos o una historia menos universal (Josué, Zacarías).
+2. **La retención no basta:** Josué tiene la mejor retención de los 8 últimos (84 en el s 5, 61 en el s 30) y solo 6,5 mil. Pudo pesar el título equivocado; no se puede saber.
+3. **Validar en YouTube no predijo:** Josué (5,5 M afuera) y La piedra (2 M) van por detrás de Gabriel (la "menos segura"). Mandan los datos propios.
+4. Mi orden de ayer falló: puse Josué primero.
+5. A las 9 h no se juzga: Diablo pasó de 2 mil a 106 mil.
+→ Regla: 2 de cada 4 son continuación directa de un ganador propio de la semana (Dios cara a cara; el diablo hablando), con otra historia y otro ser.
