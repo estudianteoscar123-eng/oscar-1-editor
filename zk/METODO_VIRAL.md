@@ -444,3 +444,6 @@ Ideas propuestas (sin validar ni aprobar): ángel de Ap 10 y los siete truenos s
 - Publicar 2 en el mismo minuto no condena: Leviatán y Ofanim salieron con 4 min de diferencia y los 2 ganaron.
 - Pago por mil vistas: 0,06–0,10 USD en los de 51–57 s; 0,07–0,14 en los de 62–82 s. Meta avisa que en esta página los de más de 60 s rinden 796 % más (lo inflan pocos éxitos). Propuesta: 1:01–1:05.
 **Meta por video:** s 5 ≥ 88 · s 12 ≥ 76 · final ≥ 55.
+
+# Cómo se eligen ideas de ZK (26 dic.; pedido del usuario: aquí va la mayor parte del tiempo)
+1. Releer los guiones propios de más de 100 mil. 2. Sacar unas 25 ideas. 3. Pasar solo las que cumplen: pregunta que cualquiera se ha hecho o frase que choca; Dios, Jesús, el diablo o la bestia enormes en pantalla; un límite ("nadie puede") o una creencia equivocada; una línea casi desconocida que lo voltea; te toca a ti. 4. Capítulo entero leído. 5. Crítico en dos vueltas comparando con los ganadores. 6. Se cambia la más débil aunque ya tenga guion.
