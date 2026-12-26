@@ -33,3 +33,8 @@ Orden de fuerza según el crítico (no predice vistas): cadena, cara, cuarto, di
 # 26 dic. · puerta 3
 Graves corregidas: mano que parecía atacar (74 hombres), palma de "alto" cuando debía invitar, pergamino que tapaba los ojos del diablo en la portada, palabras que salían del ojo de Jesús.
 Medias corregidas: trono en la ciudad visible, diablo con dos brazos, guerra con dos figuras grandes, rostro de luz en vez de ojo suelto, Jesús grande al nombrarlo, templo con columnas, dragón de siete cabezas, sombra de letras teñida.
+
+# 26 dic. · puerta 4
+Pasaron los 4. Corregido antes de entregar: tercer brazo del diablo (video 4), fuego con base recta, final de sonido que se apagaba (ahora se nivela solo en `sonido_26dic.py`), y el video 1 se había montado cortado en 39 s.
+Queda para el kit: puño del ángel exacto en el mango; pies de Dios sin cabezas pegadas.
+Reglas: nunca tocar el audio de un video mientras se monta; comprobar siempre la duración final contra la voz; si el personaje ya tiene brazos, no pegarle una mano extra.
