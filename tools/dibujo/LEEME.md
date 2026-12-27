@@ -14,3 +14,5 @@ El brillo va en ffmpeg, no en el render (dentro del render lo hace 3 veces más 
 - Las manos de Dios dicen algo: dedos hacia abajo y quietos sobre gente = amenaza; de frente = "alto"; desde arriba y con la gente subiendo = invitación. Mirarlas sin sonido.
 - El ser del título nunca lleva nada delante de los ojos en el inicio ni en la portada.
 - Lo que alguien sostiene se coloca con la cuenta exacta de su mano (hombro + 2 tramos), no a ojo.
+- 27 dic.: kit `ZDn.tsx` (Monte en llamas, Tabla, Cueva, Viento, Piedras, Caballo, Carro, Anciano, Mente, Garra, Dedo, JobF, Columnas, Manto, Tienda, Gemas, Arcoiris, Soldado). `Satan` ya dibuja sus DOS brazos con `f`: nunca añadirle Garra o Dedo si `f` está puesto.
+- `voz.py` ignora la línea "Portada:". Los cortes feos de subtítulo se juntan a mano en `voz.json` antes de renderizar las letras.

@@ -38,3 +38,8 @@ Medias corregidas: trono en la ciudad visible, diablo con dos brazos, guerra con
 Pasaron los 4. Corregido antes de entregar: tercer brazo del diablo (video 4), fuego con base recta, final de sonido que se apagaba (ahora se nivela solo en `sonido_26dic.py`), y el video 1 se había montado cortado en 39 s.
 Queda para el kit: puño del ángel exacto en el mango; pies de Dios sin cabezas pegadas.
 Reglas: nunca tocar el audio de un video mientras se monta; comprobar siempre la duración final contra la voz; si el personaje ya tiene brazos, no pegarle una mano extra.
+
+# 27 dic. · puerta 3
+Graves corregidas: garra que tapaba los ojos en la portada, tercera mano del diablo (otra vez), óvalos negros donde iría la cara de Dios, pan flotando lejos de las manos de Jesús.
+Medias corregidas: dedo que señala en vez de garra, gente que se tapa los oídos, Elías en primer plano en el temblor y con el manto hasta la nariz, ejército gigante de frente, mano en el hombro en plano cerca, cuatro testigos y no tres, base de las llamas escondida tras el monte.
+Pendiente: el cielo de nubes manchadas se repite en casi todos; variar el fondo en 2 escenas o más por video.
