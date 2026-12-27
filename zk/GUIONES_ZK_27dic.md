@@ -1,8 +1,8 @@
-# ZK 27 dic. — 4 guiones (dibujo, 50–58 s). v5, aprobada por Víctor, Normas, Biblia y Espectador
+# ZK 27 dic. — 4 guiones (dibujo, 50–58 s). v7: ideas pasadas por la prueba de demanda; guiones 1–3 aprobados por Víctor, Normas, Biblia y Espectador
 Criterio (datos del 27 dic.): meta ≥ 50 % visto; título = pregunta con el nombre del protagonista; cada uno sigue a un ganador propio. Portada sin repetir el título.
 
-## 1. LEER TU MENTE · título: ¿Qué no sabe el diablo de ti?
-Portada: "leer tu mente?" · Toma 0–5 s: el diablo enorme de frente, inclinándose hasta que sus ojos llenan la pantalla. Escenas de Job nuevas (nada del 24 dic.).
+## 1. LEER TU MENTE · título: ¿El diablo puede leer tus pensamientos?
+Portada: "puede ponerte una idea" · Toma 0–5 s: el diablo enorme de frente, inclinándose hasta que sus ojos llenan la pantalla. Escenas de Job nuevas (nada del 24 dic.).
 ¿Puede el diablo leer tu mente?
 Una vez le dijo a Dios lo que un hombre iba a hacer.
 Señaló a Job, y dijo: "Solo te quiere por lo que le das. Quítaselo… y te va a maldecir en la cara." [Job 1:9-11]
@@ -17,8 +17,8 @@ A Judas le puso una: entregar a Jesús. Y Judas la siguió. [Jn 13:2]
 Pero una idea no es una orden. Acércate a Dios. Y al diablo, dile que no. [Stg 4:7-8]
 Lo que lloras por dentro, y no le has dicho a nadie, Dios ya lo sabe. [Sal 139:1-4] ¿Y el diablo?
 
-## 2. LA VOZ · título: ¿Cómo te habla Dios cuando estás agotado?
-Portada: "oyó la voz de Dios" · Toma 0–5 s: el monte entero en llamas hasta el cielo, SIN cara ni figura (Dt 4:11-15); late con cada palabra y la onda hace temblar y retroceder a la gente, pequeña abajo.
+## 2. LA VOZ · título: ¿Cómo suena la voz de Dios?
+Portada: "rogó no volver a oírla" · Toma 0–5 s: el monte entero en llamas hasta el cielo, SIN cara ni figura (Dt 4:11-15); late con cada palabra y la onda hace temblar y retroceder a la gente, pequeña abajo.
 Un pueblo entero oyó la voz de Dios. Y rogó no volver a oírla. [Dt 5:23-27; He 12:19]
 El monte ardía hasta el cielo. La tierra temblaba. Una trompeta sonaba cada vez más fuerte. [Dt 4:11; Ex 19:16-19]
 Y desde el fuego, Dios dijo los diez mandamientos. En voz alta. Todos lo oyeron. [Dt 5:4-22]
@@ -50,7 +50,24 @@ Eliseo volvió a orar. Y el ejército que venía por él quedó ciego. [6:18]
 ¿Y a ti, quién te cuida? La Biblia dice que el ángel de Dios acampa alrededor de los que lo respetan. Y los defiende. [Sal 34:7]
 El muchacho creía que no había nadie. Y la montaña estaba llena.
 
-## 4. CICATRICES · título: ¿Para qué enseñó Jesús sus heridas?
+## 4. CÓMO ES DIOS · título: ¿Quién ha visto a Dios?
+Portada: "¡Estoy perdido!" · Toma 0–5 s: visión de Isaías, humo y oro, SIN llamas; el borde de la ropa llena el templo y la cámara sube hasta donde iría la cara: solo luz. El trono en llamas se guarda para Daniel; Ezequiel, trono azul zafiro y arcoíris; cena cálida, Jesús de espaldas.
+¿Cómo es Dios? Un hombre lo vio… y gritó: "¡Estoy perdido!" [Is 6:5]
+Era Isaías. Solo el borde de su ropa llenaba el templo entero. [6:1]
+Otros tres también lo vieron, en visiones. Y a los cuatro les falta lo mismo.
+Ezequiel vio a alguien con forma de hombre, que parecía de fuego. Y un arcoíris a su alrededor. Cayó al suelo. [Ez 1:26-28]
+Daniel vio su ropa, blanca como la nieve. Y su cabello, como lana limpia. [Dn 7:9]
+Juan, un brillo de piedras preciosas. [Ap 4:2-3]
+¿Ya viste qué falta? Ninguno contó cómo era la cara del que estaba en el trono.
+Pero una noche, cenando, Felipe se lo pidió a Jesús de frente: "Muéstranos al Padre. Con eso nos basta." [Jn 14:8]
+Y Jesús le contestó: "El que me ha visto a mí, ha visto al Padre." [14:9]
+Querían ver cómo es Dios. Y lo estaban viendo en el que cenaba con ellos.
+Si alguna vez le pediste a Dios que se dejara ver, no eres el único. Felipe lo tenía enfrente, en la misma mesa.
+
+# En reserva
+"¿Por qué Dios no ha destruido al diablo?" (Mt 8:29; 13:29-30; Ap 12:12; 20:1-3) · "¿Qué había antes de que Dios creara todo?" (Jn 17:24; Job 38:7) · las 8 de `GUIONES_ZK_26dic.md`.
+
+## (reserva, guion listo) 4. CICATRICES · título: ¿Para qué enseñó Jesús sus heridas?
 Portada: "las marcas de los clavos" · Toma 0–5 s: Jesús resucitado, entero y enorme, con las manos cerradas y luz entre los dedos; las abre al decir "clavos". Marcas solo de luz, sin sangre; nadie de hoy enseña brazos ni muñecas.
 Jesús venció a la muerte. Y volvió enseñando las marcas de los clavos. ¿Para qué? [Jn 20:20]
 Entraba en cuartos con la puerta cerrada. La muerte ya no podía tocarlo. Pero las marcas seguían ahí. [Jn 20:19-20,26; Ro 6:9]
@@ -63,5 +80,3 @@ Y años después, Juan vio el cielo. Y ahí estaba, como un cordero que habían 
 Y las heridas con las que quisieron acabar con él… fueron las que nos sanaron. [Is 53:5]
 Todos escondemos lo que nos marcó. Él abrió las manos.
 
-# En reserva
-"¿Por qué Dios no ha destruido al diablo?" (Mt 8:29; 13:29-30; Ap 12:12; 20:1-3) · "¿Qué había antes de que Dios creara todo?" (Jn 17:24; Job 38:7) · las 8 de `GUIONES_ZK_26dic.md`.

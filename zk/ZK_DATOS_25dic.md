@@ -64,3 +64,9 @@ Después: Cara 57, Job 59, Gabriel 57 (pegaron); La cadena 52 (24,5 mil); Josué
 - Compartidos por mil vistas: Cara 2,1 · Trompetas 1,8 · Job 1,3 · Gabriel 1,2 · La cadena 0,9. Seguidores por mil: Cara 4,0 · Job 2,7 · Gabriel y La cadena 1,4.
 - **Publicar juntos:** en la misma tanda un video hace 82 mil y el otro mil. Manda el video; no hay datos para decir si separarlos ayuda.
 → Regla: meta ≥ 50 % visto. Título = pregunta corta con el nombre del protagonista. Guion de 50–60 s sin relleno.
+
+# 27 dic., 19:28 UTC · Qué escribe la gente en el buscador (sugerencias de YouTube y Google en español, EE. UU. y México)
+Frases que salen solas: **"puede el diablo leer tu mente"** (primeros lugares al escribir "puede el diablo") · "el diablo puede leer tus pensamientos" · **"cómo suena la voz de Dios"** · **"quién ha visto a Dios"** · "cómo es Dios físicamente" · "hay ángeles a mi alrededor" · "quién creó a Dios" (10 variantes) · "por qué Dios no destruye al diablo" · "qué hacía Dios antes de crear el mundo" · "cuántos ángeles hay" · "por qué Jesús murió a los 33 años" · "jesús tenía miedo de morir" · "cuando Jesús bajó al infierno" (ojo: divide a católicos y evangélicos).
+**Prueba hacia atrás con 19 temas propios:** contar sugerencias NO separa ganadores (Lucifer 9; "un solo ángel" 0,5) de perdedores (Nefilim 9,5; trompetas 8,5). Sirve para elegir las PALABRAS de la pregunta, no para predecir. "Cicatrices" casi no se busca (0,5): sale de la tanda.
+Vistas a esa hora: Cara 236.373 · Job 117.185 · Gabriel 40.886 · La frase 5.892 (58 % visto) · Comer 1.681 · Dónde está 1.021 · Le dolió 721.
+Pendiente: vistas de los videos de YouTube con la misma pregunta (listas guardadas en Composio `/mnt/files/val27.json`; el cupo se renueva a las 08:00 UTC).

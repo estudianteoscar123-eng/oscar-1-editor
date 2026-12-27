@@ -44,3 +44,10 @@ A (ahora): el usuario aprueba guiones y videos. B: voz automática. C: programo 
 | **critico-zk** | dibujo, letras, sonido, montaje | capturas y video final (ya no idea ni guion) | VETO |
 **Para gastar poco:** los del guion corren a la vez (≈1,5 min por vuelta), máximo 2 vueltas y luego se decide. Nada de repetir trabajo entre filtros. Medir y buscar ideas no necesita agente: lo hago yo con los datos.
 **Se evalúan ellos también:** cada 2 semanas se compara la nota de Víctor con las vistas a 72 h. Si no aciertan, se cambia la ficha.
+
+## Paso 2 en detalle: cuándo una idea está COMPROBADA (3 pruebas; hacen falta las 3)
+1. **Familia ganadora propia:** el protagonista es de los que ya pasaron de 100 mil aquí (Dios, el diablo o Lucifer, Jesús, los ángeles, la bestia más temida).
+2. **La gente lo pregunta:** la frase aparece en las sugerencias del buscador en español (EE. UU. o México), y el título usa esas palabras.
+3. **Ya funcionó afuera:** al menos 1 video corto en español de más de 1 millón con esa misma pregunta, y mejor si es de un canal pequeño.
+Escala por video, sin sumar: 100 mil regular · 1 millón bien · 10 millones excelente. Orden de importancia: idea → guion → escenas; si una falla, el video no sale.
+Ninguna prueba garantiza vistas: las tres se comparan con lo que pasa de verdad y se corrigen cada 2 semanas.
