@@ -43,3 +43,7 @@ Reglas: nunca tocar el audio de un video mientras se monta; comprobar siempre la
 Graves corregidas: garra que tapaba los ojos en la portada, tercera mano del diablo (otra vez), óvalos negros donde iría la cara de Dios, pan flotando lejos de las manos de Jesús.
 Medias corregidas: dedo que señala en vez de garra, gente que se tapa los oídos, Elías en primer plano en el temblor y con el manto hasta la nariz, ejército gigante de frente, mano en el hombro en plano cerca, cuatro testigos y no tres, base de las llamas escondida tras el monte.
 Pendiente: el cielo de nubes manchadas se repite en casi todos; variar el fondo en 2 escenas o más por video.
+
+# 27 dic. · puerta 4
+El 16 no pasaba: el inicio parecía una cortina. Regla: si el título pregunta por un ser, en el cuadro 1 se ve al ser entero (hombros, trono, luz por cara), no una parte de él.
+También: manos lisas en primer plano se notan (usar LightHand), nada de más de 0,5 s en negro total, la sombra de las letras se baja en escenas de luz (`sh: 0.5` en la toma), la cabeza del ser va debajo de las letras.

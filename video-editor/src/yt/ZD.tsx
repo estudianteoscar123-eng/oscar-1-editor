@@ -231,7 +231,7 @@ const Subs: React.FC<{ t: number; subs: Sub[]; y: number; full?: number }> = ({ 
 };
 
 // ---------- película ----------
-export type Shot = { at: number; tr?: "cut" | "fade" | "flash" | "whip" | "push" | "iris" | "dark"; c?: string; v?: number; draw: (t: number, lt: number) => React.ReactNode };
+export type Shot = { at: number; tr?: "cut" | "fade" | "flash" | "whip" | "push" | "iris" | "dark"; c?: string; v?: number; draw: (t: number, lt: number) => React.ReactNode; sh?: number };
 export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string; vin?: string }) => {
   const total = Math.round(o.end * FPS), sh = o.shots;
   const Fc: React.FC = () => {
@@ -254,7 +254,7 @@ export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number
       </svg>
       {ov && (tr === "flash" || tr === "dark") && <AbsoluteFill style={{ background: tr === "dark" ? "#000" : c.c ?? "#FFF6E0", opacity: Math.pow(1 - u, 1.6) * 0.92 }} />}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(${o.vin ?? "0,0,0"},0) 52%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.6 : 0.62}) 100%)`, opacity: c.v ?? 1 }} />
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.5 : 0.42}) 0%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.3 : 0.18}) 24%, rgba(${o.vin ?? "0,0,0"},0) 38%)` }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.5 : 0.42}) 0%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.3 : 0.18}) 24%, rgba(${o.vin ?? "0,0,0"},0) 38%)`, opacity: c.sh ?? 1 }} />
       {pr.noCap ? null : <Subs t={t} subs={o.subs} y={o.subY ?? 250} full={f < 2 && !pr.raw ? o.tapa : undefined} />}
       {o.audio && !pr.mute ? <Audio src={staticFile(o.audio)} /> : null}
     </AbsoluteFill>);
