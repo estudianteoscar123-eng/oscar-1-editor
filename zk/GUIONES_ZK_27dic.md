@@ -18,9 +18,8 @@ Pero una idea no es una orden. Puedes decirle que no. [Stg 4:7]
 Lo que lloras por dentro, y no le has dicho a nadie, Dios ya lo sabe. [Sal 139:1-4] ¿Y el diablo?
 
 ## 2. LA VOZ · título: ¿Cómo te habla Dios cuando ya no puedes más?
-Portada: "la voz de Dios?" · Toma 0–5 s: una columna de fuego enorme llena la pantalla, SIN cara ni figura (Dt 4:12,15: oyeron la voz, no vieron figura). Late con cada palabra y la onda tumba a la gente, pequeña abajo.
-¿Cómo suena la voz de Dios?
-Un pueblo entero la oyó… y rogó no volver a oírla. [Ex 20:19; Dt 5:25; He 12:19]
+Portada: "oyó la voz de Dios" · Toma 0–5 s: una columna de fuego enorme llena la pantalla, SIN cara ni figura (Dt 4:12,15: oyeron la voz, no vieron figura). Late con cada palabra y la onda tumba a la gente, pequeña abajo.
+Un pueblo entero oyó la voz de Dios. Y rogó no volver a oírla. [Ex 20:19; Dt 5:25; He 12:19]
 El monte echaba humo. La tierra temblaba. Una trompeta sonaba cada vez más fuerte. [Ex 19:16-19]
 Y Dios habló. Eran los diez mandamientos. Y los oyeron de su propia voz. [Dt 5:22]
 Todos se echaron para atrás. Le dijeron a Moisés: "Háblanos tú. Porque si nos sigue hablando Dios, nos morimos." [Ex 20:18-19; Dt 5:25-27]
@@ -32,7 +31,7 @@ Fuego. Tampoco.
 Y después del fuego… un susurro. [19:12]
 Elías se tapó la cara. Era él. [19:13]
 La misma voz que hizo temblar la montaña, a un hombre roto le habló bajito.
-Si llevas tiempo esperando que Dios te hable, quizá no suene como un trueno. Escucha:
+Si llevas tiempo esperando que Dios te hable, no esperes un trueno. El día que sonó así:
 
 ## 3. A TU LADO · título: ¿Te cuidan ángeles que no puedes ver?
 Portada: "a tu lado" · Toma 0–5 s: desde el cuadro 1 hay un ser de fuego enorme detrás de una persona de hoy, pequeña; los demás se encienden uno por uno hasta llenar la pantalla.

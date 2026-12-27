@@ -18,3 +18,11 @@ Objetivo: cumplirlas de verdad, no esconderse de ellas. [O] = leído en página 
 1. Etiqueta de IA puesta. 2. Historia, inicio y final distintos de los últimos 10. 3. Escenas nuevas (las piezas del kit cambian de color, acción y mundo). 4. Título propio y correcto. 5. Sin marca de agua de otra app. 6. Máximo 5 hashtags. 7. Biblia comprobada.
 **Riesgo a vigilar:** "¿Por qué…?" al inicio y "pregúntate" al final en casi todos = parece plantilla. Variarlos.
 **SL:** usa escenas de anime y cine ajenas: es el riesgo grande. El usuario en cámara aportando algo nuevo es lo que lo protege.
+
+# Releído el 27 dic. en la página oficial de YouTube (support.google.com/youtube/answer/1311392) [O]
+- Pide: "original creation" y "not be mass-produced, generic, repetitive, or manipulative"; hecho para que la gente disfrute o aprenda, no solo para sacar vistas.
+- No paga: "templated storylines", misma situación con el mismo final una y otra vez, y "AI-generated content made with generic or unoriginal templates… without adding the creator's original, authentic insights or perspective".
+- Sí paga: misma intro y final si el resto cambia, y series donde cada video tiene historia y enfoque propios.
+- La IA no está prohibida; tampoco automatizar. Lo que se castiga es que un video se pueda cambiar por otro.
+- Revisan el canal entero (tema, más vistos, más nuevos, títulos, miniaturas). La revisión tarda ≈1 mes.
+Metricool [O]: la conexión con Claude sirve en cualquier plan; el gratis permite 20 publicaciones al mes (4 diarias = ≈120, hace falta un plan de pago). Facebook ya se puede programar desde la conexión actual, con la etiqueta de IA incluida.
