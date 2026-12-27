@@ -46,3 +46,21 @@ Seguidores 17.103 (+994 en 22 h). Los que pasaron de 100 mil en Facebook: Leviat
 4. Mi orden de ayer falló: puse Josué primero.
 5. A las 9 h no se juzga: Diablo pasó de 2 mil a 106 mil.
 → Regla: 2 de cada 4 son continuación directa de un ganador propio de la semana (Dios cara a cara; el diablo hablando), con otra historia y otro ser.
+
+# Actualización 27 dic., 14:50 UTC (foto completa: `zk/datos/zk_fb_27dic.txt`)
+**24 dic. (≈63 h):** Cara de Dios **228.578** (+56 mil en 23 h, sigue) · Diablo y Job **115.292** (+9 mil, frenando) · La cadena 24.496 · El cuarto 1.097.
+**25 dic. (≈45 h):** Gabriel **37.496** (se duplicó) · Trompetas 13.553 · Josué 11.251 (sigue con el título de Gabriel) · La piedra 1.964.
+**26 dic. (≈11 h, aún no se juzga):** La frase 2.547 · Comer 1.001 · Dónde está 542 · Le dolió 495. Seguidores 17.671 (+568 en 23 h).
+## Lo que más separa: el % del video que se ve en promedio (tiempo medio ÷ duración)
+| % visto | Videos (1–23 dic., 45 s o más) | Pasaron de 25 mil |
+|---|---|---|
+| menos de 50 % | 29 | 1 |
+| 50 % o más | 11 | **8** |
+Después: Cara 57, Job 59, Gabriel 57 (pegaron); La cadena 52 (24,5 mil); Josué 57 (11 mil); Trompetas 46, La piedra 49, El cuarto 42 (no). **Mejor señal que el s 5 o el s 30.** A las 9 h ya separaba: Cara 53, Job 52, La cadena 45, El cuarto 27. A las 11 h de hoy: **La frase 63 (el más alto a esa edad)**, Comer 49, Dónde está 38, Le dolió 33. Es relación, no prueba de causa, y son pocos videos.
+## Otras lecturas
+- **Título con pregunta (11–23 dic.):** 8 de 15 pasaron de 25 mil; sin pregunta, 1 de 9. Del 24 y 25, sin pregunta: 3 de 8. Puede ser el momento de la página, no el título.
+- De los 4 del 26, solo La frase nombra a su protagonista (el diablo) en el título, y va primero. Los otros tres títulos no dicen de quién hablan.
+- Dónde está y Le dolió: la curva es buena pero el tiempo medio es bajo. Probable (no comprobado): muchos pasan de largo antes de que la curva cuente. Mirar primer cuadro y título, no el guion.
+- Compartidos por mil vistas: Cara 2,1 · Trompetas 1,8 · Job 1,3 · Gabriel 1,2 · La cadena 0,9. Seguidores por mil: Cara 4,0 · Job 2,7 · Gabriel y La cadena 1,4.
+- **Publicar juntos:** en la misma tanda un video hace 82 mil y el otro mil. Manda el video; no hay datos para decir si separarlos ayuda.
+→ Regla: meta ≥ 50 % visto. Título = pregunta corta con el nombre del protagonista. Guion de 50–60 s sin relleno.
