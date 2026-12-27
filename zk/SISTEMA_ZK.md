@@ -33,3 +33,14 @@ Principio: **una falla al inicio se paga al final.** Por eso cada paso tiene una
 
 ## Etapas
 A (ahora): el usuario aprueba guiones y videos. B: voz automática. C: programo en Facebook tras su sí. D: tarea diaria que deja los 4 guiones listos cada mañana. E: resto de redes con Metricool. Cada etapa empieza cuando la anterior lleva 5 días sin errores.
+
+## El equipo de filtros (27 dic.; 5 como máximo, fichas en `.claude/agents/`)
+| Filtro | Mira | Cuándo | Poder |
+|---|---|---|---|
+| **biblia** | cada frase contra el capítulo entero | guion y tomas iniciales | VETO |
+| **normas-politicas** | plataformas, repetición, sensible, publicación | guion y antes de publicar | VETO |
+| **victor-heras** | 8 criterios de viralidad, pasa con 9 o más en todos | idea, título y guion | VETO sobre el guion; cede ante los dos de arriba |
+| **espectador** | a ciegas: dónde se va y qué no entiende | guion y video final | avisa; NO predice (prueba del 27 dic.: su orden de 10 guiones de resultado conocido no acertó más que el azar) |
+| **critico-zk** | dibujo, letras, sonido, montaje | capturas y video final (ya no idea ni guion) | VETO |
+**Para gastar poco:** los del guion corren a la vez (≈1,5 min por vuelta), máximo 2 vueltas y luego se decide. Nada de repetir trabajo entre filtros. Medir y buscar ideas no necesita agente: lo hago yo con los datos.
+**Se evalúan ellos también:** cada 2 semanas se compara la nota de Víctor con las vistas a 72 h. Si no aciertan, se cambia la ficha.
