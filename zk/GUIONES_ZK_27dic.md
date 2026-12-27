@@ -4,14 +4,14 @@ Criterio (datos del 27 dic.): meta ≥ 50 % visto; título = pregunta con el nom
 ## 1. LEER TU MENTE · título: ¿Qué no sabe el diablo de ti?
 Portada: "leer tu mente?" · Toma 0–5 s: el diablo enorme de frente, inclinándose hasta que sus ojos llenan la pantalla. Escenas de Job nuevas (nada del 24 dic.).
 ¿Puede el diablo leer tu mente?
-Una vez le dijo a Dios, en la cara, lo que un hombre iba a hacer.
+Una vez le dijo a Dios lo que un hombre iba a hacer.
 Señaló a Job, y dijo: "Solo te quiere por lo que le das. Quítaselo… y te va a maldecir en la cara." [Job 1:9-11]
 Job lo perdió todo. Y no maldijo a Dios. [1:20-22]
 Pero el diablo pidió otra oportunidad: "Ahora tócale el cuerpo." [2:5]
 Job se llenó de llagas. Hasta su esposa le dijo: "Maldice a Dios." [2:7-9]
 El diablo solo tenía que esperar que Job lo dijera. Nunca lo dijo. [2:10]
 ¿Cómo se equivocó dos veces… con el mismo hombre?
-La Biblia deja una pista: solo uno conoce el corazón de todos. Y no es el diablo. Es Dios. [1 R 8:39]
+La Biblia deja una pista: solo uno conoce el corazón de todos. Y es Dios. [1 R 8:39]
 Pero ojo. Aun así, puede ponerte una idea.
 A Judas le puso una: entregar a Jesús. Y Judas la siguió. [Jn 13:2]
 Pero una idea no es una orden. Acércate a Dios. Y al diablo, dile que no. [Stg 4:7-8]
@@ -37,7 +37,7 @@ Quizá Dios no se ha callado. Quizá te está hablando bajito. Porque el día qu
 Portada: "alguien detrás de ti" · Toma 0–5 s: desde el cuadro 1, un solo ser de fuego enorme detrás de una persona de hoy, pequeña. La pantalla llena se guarda para "Y los vio" (ahí, caballos y carros de fuego, sin alas ni figuras humanas).
 Ahora mismo puede haber alguien detrás de ti.
 Un muchacho creyó que estaba solo. Una mañana descubrió que no. [2 R 6:15-17]
-Esa mañana abrió la puerta y se quedó helado. Un ejército rodeaba la ciudad. [6:14-15]
+Abrió la puerta y se quedó helado. Un ejército rodeaba la ciudad. [6:14-15]
 Venían por un solo hombre: Eliseo, su maestro.
 "¿Y ahora qué hacemos?"
 Eliseo le dijo: "No tengas miedo. Los nuestros son más que ellos." [6:16]
