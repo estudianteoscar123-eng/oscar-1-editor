@@ -51,3 +51,5 @@ También: manos lisas en primer plano se notan (usar LightHand), nada de más de
 Víctor tumbó dos ideas por repetidas y dio dos mejores; Biblia frenó "lo hizo callar" (el texto dice "te reprenda"); Normas vio los 4 títulos con "¿Por qué…?". Reglas: antes de escribir, buscar si el RELATO (no solo el título) ya salió; máximo 2 títulos con la misma primera palabra; la portada tiene que ser una frase que se diga en el video.
 # 28 dic. · puerta 3
 18 y 20 no pasaban: una lanza cruzaba a Jesús (parecía que lo herían) y la ropa manchada parecía uniforme militar. También: el ser salía de pantalla a los 4,3 s. Reglas: ningún arma cruza al protagonista; mirar cada textura en pequeño y preguntarse qué otra cosa parece; variar el pergamino y las siluetas de espaldas, que ya cansan.
+## 28 dic. · puerta 4: pasan los 4 (sin graves)
+Medias: 19 dura 61,7 s (contar 2 s de margen al escribir: tope ≈158 palabras), rodillas poco claras, ropa del piso en el 20 (arreglada), portada del 20 es media frase.
