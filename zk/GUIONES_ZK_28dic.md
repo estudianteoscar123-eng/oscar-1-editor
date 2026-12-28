@@ -10,11 +10,11 @@ Eran muchos, con antorchas y con armas. Y él no había tocado a nadie. [18:3,6]
 Venían a llevárselo. Ahora podía irse. Y se quedó. [18:3-7]
 Les preguntó otra vez: "¿A quién buscan?" Y pidió una sola cosa: "Si es a mí, dejen ir a estos." [18:7-8]
 Hablaba de sus amigos. Esa misma noche, todos huyeron. Y él los defendió primero. [Mt 26:56]
+Y entonces, el que los tumbó con dos palabras… se dejó atar. Nadie lo obligó. [18:11-12]
 ¿Y qué dos palabras fueron? Ellos buscaban a Jesús de Nazaret. Y él contestó: "Yo soy." [18:5]
 Siglos antes, Moisés le preguntó a Dios cuál era su nombre. Y desde el fuego, Dios le dijo: "Yo soy." [Ex 3:2,13-15]
 El texto no explica por qué cayeron. Pero muchos ven ahí ese nombre. El nombre de Dios.
-Y entonces, el que los tumbó con dos palabras… se dejó atar. Nadie lo obligó. [18:11-12]
-Se entregó por gente que esa noche lo iba a dejar solo. Gente como tú y como yo. [18:8-9; Mt 26:31]
+Y aun así, se entregó por gente que esa noche lo iba a dejar solo. Gente como tú y como yo. [18:8-9; Mt 26:31]
 ¿Y qué pasó cuando abrió la boca?
 
 ## 2. LEGIÓN · título: ¿Por qué los demonios le pidieron los cerdos a Jesús?
@@ -26,10 +26,10 @@ Jesús preguntó: "¿Cómo te llamas?" "Legión. Porque somos muchos." [5:9]
 Eran muchos contra uno. Y los que suplicaban eran ellos.
 Cerca había unos dos mil cerdos. Y le rogaron: "Déjanos entrar en ellos." [5:11-13]
 Piénsalo. Sin su permiso, no podían entrar ni en un cerdo.
-¿Y por qué los cerdos? La Biblia da una pista: le tenían miedo a una prisión. El abismo. [Lc 8:31-32; Ap 20:1-3,7]
 Jesús les dijo: "Vayan." Y la manada entera se lanzó al mar. [Mt 8:32]
-Y el hombre quedó sentado, vestido, tranquilo. [Mr 5:15]
-Pero aquí viene lo más raro. La gente lo vio sano, y le dio miedo. Y le rogó a Jesús que se fuera. [5:15-17]
+¿Y por qué los cerdos? Antes le habían rogado otra cosa, y casi nadie la cuenta: que no los mandara al abismo. A la prisión. [Lc 8:31-32; Ap 20:1-3,7]
+El hombre quedó sentado, vestido, tranquilo. [Mr 5:15]
+Pero la gente lo vio sano, y le dio miedo. Y le rogó a Jesús que se fuera. [5:15-17]
 Solo uno le rogó quedarse con él: ese hombre. [5:18]
 Llevaba mucho tiempo viviendo entre tumbas. Y Jesús le dijo: "Vuelve a tu casa." Para él, no era demasiado tarde. [Lc 8:27; Mr 5:19]
 ¿Y sabes cómo estaba antes de ese día?
@@ -39,13 +39,13 @@ Portada: "la mancha se veía"
 Toma 0–5 s: 0 el diablo, enorme, señala a un hombre pequeño de ropa manchada · 1 la garra baja sobre él · 2 CHOCA contra un muro de luz y saltan chispas · 3 el diablo sale empujado hacia atrás · 4 la luz deja ver las manchas · 5 el diablo, más pequeño, mira hacia la luz. Nada del salón blanco de Job (24 dic.). Sacerdote antiguo, nunca cura ni pastor; a Dios, solo como luz.
 El diablo se paró a acusar a un hombre. Y el regañado fue el diablo. [Zac 3:1-2]
 El hombre tenía la ropa sucia. El diablo no tenía que inventar nada. La mancha se veía. [3:3]
-Era un sacerdote, de pie delante del ángel de Dios. ¿Y qué dijo para defenderse? Nada. La Biblia no cuenta ni una palabra suya. [3:1,3]
-El que habló fue Dios. Un profeta lo vio, en una visión. No regañó al hombre. Regañó al diablo: [3:1-2]
+Era un sacerdote, de pie delante del ángel de Dios. ¿Y qué dijo para defenderse? La Biblia no cuenta ni una palabra. [3:1,3]
+Un profeta lo vio, en una visión. El que habló fue Dios. Y no regañó al hombre: [3:1-2]
 "¡El Señor te reprenda, Satanás! ¿No es este un tizón sacado del fuego?" [3:2]
-Un tizón. Un palo a medio quemar, que alguien salvó a tiempo.
+Un tizón: un palo a medio quemar, que alguien salvó a tiempo.
 Entonces se oyó una orden: "Quítenle esa ropa sucia." Y lo vistieron de limpio, de pies a cabeza. [3:4-5]
-¿Y el diablo? En esa historia, no se le vuelve a nombrar.
-Pero fíjate en esto. Nadie dijo que la ropa estuviera limpia. Se la cambiaron. Y le pidieron seguir el camino de Dios. [3:4-7]
+¿Y el diablo? No se le vuelve a nombrar en esa historia.
+Pero nadie dijo que la ropa estuviera limpia. Se la cambiaron. Y le pidieron seguir el camino de Dios. [3:4-7]
 A veces, lo que nos echan en cara es verdad. Pero el que acusa no tiene la última palabra. Ya lo intentó una vez:
 
 ## 4. DORMIDO · título: ¿Cómo podía Jesús dormir en plena tormenta?
