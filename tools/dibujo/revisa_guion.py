@@ -6,7 +6,7 @@ nz=lambda t: re.sub(r'[^a-záéíóúñü0-9 ]','',re.sub(r'\[[^\]]*\]','',t).lo
 def lee(p):
     s=re.split(r'\n# En reserva',open(p).read())[0]; O=[]
     for b in s.split('\n## ')[1:]:
-        L=[l for l in b.split('\n')[1:] if l.strip() and not l.startswith('Portada:')]
+        L=[l for l in b.split('\n')[1:] if l.strip() and not l.startswith(('Portada:','Toma'))]
         m=re.search(r't[íi]tulo: *(.*)',b.split('\n')[0])
         if m and len(L)>4: O.append(dict(id=b.split('·')[0].strip(),tit=m.group(1).strip(),L=L,w=nz(' '.join(L)),raw=b))
     return O

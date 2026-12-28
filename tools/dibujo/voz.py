@@ -3,7 +3,7 @@ import json,re,sys,os,difflib,subprocess,importlib,numpy as np,wave
 # uso: voz.py W dia_25dic  (datos del día en tools/dibujo/dia_*.py)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); D=importlib.import_module(sys.argv[2]); W=sys.argv[1]; PUB='/home/user/oscar-1-editor/video-editor/public'; SR=48000
 txt=open(D.GUION).read().split('\n# ')[1 if open(D.GUION).read().startswith('\n') else 0].split('\n## ')[1:5]
-G={i:re.sub(r'\[[^\]]*\]','',' '.join(l for l in b.strip().split('\n')[1:] if not l.startswith('Portada:'))).strip().rstrip(':') for i,b in zip(D.IDS,txt)}
+G={i:re.sub(r'\[[^\]]*\]','',' '.join(l for l in b.strip().split('\n')[1:] if not l.startswith(('Portada:','Toma')))).strip().rstrip(':') for i,b in zip(D.IDS,txt)}
 n=lambda t: re.sub(r'[^a-záéíóúñü0-9]','',t.lower())
 PAUSA,ROJO,INICIO=D.PAUSA,D.ROJO,D.INICIO; HUECO=.42 # silencio natural máximo entre palabras
 CORTA=set('a al ante con de del el en la las lo los le les no o para pero por que se su sus un una uno y ni es muy sin mi te me tan hasta fue más está sobre'.split())
