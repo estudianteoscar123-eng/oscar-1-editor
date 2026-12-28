@@ -47,3 +47,5 @@ Pendiente: el cielo de nubes manchadas se repite en casi todos; variar el fondo 
 # 27 dic. · puerta 4
 El 16 no pasaba: el inicio parecía una cortina. Regla: si el título pregunta por un ser, en el cuadro 1 se ve al ser entero (hombros, trono, luz por cara), no una parte de él.
 También: manos lisas en primer plano se notan (usar LightHand), nada de más de 0,5 s en negro total, la sombra de las letras se baja en escenas de luz (`sh: 0.5` en la toma), la cabeza del ser va debajo de las letras.
+# 28 dic. · guiones
+Víctor tumbó dos ideas por repetidas y dio dos mejores; Biblia frenó "lo hizo callar" (el texto dice "te reprenda"); Normas vio los 4 títulos con "¿Por qué…?". Reglas: antes de escribir, buscar si el RELATO (no solo el título) ya salió; máximo 2 títulos con la misma primera palabra; la portada tiene que ser una frase que se diga en el video.

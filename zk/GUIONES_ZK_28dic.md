@@ -1,72 +1,68 @@
-# ZK 28 dic. — 4 guiones con golpe visual (dibujo, 50–58 s). v1, en filtros
-Criterio (datos del 28 dic.): algo OCURRE en los 3 primeros segundos (regla 68); el ser no sale de pantalla hasta el s 5; metas s 5 ≥ 85, s 12 ≥ 70, visto ≥ 55 %. Ningún relato publicado en 30 días. Demanda: "por qué los demonios le pidieron los cerdos a Jesús" y "cómo cayó Satanás del cielo" salen en el buscador; los otros dos no tienen frase exacta. Videos de afuera: SIN comprobar para la mayoría (cupo de YouTube agotado).
+# ZK 28 dic. — 4 guiones con golpe visual (dibujo, 50–58 s). v3 FINAL, tras dos vueltas de los 4 filtros. PENDIENTES de aprobación
+Criterio (datos del 28 dic.): algo OCURRE en los 3 primeros segundos (regla 68); el ser no sale de pantalla hasta el s 5; metas s 5 ≥ 85, s 12 ≥ 70, visto ≥ 55 %. Ningún relato publicado en 30 días. Orden de publicación: 4, 1, 2, 3, con horas de diferencia (nunca 4 y 2 seguidos).
+Demanda en el buscador: 2 (frase exacta) y 4 ("jesús dormido en la barca") sí; 1 y 3 no. Videos de afuera: SIN comprobar (cupo de YouTube agotado).
 
-## 1. DOS PALABRAS · título: ¿Por qué cayeron los soldados que buscaban a Jesús?
+## 1. DOS PALABRAS · título: ¿Qué dijo Jesús para que cayeran los soldados?
 Portada: "no había tocado a nadie"
-Toma 0–5 s: 0 Jesús de pie, enorme, de blanco; delante una fila de soldados con antorchas · 1 sale una onda de luz de él · 2 los soldados salen hacia atrás y CAEN como fichas · 3 las antorchas ruedan por el suelo · 4 una lanza cae y queda vibrando a sus pies · 5 Jesús sigue quieto, todos en el suelo.
+Toma 0–5 s: 0 Jesús de pie, enorme, de blanco, y delante una fila de soldados con antorchas · 1 habla, y una onda de aire dobla las llamas · 2 los soldados retroceden y CAEN como fichas · 3 las antorchas ruedan · 4 una lanza cae y queda vibrando a sus pies · 5 él sigue quieto, todos en el suelo. Sin Pedro ni ángeles; otra composición que la de Doce legiones.
 Jesús dijo dos palabras. Y los soldados cayeron al suelo. [Jn 18:6]
-Venían a llevárselo, con antorchas y con armas. [Jn 18:3]
-Él no corrió. Salió a su encuentro y les preguntó: "¿A quién buscan?" [18:4]
-"A Jesús de Nazaret."
-Y él contestó: "Yo soy." [18:5]
-Retrocedieron, y cayeron. Y él no había tocado a nadie. [18:6]
-¿Qué tenían esas dos palabras?
-Siglos antes, Moisés le preguntó a Dios su nombre. Y desde el fuego, Dios le respondió: "Yo soy." [Ex 3:2-14]
-La Biblia no explica por qué cayeron. Pero muchos ven ahí ese mismo nombre.
-Y entonces hizo algo más raro. Pudo irse. Y se quedó.
-Les preguntó otra vez: "¿A quién buscan?" Y les dijo: "Si es a mí, dejen ir a mis amigos." [18:7-8]
-Y se dejó atar. [18:12]
-Esa misma noche, esos amigos lo dejaron solo. Él ya lo sabía. Y los defendió igual. [Mt 26:56; Jn 16:32]
-Si crees que le fallaste demasiado, acuérdate de a quiénes defendió esa noche.
-¿Y cómo tumbó a todos esos hombres?
+Eran muchos, con antorchas y con armas. Y él no había tocado a nadie. [18:3,6]
+Venían a llevárselo. Ahora podía irse. Y se quedó. [18:3-7]
+Les preguntó otra vez: "¿A quién buscan?" Y pidió una sola cosa: "Si es a mí, dejen ir a estos." [18:7-8]
+Hablaba de sus amigos. Esa misma noche, todos huyeron. Y él los defendió primero. [Mt 26:56]
+¿Y qué dos palabras fueron? Ellos buscaban a Jesús de Nazaret. Y él contestó: "Yo soy." [18:5]
+Siglos antes, Moisés le preguntó a Dios cuál era su nombre. Y desde el fuego, Dios le dijo: "Yo soy." [Ex 3:2,13-15]
+El texto no explica por qué cayeron. Pero muchos ven ahí ese nombre. El nombre de Dios.
+Y entonces, el que los tumbó con dos palabras… se dejó atar. Nadie lo obligó. [18:11-12]
+Se entregó por gente que esa noche lo iba a dejar solo. Gente como tú y como yo. [18:8-9; Mt 26:31]
+¿Y qué pasó cuando abrió la boca?
 
 ## 2. LEGIÓN · título: ¿Por qué los demonios le pidieron los cerdos a Jesús?
 Portada: "somos muchos"
-Toma 0–5 s: 0 un hombre enorme en sombra, encadenado de brazos entre tumbas · 1 tira y las cadenas REVIENTAN hacia la cámara · 2 corre de frente, detrás de él se abre una sombra con decenas de ojos rojos · 3 aparece la espalda blanca de Jesús, quieta · 4 el hombre frena y cae de rodillas · 5 la sombra de ojos se encoge.
-Este hombre rompía las cadenas. Y al ver a Jesús, cayó de rodillas. [Mr 5:4-6]
-Vivía entre las tumbas. Nadie podía con él. [5:3-4]
-Pero el que habló no fue él. Algo adentro gritó: "¡Jesús, no me atormentes!" [5:7]
-Jesús preguntó: "¿Cómo te llamas?"
-"Legión. Porque somos muchos." [5:9]
+Toma 0–5 s: 0 un hombre enorme en sombra tira de sus cadenas entre tumbas · 1 las cadenas REVIENTAN hacia la cámara · 2 corre de frente, y detrás se abre una sombra con decenas de ojos rojos · 3 aparece la espalda blanca de Jesús, quieta · 4 el hombre frena y cae de rodillas · 5 la sombra de ojos se encoge. Cerdos: silueta lejana, corte antes del agua. Nada de heridas.
+Rompía hasta las cadenas. Pero vio a Jesús, y cayó de rodillas. [Mr 5:4-6]
+Y algo dentro de él gritó: "¡Jesús, no me atormentes!" [5:7]
+Jesús preguntó: "¿Cómo te llamas?" "Legión. Porque somos muchos." [5:9]
 Eran muchos contra uno. Y los que suplicaban eran ellos.
-¿A qué le tenían tanto miedo?
-Al abismo. Le rogaron que no los mandara ahí. [Lc 8:31]
-Es la prisión donde un día van a encerrar al mismo diablo. [Ap 20:1-3]
-Cerca había unos dos mil cerdos. Y le pidieron: "Déjanos entrar en ellos." [Mr 5:11-13]
+Cerca había unos dos mil cerdos. Y le rogaron: "Déjanos entrar en ellos." [5:11-13]
 Piénsalo. Sin su permiso, no podían entrar ni en un cerdo.
+¿Y por qué los cerdos? La Biblia da una pista: le tenían miedo a una prisión. El abismo. [Lc 8:31-32; Ap 20:1-3,7]
 Jesús les dijo: "Vayan." Y la manada entera se lanzó al mar. [Mt 8:32]
-Cuando llegó la gente, el hombre estaba sentado, vestido, tranquilo. [Mr 5:15]
-Todos habían intentado atarlo. Jesús fue el único que lo soltó. [5:4]
-Si sientes que ya nadie puede ayudarte, eso mismo decían de él.
+Y el hombre quedó sentado, vestido, tranquilo. [Mr 5:15]
+Pero aquí viene lo más raro. La gente lo vio sano, y le dio miedo. Y le rogó a Jesús que se fuera. [5:15-17]
+Solo uno le rogó quedarse con él: ese hombre. [5:18]
+Llevaba mucho tiempo viviendo entre tumbas. Y Jesús le dijo: "Vuelve a tu casa." Para él, no era demasiado tarde. [Lc 8:27; Mr 5:19]
+¿Y sabes cómo estaba antes de ese día?
 
-## 3. LA CAÍDA · título: ¿Qué hacía Satanás el día que cayó del cielo?
-Portada: "acusando"
-Toma 0–5 s: 0 el cielo se rompe con un rayo rojo · 1 el rayo ES el diablo enorme cayendo de cabeza con las alas en llamas · 2 CHOCA contra la tierra, salta la roca · 3 humo; se abre el cráter · 4 dentro se encienden dos ojos · 5 levanta la cabeza hacia la cámara.
-Como un rayo. Así vio Jesús caer a Satanás. [Lc 10:18]
-Pero lo que casi nadie cuenta es qué hacía allá arriba.
-La Biblia lo muestra en una visión. Un dragón enorme, de siete cabezas. Con la cola arrastró la tercera parte de las estrellas. [Ap 12:3-4]
-Enfrente se le pararon Miguel y sus ángeles. Y hubo guerra en el cielo. [12:7]
-El dragón perdió. Ya no hubo lugar para él allá arriba. Y lo tiraron a la tierra. [12:8-9]
-No dice la fecha. Pero sí dice qué hacía antes de caer.
-No estaba sentado en un trono. Estaba acusando. [12:10]
-De día y de noche, delante de Dios, repetía lo malo de cada uno. [12:10]
-Por eso, cuando cayó, una voz gritó en el cielo: "Han echado al que los acusaba." [12:10]
-¿Y sabes quién está hoy delante de Dios, hablando de ti?
-Jesús. Pero él no te acusa. Te defiende. [Ro 8:34; 1 Jn 2:1]
-Cuando esa voz te repita todo lo que hiciste mal, no le discutas. Pregúntale cómo cayó.
+## 3. EL REGAÑADO · título: ¿Por qué Dios regañó al diablo?
+Portada: "la mancha se veía"
+Toma 0–5 s: 0 el diablo, enorme, señala a un hombre pequeño de ropa manchada · 1 la garra baja sobre él · 2 CHOCA contra un muro de luz y saltan chispas · 3 el diablo sale empujado hacia atrás · 4 la luz deja ver las manchas · 5 el diablo, más pequeño, mira hacia la luz. Nada del salón blanco de Job (24 dic.). Sacerdote antiguo, nunca cura ni pastor; a Dios, solo como luz.
+El diablo se paró a acusar a un hombre. Y el regañado fue el diablo. [Zac 3:1-2]
+El hombre tenía la ropa sucia. El diablo no tenía que inventar nada. La mancha se veía. [3:3]
+Era un sacerdote, de pie delante del ángel de Dios. ¿Y qué dijo para defenderse? Nada. La Biblia no cuenta ni una palabra suya. [3:1,3]
+El que habló fue Dios. Un profeta lo vio, en una visión. No regañó al hombre. Regañó al diablo: [3:1-2]
+"¡El Señor te reprenda, Satanás! ¿No es este un tizón sacado del fuego?" [3:2]
+Un tizón. Un palo a medio quemar, que alguien salvó a tiempo.
+Entonces se oyó una orden: "Quítenle esa ropa sucia." Y lo vistieron de limpio, de pies a cabeza. [3:4-5]
+¿Y el diablo? En esa historia, no se le vuelve a nombrar.
+Pero fíjate en esto. Nadie dijo que la ropa estuviera limpia. Se la cambiaron. Y le pidieron seguir el camino de Dios. [3:4-7]
+A veces, lo que nos echan en cara es verdad. Pero el que acusa no tiene la última palabra. Ya lo intentó una vez:
 
-## 4. LA ESPADA · título: ¿Por qué el ángel no bajó la espada?
-Portada: "sobre la ciudad"
-Toma 0–5 s: 0 un ángel de luz tan alto como el cielo, ciudad diminuta abajo · 1 la espada BAJA de golpe · 2 se CLAVA en el aire a un palmo de los techos; el viento apaga las ventanas · 3 el polvo se abre en círculo · 4 la hoja tiembla, quieta · 5 abajo, un hombre pequeño mira hacia arriba.
-La espada ya caía sobre la ciudad. Y de golpe, se detuvo. [1 Cr 21:15-16]
-El rey David levantó los ojos, y vio al ángel de pie entre el cielo y la tierra. [21:16]
-Era culpa suya. David había pecado, y setenta mil personas ya habían muerto. [21:8,14]
-Cayó al suelo y gritó: "¡Fui yo! Ellos no hicieron nada. Castígame a mí." [21:16-17]
-Pero hay algo que David no sabía.
-Antes de que él lo pidiera, Dios ya le había dicho al ángel: "Basta. Detén tu mano." [21:15]
-¿Y dónde se detuvo la espada? En un lugar con historia: el monte Moria. [2 Cr 3:1]
-En la tierra de Moria, siglos antes, Abraham levantó un cuchillo sobre su hijo. Y una voz del cielo gritó: "¡No lo toques!" [Gn 22:2-12]
-Dos veces, una hoja en el aire. Dos veces, el cielo dijo: basta.
-Y ahí mismo, donde iba a caer la espada, construyeron la casa de Dios. [2 Cr 3:1]
-Quizá tú también estás esperando el golpe, por algo que hiciste.
-Quizá Dios ya dijo "basta", y todavía no lo sabes. Como David, cuando miró hacia arriba:
+## 4. DORMIDO · título: ¿Cómo podía Jesús dormir en plena tormenta?
+Portada: "¿No te importa"
+Toma 0–5 s: 0 Jesús dormido, enorme, en primer plano, sobre un cabezal en la popa; detrás, una ola como un muro · 1 la ola REVIENTA sobre la barca · 2 un hombre sale rodando y se agarra del mástil · 3 la vela se rasga · 4 una mano lo sacude del hombro · 5 la barca se inclina entera, y él sigue dormido. Abre los ojos después del grito (≈ s 8,5). Atardecer.
+La ola ya estaba encima. Y Jesús… dormido. [Mr 4:37-38]
+La barca se llenaba de agua. Sus amigos lo despertaron gritando: "¿No te importa que nos hundamos?" [4:37-38]
+Él se levantó. Y le habló al viento y al mar: "¡Cállate!" Y todo quedó quieto. De golpe. [4:39]
+Y les preguntó: "¿Por qué tienen miedo? ¿Todavía no tienen fe?" [4:40]
+Pero con el mar ya tranquilo, les entró un miedo enorme. [4:41]
+No era por las olas. Era por él. Se decían: "¿Quién es este, que hasta el viento y el mar le obedecen?" [4:41]
+¿Y cómo podía dormir? La Biblia no lo explica. Pero antes de la tormenta hay una pista.
+Al subir a la barca, él les había dicho: "Vamos al otro lado." [4:35]
+No dijo: "A ver si llegamos." Dijo: "Vamos."
+Ellos vieron la tormenta. Y creyeron que se morían. [4:38]
+Y llegaron. Al otro lado. [5:1]
+Creían que a él no le importaba. Y él iba en la misma barca.
+
+# En reserva
+"La caída" (guerra de Ap 12: ya contada) · "¿Por qué el ángel detuvo la espada?" (1 Cr 21; Moria) · "¿Por qué Satanás quería el cuerpo de Moisés?" (sale en el buscador; esperar a febrero: tumba de Moisés publicada el 24 dic.).
