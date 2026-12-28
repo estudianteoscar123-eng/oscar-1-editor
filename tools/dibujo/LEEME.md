@@ -16,3 +16,7 @@ El brillo va en ffmpeg, no en el render (dentro del render lo hace 3 veces más 
 - Lo que alguien sostiene se coloca con la cuenta exacta de su mano (hombro + 2 tramos), no a ojo.
 - 27 dic.: kit `ZDn.tsx` (Monte en llamas, Tabla, Cueva, Viento, Piedras, Caballo, Carro, Anciano, Mente, Garra, Dedo, JobF, Columnas, Manto, Tienda, Gemas, Arcoiris, Soldado). `Satan` ya dibuja sus DOS brazos con `f`: nunca añadirle Garra o Dedo si `f` está puesto.
 - `voz.py` ignora la línea "Portada:". Los cortes feos de subtítulo se juntan a mano en `voz.json` antes de renderizar las letras.
+- 28 dic.: kit `ZDo.tsx` (MarV, Muro de agua que revienta, Espuma, Lluvia, Barca, Durmiente, Antorcha, Guardia, Preso, Sombra de ojos, Cerdo, Tumbas, Sacer, MuroLuz, Tizon, Abismo, Zarza, Persona con piel y pelo). `voz.py` y `revisa_guion.py` ignoran "Toma". En `sonido_XX.py` no usar `n` ni `s` como variable (son funciones).
+- Caer hacia la cámara: `scale(1, -0.3)` sobre los pies y el casco dibujado aparte. Mancha de barro = borde que chorrea; parches marrones sobre gris parecen camuflaje.
+- El que se cura o se salva lleva piel y pelo (`Persona`), no silueta de un color.
+- Openverse desde Composio volvió a responder el 28 dic. (2 búsquedas, 1,5 s de pausa).
