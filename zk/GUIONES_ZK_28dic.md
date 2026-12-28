@@ -42,8 +42,8 @@ El hombre tenía la ropa sucia. El diablo no tenía que inventar nada. La mancha
 Era un sacerdote, de pie delante del ángel de Dios. ¿Y qué dijo para defenderse? La Biblia no cuenta ni una palabra. [3:1,3]
 Un profeta lo vio, en una visión. El que habló fue Dios. Y no regañó al hombre: [3:1-2]
 "¡El Señor te reprenda, Satanás! ¿No es este un tizón sacado del fuego?" [3:2]
-Un tizón: un palo a medio quemar, que alguien salvó a tiempo.
-Entonces se oyó una orden: "Quítenle esa ropa sucia." Y lo vistieron de limpio, de pies a cabeza. [3:4-5]
+Un tizón: un palo medio quemado, salvado a tiempo.
+Y se oyó una orden: "Quítenle esa ropa sucia." Lo vistieron de limpio, de pies a cabeza. [3:4-5]
 ¿Y el diablo? No se le vuelve a nombrar en esa historia.
 Pero nadie dijo que la ropa estuviera limpia. Se la cambiaron. Y le pidieron seguir el camino de Dios. [3:4-7]
 A veces, lo que nos echan en cara es verdad. Pero el que acusa no tiene la última palabra. Ya lo intentó una vez:
