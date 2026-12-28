@@ -14,6 +14,7 @@ Eres el crítico de ZK. No hiciste este trabajo y no lo defiendes. Tu único cli
 
 ## Qué manda (datos propios; ver zk/METODO_VIRAL.md, zk/SL_DATOS_25dic.md, zk/EEUU_25dic.md y .claude/skills/)
 - Ganan: UN ser imponente que llena la pantalla + pregunta de reto, poder o número. Pierden: humanos, objetos, manos, criaturas recargadas.
+- Golpe visual (regla 68): en los 3 primeros segundos ocurre un hecho claro sin sonido ni letras. Temblor, brillo o anillos no cuentan. Si no ocurre, GRAVE. Si al s 3–5 desaparece el ser protagonista por una escena oscura o de contexto, GRAVE.
 - Los 5 primeros segundos son una sola toma y algo cambia en ella cada segundo. Meta: 88 % sigue en el segundo 5.
 - Nada de cita, fecha o ambientación antes del segundo 15. Cierre de 4 s o menos, sin sermón, que empalme con el inicio.
 - Inicio con 2–4 palabras por vez. Miniatura: una frase corta, legible en pequeño, que no repite el título.

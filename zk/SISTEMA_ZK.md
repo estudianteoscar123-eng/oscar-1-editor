@@ -5,7 +5,7 @@ Principio: **una falla al inicio se paga al final.** Por eso cada paso tiene una
 |---|---|---|---|---|
 | 1 | Medir lo publicado hace 24 h o más | no se leyeron los datos nuevos | yo | listo |
 | 2 | ≈25 ideas → 4 | no la entiende un novato; repite tema de los últimos 30 días; la Biblia no lo sostiene; no se parece en nada a lo que ya pegó | yo + crítico | listo |
-| 3 | Guion | `revisa_guion.py` en ROJO; el título se contesta antes de la mitad; falla GRAVE | yo + crítico | listo |
+| 3 | Guion | `revisa_guion.py` en ROJO; el título se contesta antes de la mitad; sin golpe visual escrito segundo a segundo (0 a 5, regla 68); relato ya usado en 30 días; falla GRAVE | yo + crítico | listo |
 | 4 | **Aprobación del usuario** | no dijo que sí | usuario | listo |
 | 5 | Voz | palabra mal dicha, no coincide con el guion, tono plano | yo (hoy: usuario) | falta conectar ElevenLabs |
 | 6 | Escenas nuevas | capturas con falla GRAVE; sin sonido se entiende otra cosa | yo + crítico | listo |

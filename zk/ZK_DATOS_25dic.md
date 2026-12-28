@@ -70,3 +70,27 @@ Frases que salen solas: **"puede el diablo leer tu mente"** (primeros lugares al
 **Prueba hacia atrás con 19 temas propios:** contar sugerencias NO separa ganadores (Lucifer 9; "un solo ángel" 0,5) de perdedores (Nefilim 9,5; trompetas 8,5). Sirve para elegir las PALABRAS de la pregunta, no para predecir. "Cicatrices" casi no se busca (0,5): sale de la tanda.
 Vistas a esa hora: Cara 236.373 · Job 117.185 · Gabriel 40.886 · La frase 5.892 (58 % visto) · Comer 1.681 · Dónde está 1.021 · Le dolió 721.
 Pendiente: vistas de los videos de YouTube con la misma pregunta (listas guardadas en Composio `/mnt/files/val27.json`; el cupo se renueva a las 08:00 UTC).
+
+# 28 dic., 13:10 UTC · Por qué los del 27 van flojos (50 últimos reels; imagen: `zk/datos/inicios_28dic.jpg`)
+**27 dic. (≈14,6 h):** Quién ha visto a Dios 8.815 (53 % visto) · Ángeles 2.198 (35) · Diablo pensamientos 1.370 (39) · Voz de Dios 535 (32). Los 4 salieron a la vez (22:31–22:33) y sin signos de pregunta.
+**26 dic. (≈33 h):** Comer **19.562** (60; a las 16 h llevaba 1.681) · La frase 13.997 (52) · Le dolió 4.092 (55) · Dónde está 2.916 (46). Cara de Dios 270.312 · Job 123.062 · Gabriel 46.336 · Leviatán 1,26 M. Seguidores 18.197 (+526).
+A la misma edad la tanda del 27 va algo mejor que la del 26 (8.815 contra 5.892 la mejor), y mucho peor que la del 24 (≈78 mil a las 18,7 h).
+## Dónde se va la gente (42 reels con más de 48 h; 10 pasaron de 50 mil, 25 no llegaron a 6 mil)
+| Siguen en | s 3 | s 5 | s 8 | s 12 | % visto |
+|---|---|---|---|---|---|
+| Ganadores (mediana) | 89 | 80 | 73 | 69 | 55 |
+| Flojos | 82 | 71 | 64 | 59 | 43 |
+| Ángeles | 88 | 69 | 57 | 44 | 35 |
+| Diablo | 90 | 83 | 72 | 64 | 39 |
+| Voz de Dios | 82 | 64 | 55 | 48 | 32 |
+| Quién ha visto | 93 | 80 | 73 | 69 | 53 |
+La caída de 0 a 3 s es la que más separa (11 contra 18 puntos; relación con vistas 0,56); la de 3 a 8, poco (0,13).
+## Causas (interpretación, son pocos casos)
+- **Ángeles:** el gancho aguantó (88) y al s 3 saltó del ángel gigante a un cuarto oscuro con un muchacho. De 88 a 57 en 5 s.
+- **Voz de Dios:** no hay nadie a quien mirar, solo un monte. Fue el arranque con MÁS movimiento de los 50 y el que menos vistas tiene.
+- **Diablo:** misma historia de Job y mismo diablo que 3 días antes. El inicio retiene; el resto no.
+- **Movimiento de imagen (medido en 50):** no separa ganadores (relación ≈0). No es agitar: es que pase algo.
+- **Inicio de los ganadores:** casi todos dejan al ser en pantalla 3–5 s mientras termina la pregunta. En Cara de Dios la mano le tapa la cara a los 4 s: eso es un golpe visual. Casi ningún video nuestro abre con un hecho fuerte, así que la regla 68 es una apuesta con buena lógica, aún SIN probar.
+## Prueba
+Próximos 4 con golpe visual. Metas: s 3 ≥ 93, s 5 ≥ 85, s 12 ≥ 70, visto ≥ 55 %. Se juzga a las 48 h. Ningún relato repetido de los últimos 30 días; publicar separados.
+Ideas (faltan los filtros): soldados que caen con "Yo soy" (Juan 18:6) · el demonio que respondió "¿y ustedes quiénes son?" (Hechos 19:13–16) · la estatua de Dagón sin cabeza (1 Samuel 5:1–4) · la cola del dragón que arrastra estrellas (Apocalipsis 12:4). Ojo: "la mano en la pared" ya falló (243).

@@ -9,6 +9,7 @@ Manda el dato propio (zk/METODO_VIRAL.md); lo de aquí es consejo de otros, casi
 2. **La acción ya está pasando.** Nada de presentar; empezar con la palabra fuerte, nunca con "Este es…", "Hay…".
 3. **Dos líneas:** gancho (≤3 s) + promesa de lo que se verá al final. La promesa puede ir implícita en la pregunta.
 4. Palabras de niño de primaria (5.º grado o menos).
+4b. **Golpe visual (28 dic., 50 reels medidos):** en 3 s OCURRE algo que se entiende sin sonido; el ser no se va hasta el s 5. Más movimiento no es más retención (relación ≈0). Regla 68, aún en prueba.
 ## Medio
 5. **Mecanismo de avance:** algo que se cuenta o se cierra y dice cuánto falta (sellos, truenos 1–7, cadenas que se rompen).
 6. "Pero / por eso", nunca "y luego". Cada pocos segundos una duda nueva antes de cerrar la anterior.
