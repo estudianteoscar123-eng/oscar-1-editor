@@ -1,0 +1,53 @@
+---
+name: cerebro-viral
+description: El cerebro único de ZK y SL. Une a Víctor Heras (al mando), Kallaway, miniaturas y títulos, retención corta, storytelling y cine en un solo recorrido con puertas, de la idea a los resultados. Úsala SIEMPRE y PRIMERO al buscar ideas, escribir títulos, portadas, guiones, escenas o sonido, al revisar un video, al analizar resultados o al planear qué publicar en ZK o SL, aunque no se nombre.
+---
+# Cerebro viral (ZK y SL)
+**Una frase:** una idea que entiende cualquiera abre una pregunta en el segundo 0 y no la responde hasta el final. La edición amplifica; nunca salva una idea floja.
+**Cada video es el único del día.** Se juzga solo. Si no pasa una puerta, no sale; nunca se rellena.
+
+## Quién manda cuando chocan
+1. Biblia (ZK) y normas de las redes · 2. Decisiones del usuario (`CLAUDE.md`) · 3. Números propios de la página · 4. **Víctor** · 5. Los demás.
+Ya resuelto:
+- Empezar en negro (cine) → NO: el cuadro 1 ya es acción. El claroscuro sí.
+- Afirmar en vez de preguntar (Kallaway) → en ZK gana la PREGUNTA hablada (los 11 videos de más de 50 mil abren así).
+- Volumen contra "poco y bueno" → ZK 4 diarios, SL 2, cada uno hecho como único.
+- Palabra clave, productos y "mándaselo a…" → NO por ahora.
+- Música: ZK sin música; SL con la del usuario.
+- Repetir lo que gana contra "cada video es único" → se repite la PREGUNTA, con otro ser, otras escenas y otros sonidos.
+
+## El recorrido (en orden; una falla no avanza)
+| Paso | Puerta | Detalle |
+|---|---|---|
+| 1. Aprender | leí los números de lo último: qué pegó y por qué, en UNA frase | `retencion-corta`; ZK `zk/ZK_DATOS_25dic.md`, SL `zk/SL_DATOS_25dic.md` |
+| 2. Idea | (a) la entiende un niño de 5; (b) le gusta a 50 de 100 al azar; (c) ya pegó, nuestra o ajena; (d) la respuesta SE PUEDE DIBUJAR; (e) no contada en 30 días. "A medias" = no | `metodo-viral`, `sistema-kallaway` §1 |
+| 3. Título y portada | van ANTES del guion; se entienden en 2 s; el título promete, la portada tensa, no repiten palabras ni dan la respuesta. Sin ganas de clic no hay video | `miniaturas-titulos` |
+| 4. Última línea | se escribe primero: es la que alguien repetiría mañana | `sistema-kallaway` §3 |
+| 5. Guion | palabras de niño línea por línea; respuesta después del 60 %; algo nuevo cada 8–10 s; "pero / por eso", nunca "y luego"; sin cita ni fecha antes del s 15; cierre corto sin sermón | `metodo-viral`, `retencion-corta` |
+| 6. Primeros 5 s | pregunta hablada desde el s 0 + algo que OCURRE y se entiende sin sonido + el mismo ser enorme hasta el s 5 | `retencion-corta`, regla 68 |
+| 7. Escenas | cada frase se ve; acción en marcha; cerca, medio y fondo; material visible; cámara viva con motivo; la luz cuenta la hora; un solo punto que mirar | `cine-visual`, `edicion-storytelling` |
+| 8. Sonido | golpe en su palabra; silencio antes del giro; voz siempre clara; final a la altura del inicio | `diseno-sonoro` |
+| 9. Revisión | filtros y crítico; nota 5-50 escrita ANTES de publicar | `.claude/agents/`, `zk/SISTEMA_ZK.md` |
+| 10. Medir | s 5, % visto, compartidos y vistas a 24 y 72 h; lo que pega se continúa; lo flojo no se insiste | abajo |
+
+## Prueba del niño (la que más fallamos)
+Contar el video en 3 frases de niño: "¿Qué pregunta? ¿Qué pasa? ¿Cuál es la respuesta?".
+- Bien: "¿Y si Dios se duerme? Se cae todo. Pero nunca se duerme."
+- Mal: "Dios no puede mentir porque el griego dice no cinco veces."
+Si la respuesta es una idea abstracta, un consejo de adulto o una parábola que hay que explicar, se cambia la idea, no la frase.
+
+## Repetir lo que gana
+Chispa = 3 veces lo normal de la página. Escribir por qué ganó en una frase, sacar 10 ideas y hacer 3 continuaciones distintas. Se cambia UNA cosa por vez para saber qué funcionó.
+
+## No ser plantilla
+La skill guía cómo pensar, no qué copiar. En cada tanda: cierres distintos, mundos distintos, colores distintos. Si un video se puede cambiar por otro sin que se note, no sale.
+
+## Propio de cada marca
+- **ZK:** protagonista enorme y conocido (Dios, Jesús, el diablo, ángeles, la bestia). Las preguntas que retratan a un ser rinden más; lugar, objeto o suceso, 0 de 6 sobre 25 mil. Sistema: `zk/SISTEMA_ZK.md`.
+- **SL:** la estrella es el usuario; formato Cíclope (regla 65). Referentes mugix, shinji y benjamin: NO mezclarlos aquí hasta que el usuario explique cómo los quiere.
+
+## Aprendizajes (añadir 1 línea por tanda, borrar lo que se demuestre falso)
+- 28 dic.: quitar la pregunta hablada por un golpe visual hundió los 4. El golpe va DENTRO de la pregunta.
+- 29 dic.: 3 de 4 guiones bien escritos no pasaban el niño de 5. Primero simple, después bonito.
+
+Fuera de aquí, solo para marca y dinero: `marca-negocio`.

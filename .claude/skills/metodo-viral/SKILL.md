@@ -9,16 +9,7 @@ description: Manual de viralidad aprendido de los 207 videos del canal de Vícto
 Un video se hace viral cuando una idea que entiende cualquiera abre una pregunta en el segundo 0 y no la responde
 hasta el final. La edición amplifica; nunca reemplaza a la idea.
 
-## Puertas fijas (en CADA contenido de ZK y SL, en este orden; una falla no avanza)
-1. **5-50 en la idea.** ¿La entiende un niño de 5? ¿Le gusta a 50 de 100 al azar? "A medias" = no.
-2. **Idea probada.** Otro video con esa idea ya pegó (o uno nuestro). Se roba el porqué, no el video.
-3. **Primer cuadro + pregunta.** Se entiende sin sonido y hay acción en marcha.
-4. **5-50 en el guion, línea por línea.** La que un niño no entienda se reescribe. Si es la respuesta, se rehace el guion.
-5. **Respuesta al final** y algo nuevo cada 8–10 s.
-6. **Se muestra** todo lo que se dice.
-7. **Cada video se juzga solo:** se hace como si fuera el único del día. Si uno no pasa, no se rellena con uno flojo.
-Después de publicar: comparar con la nota previa y repetir lo que gana con otra forma.
-Cantidad (decisión del usuario, 29 dic.): ZK sigue en 4 diarios, aunque Víctor aconseja menos. Datos propios de ZK > Víctor cuando chocan.
+**Primero abre `cerebro-viral`: allí están las puertas y el orden. Esto es el detalle de Víctor.**
 
 ## 12 leyes
 1. La idea ganadora manda (80–90 % del tiempo en encontrarla y validarla).
