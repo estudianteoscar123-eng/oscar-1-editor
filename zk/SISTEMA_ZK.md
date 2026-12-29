@@ -45,6 +45,13 @@ A (ahora): el usuario aprueba guiones y videos. B: voz automática. C: programo 
 **Para gastar poco:** los del guion corren a la vez (≈1,5 min por vuelta), máximo 2 vueltas y luego se decide. Nada de repetir trabajo entre filtros. Medir y buscar ideas no necesita agente: lo hago yo con los datos.
 **Se evalúan ellos también:** cada 2 semanas se compara la nota de Víctor con las vistas a 72 h. Si no aciertan, se cambia la ficha.
 
+## Puerta 5-50 (29 dic., pedido del usuario; va ANTES de los otros filtros, en la idea y en el guion)
+Fuente: Víctor, `zk/referente/notas/g08.md` y `g02.md`. Los dos SÍ, o no avanza.
+1. **5 años:** el guion se cuenta en 3 frases con palabras de niño. Se marca cada línea que un niño no entendería (parábola, visión, idioma original, una idea abstracta, tres ideas juntas). Una línea marcada = se reescribe. Si lo que no se entiende es la RESPUESTA, se rehace el guion.
+2. **50 de 100:** 100 personas de la calle, de cualquier edad, muchas sin fe ni interés en la Biblia. ¿Mínimo 50 querrían verlo? Si solo le importa a quien ya cree, es NO y se cambia la idea.
+3. Contesta primero el filtro `victor-heras`; la primera pregunta la comprueba `espectador` a ciegas: cuenta con sus palabras qué entendió. Si no acierta la respuesta del video, la primera es NO.
+4. Es una opinión, no una medida: la nota se guarda antes de publicar y se compara con los números a las 72 h.
+
 ## Paso 2 en detalle: cuándo una idea está COMPROBADA (3 pruebas; hacen falta las 3)
 1. **Familia ganadora propia:** el protagonista es de los que ya pasaron de 100 mil aquí (Dios, el diablo o Lucifer, Jesús, los ángeles, la bestia más temida).
 2. **La gente lo pregunta:** la frase aparece en las sugerencias del buscador en español (EE. UU. o México), y el título usa esas palabras.

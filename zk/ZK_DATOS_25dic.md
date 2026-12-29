@@ -119,3 +119,13 @@ Regla 48 mal aplicada: por huir de "¿cómo es X?" pasamos de preguntas sobre un
 ## Propuesta (pendiente de aprobación)
 Pregunta en la voz en el s 0 + un solo ser enorme los 5 primeros segundos + un golpe visual en el s 3–4 que la hace más grande. Luego rasgos del ser uno a uno, nada de relato en pasado antes del s 15. 2 al día en vez de 4, separados 6 h o más, durante 5 días (10 videos). Éxito: s 5 ≥ 80, visto ≥ 55 %, y 4 de 10 sobre 25 mil a las 72 h. Si salen menos de 2, se cambia la receta.
 Ideas: ángeles que se tapan la cara (Is 6:2; Ap 22:4) · qué tan poderoso es Dios (Is 40:12; 49:16) · cómo es el trono de Dios (Ap 4) · qué tan poderoso es el diablo (Job 1:12; Lc 22:31). Las tres últimas salen en el buscador.
+
+## 29 dic. · Nota 5-50 de los 4 publicados (escrita ANTES de ver números)
+Mi opinión, no una medida. Guion / 50 de 100.
+| Video | Niño de 5 | 50 de 100 | Por qué |
+|---|---|---|---|
+| Diablo de verdad | NO por poco | SÍ | se entiende todo hasta "ángel de luz"; el consejo del final ("por lo que hacen") es de adulto |
+| Lo que Dios no puede | NO | NO | "idioma original", "cinco no"; la respuesta es una idea, no algo que se ve; le importa a quien ya cree |
+| Por qué no lo ha destruido | NO | NO | la pregunta sí; la respuesta (trigo, hierba mala, paciencia) no |
+| Dios se durmiera | SÍ, con una línea floja ("retirara su aliento") | SÍ, justo | "si se duerme, todo se cae" lo repite un niño |
+Orden que espero: diablo de verdad, dormir, no destruido, no puede. Falla mía: el 5-50 estaba en las notas desde el estudio de Víctor y no era puerta.
