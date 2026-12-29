@@ -53,3 +53,5 @@ Víctor tumbó dos ideas por repetidas y dio dos mejores; Biblia frenó "lo hizo
 18 y 20 no pasaban: una lanza cruzaba a Jesús (parecía que lo herían) y la ropa manchada parecía uniforme militar. También: el ser salía de pantalla a los 4,3 s. Reglas: ningún arma cruza al protagonista; mirar cada textura en pequeño y preguntarse qué otra cosa parece; variar el pergamino y las siluetas de espaldas, que ya cansan.
 ## 28 dic. · puerta 4: pasan los 4 (sin graves)
 Medias: 19 dura 61,7 s (contar 2 s de margen al escribir: tope ≈158 palabras), rodillas poco claras, ropa del piso en el 20 (arreglada), portada del 20 es media frase.
+# 29 dic. · torneo y guiones
+Torneo a ciegas con 2 espectadores de perfil opuesto + Víctor: coincidieron en las 3 primeras. Antes de proponerle una idea al usuario, buscar el RELATO en los guiones (dos de las que le propuse ya estaban contadas). Los cuentos de parábola largos sacan a la gente: una frase y volver a la pregunta. Dios nunca se apaga ni falla en imagen: se rompen las cosas, no la luz.
