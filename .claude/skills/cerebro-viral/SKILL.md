@@ -30,6 +30,14 @@ Ya resuelto:
 | 9. Revisión | filtros y crítico; nota 5-50 escrita ANTES de publicar | `.claude/agents/`, `zk/SISTEMA_ZK.md` |
 | 10. Medir | s 5, % visto, compartidos y vistas a 24 y 72 h; lo que pega se continúa; lo flojo no se insiste | abajo |
 
+## Idea atípica: la regla del x10 (usuario, 29 dic.; obligatoria en la puerta 2c)
+Se mira el VIDEO contra el tamaño de su canal, nunca el tamaño del canal. Vale si cumple las 3:
+1. **Vistas ≥ 10 veces los seguidores** del canal (10 mil seguidores → 100 mil vistas o más).
+2. **Mínimo 500 mil vistas.** Un x10 de un canal de 300 personas no prueba nada.
+3. **≥ 5 veces la mediana de ese canal:** pegó la idea, no la cuenta.
+Suma: últimos 12 meses, en español, y que la misma idea haya pegado en 2 canales distintos. Un canal de 10 millones con 1–2 millones por video NO es prueba.
+Fuente gratis: API oficial de YouTube (vistas y suscriptores; cupo se renueva 08:00 UTC). Se guarda por idea: enlace, vistas, seguidores, veces, y POR QUÉ pegó en una frase. Se toma el porqué, nunca el video.
+
 ## Prueba del niño (la que más fallamos)
 Contar el video en 3 frases de niño: "¿Qué pregunta? ¿Qué pasa? ¿Cuál es la respuesta?".
 - Bien: "¿Y si Dios se duerme? Se cae todo. Pero nunca se duerme."
