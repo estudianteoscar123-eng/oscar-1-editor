@@ -94,3 +94,28 @@ La caída de 0 a 3 s es la que más separa (11 contra 18 puntos; relación con v
 ## Prueba
 Próximos 4 con golpe visual. Metas: s 3 ≥ 93, s 5 ≥ 85, s 12 ≥ 70, visto ≥ 55 %. Se juzga a las 48 h. Ningún relato repetido de los últimos 30 días; publicar separados.
 Ideas (faltan los filtros): soldados que caen con "Yo soy" (Juan 18:6) · el demonio que respondió "¿y ustedes quiénes son?" (Hechos 19:13–16) · la estatua de Dagón sin cabeza (1 Samuel 5:1–4) · la cola del dragón que arrastra estrellas (Apocalipsis 12:4). Ojo: "la mano en la pared" ya falló (243).
+
+# 29 dic., 20:57 UTC · La prueba del golpe visual FALLÓ, y qué comparten los ganadores (42 reels del 10 al 27 dic. con 46 h o más)
+**28 dic. (≈19 h):** Dormido 2.949 (42 % visto) · Dos palabras 1.442 (51) · Legión 1.054 (46) · Regañado 773 (39). Salieron los 4 en 5 minutos (01:44–01:49).
+| Mediana | s 3 | s 5 | s 12 | % visto |
+|---|---|---|---|---|
+| 11 ganadores (más de 50 mil) | 89 | 80 | 69 | 57 |
+| 28 dic. (golpe visual) | 89 | **75** | **58** | **44** |
+Meta era s 5 ≥ 85 y s 12 ≥ 70: no se cumplió. El golpe detiene igual que los ganadores hasta el s 3; después no queda ninguna duda abierta y se van.
+**27 dic. (46 h):** Quién ha visto a Dios 25.793 · Ángeles 3.086 · Pensamientos 2.348 · Voz 673. **26 dic. (65 h):** Comer 47.400 · La frase 17.528 · Le dolió 13.822 · Dónde está 6.439. Cara 310.281 · Job 129.550 · Gabriel 52.269 · Leviatán 1.284.611. Seguidores 18.699.
+## Primera frase hablada (clasificado por mí DESPUÉS de ver los resultados: es pista, no prueba)
+| Cómo abre la voz | Videos | Más de 25 mil | Más de 50 mil | Mediana |
+|---|---|---|---|---|
+| Pregunta que retrata a un ser (quién / cómo es / qué tan poderoso / cuántos) | 18 | 10 | 7 | 26 mil |
+| Pregunta: por qué Dios, el diablo o un ángel hizo algo | 11 | 5 | 4 | 17,5 mil |
+| Pregunta sobre un lugar, objeto o suceso | 6 | 0 | 0 | 4,4 mil |
+| Sin pregunta (empieza contando) | 6 | 0 | 0 | 1,6 mil |
+(+1 sin clasificar, 11 mil.) **Los 11 ganadores abren con pregunta; los 4 del 28 dic., ninguno.** Con 0 de 6 contra 15 de 36, el azar lo explicaría ≈6 % de las veces.
+**Familia más fuerte: ver a Dios o estar delante de él:** Cara 310 mil, Job 130 mil, Comer 47 mil, Quién 26 mil = 4 de 4 sobre 25 mil. Oírlo (Voz) 673.
+## Cantidad
+11–19 dic.: 16 videos, 8 sobre 50 mil (≈0,9 al día). 24–27 dic.: 16 videos, 3 sobre 50 mil (≈0,75 al día). Duplicar la producción no trajo más éxitos. No prueba que publicar menos ayude.
+## Mis errores
+Regla 48 mal aplicada: por huir de "¿cómo es X?" pasamos de preguntas sobre un ser a relatos en pasado. La regla 68 se probó quitando la pregunta: el golpe tiene que ir DENTRO de la pregunta (como la mano que tapa la cara en Cara de Dios, s 4), no en su lugar.
+## Propuesta (pendiente de aprobación)
+Pregunta en la voz en el s 0 + un solo ser enorme los 5 primeros segundos + un golpe visual en el s 3–4 que la hace más grande. Luego rasgos del ser uno a uno, nada de relato en pasado antes del s 15. 2 al día en vez de 4, separados 6 h o más, durante 5 días (10 videos). Éxito: s 5 ≥ 80, visto ≥ 55 %, y 4 de 10 sobre 25 mil a las 72 h. Si salen menos de 2, se cambia la receta.
+Ideas: ángeles que se tapan la cara (Is 6:2; Ap 22:4) · qué tan poderoso es Dios (Is 40:12; 49:16) · cómo es el trono de Dios (Ap 4) · qué tan poderoso es el diablo (Job 1:12; Lc 22:31). Las tres últimas salen en el buscador.
