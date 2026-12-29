@@ -39,7 +39,7 @@ export type CamK = [number, number, number, number, number?][];
 const Ctx = React.createContext({ x: 540, y: 960, s: 1, r: 0 });
 export const Cam: React.FC<{ t: number; k: CamK; hand?: number; children: React.ReactNode }> = ({ t, k, hand = 1, children }) => {
   const g = (j: number) => kf(t, k.map((q) => [q[0], (q[j] ?? 0) as number]));
-  const v = { x: g(1) + S(t * 1.1) * 5 * hand + S(t * 2.3) * 2 * hand, y: g(2) + C(t * 0.9) * 5 * hand, s: g(3), r: g(4) + S(t * 0.7) * 0.25 * hand };
+  const v = { x: g(1) + S(t * 1.1) * 9 * hand + S(t * 2.3) * 3 * hand, y: g(2) + C(t * 0.9) * 8 * hand, s: g(3) * (1 + 0.012 * S(t * 0.8)), r: g(4) + S(t * 0.7) * 0.4 * hand };
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 };
 export const Z: React.FC<{ d?: number; children: React.ReactNode; o?: number }> = ({ d = 1, children, o }) => { const c = React.useContext(Ctx); const s = Math.pow(c.s, d); return <g opacity={o} transform={`translate(540 960) rotate(${f1(c.r * 100) / 100}) scale(${s}) translate(${f1(-540 - (c.x - 540) * d)} ${f1(-960 - (c.y - 960) * d)})`}>{children}</g>; };
@@ -174,9 +174,9 @@ export const arcPts = (cx: number, cy: number, rx: number, ry: number, a0: numbe
 
 // ---------- dragón: cabeza de frente por planos, cuernos, cuello con placas ----------
 const HALF = { horn: "M62 -196 C 150 -236 232 -330 236 -486 C 330 -372 322 -208 176 -116Z", horn2: "M150 -128 C 250 -150 330 -200 366 -286 C 400 -190 330 -86 196 -56Z", sp1: "M184 -40 L 330 -60 L 196 24Z", sp2: "M180 30 L 304 62 L 168 96Z", sp3: "M158 100 L 252 172 L 132 160Z", skull: "M0 -226 L 62 -204 L 150 -140 L 190 -60 L 184 40 L 150 130 L 96 176 L 0 190Z", brow: "M22 -84 L 92 -132 L 200 -112 L 172 -58 L 96 -52 L 34 -30Z", cheek: "M96 -40 L 178 -48 L 172 48 L 138 120 L 92 104Z", sn1: "M0 -120 L 34 -54 L 62 40 L 84 128 L 52 182 L 0 196Z", sn2: "M0 -120 L 20 -50 L 26 60 L 20 150 L 0 176Z" };
-export const DragonHead: React.FC<{ x: number; y: number; s?: number; t: number; open?: number; r?: number; eye?: string; c?: [string, string, string, string]; rim?: string; look?: number; rage?: number; o?: number }> = ({ x, y, s = 1, t, open = 0.2, r = 0, eye = "#FFC23A", c = ["#2A0407", "#5E0A0E", "#A0161A", "#E2432C"], rim = "#FF6A3E", look = 0, rage = 0, o = 1 }) => {
+export const DragonHead: React.FC<{ x: number; y: number; s?: number; t: number; open?: number; r?: number; eye?: string; c?: [string, string, string, string]; rim?: string; look?: number; rage?: number; o?: number; cu?: number }> = ({ cu = 0, x, y, s = 1, t, open = 0.2, r = 0, eye = "#FFC23A", c = ["#2A0407", "#5E0A0E", "#A0161A", "#E2432C"], rim = "#FF6A3E", look = 0, rage = 0, o = 1 }) => {
   const j = open * 150; const id = `dr${gid(c.join(""))}`;
-  const side = (k: number) => (<g key={k} transform={`scale(${k} 1)`}><path d={HALF.horn} fill={`url(#${id}h)`} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />{[0.2, 0.38, 0.56, 0.74].map((u) => <path key={u} d={`M${mx(120, 236, u)} ${mx(-196, -400, u)} Q ${mx(190, 268, u)} ${mx(-190, -380, u)} ${mx(210, 296, u)} ${mx(-150, -340, u)}`} stroke="#160205" strokeWidth={5} fill="none" opacity={0.55} />)}<path d={HALF.horn2} fill={`url(#${id}h)`} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />{[HALF.sp1, HALF.sp2, HALF.sp3].map((d, i) => <path key={i} d={d} fill={c[2]} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />)}</g>);
+  const side = (k: number) => (<g key={k} transform={`scale(${k} 1)`}>{cu !== 1 && <g><path d={HALF.horn} fill={`url(#${id}h)`} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />{[0.2, 0.38, 0.56, 0.74].map((u) => <path key={u} d={`M${mx(120, 236, u)} ${mx(-196, -400, u)} Q ${mx(190, 268, u)} ${mx(-190, -380, u)} ${mx(210, 296, u)} ${mx(-150, -340, u)}`} stroke="#160205" strokeWidth={5} fill="none" opacity={0.55} />)}</g>}{cu === 0 && <path d={HALF.horn2} fill={`url(#${id}h)`} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />}{[HALF.sp1, HALF.sp2, HALF.sp3].map((d, i) => <path key={i} d={d} fill={c[2]} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />)}</g>);
   const front = (k: number) => (<g key={k} transform={`scale(${k} 1)`}><path d={HALF.skull} fill={c[1]} /><path d="M0 -226 L 62 -204 L 150 -140 L 190 -60 L 184 40 L 150 130 L 96 176" stroke="#160205" strokeWidth={6} fill="none" strokeLinejoin="round" /><path d={HALF.cheek} fill={k > 0 ? c[2] : c[1]} opacity={0.95} /><g fill="none" stroke={c[0]} strokeWidth={5} opacity={0.8}>{[0, 1, 2].map((q) => [0, 1].map((m) => <path key={`${q}${m}`} d={`M${108 + m * 32} ${-4 + q * 34} q 16 18 32 0`} />))}{[0, 1, 2].map((q) => <path key={q} d={`M${10 + q * 34} ${-176 + q * 18} q 16 20 34 4`} />)}</g>
     <path d={HALF.sn1} fill={k > 0 ? c[3] : c[2]} /><path d={HALF.sn2} fill={k > 0 ? "#FF7A4A" : c[3]} opacity={0.85} />
     <ellipse cx={38} cy={140} rx={13} ry={20} fill="#120204" transform="rotate(24 38 140)" /><Soft cx={38} cy={136} rx={34} ry={34} c="#FF7A2A" o={0.5 + 0.4 * rage} />
@@ -185,7 +185,7 @@ export const DragonHead: React.FC<{ x: number; y: number; s?: number; t: number;
   return (<g transform={`translate(${f1(x)} ${f1(y)}) rotate(${r}) scale(${s})`} opacity={o}>
     <defs><LG id={`${id}h`} s={[[0, "#F2D9B0"], [45, "#8A5A44"], [100, "#2A0A0A"]]} /><LG id={`${id}m`} s={[[0, "#FFE9A0"], [40, "#FF7A1E"], [100, "#5A0806"]]} /></defs>
     <Soft cx={0} cy={-20} rx={620} ry={620} c={rim} o={0.26 + rage * 0.2} />
-    {[-1, 1].map(side)}
+    {[-1, 1].map(side)}{cu === 1 && <g><path d="M-52 -196 C -46 -290 -30 -390 24 -480 C 34 -390 50 -290 52 -196Z" fill={`url(#${id}h)`} stroke="#160205" strokeWidth={5} strokeLinejoin="round" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${-44 + i * 9} ${-240 - i * 46} q 40 22 ${84 - i * 14} 4`} stroke="#160205" strokeWidth={5} fill="none" opacity={0.55} />)}</g>}
     <path d={`M-118 130 L -96 ${196 + j} L -48 ${262 + j} L 0 ${276 + j} L 48 ${262 + j} L 96 ${196 + j} L 118 130Z`} fill={c[1]} stroke="#160205" strokeWidth={6} strokeLinejoin="round" />
     {open > 0.02 && <g><path d={`M-92 150 L -76 ${176 + j} L 0 ${214 + j} L 76 ${176 + j} L 92 150Z`} fill="#1A0305" /><path d={`M-70 160 L -54 ${170 + j} L 0 ${198 + j} L 54 ${170 + j} L 70 160Z`} fill={`url(#${id}m)`} opacity={0.45 + rage * 0.5} />{[-62, -34, 34, 62].map((q, i) => <path key={i} d={`M${q - 13} ${194 + j - Math.abs(q) * 0.3} L ${q} ${138 + j * 0.86} L ${q + 13} ${194 + j - Math.abs(q) * 0.3}Z`} fill="#FFF2DA" />)}</g>}
     {[-1, 1].map(front)}
@@ -232,6 +232,14 @@ const Subs: React.FC<{ t: number; subs: Sub[]; y: number; full?: number }> = ({ 
 
 // ---------- película ----------
 export type Shot = { at: number; tr?: "cut" | "fade" | "flash" | "whip" | "push" | "iris" | "dark"; c?: string; v?: number; draw: (t: number, lt: number) => React.ReactNode; sh?: number };
+// texturas baratas de pintar: tela, piedra, madera, piel, papel
+const spk = (n: number, w: number, sd: number) => Array.from({ length: n }, (_, i) => [rnd(i * 3 + sd) * w, rnd(i * 5 + sd + 1) * w, rnd(i * 7 + sd + 2)]);
+export const Mats: React.FC = () => <>
+  <pattern id="mTela" width={18} height={18} patternUnits="userSpaceOnUse"><path d="M0 4 H8 M10 13 H18 M4 9 V17 M13 0 V8" stroke="#FFFFFF" strokeWidth={2} opacity={0.5} /><path d="M0 7 H8 M10 16 H18" stroke="#000" strokeWidth={2} opacity={0.6} /></pattern>
+  <pattern id="mPiedra" width={220} height={220} patternUnits="userSpaceOnUse">{spk(60, 220, 3).map(([x, y, k], i) => <ellipse key={i} cx={x} cy={y} rx={1.5 + 5 * k} ry={1 + 2.6 * k} fill={i % 2 ? "#FFFFFF" : "#000000"} opacity={0.25 + 0.4 * k} />)}<path d="M20 40 l 40 18 l 10 34 M140 120 l 34 -14 l 30 22 M60 170 l 30 24" stroke="#000" strokeWidth={3} fill="none" opacity={0.5} /></pattern>
+  <pattern id="mMadera" width={320} height={70} patternUnits="userSpaceOnUse">{[6, 17, 29, 42, 56, 65].map((y, i) => <path key={y} d={`M0 ${y} q 80 ${i % 2 ? 7 : -6} 160 0 t 160 0`} stroke={i % 3 ? "#000" : "#FFF"} strokeWidth={i % 3 ? 3 : 2} fill="none" opacity={0.42} />)}<ellipse cx={210} cy={35} rx={24} ry={8} fill="none" stroke="#000" strokeWidth={3} opacity={0.45} /></pattern>
+  <pattern id="mPiel" width={90} height={90} patternUnits="userSpaceOnUse">{spk(34, 90, 9).map(([x, y, k], i) => <path key={i} d={`M${f1(x)} ${f1(y)} q 4 ${f1(-2 - 3 * k)} ${f1(7 + 6 * k)} 0`} stroke={i % 3 ? "#5A2408" : "#FFF"} strokeWidth={1.8} fill="none" opacity={0.55} />)}</pattern>
+</>;
 export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number; cover: number; audio?: string; hits?: [number, number][]; subY?: number; grade?: string; vin?: string }) => {
   const total = Math.round(o.end * FPS), sh = o.shots;
   const Fc: React.FC = () => {
@@ -244,14 +252,15 @@ export const film = (o: { shots: Shot[]; subs: Sub[]; end: number; tapa?: number
     return (<AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <svg width={1080} height={1920} style={{ position: "absolute", filter: o.grade ?? "contrast(1.08) saturate(1.12)" }}>
         <defs><filter id="cb8"><feGaussianBlur stdDeviation={8} /></filter><filter id="cb16"><feGaussianBlur stdDeviation={16} /></filter><filter id="cb40"><feGaussianBlur stdDeviation={40} /></filter><clipPath id="iris"><circle cx={540} cy={900} r={1200 * e + 1} /></clipPath>
-          <filter id="zbl" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1.7 0 0 0 -0.98 0 1.7 0 0 -0.98 0 0 1.7 0 -0.98 0 0 0 1 0" result="h" /><feGaussianBlur in="h" stdDeviation={24} result="b" /><feBlend in="SourceGraphic" in2="b" mode="screen" /></filter></defs>
+          <Mats />{B && tr === "whip" && <filter id="wbl" x="-0.1" y="0" width="1.2" height="1"><feGaussianBlur stdDeviation={`${f1(70 * 4 * u * (1 - u) + 1)} 0`} /></filter>}<filter id="zbl" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1.7 0 0 0 -0.98 0 1.7 0 0 -0.98 0 0 1.7 0 -0.98 0 0 0 1 0" result="h" /><feGaussianBlur in="h" stdDeviation={24} result="b" /><feBlend in="SourceGraphic" in2="b" mode="screen" /></filter></defs>
         <g filter={pr.noBloom ? undefined : "url(#zbl)"} transform={q > 0.01 ? `translate(${f1(S(f * 7.1) * 16 * q)} ${f1(C(f * 5.3) * 14 * q)}) rotate(${f1(S(f * 3.7) * 6 * q) / 10} 540 960)` : undefined}>
-          {B && tr === "whip" && <g transform={`translate(${f1(-1080 * e)} 0)`}>{B}</g>}{B && (tr === "iris") && B}
-          <g clipPath={ov && tr === "iris" ? "url(#iris)" : undefined} transform={ov && tr === "whip" ? `translate(${f1(1080 * (1 - e))} 0)` : ov && tr === "push" ? `translate(540 960) scale(${1.35 - 0.35 * e}) translate(-540 -960)` : undefined}>{A}</g>
+          {B && tr === "whip" && <g filter="url(#wbl)"><g transform={`translate(${f1(-1080 * e)} 0)`}>{B}</g></g>}{B && (tr === "iris") && B}
+          <g filter={ov && tr === "whip" ? "url(#wbl)" : undefined}><g clipPath={ov && tr === "iris" ? "url(#iris)" : undefined} transform={ov && tr === "whip" ? `translate(${f1(1080 * (1 - e))} 0)` : i && (tr === "cut" || tr === "flash" || tr === "dark") && lt < 0.45 ? `translate(540 960) scale(${(1 + 0.09 * Math.pow(1 - lt / 0.45, 3)).toFixed(4)}) translate(-540 -960)` : ov && tr === "push" ? `translate(540 960) scale(${1.35 - 0.35 * e}) translate(-540 -960)` : undefined}>{A}</g></g>
           {B && tr === "fade" && <g opacity={1 - io(u, 0, 1)}>{B}</g>}{B && tr === "push" && <g opacity={1 - e} transform={`translate(540 960) scale(${1 + 0.7 * e}) translate(-540 -960)`}>{B}</g>}
           {ov && tr === "iris" && <circle cx={540} cy={900} r={1200 * e} fill="none" stroke={c.c ?? "#FFF2D0"} strokeWidth={26 * (1 - e) + 4} />}
         </g>
       </svg>
+      {ov && tr === "fade" && <AbsoluteFill style={{ background: `radial-gradient(ellipse 46% 80% at ${f1(-10 + 120 * u)}% 40%, rgba(255,196,120,0.75), rgba(255,130,60,0.25) 45%, rgba(255,120,60,0) 75%)`, opacity: Math.sin(Math.PI * u) * 0.75, mixBlendMode: "screen" }} />}
       {ov && (tr === "flash" || tr === "dark") && <AbsoluteFill style={{ background: tr === "dark" ? "#000" : c.c ?? "#FFF6E0", opacity: Math.pow(1 - u, 1.6) * 0.92 }} />}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(${o.vin ?? "0,0,0"},0) 52%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.6 : 0.62}) 100%)`, opacity: c.v ?? 1 }} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.5 : 0.42}) 0%, rgba(${o.vin ?? "0,0,0"},${o.vin ? 0.3 : 0.18}) 24%, rgba(${o.vin ?? "0,0,0"},0) 38%)`, opacity: c.sh ?? 1 }} />
