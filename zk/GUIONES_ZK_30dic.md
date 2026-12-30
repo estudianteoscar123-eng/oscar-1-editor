@@ -1,76 +1,70 @@
-# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v1, en filtros. Meta de cada uno: 55 % visto y 85 en el s 5.
-Pruebas x10 en `zk/IDEAS_X10_30dic.md`. Publicar separados por horas.
+# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v3, tras dos vueltas de filtros. Los dinosaurios (Behemot) se guardan hasta el 12 ene.: ZK42 del 12 dic. contó lo mismo. Meta de cada uno: 55 % visto y 85 en el s 5.
+Pruebas x10 en `zk/IDEAS_X10_30dic.md`. Publicar separados por horas. Citas de Job 40 con la numeración de las Biblias modernas.
 
 ## 1. ADÁN · título: ¿Qué fue lo primero que vio Adán?
-Portada: "Solo había uno"
-Toma 0–5 s: 0 dos manos de luz gigantes dan los últimos toques a un hombre de barro acostado, cara enorme de frente · 1 los dedos le marcan los párpados · 2 un viento de luz le entra por la nariz · 3 el barro se AGRIETA y sale piel viva debajo · 4 los ojos se abren de golpe · 5 en el ojo se refleja una luz inmensa que no deja ver qué es.
+Portada: "No fue a Eva"
+Toma 0–5 s: 0 una cara enorme de barro, de frente, ojos cerrados · 1 una grieta de luz la cruza · 2 el barro SALTA en pedazos y debajo hay piel viva · 3 los ojos se abren de golpe · 4 la pupila se encoge por una luz · 5 la luz crece hasta llenar el cuadro. Las manos de luz salen solo en "agarró tierra" (Job 10:8: "tus manos me formaron"); nunca cuerpo ni cara de Dios.
 ¿Qué fue lo primero que vio el primer hombre?
 No fue a Eva. Ella todavía no existía. [Gn 2:18,22]
 No fue el jardín. Ahí lo pusieron después. [Gn 2:8,15]
 Tampoco los animales. Se los llevaron después. [Gn 2:19]
-Entonces, ¿a quién tenía enfrente?
-Mira cómo empezó.
-El sol, Dios lo hizo hablando. El mar, hablando. Decía una palabra, y aparecía. [Gn 1:9-16]
-Pero con el hombre hizo algo diferente: agarró tierra, y lo formó. [Gn 2:7]
-Las manos. La boca. Los ojos.
+Entonces, ¿qué tenía enfrente?
+Para hacer el sol, Dios solo habló. Dijo una palabra, y apareció. [Gn 1:14-16]
+Pero al hombre no. Agarró tierra y le dio forma, como quien hace un muñeco de barro. [Gn 2:7]
+La boca. La nariz. Los ojos.
 Y ahí estaba. Completo. Pero no se movía.
-Así que Dios le sopló en la nariz. [Gn 2:7]
+Así que Dios le sopló en la nariz. Y el hombre empezó a vivir. [Gn 2:7]
 Haz la prueba: para soplarle a alguien en la nariz, ¿qué tan cerca tienes que estar?
-Y el hombre abrió los ojos.
-No había nadie más. Solo había uno.
-El sol lo hizo de lejos, con su voz. A nosotros nos hizo de cerca.
+Pues así de cerca estaba Dios.
+¿Qué vio? La Biblia no lo cuenta. Pero piénsalo: no había nadie más.
+Para hacer el sol, le bastó hablar.
+Para hacernos a nosotros, se acercó.
 
 ## 2. EL PERDÓN · título: ¿Dios perdonaría al diablo?
-Portada: "¿Y si le pide perdón?"
-Toma 0–5 s: 0 el diablo enorme, de frente, con cadenas de humo; una luz inmensa delante de él · 1 la luz se acerca · 2 él da un paso atrás · 3 una rodilla se DOBLA y cae al suelo, que se parte · 4 abre la boca, como si fuera a pedir algo · 5 aprieta los dientes y levanta la cara.
-Dios perdonó a un asesino. ¿Perdonaría también al diablo? [2 S 12:9,13]
-¿Y si le pide perdón?
-Piénsalo. A un ladrón lo perdonó el mismo día que murió. [Lc 23:42-43]
-A Pedro, que dijo tres veces que no lo conocía, también. [Lc 22:61; Jn 21:15-17]
-Entonces, ¿por qué al diablo no?
-Porque hay algo que el ladrón hizo, y el diablo no.
+Portada: "¿a él por qué no?"
+Toma 0–5 s: 0 el diablo enorme, de frente, con una corona negra, en un puente de piedra roja · 1 baja la cabeza · 2 dobla una rodilla · 3 la corona CAE y se astilla · 4 abre la boca, como si fuera a pedir algo · 5 agarra la corona de un zarpazo, se la pone y levanta la cara. Sin luz que baja ni suelo que se parte.
+¿Qué pasaría si el diablo le pide perdón a Dios?
+Dios ya perdonó a un hombre que mató a otro. [2 S 12:9,13]
+Perdonó a un ladrón, justo antes de morir. [Lc 23:42-43]
+Y a un amigo que dijo tres veces: "No lo conozco". [Lc 22:57-61; Jn 21:15-17]
+Entonces, ¿a él por qué no?
+¿Será que nunca tuvo a Dios enfrente? Sí lo tuvo. [Job 1:6]
 En la Biblia, el diablo habla con Dios. Le discute. Hasta le pide permiso para hacer daño. [Job 1:9-12; Lc 22:31]
-¿Y sabes cuántas veces le pide perdón?
-Ninguna. Ni una sola.
-¿Y si un día lo hiciera? La Biblia no cuenta eso.
-Lo que sí dice es por quién vino Jesús. No vino por los ángeles. Vino por la gente. [He 2:16]
-O sea, no vino por él. Vino por ti.
-El diablo estuvo delante de Dios, y nunca pidió perdón. [Job 1:6]
-Tú todavía puedes.
+¿Y sabes cuántas veces, en toda la Biblia, le pide perdón?
+Ninguna. Ni una sola vez.
+¿Y si un día lo hiciera? La Biblia ya cuenta su final, y ahí no hay perdón. Pierde para siempre. [Ap 20:10]
+En cambio aquel ladrón, a punto de morir, solo dijo: "Acuérdate de mí". [Lc 23:42]
+Y con eso le alcanzó. [Lc 23:43]
 
-## 3. LA BESTIA · título: ¿Los dinosaurios salen en la Biblia?
-Portada: "¿Era un dinosaurio?"
-Toma 0–5 s: 0 un ojo de reptil enorme ocupa la pantalla; un hombre pequeño delante · 1 el ojo parpadea y lo mira · 2 la bestia levanta la cabeza sobre los árboles · 3 la cola, del tamaño de un árbol, ARRASA un bosque de un golpe · 4 los troncos vuelan hacia la cámara · 5 su pata cae y tiembla el suelo.
-Si la Biblia es verdad, ¿dónde están los dinosaurios?
-La palabra no sale ni una vez.
-Pero espera. Esa palabra se inventó hace menos de doscientos años. La Biblia es mucho más vieja.
-Entonces no busques la palabra. Busca al animal.
-Come pasto, como un buey. [Job 40:15]
-Suena a vaca, ¿verdad? Pero sigue.
-Sus huesos son como tubos de metal. [Job 40:18]
-Y mueve la cola como un cedro. O sea, como un árbol gigante. [Job 40:17]
-¿Qué animal de hoy tiene una cola así?
-Un río entero se le viene encima, y ni se asusta. [Job 40:23]
-¿Era un dinosaurio? Unos dicen que sí. Otros, que era un hipopótamo. La Biblia solo le dice Behemot.
-Pero lo mejor es quién lo está contando: Dios. [Job 40:6,15]
-Se lo enseñó a un hombre que lo había perdido todo, y le preguntaba por qué. [Job 1:13-19; 7:20]
-Dios no le explicó nada. Le enseñó a la bestia, y le dijo: "La hice yo. Igual que a ti." [Job 40:15]
-Si él puede con eso, puede con lo tuyo.
+## 3. EL UNIVERSO · título: ¿Por qué Dios hizo el universo tan grande?
+Portada: "¿Para qué tanto?"
+Toma 0–5 s: 0 la Tierra enorme, cerca, girando · 1 el Sol ENTRA por detrás y la deja como una canica · 2 una estrella gigante empuja al Sol y lo deja como otra canica · 3 todo se aleja de golpe: millones de estrellas · 4 el montón entero queda flotando sobre una mano de luz · 5 un dedo toca una sola estrella, y se enciende. Solo la mano, sin cuerpo.
+¿Por qué Dios hizo el universo tan grande, si nosotros vivimos en un puntito?
+Mira qué tan puntito. Dentro del Sol cabe un millón de Tierras.
+Y hay estrellas donde caben millones de soles.
+Entonces, ¿para qué tanto?
+Un rey llamado David se hizo esa misma pregunta, mirando el cielo de noche: "¿Quién soy yo, para que te acuerdes de mí?" [Sal 8:3-4]
+Y la Biblia dice que el cielo está contando algo: qué tan grande es el que lo hizo. [Sal 19:1]
+Tan grande, que sabe cuántas estrellas hay. Y a cada una le puso nombre. [Sal 147:4]
+Pero casi nadie lee lo que dice justo antes.
+Una línea antes de las estrellas, dice que Dios cura a los que tienen el corazón roto. [Sal 147:3]
+En ese orden. Primero el corazón. Después, las estrellas.
+O sea, no lo hizo tan grande para que te sintieras chiquito.
+El que cuenta las estrellas, también cuenta tus lágrimas. [Sal 56:8]
 
-## 4. EL GIGANTE · título: El ángel más grande de la Biblia
-Portada: "un pie en el mar"
-Toma 0–5 s: 0 un barco pequeño en el mar; el agua empieza a hervir · 1 una pierna de fuego del ancho de una montaña BAJA del cielo · 2 pisa el mar y levanta una ola enorme · 3 la otra pierna cae en la tierra y la parte · 4 la cámara sube y sube por el cuerpo · 5 entre las nubes, una cara como el sol te mira.
-¿Cuál es el ángel más grande de la Biblia?
-Hay uno que venció a un ejército entero, él solo. No es ese. [2 R 19:35]
-Hay otro que se paró entre el cielo y la tierra, con una espada. Tampoco. [1 Cr 21:16]
-Este baja envuelto en una nube. [Ap 10:1]
-Su cara brilla como el sol. Lleva un arcoíris en la cabeza. Y sus piernas son de fuego.
-Pone un pie en el mar. Y el otro, en la tierra. [Ap 10:2]
-¿Cuánto mide? La Biblia no lo dice. Pero cuando grita, suena como un león. Y le contestan siete truenos. [Ap 10:3]
-Juan los oyó, y quiso escribir lo que dijeron. Pero una voz le gritó: "No lo escribas." [Ap 10:4]
-Hasta hoy, nadie lo sabe.
-Entonces el gigante levanta la mano.
-¿Va a pegar? No. Va a prometer algo. [Ap 10:5-6]
-¿Y sabes por quién lo promete? Por alguien más grande que él: el que hizo el mar que está pisando. [Ap 10:6]
-Así de grande es Dios.
-Que hasta el más grande, para hablar de él, mira hacia arriba.
+## 4. EL GIGANTE · título: ¿Hay alguien más grande que este ángel?
+Portada: "No lo escribas"
+Toma 0–5 s: 0 un hombre pequeño en la orilla, de noche; el cielo se pone naranja · 1 una pierna como columna de fuego BAJA entre las nubes · 2 el pie derecho pisa el mar, que estalla en vapor · 3 el izquierdo cae en la playa y la arena sale volando hacia la cámara · 4 la cámara sube por el cuerpo · 5 una cara como el sol te mira, con un arcoíris encima. Lleva un librito abierto en la mano. Sin barco ni ola gigante.
+Este ángel pisa el mar y la tierra. ¿Hay alguien más grande? [Ap 10:2]
+Mira cómo es. Baja del cielo envuelto en una nube. [Ap 10:1]
+Su cara brilla como el sol. Encima lleva un arcoíris. Y sus piernas son como columnas de fuego. [Ap 10:1]
+Y entonces grita. Como un león. [Ap 10:3]
+Y suenan siete truenos. Pero no era ruido: estaban diciendo algo. [Ap 10:3]
+Un hombre llamado Juan los entendió, y quiso escribirlo.
+Pero una voz del cielo le dijo: "No lo escribas". [Ap 10:4]
+Hasta hoy, es un secreto.
+Y ahora el ángel levanta la mano. ¿Va a pegar? [Ap 10:5]
+No. Viene a dar un aviso: "Ya no hay que esperar más". [Ap 10:6]
+Y lo promete por alguien mucho más grande: el que hizo el mar que está pisando. [Ap 10:6]
+Un pie en el mar. Otro en la tierra. Y él solo es el mensajero.
+Imagínate al que lo mandó.
