@@ -66,3 +66,9 @@ Puerta 3 y 4 (29 dic.): los 4 fallaron en capturas por manos de "tubos", primer 
 - El cuadro 1 ya tiene al protagonista, aunque solo sea su pie.
 - Lágrima: siempre de perfil, saliendo del ojo.
 - Dos luces redondas en el cielo confunden: el sol abajo y pequeño, la luz de Dios junto a la persona.
+
+## Puerta 4 del 30 dic.
+- El fundido del final al inicio NUNCA mezcla a Jesús con el diablo ni deja la última frase sobre otro personaje: se termina en luz.
+- Revisar siempre el ÚLTIMO cuadro exacto de cada video: un parche soltaba su último cuadro (arreglado en monta.sh).
+- Al fundir un rostro en otro, el primero se apaga del todo (el león salía con 4 ojos).
+- Mano levantada = derecha: de frente, el pulgar queda a la derecha de la pantalla.
