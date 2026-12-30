@@ -129,3 +129,12 @@ Mi opinión, no una medida. Guion / 50 de 100.
 | Por qué no lo ha destruido | NO | NO | la pregunta sí; la respuesta (trigo, hierba mala, paciencia) no |
 | Dios se durmiera | SÍ, con una línea floja ("retirara su aliento") | SÍ, justo | "si se duerme, todo se cae" lo repite un niño |
 Orden que espero: diablo de verdad, dormir, no destruido, no puede. Falla mía: el 5-50 estaba en las notas desde el estudio de Víctor y no era puerta.
+
+## 30 dic. 08:15 UTC · Primeros números de los 4 del 29 dic. (9 h; publicados en 3 minutos)
+| Video | Vistas | s 5 | % visto | Compartidos |
+|---|---|---|---|---|
+| Dios se durmiera | 4.557 | 77 | 44 | 6 |
+| Lo que Dios no puede | 3.940 | 82 | 49 | 13 |
+| Diablo de verdad | 3.226 | 87 | 53 | 6 |
+| No lo ha destruido | 2.901 | 79 | 46 | 7 |
+Ya superan casi todo lo del 28 dic. a las 19 h (773 a 2.949). Diablo de verdad tiene la mejor retención (ganadores: s 5 ≈80, visto ≈57). Se juzgan a las 72 h. Los del 28 dic. a las 30 h: 5.027, 3.768, 3.328, 840.
