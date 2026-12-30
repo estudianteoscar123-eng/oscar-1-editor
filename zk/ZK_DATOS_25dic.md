@@ -138,3 +138,16 @@ Orden que espero: diablo de verdad, dormir, no destruido, no puede. Falla mía: 
 | Diablo de verdad | 3.226 | 87 | 53 | 6 |
 | No lo ha destruido | 2.901 | 79 | 46 | 7 |
 Ya superan casi todo lo del 28 dic. a las 19 h (773 a 2.949). Diablo de verdad tiene la mejor retención (ganadores: s 5 ≈80, visto ≈57). Se juzgan a las 72 h. Los del 28 dic. a las 30 h: 5.027, 3.768, 3.328, 840.
+
+# 30 dic., 16:23 UTC · Lo que separa a los que pegan (42 reels con más de 60 h)
+**29 dic. (18 h):** Diablo de verdad 18.068 (s 5 87, visto 54) · Dormir 9.407 (78, 51) · No puede 7.298 (82, 50) · No destruido 6.406 (81, 51). A las 9 h diablo era tercero con 3.226: no juzgar antes de 72 h. Mi orden previo acertó los 2 primeros; los 2 últimos, al revés. Seguidores 19.088.
+**28 dic. (39 h):** 7.834 · 5.144 · 3.368 · 859.
+| % visto promedio | Videos | Más de 50 mil |
+|---|---|---|
+| 55 o más | 11 | 7 |
+| 50 a 55 | 12 | 5 |
+| menos de 50 | 19 | **0** |
+Relación con las vistas (orden): % visto 0,70 · s 5 0,52 · s 12 0,46 · s 30 0,44 · s 3 0,43 · duración −0,20 · compartidos por vista −0,18. Es relación, no causa probada.
+**Familias (clasificadas por mí tras ver resultados):** verlo de verdad, con un ser que TODOS conocen (Dios, Jesús, Lucifer): Cara 335 mil, Lucifer 176, Jesús hoy 97, comer 61, quién ha visto 30 = 5 de 5 sobre 30 mil; con seres poco conocidos: serafín 38, querubines 1. Reto o "el más…": nadie puede vencer 1,29 M, más poderoso 83 mil, más grande 65; caen Leviatán repetido 5 y 6 dedos 2.
+Objeto o suceso sigue en 0 de 6: por eso salen las hormigas pese a su x107 en YouTube (los números propios mandan).
+**Decisión para el 30 dic. (pendiente de aprobación):** 1 primer hombre → "¿Qué fue lo primero que vio Adán?" · 2 ¿Dios perdonaría al diablo? · 3 ¿dónde están los dinosaurios? · 4 ¿Cuál es el ángel más grande de la Biblia? (Ap 10; guion del 23 dic. nunca publicado; TikTok 23 dic.: "ángel más grande/poderoso" mediana 146 mil, mejor 4,97 M).

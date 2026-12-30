@@ -58,4 +58,8 @@ La skill guía cómo pensar, no qué copiar. En cada tanda: cierres distintos, m
 - 28 dic.: quitar la pregunta hablada por un golpe visual hundió los 4. El golpe va DENTRO de la pregunta.
 - 29 dic.: 3 de 4 guiones bien escritos no pasaban el niño de 5. Primero simple, después bonito.
 
+- 30 dic. (42 reels): por debajo de 50 % visto, 0 de 19 pasó de 50 mil; con 55 % o más, 7 de 11. **Meta fija de cada guion: 55 % visto y 85 en el s 5.** Se corta toda línea que no abra o empuje la duda.
+- 30 dic.: "verlo de verdad" con Dios, Jesús o Lucifer, 5 de 5 sobre 30 mil; reto o "el más…" también gana; seres desconocidos, objetos y sucesos, no.
+- 30 dic.: a las 9 h el orden engaña (el que iba tercero acabó primero a las 18 h). Juzgar a las 72 h.
+
 Fuera de aquí, solo para marca y dinero: `marca-negocio`.
