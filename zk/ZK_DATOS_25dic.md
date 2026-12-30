@@ -151,3 +151,12 @@ Relación con las vistas (orden): % visto 0,70 · s 5 0,52 · s 12 0,46 · s 30 
 **Familias (clasificadas por mí tras ver resultados):** verlo de verdad, con un ser que TODOS conocen (Dios, Jesús, Lucifer): Cara 335 mil, Lucifer 176, Jesús hoy 97, comer 61, quién ha visto 30 = 5 de 5 sobre 30 mil; con seres poco conocidos: serafín 38, querubines 1. Reto o "el más…": nadie puede vencer 1,29 M, más poderoso 83 mil, más grande 65; caen Leviatán repetido 5 y 6 dedos 2.
 Objeto o suceso sigue en 0 de 6: por eso salen las hormigas pese a su x107 en YouTube (los números propios mandan).
 **Decisión para el 30 dic. (pendiente de aprobación):** 1 primer hombre → "¿Qué fue lo primero que vio Adán?" · 2 ¿Dios perdonaría al diablo? · 3 ¿dónde están los dinosaurios? · 4 ¿Cuál es el ángel más grande de la Biblia? (Ap 10; guion del 23 dic. nunca publicado; TikTok 23 dic.: "ángel más grande/poderoso" mediana 146 mil, mejor 4,97 M).
+
+## Nota 5-50 de los 4 del 30 dic. (escrita ANTES de publicar, para medir mi criterio)
+| Video | Niño de 5 | 50 de 100 | Mi orden | Riesgo |
+|---|---|---|---|---|
+| ¿Dios perdonaría al diablo? | sí | sí | 1 | dura 41 s: corto, debe terminarse más |
+| ¿Hay alguien más grande que este ángel? | sí | sí | 2 | el aviso "no habrá más espera" es lo menos simple |
+| ¿Qué fue lo primero que vio Adán? | sí | sí | 3 | la Biblia no lo dice: puede sentirse sin respuesta |
+| ¿Por qué Dios hizo el universo tan grande? | sí | sí | 4 | el protagonista es un lugar, familia que rinde menos |
+Se juzga a las 72 h. Meta de cada uno: 55 % visto y 85 en el s 5.

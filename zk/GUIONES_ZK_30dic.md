@@ -1,4 +1,4 @@
-# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v4 FINAL, PENDIENTE de aprobación. Los dinosaurios (Behemot) se guardan hasta el 12 ene.: ZK42 del 12 dic. contó lo mismo. Meta de cada uno: 55 % visto y 85 en el s 5.
+# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v4 FINAL, APROBADOS por el usuario el 30 dic.. Los dinosaurios (Behemot) se guardan hasta el 12 ene.: ZK42 del 12 dic. contó lo mismo. Meta de cada uno: 55 % visto y 85 en el s 5.
 Pruebas x10 en `zk/IDEAS_X10_30dic.md`. Publicar separados por horas. Citas de Job 40 con la numeración de las Biblias modernas.
 
 ## 1. ADÁN · título: ¿Qué fue lo primero que vio Adán?

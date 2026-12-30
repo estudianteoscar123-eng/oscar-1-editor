@@ -56,3 +56,13 @@ Medias: 19 dura 61,7 s (contar 2 s de margen al escribir: tope ≈158 palabras),
 # 29 dic. · torneo y guiones
 Torneo a ciegas con 2 espectadores de perfil opuesto + Víctor: coincidieron en las 3 primeras. Antes de proponerle una idea al usuario, buscar el RELATO en los guiones (dos de las que le propuse ya estaban contadas). Los cuentos de parábola largos sacan a la gente: una frase y volver a la pregunta. Dios nunca se apaga ni falla en imagen: se rompen las cosas, no la luz.
 Puerta 3 y 4 (29 dic.): los 4 fallaron en capturas por manos de "tubos", primer plano repetido (pasto negro), figuras tapadas y raíces del mismo color que el fondo. Reglas nuevas: manos = `Palma` (un solo contorno); nunca un primer plano genérico; el protagonista sigue en pantalla hasta el s 5 aunque la voz cambie de frase; una mano nunca se ve cortada; rayos que tocan un cuerpo parecen lanzas. Pedido fijo del usuario: acción ya en marcha, 3 planos, material visible, cámara viva, luz que cuenta la hora.
+
+## Puerta 3 del 30 dic. (ninguno pasó a la primera)
+- Un gesto que es el golpe del inicio (arrodillarse) se dibuja como POSTURA completa de tres cuartos, no como una pieza pegada al cuerpo.
+- Lo que cae tiene que caer en el suelo y a un lado; lo que se agarra va pegado a la mano.
+- Nadie se arrodilla mirando al diablo: el perdonado mira a la luz y le da la espalda.
+- Cuerpo entero = revisar dónde pisa. Pie derecho en el mar, izquierdo en la tierra (Ap 10:2), mano derecha arriba.
+- Dedos: afinan y terminan redondos, sin tapas. Pies: empeine y punta hacia afuera.
+- El cuadro 1 ya tiene al protagonista, aunque solo sea su pie.
+- Lágrima: siempre de perfil, saliendo del ojo.
+- Dos luces redondas en el cielo confunden: el sol abajo y pequeño, la luz de Dios junto a la persona.
