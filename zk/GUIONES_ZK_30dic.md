@@ -1,4 +1,4 @@
-# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v3, tras dos vueltas de filtros. Los dinosaurios (Behemot) se guardan hasta el 12 ene.: ZK42 del 12 dic. contó lo mismo. Meta de cada uno: 55 % visto y 85 en el s 5.
+# ZK 30 dic. — 4 guiones (dibujo, 45–60 s). v4 FINAL, PENDIENTE de aprobación. Los dinosaurios (Behemot) se guardan hasta el 12 ene.: ZK42 del 12 dic. contó lo mismo. Meta de cada uno: 55 % visto y 85 en el s 5.
 Pruebas x10 en `zk/IDEAS_X10_30dic.md`. Publicar separados por horas. Citas de Job 40 con la numeración de las Biblias modernas.
 
 ## 1. ADÁN · título: ¿Qué fue lo primero que vio Adán?
@@ -16,7 +16,7 @@ Y ahí estaba. Completo. Pero no se movía.
 Así que Dios le sopló en la nariz. Y el hombre empezó a vivir. [Gn 2:7]
 Haz la prueba: para soplarle a alguien en la nariz, ¿qué tan cerca tienes que estar?
 Pues así de cerca estaba Dios.
-¿Qué vio? La Biblia no lo cuenta. Pero piénsalo: no había nadie más.
+¿Qué vio? La Biblia no lo cuenta. Pero piénsalo: ¿quién más estaba ahí?
 Para hacer el sol, le bastó hablar.
 Para hacernos a nosotros, se acercó.
 
@@ -33,8 +33,8 @@ En la Biblia, el diablo habla con Dios. Le discute. Hasta le pide permiso para h
 ¿Y sabes cuántas veces, en toda la Biblia, le pide perdón?
 Ninguna. Ni una sola vez.
 ¿Y si un día lo hiciera? La Biblia ya cuenta su final, y ahí no hay perdón. Pierde para siempre. [Ap 20:10]
-En cambio aquel ladrón, a punto de morir, solo dijo: "Acuérdate de mí". [Lc 23:42]
-Y con eso le alcanzó. [Lc 23:43]
+En cambio aquel ladrón aceptó su culpa, y dijo: "Acuérdate de mí". [Lc 23:42]
+Y Jesús le dijo que sí. [Lc 23:43]
 
 ## 3. EL UNIVERSO · título: ¿Por qué Dios hizo el universo tan grande?
 Portada: "¿Para qué tanto?"
@@ -43,14 +43,14 @@ Toma 0–5 s: 0 la Tierra enorme, cerca, girando · 1 el Sol ENTRA por detrás y
 Mira qué tan puntito. Dentro del Sol cabe un millón de Tierras.
 Y hay estrellas donde caben millones de soles.
 Entonces, ¿para qué tanto?
-Un rey llamado David se hizo esa misma pregunta, mirando el cielo de noche: "¿Quién soy yo, para que te acuerdes de mí?" [Sal 8:3-4]
+Un rey llamado David miró el cielo de noche, y le preguntó a Dios: "¿Qué es el hombre, para que te acuerdes de él?" [Sal 8:3-4]
 Y la Biblia dice que el cielo está contando algo: qué tan grande es el que lo hizo. [Sal 19:1]
 Tan grande, que sabe cuántas estrellas hay. Y a cada una le puso nombre. [Sal 147:4]
 Pero casi nadie lee lo que dice justo antes.
 Una línea antes de las estrellas, dice que Dios cura a los que tienen el corazón roto. [Sal 147:3]
 En ese orden. Primero el corazón. Después, las estrellas.
 O sea, no lo hizo tan grande para que te sintieras chiquito.
-El que cuenta las estrellas, también cuenta tus lágrimas. [Sal 56:8]
+El que cuenta las estrellas, también guarda tus lágrimas. [Sal 56:8]
 
 ## 4. EL GIGANTE · título: ¿Hay alguien más grande que este ángel?
 Portada: "No lo escribas"
@@ -64,7 +64,7 @@ Un hombre llamado Juan los entendió, y quiso escribirlo.
 Pero una voz del cielo le dijo: "No lo escribas". [Ap 10:4]
 Hasta hoy, es un secreto.
 Y ahora el ángel levanta la mano. ¿Va a pegar? [Ap 10:5]
-No. Viene a dar un aviso: "Ya no hay que esperar más". [Ap 10:6]
+No. Viene a dar un aviso: "Ya no habrá más espera". [Ap 10:6]
 Y lo promete por alguien mucho más grande: el que hizo el mar que está pisando. [Ap 10:6]
 Un pie en el mar. Otro en la tierra. Y él solo es el mensajero.
 Imagínate al que lo mandó.
