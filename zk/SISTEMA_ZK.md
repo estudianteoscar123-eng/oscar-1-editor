@@ -60,3 +60,5 @@ Escala por video, sin sumar: 100 mil regular · 1 millón bien · 10 millones ex
 Ninguna prueba garantiza vistas: las tres se comparan con lo que pasa de verdad y se corrigen cada 2 semanas.
 
 **Puerta del hook (regla 74):** cada guion entregado lleva escritas su emoción (una palabra) y su brecha (la pregunta abierta). Sin las dos no avanza al paso 4.
+
+**Puerta Víctor completo (regla 75):** la lista de 12 está en la skill `cerebro-viral`. Cada guion lleva además `La verían porque:`, `Ganchos probados:` (4, separados por |), `Caída:` y `Para compartir:`; sin eso `revisa_guion.py` da ROJO.

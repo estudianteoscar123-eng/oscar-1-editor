@@ -32,3 +32,6 @@ segundo o línea exacta · qué se ve o se oye · por qué hace que alguien se v
 ## Cierre
 VEREDICTO: PASA (ninguna GRAVE) o NO PASA. Una frase: el cambio que más subiría este video. Y una línea con lo mejor que tiene, para no dañarlo al corregir.
 No prometas vistas: no se pueden predecir antes de publicar.
+
+## De las 12 de Víctor (regla 75), te tocan la 10 y la 11
+En capturas y video final lee «Víctor completo: las 12» en `.claude/skills/cerebro-viral/SKILL.md` y contesta SÍ o NO a la 10 y la 11, con el segundo exacto que lo prueba. Un NO es falla GRAVE.

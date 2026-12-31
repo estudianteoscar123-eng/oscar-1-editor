@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # revisa_guion.py zk/GUIONES_ZK_XXdic.md -> semáforo antes de pedir la voz: duración, citas, títulos y parecido con los guiones anteriores
 import re,sys,glob,os
-NOTAS=('Portada:','Toma','Continúa a:','Emoción:','Brecha:','Segundo gancho:')
+NOTAS=('Portada:','Toma','Continúa a:','Emoción:','Brecha:','Segundo gancho:','La verían porque:','Ganchos probados:','Caída:','Para compartir:')
 R=os.path.dirname(os.path.abspath(__file__))+'/../../zk/'; F=sys.argv[1]
 nz=lambda t: re.sub(r'[^a-záéíóúñü0-9 ]','',re.sub(r'\[[^\]]*\]','',t).lower()).split()
 def lee(p):
@@ -24,6 +24,14 @@ for g in A:
     if not 1<=len(nz(nota('Emoción')))<=2: X.append('falta «Emoción:» en UNA palabra')
     if '?' not in nota('Brecha'): X.append('falta «Brecha:» escrita como pregunta concreta')
     if len(nz(nota('Segundo gancho')))<4: X.append('falta «Segundo gancho:» (qué se abre entre el s 5 y el 10)')
+    # regla 75 (Víctor completo): lo que se puede comprobar solo
+    for k,n in (('La verían porque',5),('Caída',4),('Para compartir',4)):
+        if len(nz(nota(k)))<n: X.append(f'falta «{k}:»')
+    if nota('Ganchos probados').count('|')<3: X.append('falta «Ganchos probados:» (4 versiones separadas por |)')
+    t=' '.join(g['w'])
+    if re.search(r'\b(y luego|y después|y entonces)\b',t): print('AVISO ',g['id'],'dice «y luego / y después / y entonces»: mejor «pero» o «por eso» (no bloquea: el Ángel gigante, el mejor del 30 dic., lo usa)')
+    if re.match(r'(si eres (cristian|creyente|católic)|para (los|todos los) (cristian|creyente))',t): X.append('el gancho filtra gente')
+    if not re.search(r'\b(pero|por eso|hasta que|sin embargo)\b',t): X.append('ningún «pero / por eso»: historia plana')
     if '?' not in g['tit']: X.append('título sin pregunta')
     if set(nz(g['tit']))==set(nz(g['L'][0])): X.append('título = primera frase')
     for v in V:

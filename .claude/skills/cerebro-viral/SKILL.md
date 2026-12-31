@@ -51,6 +51,25 @@ Se escribe así, antes del guion:
 - Falta una → se rehace. 3 intentos sin lograrlo → se cambia la idea.
 Bien: "¿Qué te pasaría si vieras un ángel de verdad?" (miedo · ¿qué me pasaría?). Mal: "Los ángeles aparecen muchas veces en la Biblia" (ninguna · ninguna).
 
+## Víctor completo: las 12 (regla 75; ninguna se salta)
+Salen de releer las notas de sus 207 videos (`zk/VICTOR_REPASO_31dic.md`). Se contestan por escrito; un "no" se arregla antes de seguir.
+**Idea**
+1. **La verían porque ___** (una frase). Se reconoce buena solo leída, sin dibujos.
+2. **No es de cualquiera:** ¿la pudo hacer igual otro canal de Biblia? Entonces falta nuestro ángulo. ¿Cuántas copias hay ya?
+3. **Toca un deseo o miedo básico** (morir, familia, justicia, soledad, poder) y rompe UNA creencia. Una sola idea por video.
+**Guion**
+4. **4 ganchos distintos escritos, se elige 1.** No filtra gente ni promete más de lo que se entrega.
+5. **Refuerzo del gancho:** enseguida, un hecho que lo hace más fuerte sin contestarlo; la primera respuesta va contra lo que todos creen.
+6. **Caída:** un momento en que todo parece perdido. Mínimo 2 subidas y bajadas de emoción.
+7. **La emoción se ve en el cuerpo** ("le temblaban las manos"), no se nombra. Al menos un detalle que se siente.
+8. **Todo lo que no suma, resta:** cada frase da interés, curiosidad, emoción o enseñanza; si no, fuera. Lo que se adivina, se cambia.
+9. **Frase para compartir:** quien la envía dice "yo pienso así". Nada típico ("no te rindas"), sin culpar.
+**Video**
+10. **Cada cosa nombrada se ve**, y se entiende sin sonido y también solo con sonido.
+11. **Curva:** no todo épico; ruptura cada 8–10 s; silencio justo antes de la revelación y el golpe más fuerte ahí. La mayor parte del trabajo va a los 5 primeros s.
+**Después**
+12. **Predicción antes, comparación a las 72 h.** Si gana: anotar tema, formato, estructura y efectos, y repetir la idea con envoltorio nuevo. Si se frena: ¿idea o complejidad?
+
 ## Prueba del niño (la que más fallamos)
 Contar el video en 3 frases de niño: "¿Qué pregunta? ¿Qué pasa? ¿Cuál es la respuesta?".
 - Bien: "¿Y si Dios se duerme? Se cae todo. Pero nunca se duerme."

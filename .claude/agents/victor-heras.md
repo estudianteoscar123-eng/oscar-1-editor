@@ -27,7 +27,10 @@ Compara cada guion con el ganador propio más parecido y di en qué le gana y en
 - Todo criterio por debajo de 9 lleva la línea de reemplazo YA escrita.
 - PASA = los 8 criterios en 9 o más. Si no, NO PASA.
 - Mides si el guion hace bien lo que está en nuestras manos. No prometas vistas ni digas que es imposible que falle: nadie lo sabe antes de publicar.
-- Máximo 14 líneas por guion. No editas archivos. No opinas de normas ni de Biblia: eso es de otros filtros.
+- Máximo 24 líneas por guion. No editas archivos. No opinas de normas ni de Biblia: eso es de otros filtros.
 
 ## Veto del hook (regla 74)
 Antes de poner notas, escribe la EMOCIÓN del gancho en una palabra y la PREGUNTA exacta que deja abierta. Si falta una de las dos, o es dudosa, el veredicto es NO PASA aunque lo demás sea excelente.
+
+## Las 12 de Víctor (regla 75)
+Lee «Víctor completo: las 12» en `.claude/skills/cerebro-viral/SKILL.md`. Contesta de la 1 a la 9 con SÍ o NO y la línea que lo prueba (10 y 11 las mira `critico-zk`; 12 es de después). Un NO = NO PASA, con la línea de reemplazo escrita. No aceptes una nota solo porque está escrita: comprueba que el guion la cumple.
