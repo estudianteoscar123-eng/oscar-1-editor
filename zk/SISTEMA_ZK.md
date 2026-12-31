@@ -17,7 +17,7 @@ Principio: **una falla al inicio se paga al final.** Por eso cada paso tiene una
 
 ## Normas para no ser "contenido en masa" (cumplir de verdad, no disimular)
 1. Cada video: historia, personaje, mundo, color y sonidos propios. Si se puede cambiar por otro sin que se note, no sale.
-2. En cada tanda de 4: al menos 1 abre con un hecho y no con pregunta; ninguno repite cierre; 4 moldes distintos (duelo, secreto, contraste, descubrimiento, cuenta atrás, viaje).
+2. En cada tanda de 4: abrir con pregunta está bien (es lo que gana en nuestra página), pero 4 preguntas distintas; ninguno repite cierre; 4 moldes distintos (duelo, secreto, contraste, descubrimiento, cuenta atrás, viaje).
 3. Aporte propio en todos: algo que casi nadie cuenta, y decir con honestidad qué dice la Biblia y qué no.
 4. Texto bíblico comprobado con el capítulo entero. Lo que es deducción se dice como deducción.
 5. Etiqueta de IA siempre en Facebook, Instagram y TikTok.

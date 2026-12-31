@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # revisa_guion.py zk/GUIONES_ZK_XXdic.md -> semáforo antes de pedir la voz: duración, citas, títulos y parecido con los guiones anteriores
 import re,sys,glob,os
+NOTAS=('Portada:','Toma','Continúa a:','Emoción:','Brecha:','Segundo gancho:')
 R=os.path.dirname(os.path.abspath(__file__))+'/../../zk/'; F=sys.argv[1]
 nz=lambda t: re.sub(r'[^a-záéíóúñü0-9 ]','',re.sub(r'\[[^\]]*\]','',t).lower()).split()
 def lee(p):
     s=re.split(r'\n# En reserva',open(p).read())[0]; O=[]
     for b in s.split('\n## ')[1:]:
-        L=[l for l in b.split('\n')[1:] if l.strip() and not l.startswith(('Portada:','Toma'))]
+        L=[l for l in b.split('\n')[1:] if l.strip() and not l.startswith(NOTAS)]
         m=re.search(r't[íi]tulo: *(.*)',b.split('\n')[0])
         if m and len(L)>4: O.append(dict(id=b.split('·')[0].strip(),tit=m.group(1).strip(),L=L,w=nz(' '.join(L)),raw=b))
     return O
@@ -18,6 +19,11 @@ for g in A:
     X=[]; s=len(g['w'])/2.8
     if not 45<=s<=60: X.append(f'dura ≈{s:.0f} s (45–60)')
     if len(re.findall(r'\[[^\]]*\d+:\d+',g['raw']))<3: X.append('menos de 3 citas comprobables')
+    # regla 74 (hook): se escriben y no pueden quedar vagas
+    nota=lambda k:(re.search(r'^'+k+r': *(.+)$',g['raw'],re.M) or [0,''])[1].strip()
+    if not 1<=len(nz(nota('Emoción')))<=2: X.append('falta «Emoción:» en UNA palabra')
+    if '?' not in nota('Brecha'): X.append('falta «Brecha:» escrita como pregunta concreta')
+    if len(nz(nota('Segundo gancho')))<4: X.append('falta «Segundo gancho:» (qué se abre entre el s 5 y el 10)')
     if '?' not in g['tit']: X.append('título sin pregunta')
     if set(nz(g['tit']))==set(nz(g['L'][0])): X.append('título = primera frase')
     for v in V:
@@ -28,5 +34,5 @@ for g in A:
     mal+=bool(X); print('ROJO ' if X else 'VERDE',g['id'],f'≈{s:.0f} s',*['\n      - '+x for x in X])
 q=sum(g['L'][0].strip().endswith('?') for g in A); b=sum(g['L'][-1].strip().endswith((':','?')) for g in A)
 print(f'tanda: {q} de {len(A)} abren con pregunta; {b} de {len(A)} cierran empalmando con dos puntos o pregunta'); 
-if q==len(A): print('ROJO  toda la tanda abre igual: al menos 1 de 4 debe abrir con un hecho'); mal+=1
+if q==len(A): print('AVISO  las 4 abren con pregunta: es lo que gana en nuestra página, pero que ninguna pregunta se parezca a otra')
 sys.exit(1 if mal else 0)

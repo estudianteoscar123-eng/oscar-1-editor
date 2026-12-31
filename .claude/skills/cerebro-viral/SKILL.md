@@ -46,6 +46,8 @@ Se escribe así, antes del guion:
 - **Brecha:** la pregunta exacta que le queda en la cabeza. Prueba: ¿puede responderla sola sin ver el video? Si puede, no hay brecha. Si no entiende de qué se habla, tampoco: es confusión.
 - Las dos en los primeros 3 s, y también en la IMAGEN sin sonido.
 - La brecha se cierra después del 60 %; entre s 5 y s 10 se entrega una parte del premio (ahí se nos va la gente).
+- **Segundo gancho** (Víctor: "abrir otro melón"): entre s 5 y s 10, tras el primer pedazo de respuesta, se abre OTRA pregunta. Es la fuga que más nos cuesta.
+- Las 3 van escritas en cada guion como `Emoción:`, `Brecha:` y `Segundo gancho:`; `revisa_guion.py` da ROJO si falta alguna.
 - Falta una → se rehace. 3 intentos sin lograrlo → se cambia la idea.
 Bien: "¿Qué te pasaría si vieras un ángel de verdad?" (miedo · ¿qué me pasaría?). Mal: "Los ángeles aparecen muchas veces en la Biblia" (ninguna · ninguna).
 
