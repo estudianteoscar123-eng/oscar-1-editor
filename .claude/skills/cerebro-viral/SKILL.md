@@ -30,6 +30,8 @@ Ya resuelto:
 | 9. Revisión | filtros y crítico; nota 5-50 escrita ANTES de publicar | `.claude/agents/`, `zk/SISTEMA_ZK.md` |
 | 10. Medir | s 5 y s 10 REALES (punto de la gráfica × duración ÷ 40), % visto, compartidos y vistas a 24 y 72 h; lo que pega se continúa; lo flojo no se insiste | abajo |
 
+**Facebook primero (regla 72):** paga Facebook. Una idea se prueba 1.º con nuestra página de Facebook, 2.º con otras páginas de Facebook, 3.º con YouTube o TikTok.
+
 ## Idea atípica: la regla del x10 (usuario, 29 dic.; obligatoria en la puerta 2c)
 Se mira el VIDEO contra el tamaño de su canal, nunca el tamaño del canal. Vale si cumple las 3:
 1. **Vistas ≥ 10 veces los seguidores** del canal (10 mil seguidores → 100 mil vistas o más).

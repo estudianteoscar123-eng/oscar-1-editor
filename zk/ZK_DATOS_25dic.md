@@ -183,3 +183,4 @@ Se juzga a las 72 h. Meta de cada uno: 55 % visto y 85 en el s 5.
 3. El ángel que le ganó al diablo — Miguel, Ap 12:7-9. Reto: nadie puede vencer 1,29 M. x10: Miguel 1,4 M ×131 (enemigo ajeno, vale a medias).
 4. ¿Qué hizo Dios cuando mataron a Jesús? — x10: 3,2 M ×50 · frases en la cruz 3,6 M ×157. Mt 27:45-54. Ojo: "La piedra" (25 dic., 2 mil) contó parte.
 Falta: 5-50 por escrito con guion, y los filtros.
+**Cambio por la regla 72 (Facebook primero):** la 4 solo tenía prueba de YouTube y su pariente en Facebook (La piedra) hizo 2 mil. Se cambia por **¿Cómo era Jesús de verdad?**: continúa "¿Cómo se ve Jesús hoy?" (98 mil en Facebook), familia "ver a un ser conocido". Is 53:2; Mt 26:48 (Judas tuvo que señalarlo); Jn 20:15. PENDIENTE de aprobación.
