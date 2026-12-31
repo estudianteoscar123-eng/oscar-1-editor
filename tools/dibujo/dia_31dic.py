@@ -8,5 +8,5 @@ UNA={'gloria','boca'}
 def retoca():
     import json; p='/home/user/oscar-1-editor/video-editor/public/z32/voz.json'; d=json.load(open(p)); S=d['subs']; i=next(k for k,q in enumerate(S) if q['l'][0].startswith('Temblaron'))
     if len(S[i]['l'])==1: return
-    y=next(q['s'] for q in d['w'] if q['w']=='y' and q['s']>S[i]['s']); a,b=S[i],S[i+1]; S[i]={**a,'e':y,'l':['Temblaron,']}; S[i+1]={**b,'s':y,'l':['y quedaron','como muertos.'],'z':a['z']}; json.dump(d,open(p,'w'),ensure_ascii=False)
+    y=next(q['s'] for q in d['w'] if q['w']=='y' and q['s']>S[i]['s']); a,b=S[i],S[i+1]; S[i]={**a,'e':y,'l':['Temblaron,']}; S[i+1]={**b,'s':y,'l':['y quedaron','como muertos.'],'z':a['z'],'t':[q['s'] for q in d['w'] if y-.01<q['s']<b['s']+.2]}; S[i]['t']=S[i]['t'][:1]; json.dump(d,open(p,'w'),ensure_ascii=False)
 if __name__=='__main__': retoca()
