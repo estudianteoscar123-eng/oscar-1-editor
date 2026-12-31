@@ -6,3 +6,5 @@
 - NO es clinicadelamor.com (Medellín). No usar nada de ahí.
 **Textos míos por confirmar con el negocio:** la descripción de cada servicio (incluye "en pareja" y "talleres"), que atienden esos 8 temas hoy y los 3 pasos para pedir cita.
 **Falta pedirles:** horario, valor, nombres y tarjeta profesional de los psicólogos, fotos, logo original, dominio.
+
+**Versiones:** `index.html` = versión 2, hilo de lana en 3D (se arma con `construir.sh` desde `src/`; usa three.js, MIT; letras Funnel Display y Figtree, licencia OFL). `version-1.html` = la plana, guardada.
