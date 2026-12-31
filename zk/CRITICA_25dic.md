@@ -82,3 +82,10 @@ Puerta 3 y 4 (29 dic.): los 4 fallaron en capturas por manos de "tubos", primer 
 - Fuego en los ojos: dentro del ojo y corto; ni bigotes, ni pestañas, ni cuernos.
 - Cuando el protagonista ya salió, no se le quita de pantalla en los 5 primeros segundos.
 - Revisar los CIERRES tanto como los inicios: fallaron los cuatro.
+
+## Puerta 4 del 31 dic.
+- Una mano que consuela va a la mejilla y sube desde abajo; sobre boca o mentón parece que tapa la boca.
+- Palabra roja nunca sobre naranja o rojo: ahí va en blanco.
+- Personaje verde nunca sobre pasto verde: el sujeto necesita otro color que su fondo.
+- Si se parte un subtítulo a mano, también hay que repartir sus tiempos (`t`), o la palabra sale tarde.
+- Un parche con color cambiado obliga a rehacer la toma entera: el tono salta en la unión.
