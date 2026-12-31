@@ -184,3 +184,5 @@ Se juzga a las 72 h. Meta de cada uno: 55 % visto y 85 en el s 5.
 4. ¿Qué hizo Dios cuando mataron a Jesús? — x10: 3,2 M ×50 · frases en la cruz 3,6 M ×157. Mt 27:45-54. Ojo: "La piedra" (25 dic., 2 mil) contó parte.
 Falta: 5-50 por escrito con guion, y los filtros.
 **Cambio por la regla 72 (Facebook primero):** la 4 solo tenía prueba de YouTube y su pariente en Facebook (La piedra) hizo 2 mil. Se cambia por **¿Cómo era Jesús de verdad?**: continúa "¿Cómo se ve Jesús hoy?" (98 mil en Facebook), familia "ver a un ser conocido". Is 53:2; Mt 26:48 (Judas tuvo que señalarlo); Jn 20:15. PENDIENTE de aprobación.
+
+**31 dic. · Los 100 reels de la página, desde agosto:** sobre 50 mil solo hay asombro ante un ser o un suceso enorme: Nadie puede vencer 1,30 M · Moisés 359 mil · "¿Por qué todo ángel dice no tengas miedo?" 292 mil · Lucifer 179 mil · Job 136 mil · cuántos ángeles 126 mil · Jesús hoy 98 mil · Noé 93 mil. Consuelo, alma, perdón personal o cielo familiar: 0,5 a 2 mil (ojo: casi todos son de cuando la página era más chica). Del 10 dic. para atrás, solo Noé pasó de 10 mil.
