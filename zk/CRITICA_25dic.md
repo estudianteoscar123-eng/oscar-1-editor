@@ -72,3 +72,13 @@ Puerta 3 y 4 (29 dic.): los 4 fallaron en capturas por manos de "tubos", primer 
 - Revisar siempre el ÚLTIMO cuadro exacto de cada video: un parche soltaba su último cuadro (arreglado en monta.sh).
 - Al fundir un rostro en otro, el primero se apaga del todo (el león salía con 4 ojos).
 - Mano levantada = derecha: de frente, el pulgar queda a la derecha de la pantalla.
+
+## Puerta 3 del 31 dic. (ninguno pasó a la primera)
+- Un personaje tiene LA MISMA cara de frente, de perfil y de lejos (barba, pelo, piel).
+- Gente caída: de lado, con piernas dobladas y brazo estirado; nunca un cuerpo de pie girado 90 grados.
+- "Hombres cualquiera" necesitan cara: ojos, barba y un rasgo distinto cada uno.
+- Mano que pide: palma arriba y desde SU manga; palma al frente significa "alto".
+- Secar una lágrima: una sola gota, una sola yema, sin tapar el ojo.
+- Fuego en los ojos: dentro del ojo y corto; ni bigotes, ni pestañas, ni cuernos.
+- Cuando el protagonista ya salió, no se le quita de pantalla en los 5 primeros segundos.
+- Revisar los CIERRES tanto como los inicios: fallaron los cuatro.

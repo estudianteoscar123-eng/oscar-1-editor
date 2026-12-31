@@ -186,3 +186,12 @@ Falta: 5-50 por escrito con guion, y los filtros.
 **Cambio por la regla 72 (Facebook primero):** la 4 solo tenía prueba de YouTube y su pariente en Facebook (La piedra) hizo 2 mil. Se cambia por **¿Cómo era Jesús de verdad?**: continúa "¿Cómo se ve Jesús hoy?" (98 mil en Facebook), familia "ver a un ser conocido". Is 53:2; Mt 26:48 (Judas tuvo que señalarlo); Jn 20:15. PENDIENTE de aprobación.
 
 **31 dic. · Los 100 reels de la página, desde agosto:** sobre 50 mil solo hay asombro ante un ser o un suceso enorme: Nadie puede vencer 1,30 M · Moisés 359 mil · "¿Por qué todo ángel dice no tengas miedo?" 292 mil · Lucifer 179 mil · Job 136 mil · cuántos ángeles 126 mil · Jesús hoy 98 mil · Noé 93 mil. Consuelo, alma, perdón personal o cielo familiar: 0,5 a 2 mil (ojo: casi todos son de cuando la página era más chica). Del 10 dic. para atrás, solo Noé pasó de 10 mil.
+
+## Nota 5-50 de los 4 del 31 dic. (escrita ANTES de publicar)
+| Video | Niño de 5 | 50 de 100 | Mi orden | Riesgo |
+|---|---|---|---|---|
+| ¿Qué te pasaría si vieras un ángel de verdad? | sí | sí | 1 | a la mitad cambia de tono (de susto a misterio) |
+| ¿Qué va a pasar el día que veas a Dios? | sí | sí | 2 | el final es de consuelo, familia que aquí rinde poco |
+| ¿Cómo va a volver Jesús? | sí | sí | 3 | tema muy visto |
+| ¿Qué tan grande es Dios? | sí | sí | 4 | no hay un cuerpo a quien mirar, solo luz |
+Metas en tiempo real: 5 s ≥ 90 · 10 s ≥ 80 · visto ≥ 57 %. Junto con los 4 del 30 dic. completan la prueba de 8.

@@ -1,4 +1,4 @@
-# ZK 31 dic. — 4 guiones (dibujo, 45–58 s). v3, tras DOS vueltas de los 4 filtros (Biblia, Normas, Víctor, dos espectadores a ciegas), arreglos aplicados. PENDIENTES de aprobación del usuario y voz.
+# ZK 31 dic. — 4 guiones (dibujo, 45–58 s). v3, tras DOS vueltas de los 4 filtros (Biblia, Normas, Víctor, dos espectadores a ciegas), arreglos aplicados. APROBADOS por el usuario el 31 dic.
 Regla 72: cada idea continúa algo que ya ganó en NUESTRA página de Facebook (revisados los 100 reels desde agosto). Metas en tiempo real: 5 s ≥ 90 · 10 s ≥ 80 · visto ≥ 57 %. Publicar separados por horas.
 
 ## 1. NO CABE · título: ¿Qué tan grande es Dios?
