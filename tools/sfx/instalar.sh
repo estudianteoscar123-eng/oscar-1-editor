@@ -21,3 +21,6 @@ cat > $T/real-sfx/config.json <<J
 J
 (cd $T/real-sfx && $T/sfxvenv/bin/python scripts/setup.py init --uisfx >/dev/null 2>&1 || true; $T/sfxvenv/bin/python scripts/build_index.py | tail -2)
 echo "kit de sonido listo"
+
+# Medidor de naturalidad de la voz (tools/voz/mide_voz.py)
+[ -d /home/user/tarepan/speechmos ] || git clone -q --depth 1 https://github.com/tarepan/speechmos /home/user/tarepan/speechmos || echo "aviso: sin medidor de voz"
