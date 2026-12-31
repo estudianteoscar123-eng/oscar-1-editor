@@ -12,3 +12,5 @@
 **Versión para vender (31 dic.):** botón propio y mensaje listo en cada sección (11 enlaces), mensaje guiado (tema, para quién, cuándo, nombre), sección de dudas, pasos junto al mensaje, menos bajada hasta el mensaje, textos para Google y clics medibles (`dataLayer`, `gtag`, `fbq` si existen).
 **También por confirmar:** respuestas de las dudas, que atienden en la mañana y en la tarde, y que quieren recibir citas por ese WhatsApp. Ley 1090 de 2006 art. 25: secreto profesional con excepciones (leyonline.co, resumen de búsqueda).
 **Para vender más, pedirles:** reseñas REALES con permiso, fotos del equipo y consultorio, valor o rango, código de Google o Meta. Nada de reseñas ni cupos inventados.
+
+**Gancho (31 dic.):** "Nadie te enseñó a querer." → "Por eso uno se enreda." → "¿Cuál es tu enredo?" → "Querer mejor también se aprende" → "Empieza a querer sin enredarte." Es texto mío: lo aprueba el negocio.
