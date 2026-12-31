@@ -8,3 +8,7 @@
 **Falta pedirles:** horario, valor, nombres y tarjeta profesional de los psicólogos, fotos, logo original, dominio.
 
 **Versiones:** `index.html` = la ELEGIDA por el usuario (cupido e hilo dibujado). `version-2-3d.html` = la de lana en 3D, rechazada; se arma con `construir.sh`.
+
+**Versión para vender (31 dic.):** botón propio y mensaje listo en cada sección (11 enlaces), mensaje guiado (tema, para quién, cuándo, nombre), sección de dudas, pasos junto al mensaje, menos bajada hasta el mensaje, textos para Google y clics medibles (`dataLayer`, `gtag`, `fbq` si existen).
+**También por confirmar:** respuestas de las dudas, que atienden en la mañana y en la tarde, y que quieren recibir citas por ese WhatsApp. Ley 1090 de 2006 art. 25: secreto profesional con excepciones (leyonline.co, resumen de búsqueda).
+**Para vender más, pedirles:** reseñas REALES con permiso, fotos del equipo y consultorio, valor o rango, código de Google o Meta. Nada de reseñas ni cupos inventados.
