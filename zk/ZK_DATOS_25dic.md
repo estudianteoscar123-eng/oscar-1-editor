@@ -160,3 +160,26 @@ Objeto o suceso sigue en 0 de 6: por eso salen las hormigas pese a su x107 en Yo
 | ¿Qué fue lo primero que vio Adán? | sí | sí | 3 | la Biblia no lo dice: puede sentirse sin respuesta |
 | ¿Por qué Dios hizo el universo tan grande? | sí | sí | 4 | el protagonista es un lugar, familia que rinde menos |
 Se juzga a las 72 h. Meta de cada uno: 55 % visto y 85 en el s 5.
+
+# 31 dic., 16:20 UTC · Subimos el piso, y un error de medición mío
+**ERROR CORREGIDO:** la gráfica de retención de Facebook NO va en segundos. En videos de más de 40 s son 40 partes iguales (comprobado en 100 reels de las dos páginas; duración contra el punto 2: −0,84). El "s 5" que usé hasta hoy era el s 6 en un video de 50 s y el s 9 en uno de 74 s. Lo escrito antes sobre s 3, s 5 y s 12 queda aproximado; el "% visto" sí estaba bien (tiempo medio ÷ duración). Segundo real = punto × duración ÷ 40.
+| Video | Horas | Vistas | 5 s | 10 s | mitad | % visto | Compartidos por mil |
+|---|---|---|---|---|---|---|---|
+| Ángel gigante | 22 | 30.637 | 89 | 72 | 58 | 58 | 1,9 |
+| Adán | 22 | 11.805 | 84 | 71 | 54 | 51 | 0,5 |
+| Diablo y perdón | 22 | 6.439 | 88 | 73 | 61 | 53 | 0,6 |
+| Universo | 22 | 5.211 | 89 | 75 | 65 | 55 | 1,5 |
+**29 dic. (41 h):** Diablo de verdad 42.529 · No destruido 27.224 · Dormir 26.137 · No puede 11.015 = 107 mil (a las 18 h eran 41 mil: ×2,6). **28 dic. (63 h):** soldados 19.321 (de 51 a 65 % visto: el % también cambia con el público) · 7.052 · 3.554 · 940. Mediana a ≈40 h: 28 dic. 4,3 mil → 29 dic. 26,7 mil. Seguidores 19.723 (+635 en 24 h).
+**Mi orden falló:** puse diablo 1.º y quedó 3.º; Adán 3.º y quedó 2.º. Acerté solo el último.
+**Tiempo real, 42 reels con más de 60 h (ganan >50 mil / pierden <10 mil):** 5 s 89/85 · **10 s 77/70** · 20 s 69/59 · 30 s 65/54 · % visto 57/43 · repeticiones por reproducción 0,45/0,33. % visto: 0 de 19 por debajo de 50; 4 de 11 entre 50 y 55; 6 de 12 desde 55. Duración: sin relación (−0,02).
+**Dónde se van:** del s 5 al s 10 se pierden 13 a 17 puntos en los 4 del 30 dic. Es cuando acaba la pregunta y empieza la descripción o la lista.
+**Familia "ver a un ser conocido":** 7 de 7 sobre 25 mil, 4 sobre 50 mil, mediana 71 mil (clasificada por mí después de ver resultados). Universo retuvo mejor que Adán y tuvo menos de la mitad de vistas: retener no basta si el tema no jala.
+**Tandas:** los 4 salen en 1–3 minutos y casi siempre uno se lleva la mayoría. No prueba que se estorben: hay que separarlos para saberlo.
+## Metas nuevas (tiempo real)
+5 s ≥ 90 · **10 s ≥ 80** (nadie de la última docena llegó; el mejor, 79) · % visto ≥ 57. Entre el s 5 y el s 10 va un SEGUNDO golpe que agranda la pregunta; prohibido empezar ahí una lista o descripción.
+## Propuesta para el 31 dic. (PENDIENTE de aprobación; YouTube sin cupo hasta las 08:00 UTC, pruebas de la búsqueda del 30 dic.)
+1. ¿Qué tan grande es Dios? — continúa al ganador ("Imagínate al que lo mandó"); familia "el más…". Sin prueba x10 directa. Sin repetir mano ni galaxia. (Is 40:12,22; 66:1; 1 R 8:27)
+2. ¿Vas a ver la cara de Dios en el cielo? — continúa Cara (359 mil). x10: cielo 1,0 M ×237 · 1,4 M ×98; ver a Dios 25,3 M ×228. (Éx 33:20; Ap 22:4)
+3. El ángel que le ganó al diablo — Miguel, Ap 12:7-9. Reto: nadie puede vencer 1,29 M. x10: Miguel 1,4 M ×131 (enemigo ajeno, vale a medias).
+4. ¿Qué hizo Dios cuando mataron a Jesús? — x10: 3,2 M ×50 · frases en la cruz 3,6 M ×157. Mt 27:45-54. Ojo: "La piedra" (25 dic., 2 mil) contó parte.
+Falta: 5-50 por escrito con guion, y los filtros.

@@ -28,7 +28,7 @@ Ya resuelto:
 | 7. Escenas | cada frase se ve; acción en marcha; cerca, medio y fondo; material visible; cámara viva con motivo; la luz cuenta la hora; un solo punto que mirar | `cine-visual`, `edicion-storytelling` |
 | 8. Sonido | golpe en su palabra; silencio antes del giro; voz siempre clara; final a la altura del inicio | `diseno-sonoro` |
 | 9. Revisión | filtros y crítico; nota 5-50 escrita ANTES de publicar | `.claude/agents/`, `zk/SISTEMA_ZK.md` |
-| 10. Medir | s 5, % visto, compartidos y vistas a 24 y 72 h; lo que pega se continúa; lo flojo no se insiste | abajo |
+| 10. Medir | s 5 y s 10 REALES (punto de la gráfica × duración ÷ 40), % visto, compartidos y vistas a 24 y 72 h; lo que pega se continúa; lo flojo no se insiste | abajo |
 
 ## Idea atípica: la regla del x10 (usuario, 29 dic.; obligatoria en la puerta 2c)
 Se mira el VIDEO contra el tamaño de su canal, nunca el tamaño del canal. Vale si cumple las 3:
@@ -61,5 +61,7 @@ La skill guía cómo pensar, no qué copiar. En cada tanda: cierres distintos, m
 - 30 dic. (42 reels): por debajo de 50 % visto, 0 de 19 pasó de 50 mil; con 55 % o más, 7 de 11. **Meta fija de cada guion: 55 % visto y 85 en el s 5.** Se corta toda línea que no abra o empuje la duda.
 - 30 dic.: "verlo de verdad" con Dios, Jesús o Lucifer, 5 de 5 sobre 30 mil; reto o "el más…" también gana; seres desconocidos, objetos y sucesos, no.
 - 30 dic.: a las 9 h el orden engaña (el que iba tercero acabó primero a las 18 h). Juzgar a las 72 h.
+- 31 dic.: la gráfica de Facebook son 40 partes del video, no segundos. **Metas en tiempo real: 5 s ≥ 90, 10 s ≥ 80, visto ≥ 57 %.** Entre el s 5 y el s 10 va un segundo golpe que agranda la pregunta, nunca una lista ni una descripción.
+- 31 dic.: "ver a un ser conocido" 7 de 7 sobre 25 mil. Universo retuvo bien y no despegó: primero que el tema jale, luego retener.
 
 Fuera de aquí, solo para marca y dinero: `marca-negocio`.

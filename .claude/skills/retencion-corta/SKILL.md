@@ -43,6 +43,7 @@ Comentar con otra cuenta fingiendo ser público, errores a propósito, pedir com
 - Nada de cita, fecha ni ambientación antes del s 15: en 5 de 6 la caída se acelera justo en esa frase. Primero lo impactante; la cita entra después.
 - Cierre ≤4 s: la reflexión pierde gente 2–4 veces más rápido que el cuerpo.
 - La curva de FB empieza en los que pasan 3 s; por persona pasan 62–72 %, no 45 %.
+- (31 dic.: los "s 5" de esta página son el punto 5 de 40 de la gráfica, no segundos; en un video de 60 s es el s 7,5. Ver `zk/ZK_DATOS_25dic.md`.)
 - **El segundo 5 separa a los 6 ganadores (85–94 %) de los 6 perdedores (79–83 %).** Los primeros 5 s son UNA sola toma: el mismo ser enorme, la pregunta que termina de caer en el s 4–5 y algo que cambia en él cada segundo. Nada de corte ni frase de relleno al 3. Metas: s 5 ≥ 88, s 12 ≥ 76, final ≥ 55.
 ## Datos propios de SL, 1.660 reels (25 dic.; detalle en zk/SL_DATOS_25dic.md)
 - **Semáforo:** se saltan <50 % Y comparten ≥2,5 % → 62 % pasó de 100 mil. Con salto >60 % casi ninguno. `python3 tools/medir/semaforo.py <salto> <compartidos>`. Es de SL: en ZK falta medirlo.
