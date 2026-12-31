@@ -40,6 +40,15 @@ Se mira el VIDEO contra el tamaño de su canal, nunca el tamaño del canal. Vale
 Suma: últimos 12 meses, en español, y que la misma idea haya pegado en 2 canales distintos. Un canal de 10 millones con 1–2 millones por video NO es prueba.
 Fuente gratis: API oficial de YouTube (vistas y suscriptores; cupo se renueva 08:00 UTC). Se guarda por idea: enlace, vistas, seguidores, veces, y POR QUÉ pegó en una frase. Se toma el porqué, nunca el video.
 
+## Puerta del hook: emoción + brecha (regla 74, inegociable)
+Se escribe así, antes del guion:
+- **Emoción:** UNA palabra. Prueba: ¿la siente la persona en el cuerpo o solo entiende el dato? Se siente cuando le toca a ella ("tú") o cuando ve a alguien en peligro, enorme o injusto.
+- **Brecha:** la pregunta exacta que le queda en la cabeza. Prueba: ¿puede responderla sola sin ver el video? Si puede, no hay brecha. Si no entiende de qué se habla, tampoco: es confusión.
+- Las dos en los primeros 3 s, y también en la IMAGEN sin sonido.
+- La brecha se cierra después del 60 %; entre s 5 y s 10 se entrega una parte del premio (ahí se nos va la gente).
+- Falta una → se rehace. 3 intentos sin lograrlo → se cambia la idea.
+Bien: "¿Qué te pasaría si vieras un ángel de verdad?" (miedo · ¿qué me pasaría?). Mal: "Los ángeles aparecen muchas veces en la Biblia" (ninguna · ninguna).
+
 ## Prueba del niño (la que más fallamos)
 Contar el video en 3 frases de niño: "¿Qué pregunta? ¿Qué pasa? ¿Cuál es la respuesta?".
 - Bien: "¿Y si Dios se duerme? Se cae todo. Pero nunca se duerme."

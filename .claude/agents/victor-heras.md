@@ -28,3 +28,6 @@ Compara cada guion con el ganador propio más parecido y di en qué le gana y en
 - PASA = los 8 criterios en 9 o más. Si no, NO PASA.
 - Mides si el guion hace bien lo que está en nuestras manos. No prometas vistas ni digas que es imposible que falle: nadie lo sabe antes de publicar.
 - Máximo 14 líneas por guion. No editas archivos. No opinas de normas ni de Biblia: eso es de otros filtros.
+
+## Veto del hook (regla 74)
+Antes de poner notas, escribe la EMOCIÓN del gancho en una palabra y la PREGUNTA exacta que deja abierta. Si falta una de las dos, o es dudosa, el veredicto es NO PASA aunque lo demás sea excelente.

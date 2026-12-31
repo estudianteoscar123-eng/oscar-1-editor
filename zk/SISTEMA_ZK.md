@@ -58,3 +58,5 @@ Fuente: Víctor, `zk/referente/notas/g08.md` y `g02.md`. Los dos SÍ, o no avanz
 3. **Ya funcionó afuera:** al menos 1 video corto en español de más de 1 millón con esa misma pregunta, y mejor si es de un canal pequeño.
 Escala por video, sin sumar: 100 mil regular · 1 millón bien · 10 millones excelente. Orden de importancia: idea → guion → escenas; si una falla, el video no sale.
 Ninguna prueba garantiza vistas: las tres se comparan con lo que pasa de verdad y se corrigen cada 2 semanas.
+
+**Puerta del hook (regla 74):** cada guion entregado lleva escritas su emoción (una palabra) y su brecha (la pregunta abierta). Sin las dos no avanza al paso 4.
