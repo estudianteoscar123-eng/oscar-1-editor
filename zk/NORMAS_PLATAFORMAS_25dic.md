@@ -26,3 +26,10 @@ Objetivo: cumplirlas de verdad, no esconderse de ellas. [O] = leído en página 
 - La IA no está prohibida; tampoco automatizar. Lo que se castiga es que un video se pueda cambiar por otro.
 - Revisan el canal entero (tema, más vistos, más nuevos, títulos, miniaturas). La revisión tarda ≈1 mes.
 Metricool [O]: la conexión con Claude sirve en cualquier plan; el gratis permite 20 publicaciones al mes (4 diarias = ≈120, hace falta un plan de pago). Facebook ya se puede programar desde la conexión actual, con la etiqueta de IA incluida.
+
+## Metricool: qué puedo hacer con la conexión (comprobado en su ficha técnica, 1 ene. 2027; sin usar todavía)
+- Sí: programar en Facebook, Instagram, TikTok y YouTube; texto con #; título (Facebook, TikTok, YouTube); etiquetas de YouTube; primer comentario; portada; hora; Reel de prueba; estadísticas.
+- Etiqueta de IA: Instagram `isAiGenerated`, TikTok `isAigc`, YouTube `isAiGeneratedContent`. **Facebook NO tiene ese campo** → Facebook se programa con la conexión actual (`is_ai_generated`), el resto con Metricool.
+- El video tiene que estar en un enlace público o en un Google Drive conectado a Metricool.
+- Portada aparte en TikTok: solo cuentas Business (la nuestra va dentro del video, no afecta).
+- Gratis: ≈20 publicaciones al mes y 1 marca. De pago: desde ≈20–25 USD al mes, 5 marcas (fuentes distintas; confirmar precio y tope antes de pagar).
