@@ -1,12 +1,8 @@
 import React from "react";
 import { registerRoot, Composition } from "remotion";
-import { ZD25 } from "./yt/ZD25";
-import { ZD26 } from "./yt/ZD26";
-import { ZD27 } from "./yt/ZD27";
-import { ZD28 } from "./yt/ZD28";
-import { ZD29 } from "./yt/ZD29";
-import { ZD30 } from "./yt/ZD30";
-import { ZD31 } from "./yt/ZD31";
-import { ZD32 } from "./yt/ZD32";
-const L: [string, any][] = [["ZD25", ZD25], ["ZD26", ZD26], ["ZD27", ZD27], ["ZD28", ZD28], ["ZD29", ZD29], ["ZD30", ZD30], ["ZD31", ZD31], ["ZD32", ZD32]];
+import { ZD33 } from "./yt/ZD33";
+import { ZD34 } from "./yt/ZD34";
+import { ZD35 } from "./yt/ZD35";
+import { ZD36 } from "./yt/ZD36";
+const L: [string, any][] = [["ZD33", ZD33], ["ZD34", ZD34], ["ZD35", ZD35], ["ZD36", ZD36]];
 registerRoot(() => <>{L.map(([n, z]) => <React.Fragment key={n}><Composition id={n} component={z.C} durationInFrames={z.total} fps={30} width={1080} height={1920} defaultProps={{ ats: z.ats }} /><Composition id={n + "L"} component={z.C} durationInFrames={z.total} fps={30} width={1080} height={420} defaultProps={{ ats: z.ats }} /></React.Fragment>)}</>);
