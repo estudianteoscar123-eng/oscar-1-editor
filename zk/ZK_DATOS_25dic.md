@@ -195,3 +195,23 @@ Falta: 5-50 por escrito con guion, y los filtros.
 | ¿Cómo va a volver Jesús? | sí | sí | 3 | tema muy visto |
 | ¿Qué tan grande es Dios? | sí | sí | 4 | no hay un cuerpo a quien mirar, solo luz |
 Metas en tiempo real: 5 s ≥ 90 · 10 s ≥ 80 · visto ≥ 57 %. Junto con los 4 del 30 dic. completan la prueba de 8.
+
+# 1 ene. 2027, 17:05 UTC · Informe (50 reels; seguidores 20.232, +509 en 25 h)
+| Video | Horas | Vistas | 5 s | 10 s | % visto | Compartidos |
+|---|---|---|---|---|---|---|
+| Si vieras un ángel de verdad | 23 | **31.935** | 88 | 77 | **60** | 56 |
+| Qué tan grande es Dios | 23 | 5.065 | 89 | 78 | 53 | 11 |
+| El día que veas a Dios | 23 | 4.535 | 80 | 67 | 41 | 15 |
+| Cómo va a volver Jesús | 23 | 2.380 | 86 | 72 | 53 | 10 |
+**30 dic. (47 h):** Ángel gigante 57.465 (30,6 mil a las 22 h) · Adán 25.176 · Universo 16.784 · Perdón 7.116. **29 dic. (66 h):** Diablo de verdad 57.914 · Dormir 36.200 · No destruido 32.284 · No puede 11.196 = 137,6 mil. **28 dic.:** soldados 24.693 · 7.930 · 3.660 · 980. Totales por día: 24 dic. 555 mil · 27 dic. 186 · 29 dic. 175 (con 31 dic. aún corriendo).
+**42 reels con más de 60 h, relación con las vistas:** % visto 0,68 · 10 s 0,59 · 30 s 0,51 · 5 s 0,39 · duración −0,03 · compartidos por mil −0,01. Es relación, no causa.
+**Familias (clasificadas por palabra del título):** ángel 12 videos, mediana 35,3 mil, 7 sobre 25 mil · diablo 8, 15,4 mil · Jesús 4, 14,2 mil · Dios 12, 7,2 mil · otros 14, 8,4 mil.
+**El patrón fino (clasificado por mí DESPUÉS de ver resultados):** UN SOLO ángel enorme, de frente, que le hace algo a una persona o a ti = 7 de 7 sobre 30 mil (Lucifer 183, más poderoso 91, una sola noche 91, el que dejó mudo 61, gigante 57, serafín 39, si vieras uno 32 en 23 h). Ángeles en grupo, ayudantes o sin cara = 1 de 7 (cuántos ángeles 129; caen séptimo 19, encadenados 11, 21 días 3, te cuidan 3, tercer día 2, querubines 1).
+**Mi predicción del 31 dic.:** acerté el 1.º (ángel); fallé los otros: trono 2.º quedó 3.º, vuelta 3.º quedó última, tamaño 4.º quedó 2.º. El trono: solo 41 % visto, se cae antes del s 10 (empieza con lugar y libros, no con un ser).
+**Una tanda, un ganador:** el mejor se lleva entre 33 y 73 % de las vistas del día. Los 4 siguen saliendo en 4 minutos.
+## Propuesta 1 ene. (PENDIENTE de aprobación; YouTube sin cupo, prueba principal Facebook propio)
+1. ¿Quién gana: un ángel o el diablo? — Ap 12:7-9; 20:1-3 (un ángel sin nombre lo encadena). Sigue a Lucifer 183, más poderoso 91, diablo de verdad 58, nadie puede vencer 1,3 M. Ojo: "La cadena" (24 dic., 1,2 mil) contó el final; cambiar arranque y escenas.
+2. ¿Quién viene por ti el día que te mueres? — Lc 16:22. x11 en YouTube (1,6 M) con casi la misma pregunta; muerte ×1,94. No prometer que a todos les pasa.
+3. ¿Qué te pasaría si tocaras a Dios? — Éx 19:12; 2 S 6:6-7; Mc 5:25-34; Jn 20:27. Sigue a Moisés 376 mil y al molde "¿qué te pasaría si…?" (32 mil en 23 h). Giro: la mujer que lo tocó no murió, se sanó.
+4. ¿Cómo se ve un demonio de verdad? — Ap 16:13-14 (como ranas). Sigue a Diablo de verdad 58 mil.
+Prueba de un solo cambio: los 4 con UN ser enorme de frente + una persona, ≈40 s, publicados con 3 h o más de diferencia.

@@ -95,5 +95,6 @@ La skill guía cómo pensar, no qué copiar. En cada tanda: cierres distintos, m
 - 30 dic.: a las 9 h el orden engaña (el que iba tercero acabó primero a las 18 h). Juzgar a las 72 h.
 - 31 dic.: la gráfica de Facebook son 40 partes del video, no segundos. **Metas en tiempo real: 5 s ≥ 90, 10 s ≥ 80, visto ≥ 57 %.** Entre el s 5 y el s 10 va un segundo golpe que agranda la pregunta, nunca una lista ni una descripción.
 - 31 dic.: "ver a un ser conocido" 7 de 7 sobre 25 mil. Universo retuvo bien y no despegó: primero que el tema jale, luego retener.
+- 1 ene.: **un solo ángel enorme, de frente, que le hace algo a una persona o a ti: 7 de 7 sobre 30 mil**; ángeles en grupo, ayudantes o sin cara, 1 de 7. "¿Qué te pasaría si…?" en 40 s llegó a 60 % visto. Empezar por un lugar u objeto (trono, libros) tumbó el visto a 41 %.
 
 Fuera de aquí, solo para marca y dinero: `marca-negocio`.
