@@ -34,3 +34,6 @@ Metricool [O]: la conexión con Claude sirve en cualquier plan; el gratis permit
 - Portada aparte en TikTok: solo cuentas Business (la nuestra va dentro del video, no afecta).
 - Gratis: ≈20 publicaciones al mes y 1 marca. De pago: desde ≈20–25 USD al mes, 5 marcas (fuentes distintas; confirmar precio y tope antes de pagar).
 - 1 ene. 2027: el usuario dice que conectó Facebook, Instagram, TikTok y YouTube de ZK, pero la marca que ve la conexión (blogId 9498243) responde "sin redes conectadas" (probado 2 veces). Formato de publicación por red: regla 79 de `CLAUDE.md`.
+- 1 ene. 2027, tras reconectar: **marca buena de ZK en Metricool = blogId 9498471** (label "Zk", zona America/Bogota): Facebook 110175085043097, Instagram `ozpc.7`, TikTok `ozpc7`, YouTube `UCR1xEZ64FIDGObOe4CSrrhw` (@Oscar-p5o8w). La 9498243 era de otra cuenta: no usar.
+- Facebook se publica por Composio (`FACEBOOK_PUBLISH_PAGE_REEL`, cuenta facebook_equip-grain, con `is_ai_generated`); IG, TikTok y YouTube por Metricool. El Instagram de Composio es el de SL: NUNCA usarlo para ZK.
+- Enlace del video para las redes: archivo en `entrega/` de la rama → raw.githubusercontent.com (el repositorio es público). Cada tanda pesa ≈260 MB: buscar otra vía para el día a día.
