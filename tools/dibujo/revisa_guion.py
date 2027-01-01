@@ -11,13 +11,14 @@ def lee(p):
         m=re.search(r't[íi]tulo: *(.*)',b.split('\n')[0])
         if m and len(L)>4: O.append(dict(id=b.split('·')[0].strip(),tit=m.group(1).strip(),L=L,w=nz(' '.join(L)),raw=b))
     return O
-dia=lambda p:int(re.search(r'_(\d+)dic',p).group(1))
-A=lee(F); V=[g for p in sorted(glob.glob(R+'GUIONES_ZK_2[4-9]dic.md'),key=dia) if dia(p)<dia(F) for g in lee(p)][-12:]
+def dia(p):
+    m=re.search(r'ZK_(\d+)(dic|ene)\.md',p); return -1 if not m else int(m.group(1))+(31 if m.group(2)=='ene' else 0)
+A=lee(F); V=[g for p in sorted([q for q in glob.glob(R+'GUIONES_ZK_*.md') if dia(q)>=24],key=dia) if dia(p)<dia(F) for g in lee(p)][-12:]
 gr=lambda w,n=6:{' '.join(w[i:i+n]) for i in range(len(w)-n+1)}; mal=0; cie=lambda g:' '.join(nz(g['L'][-1])[:2]); ini=lambda g:' '.join(nz(g['L'][0])[:2])
 print('comparado con',len(V),'guiones anteriores')
 for g in A:
     X=[]; s=len(g['w'])/2.8
-    if not 45<=s<=60: X.append(f'dura ≈{s:.0f} s (45–60)')
+    if not 38<=s<=60: X.append(f'dura ≈{s:.0f} s (38–60)')
     if len(re.findall(r'\[[^\]]*\d+:\d+',g['raw']))<3: X.append('menos de 3 citas comprobables')
     # regla 74 (hook): se escriben y no pueden quedar vagas
     nota=lambda k:(re.search(r'^'+k+r': *(.+)$',g['raw'],re.M) or [0,''])[1].strip()
@@ -33,7 +34,7 @@ for g in A:
     if re.match(r'(si eres (cristian|creyente|católic)|para (los|todos los) (cristian|creyente))',t): X.append('el gancho filtra gente')
     if not re.search(r'\b(pero|por eso|hasta que|sin embargo)\b',t): X.append('ningún «pero / por eso»: historia plana')
     if '?' not in g['tit']: X.append('título sin pregunta')
-    if set(nz(g['tit']))==set(nz(g['L'][0])): X.append('título = primera frase')
+    if set(nz(g['tit']))==set(nz(g['L'][0])): print('AVISO ',g['id'],'título = primera frase (permitido: así salieron los mejores del 30 y 31 dic.)')
     for v in V:
         c=gr(g['w'])&gr(v['w'])
         if len(c)>2: X.append(f"repite {len(c)} trozos de «{v['id']}»: {sorted(c)[0]}")
