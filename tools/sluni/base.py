@@ -3,7 +3,7 @@ import cv2,numpy as np,json,subprocess,sys,os,importlib
 from concurrent.futures import ThreadPoolExecutor
 D='/tmp/claude-0/s/180036947712/scratchpad/sl23/'; A=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,A)
 from edl import plan
-ESC=importlib.import_module(os.environ.get('ESC','escenas_22dic')).E
+_M=importlib.import_module(os.environ.get('ESC','escenas_22dic')); ESC=_M.E; ROJAS=getattr(_M,'ROJAS',{})
 def franjas(g):                                                          # quita franjas negras de arriba y abajo
     r=g.max(axis=(1,2)); r=cv2.GaussianBlur(g,(0,0),3).reshape(g.shape[0],-1).max(1); H=len(r); a=0
     while a<H*.16 and r[a]<22: a+=1
@@ -52,10 +52,10 @@ def comp(n,i,s,b,t,g):                                                   # encua
         o=np.clip((o*(1-d)+bl*d)*dk,0,255).astype(np.uint8)
     b_=cv2.GaussianBlur(o,(0,0),2.2); o=cv2.addWeighted(o,1.45,b_,-.45,0)
     return o
-VF=lambda c:f"format=rgb48le,lut3d=file={A}/../{c}:interp=tetrahedral,format=yuv444p16le,hqdn3d=1.5:1.5:3:3,format=rgb24"
-def filtro(a,b,c): subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',a,'-vf',VF(c),b],check=True)
+VF=lambda c,k=1:f"format=rgb48le,lut3d=file={A}/../{c}:interp=tetrahedral,format=yuv444p16le,hqdn3d=1.5:1.5:3:3,format=rgb24" if k==1 else f"format=yuv444p16le,hqdn3d=3:3:5:5,format=gbrp16le,split[a][b];[a]lut3d=file={A}/../{c}:interp=tetrahedral,format=gbrp16le[c];[c][b]blend=all_mode=normal:all_opacity={k},format=yuv420p,gradfun=1.6:20,format=rgb24"
+def filtro(a,b,c,k=1): subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',a,'-vf',VF(c,k),b],check=True)
 def save(n,t,o):
-    f=frame(n,t); cv2.imwrite(o+'.raw.png',f); filtro(o+'.raw.png',o,'sl_filtro_v3.cube' if ESC[n][shot(n,t)[0]][1]=='yo' else 'sl_filtro_v3_escenas.cube'); os.remove(o+'.raw.png')
+    f=frame(n,t); cv2.imwrite(o+'.raw.png',f); filtro(o+'.raw.png',o,'sl_filtro_v3.cube' if ESC[n][shot(n,t)[0]][1]=='yo' else 'sl_filtro_v3_escenas.cube',ROJAS.get(n,{}).get(shot(n,t)[0],1)); os.remove(o+'.raw.png')
 if __name__=='__main__':
     n=sys.argv[1]
     if sys.argv[2]=='hoja':

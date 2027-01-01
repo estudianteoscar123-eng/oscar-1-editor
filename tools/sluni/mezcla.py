@@ -2,7 +2,7 @@
 import sys,json,subprocess,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt
 from edl import plan,D
-from sonido_22dic import MUS,E
+import os,importlib; _m=importlib.import_module(os.environ.get('SON','sonido_22dic')); MUS,E=_m.MUS,_m.E
 n=sys.argv[1]; R=48000; S,W,T=plan(n); N=int(T*R); L='/home/user/oscar-1-editor/video-editor/public/sfx/openverse/'
 def rd(f,ch=2,af=None): return np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i',f]+(['-af',af] if af else [])+['-ac',str(ch),'-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,ch).astype(np.float64)
 db=lambda x:10**(x/20); rms=lambda x:np.sqrt((x**2).mean()+1e-12)
@@ -33,7 +33,10 @@ for t,a,m,lv,du in E[n]:
     else: s0=int(np.argmax(q>q.max()*.3)*h/2); x=x[s0:s0+d]; ini=int(t*R)
     x=x.copy(); z=np.array([rms(x[j:j+h]) for j in range(0,max(1,len(x)-h),h//2)]).max(); x*=db(lv)/max(z,1e-5); k=min(len(x)//3,int((.004 if m=='p' else .25)*R)); x[:k]*=np.linspace(0,1,k)[:,None]; k=min(len(x)//2,int(.45*du*R)); x[-k:]*=(np.linspace(1,0,k)**1.6)[:,None]
     x=fil(x,28,'high'); sfx[ini:ini+len(x)]+=x[:len(sfx)-ini]; inf.append((a,round(ini/R,2)))
-sfx=sfx[:N]; av=np.clip(e/db(-26),0,1); sfx=sfx*(1-.5*av); sfx=sfx-.4*av*sosfiltfilt(butter(2,[900,4500],'band',fs=R,output='sos'),sfx,axis=0)
+if hasattr(_m,'ENT') and n in _m.ENT:                                   # riser + boom afinados con la cancion, justo en el titulo
+    import entrada as en; te,dr,ton,bpm,lr,lb=_m.ENT[n]; rs=en.riser(R,(ins+voc),int((te)*R),dr,ton,bpm); i=int(te*R)-len(rs); rs*=db(lr)/max(rms(rs[-R//2:]),1e-5); sfx[i:i+len(rs)]+=rs
+    bo=en.boom(R,ton); bo*=db(lb)/rms(bo[:R//5]); i=int(te*R); sfx[i:i+len(bo)]+=bo[:len(sfx)-i]
+sfx=sfx[:N]; av=np.clip(e/db(-26),0,1); dv=getattr(_m,'DUCK',.5); sfx=sfx*(1-dv*av); sfx=sfx-(.4 if dv<=.5 else .6)*av*sosfiltfilt(butter(2,[900,4500],'band',fs=R,output='sos'),sfx,axis=0)
 for nm,x in (('voz',voz),('mus',mus),('sfx',sfx)): np.save(D+f'st_{n}_{nm}.npy',x.astype(np.float32))
 mx=voz+mus+sfx; f=int(.03*R); mx[-f:]*=np.linspace(1,0,f)[:,None]
 p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','-c:a','pcm_f32le',D+f'mix_{n}_pre.wav'],stdin=subprocess.PIPE); p.communicate(mx.astype(np.float32).tobytes())

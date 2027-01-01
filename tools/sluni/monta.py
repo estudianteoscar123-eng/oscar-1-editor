@@ -30,7 +30,7 @@ for q,(i,a,b,f,ti,v) in enumerate(P):
     if not yo:
         z=np.max(X[::max(1,len(X)//6)],0); r=franjas(z); c0=(H-r.shape[0])//2; c1=c0+r.shape[0]; luz(n,i,X[int(len(X)*.35)][c0:c1])
     lut='sl_filtro_v3.cube' if yo else 'sl_filtro_v3_escenas.cube'
-    w=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-vf',VF(lut)+',format=yuv420p','-c:v','libx264','-crf','10','-preset','veryfast','-g','30','-threads','1','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',o+'.t.mp4'],stdin=subprocess.PIPE)
+    w=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-vf',VF(lut,base.ROJAS.get(n,{}).get(i,1))+',format=yuv420p','-c:v','libx264','-crf','10','-preset','veryfast','-g','30','-threads','1','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',o+'.t.mp4'],stdin=subprocess.PIPE)
     b_=S[i+1][0] if i+1<len(S) else T
     for m,g in enumerate(X): w.stdin.write(base.comp(n,i,S[i],b_,(a+m)/30,g[c0:c1]).tobytes())
     w.stdin.close(); assert w.wait()==0; os.rename(o+'.t.mp4',o); print(q,f,b-a,flush=True)

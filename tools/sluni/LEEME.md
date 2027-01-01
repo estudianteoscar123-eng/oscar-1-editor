@@ -5,3 +5,7 @@
 Música: `../mdx.py` + modelo UVR-MDX-NET-Inst_HQ_3 separa al cantante; bajo la voz suena solo el instrumental ahogado y en la pausa entra la canción completa con el coro justo en el título.
 Tiempo real 23 dic.: ver `zk/GUIONES_SL_22dic_FINAL.md`.
 Filtro: cámara `sl_filtro_v3.cube`; escenas `sl_filtro_v3_escenas.cube` (misma luz, sin volver verde lo amarillo). Fuentes en el Drive del usuario; copia temporal en scratchpad/sl23.
+## 1 ene. 2027 (Asta): uso con varios videos
+`ESC=escenas_FECHA SUBS=subs_FECHA SON=sonido_FECHA` eligen los archivos del día. `ROJAS` en escenas: tomas muy rojas se mezclan con el original (el filtro las volvía cafés). `GOLPE` en SLUni: empujones de cámara del inicio.
+`entrada.py`: riser musical (la propia canción al revés + cuerdas en su tonalidad, a tempo) + boom afinado, justo en el nombre; la cantante entra con el golpe. `ENT` y `MUS` en el archivo de sonido. `DUCK`: cuánto bajan los efectos bajo la voz.
+Guts: voz ya cortada en `edl.py` (56,8 s); canción: Eyes Without a Face. Faltan tomas de Berserk sin marca.

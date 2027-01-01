@@ -1,5 +1,5 @@
 """Busca cortes que no estan en el plan (tomas coladas) y cuadros negros en el fondo montado."""
-import cv2,numpy as np,sys; from escenas_22dic import E; from edl import D
+import cv2,numpy as np,sys; from base_esc import E; from edl import D
 n=sys.argv[1]; c=cv2.VideoCapture(D+f'pub/uni/{n}/base.mp4'); p=None;i=0;cut=[];osc=0; P=[]
 while True:
     o,f=c.read()

@@ -56,11 +56,14 @@ def bloques(n):
                 items.append(dict(t=round(ti,2),txt=t,k=k,a=a,x=round(x),y=round(y+(h-z[k])*(.78 if h>120 else .5)),size=round(z[k],1))); x+=ancho(t,k,z[k])+.24*z['s']
             y+=h*(.88 if h>120 else 1.0)
         X.append(dict(s=round(b['s']-.02,2),e=round(e,2),lug=b['lug'],items=items))
-    from escenas_22dic import E
+    from base_esc import E
     for x in X:                                                          # la palabra gigante muere con su toma
         if any(i['k']=='g' for i in x['items']): x['e']=min([x['e']]+[c[0]-.01 for c in E[n] if c[0]>x['s']+.3])
+    if n=='asta':
+        for x in X:                                                      # nada escrito encima del nombre
+            if x['s']<m.TIT[n][0]<x['e']: x['e']=round(m.TIT[n][0]-.12,2)
     return X
 if __name__=='__main__':
-    from escenas_22dic import E
+    from base_esc import E
     for n in m.S:
         d=dict(blocks=bloques(n),title=list(m.TIT[n])+[[round(min(620,985/ancho(p,'g',1))) for p in m.TIT[n][2].split()]] if ' ' not in m.TIT[n][2] else list(m.TIT[n])+[[430,330]],total=plan(n)[2],cuts=[[s[0],s[1]] for s in E[n]]); json.dump(d,open(f'{V}/src/sl/uni_{n}.json','w'),ensure_ascii=False); print(n,len(d['blocks']),'bloques')

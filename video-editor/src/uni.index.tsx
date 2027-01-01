@@ -6,5 +6,6 @@ registerRoot(() => (
   <>
     <Composition id="UniCiclope" component={SLUni} durationInFrames={1822} fps={30} width={1080} height={1920} defaultProps={{ v: "ciclope", fijo: false }} />
     <Composition id="UniAllMight" component={SLUni} durationInFrames={1936} fps={30} width={1080} height={1920} defaultProps={{ v: "allmight", fijo: false }} />
+    <Composition id="UniAsta" component={SLUni} durationInFrames={1652} fps={30} width={1080} height={1920} defaultProps={{ v: "asta", fijo: false }} />
   </>
 ));
