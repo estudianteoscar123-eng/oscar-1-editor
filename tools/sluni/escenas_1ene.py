@@ -12,5 +12,5 @@ E={'asta':[
  (37.45,'yo',0,.5,.5,1.0,1.04,1),(39.2,T,65.55,.66,.66,1.0,1.14,1.5),(41.45,T,69.2,.68,.66,1.0,1.10,2.0),(43.4,T,43.9,.50,.50,.62,.72,2.0),
  (44.66,'yo',0,.5,.5,1.0,1.08,1),(48.0,T,34.4,.42,.42,1.0,1.08,2.3),(49.0,'yo',0,.5,.5,1.06,1.11,1),
  (51.98,T,51.0,.46,.50,.74,.84,1.15)]}
-# tomas muy rojas: el filtro las volvia cafes; se mezcla con el original para que sigan siendo rojas
-ROJAS={'asta':{0:.35,1:.35,15:.4,20:.35,21:.35}}
+# filtro: el mismo de la camara, version anime (usuario, 1 ene.)
+ROJAS={}

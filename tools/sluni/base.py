@@ -55,7 +55,7 @@ def comp(n,i,s,b,t,g):                                                   # encua
 VF=lambda c,k=1:f"format=rgb48le,lut3d=file={A}/../{c}:interp=tetrahedral,format=yuv444p16le,hqdn3d=1.5:1.5:3:3,format=rgb24" if k==1 else f"format=yuv444p16le,hqdn3d=3:3:5:5,format=gbrp16le,split[a][b];[a]lut3d=file={A}/../{c}:interp=tetrahedral,format=gbrp16le[c];[c][b]blend=all_mode=normal:all_opacity={k},format=yuv420p,gradfun=1.6:20,format=rgb24"
 def filtro(a,b,c,k=1): subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',a,'-vf',VF(c,k),b],check=True)
 def save(n,t,o):
-    f=frame(n,t); cv2.imwrite(o+'.raw.png',f); filtro(o+'.raw.png',o,'sl_filtro_v3.cube' if ESC[n][shot(n,t)[0]][1]=='yo' else 'sl_filtro_v3_escenas.cube',ROJAS.get(n,{}).get(shot(n,t)[0],1)); os.remove(o+'.raw.png')
+    f=frame(n,t); cv2.imwrite(o+'.raw.png',f); filtro(o+'.raw.png',o,'sl_filtro_v3.cube' if ESC[n][shot(n,t)[0]][1]=='yo' else 'sl_filtro_v3_anime.cube',ROJAS.get(n,{}).get(shot(n,t)[0],1)); os.remove(o+'.raw.png')
 if __name__=='__main__':
     n=sys.argv[1]
     if sys.argv[2]=='hoja':

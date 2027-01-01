@@ -59,7 +59,7 @@ def bloques(n):
     from base_esc import E
     for x in X:                                                          # la palabra gigante muere con su toma
         if any(i['k']=='g' for i in x['items']): x['e']=min([x['e']]+[c[0]-.01 for c in E[n] if c[0]>x['s']+.3])
-    if n=='asta':
+    if n in('asta','guts'):
         for x in X:                                                      # nada escrito encima del nombre
             if x['s']<m.TIT[n][0]<x['e']: x['e']=round(m.TIT[n][0]-.12,2)
     return X

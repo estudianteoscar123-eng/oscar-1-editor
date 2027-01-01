@@ -4,6 +4,7 @@ import { loadFont } from "@remotion/fonts";
 import ciclope from "./uni_ciclope.json";
 import allmight from "./uni_allmight.json";
 import asta from "./uni_asta.json";
+import guts from "./uni_guts.json";
 
 // SL "universo" (23 dic.): preset aprobado + palabra gigante DETRAS del personaje + transicion propia de cada heroe
 // (rayo rojo para Ciclope, rafaga dorada para All Might). El fondo ya llega montado y con el filtro (tools/sluni/base.py).
@@ -15,11 +16,11 @@ Promise.all([
 ]).then(() => continueRender(lf));
 const FPS = 30;
 type It = { t: number; txt: string; k: string; a: string; x: number; y: number; size: any; anchor?: string };
-const D: Record<string, any> = { ciclope, allmight, asta };
-const AC: Record<string, { c: string; g: string }> = { ciclope: { c: "#E0101A", g: "232,16,26" }, allmight: { c: "#FFC21C", g: "255,176,20" }, asta: { c: "#F0142A", g: "245,18,44" } };
-const RAYO: Record<string, number[]> = { ciclope: [4.07, 6.78, 10.7, 23.65, 35.7, 44.2, 51.5, 56.35], allmight: [2.88, 5.63, 16.3, 18.4, 26.95, 38.7, 44.7, 58.75], asta: [8.72, 13.12, 21.8, 28.3, 36.6, 39.2, 51.98] };
+const D: Record<string, any> = { ciclope, allmight, asta, guts };
+const AC: Record<string, { c: string; g: string }> = { ciclope: { c: "#E0101A", g: "232,16,26" }, allmight: { c: "#FFC21C", g: "255,176,20" }, asta: { c: "#F0142A", g: "245,18,44" }, guts: { c: "#FF4A16", g: "255,84,20" } };
+const RAYO: Record<string, number[]> = { ciclope: [4.07, 6.78, 10.7, 23.65, 35.7, 44.2, 51.5, 56.35], allmight: [2.88, 5.63, 16.3, 18.4, 26.95, 38.7, 44.7, 58.75], asta: [8.72, 13.12, 21.8, 28.3, 36.6, 39.2, 51.98], guts: [7.45, 15.1, 21.95, 30.1, 40.5, 47.6, 55.7] };
 // golpes de camara en el corte (empujon + destello de 4 cuadros): el arranque va a golpes para que nadie se vaya
-const GOLPE: Record<string, number[]> = { asta: [0, 1.27, 2.3, 3.3, 8.72, 13.12, 21.8, 25.05, 28.3, 29.45, 30.56, 36.6, 39.2, 41.45, 51.98] };
+const GOLPE: Record<string, number[]> = { asta: [0, 1.27, 2.3, 3.3, 8.72, 13.12, 21.8, 25.05, 28.3, 29.45, 30.56, 36.6, 39.2, 41.45, 51.98], guts: [0, 1.15, 2.05, 3.2, 4.25, 7.45, 16.6, 19.5, 29.1, 30.1, 40.5, 47.6, 55.7] };
 const cl = (v: number) => Math.min(1, Math.max(0, v)); const ease = (v: number) => 1 - Math.pow(1 - cl(v), 3);
 const an = (a: string, f: number) => {
   if (a === "grow") { const p = ease(f / 5); return { tr: `scale(${0.3 + 0.7 * p})`, b: 0, o: 1 }; }
@@ -50,7 +51,7 @@ export const SLUni: React.FC<{ v: string; fijo?: boolean }> = ({ v, fijo }) => {
       <AbsoluteFill style={{ transform: sh }}>
         {fijo ? <Img src={src("f")} style={{ width: 1080, height: 1920 }} /> : <OffthreadVideo src={staticFile(`uni/${v}/base.mp4`)} style={{ width: 1080, height: 1920 }} />}
         {(tit || gi) && <>
-          {tit && <Gig txt={tt} f={(t - ta) * FPS} c={c} g={g} z={tz} y={tt.includes(" ") ? 110 : v === "asta" ? 150 : 225} />}
+          {tit && <Gig txt={tt} f={(t - ta) * FPS} c={c} g={g} z={tz} y={tt.includes(" ") ? 110 : v === "asta" ? 150 : v === "guts" ? 130 : 225} />}
           {gi && <Gig txt={gi.txt} f={(t - gi.t) * FPS} c={c} g={g} z={gi.size as any} y={v === "allmight" ? 50 : 200} />}
           <Img src={src("m")} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
         </>}
@@ -60,7 +61,7 @@ export const SLUni: React.FC<{ v: string; fijo?: boolean }> = ({ v, fijo }) => {
         const m = an(i.a, (t - i.t) * FPS); const R = i.k === "r", I = i.k === "i";
         return <div key={n} style={{ position: "absolute", left: i.x, top: i.y, whiteSpace: "nowrap", lineHeight: 1 }}>
           <div style={{ fontFamily: R ? "PI9" : I ? "PPF" : "PI8", fontSize: i.size, color: R ? c : "#F4F3F6", letterSpacing: R ? "-0.068em" : I ? "-0.01em" : i.k === "w" ? "-0.062em" : "-0.058em",
-            textShadow: R ? `0 0 6px rgba(${g},1), 0 0 60px rgba(${g},.35), 0 0 220px rgba(${g},.5), 0 4px 30px rgba(0,0,0,.45)` : "0 0 42px rgba(0,0,0,.42), 0 2px 14px rgba(0,0,0,.35)",
+            textShadow: R ? `${v === "guts" ? "0 2px 5px rgba(20,4,0,.95), 0 0 26px rgba(20,4,0,.85), " : ""}0 0 6px rgba(${g},1), 0 0 60px rgba(${g},.35), 0 0 220px rgba(${g},.5), 0 4px 30px rgba(0,0,0,.45)` : "0 0 42px rgba(0,0,0,.42), 0 2px 14px rgba(0,0,0,.35)",
             transform: m.tr, transformOrigin: "50% 60%", filter: m.b > 0.05 ? `blur(${m.b}px)` : undefined, opacity: m.o }}>{i.txt}</div></div>;
       })}
       {cut !== undefined && v === "ciclope" && <AbsoluteFill style={{ mixBlendMode: "screen" }}>
@@ -72,6 +73,12 @@ export const SLUni: React.FC<{ v: string; fijo?: boolean }> = ({ v, fijo }) => {
         <svg width={1080} height={1920}>{Array.from({ length: 46 }, (_, k) => { const a = k * 2.399 + cut, r = 260 + ((k * 97) % 300) * (1 - 0.6 * q), h = 0.012 + ((k * 31) % 10) * 0.0016;
           const P = (z: number, e: number) => `${540 + Math.cos(a + e) * z},${806 + Math.sin(a + e) * z}`; return <polygon key={k} points={`${P(r, 0)} ${P(1700, -h)} ${P(1700, h)}`} fill={k % 3 ? "#FFD86A" : "#fff"} opacity={0.85} />; })}</svg></AbsoluteFill>}
       {gp > 0.02 && gc! > 0 && <AbsoluteFill style={{ background: "#fff", opacity: 0.3 * gp * gp, mixBlendMode: "screen" }} />}
+      {cut !== undefined && v === "guts" && (() => {
+        // papel de manga que se quema: mancha negra irregular que se come la toma, borde de brasa, y se abre en la siguiente
+        const a = Math.pow(w, 1.25) * 1.2 - 0.42, sd = Math.round(cut * 10) % 97, M = (k: number, o: number, c: number[]) => `0 0 0 0 ${c[0]} 0 0 0 0 ${c[1]} 0 0 0 0 ${c[2]} ${k} 0 0 0 ${o}`;
+        const Capa = (id: string, k: number, d: number, c: number[], blur = 0) => <><filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.0042 0.0036" numOctaves={6} seed={sd} /><feColorMatrix type="matrix" values={M(k, -k * (0.72 - 0.5 * a) + d, c)} />{blur ? <feGaussianBlur stdDeviation={blur} /> : null}</filter><rect width={1080} height={1920} filter={`url(#${id})`} /></>;
+        return <><AbsoluteFill style={{ mixBlendMode: "screen" }}><svg width={1080} height={1920}>{Capa("q1", 9, 1.5, [1, 0.24, 0.02], 16)}{Capa("q2", 16, 1.35, [1, 0.56, 0.12])}</svg></AbsoluteFill><svg width={1080} height={1920} style={{ position: "absolute" }}>{Capa("q3", 30, 0.5, [0.02, 0.012, 0.01])}
+          {Array.from({ length: 34 }, (_, n) => { const u = ((n * 61) % 100) / 100, z = ((n * 37) % 100) / 100; return <circle key={n} cx={1080 * u + Math.sin(f0 * 0.5 + n) * 26} cy={1700 * z + 300 - 620 * q * (0.4 + u)} r={2 + 5 * z} fill={n % 3 ? "#FF8A2A" : "#FFE0A0"} opacity={w * (0.5 + 0.5 * u)} />; })}</svg></>; })()}
       {cut !== undefined && v === "asta" && (() => {
         // tajo de la espada negra: linea de luz que cruza, hoja negra con filo rojo que se abre y tapa el corte, y se cierra
         const k = Math.round(cut * 10) % 2 ? 1 : -1, d = ease(q * 2.6), z = q < 0.5 ? ease(q * 2) : 1 - Math.pow((q - 0.5) * 2, 1.6), h = 560 * z, x1 = -1500 + 3000 * d, x0 = -1500 + 3000 * Math.pow(cl((q - 0.45) / 0.55), 2.2), m = (x0 + x1) / 2;

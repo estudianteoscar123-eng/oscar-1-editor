@@ -1,5 +1,5 @@
 """Mezcla final SL: voz tratada + cancion (instrumental ahogado bajo la voz, completa en las pausas) + efectos reales. Uso: mezcla.py video"""
-import sys,json,subprocess,numpy as np
+import sys,os,json,subprocess,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt
 from edl import plan,D
 import os,importlib; _m=importlib.import_module(os.environ.get('SON','sonido_22dic')); MUS,E=_m.MUS,_m.E
@@ -11,18 +11,21 @@ def fil(x,f,t,o=2): return sosfilt(butter(o,f,t,fs=R,output='sos'),x,axis=0)
 AF='highpass=f=75:p=2,afftdn=nr=14:nf=-46:tn=1,equalizer=f=140:t=q:w=1:g=2.2,equalizer=f=330:t=q:w=1.1:g=-2.4,equalizer=f=3400:t=q:w=1:g=2.6,equalizer=f=10500:t=h:w=4000:g=2,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=140:makeup=1,acompressor=threshold=-14dB:ratio=4:attack=2:release=60'
 v=np.zeros(N+R)
 for f,a,b,o in S:
-    x=rd(D+f'raw/{f}.mp4',1,AF)[:,0][int(a*R):int(b*R)].copy(); k=int(.012*R); x[:k]*=np.linspace(0,1,k); k=int(.05*R); x[-k:]*=np.linspace(1,0,k)
+    L_=D+f'raw/{f}_v.wav'; x=(rd(L_,1,AF.replace('afftdn=nr=14:nf=-46:tn=1,','')) if os.path.exists(L_) else rd(D+f'raw/{f}.mp4',1,AF))[:,0][int(a*R):int(b*R)].copy(); k=int(.012*R); x[:k]*=np.linspace(0,1,k); k=int(.05*R); x[-k:]*=np.linspace(1,0,k)
     act=np.abs(x)>.02; x*=db(-19)/rms(x[act]); i=int(o*R); v[i:i+len(x)]+=x
 v=v[:N]; sala=fil(np.random.default_rng(3).normal(0,1,(int(.45*R),2))*np.exp(-np.linspace(0,7,int(.45*R)))[:,None],[300,5000],'band'); sala/=np.sqrt((sala**2).sum(0))
 from scipy.signal import fftconvolve
+if hasattr(_m,'ARRANQUE'): v=v*(1+(db(_m.ARRANQUE)-1)*np.clip((1.1-np.arange(N)/R)/.35,0,1))             # la primera palabra, bien al frente
 voz=np.stack([v,v],1)+db(-24)*np.stack([fftconvolve(v,sala[:,c])[:N] for c in (0,1)],1)
 # --- musica
 off,op=MUS[n]; ins,voc=rd(D+f'mus_{n}_inst.wav'),rd(D+f'mus_{n}_voc.wav')
 if off is None: off=3.1
 i=int(off*R); ins,voc=ins[i:i+N],voc[i:i+N]; g=rms(ins+voc); ins,voc=ins/g,voc/g; tt=np.arange(N)/R; o=np.zeros(N)
 for a,b,h in op: o=np.maximum(o,h*np.clip(np.minimum((tt-a)/.12+1,(b-tt)/.35),0,1))
-o=o*o*(3-2*o); o=o[:,None]; ah=fil(fil(ins,1100,'low'),45,'high'); ah*=1/rms(ah); e=np.sqrt(np.maximum(fil((v**2)[:,None],4,'low',1),0)); duck=1-.35*np.clip(e/db(-24),0,1)
-mus=ah*(1-o)*db(-31)*duck+(ins+voc)*o*db(-17.5); f=int(.02*R); mus[:f]*=np.linspace(0,1,f)[:,None]
+o=o*o*(3-2*o); o=o[:,None]; ah=fil(fil(ins,getattr(_m,'TAPA',1100),'low'),45,'high'); ah*=1/rms(ah); e=np.sqrt(np.maximum(fil((v**2)[:,None],4,'low',1),0)); duck=1-.35*np.clip(e/db(-24),0,1)
+mus=ah*(1-o)*db(getattr(_m,'AHOGADA',-31))*duck+(ins+voc)*o*db(-17.5)
+if hasattr(_m,'HUECO'): mus=mus-_m.HUECO*np.clip(e/db(-27),0,1)*(1-o)*sosfiltfilt(butter(2,[280,3800],'band',fs=R,output='sos'),mus,axis=0)   # abre hueco a la voz solo en su zona y solo cuando habla
+f=int(.02*R); mus[:f]*=np.linspace(0,1,f)[:,None]
 # --- efectos
 sfx=np.zeros((N+4*R,2)); us=set(); inf=[]
 for t,a,m,lv,du in E[n]:
