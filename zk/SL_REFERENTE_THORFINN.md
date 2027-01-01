@@ -18,3 +18,9 @@ Admiración y esperanza, no lástima. Cuenta la VIDA entera en pocas frases, no 
 ## Imagen y sonido
 Una palabra por vez, gigante, DETRÁS del personaje, tipografías mezcladas, blanco con una palabra en rojo; fondo rojo plano en «sueño imposible»; cuadros dentro de cuadros; ≈57 cortes en 73 s, más rápidos al inicio; desde el s 12 casi sin letras; final que se apaga a negro. Voz ≈135 palabras/min, −10 LUFS. Sin nadie a cámara.
 Falta: sus vistas (no medidas).
+## El secreto (2.ª lectura, 1 ene.): lo que hace que tenga esencia
+1. **UN símbolo de principio a fin:** la espada. La cambia por un sueño → sueña con una tierra sin espadas → la idea final es bajarla.
+2. **Transformación real:** dejó una cosa por otra («cambió X por Y»), no solo «no se rindió».
+3. **Falta admitida:** hizo daño, el narrador lo dice sin excusarlo, y luego repara.
+4. **Palabras sencillas.** Casi sin metáforas: la única imagen fuerte es el símbolo. Frases completas, ≈165 palabras.
+5. Orden: lo que cambió → por qué → nombre → su herida → su error → quién lo ayudó → «aunque no podría reparar…» + 3 acciones → lo que entendió → el símbolo otra vez → pregunta ligada a la herida.
