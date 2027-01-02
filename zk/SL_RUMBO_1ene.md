@@ -44,3 +44,18 @@ Propuesta PENDIENTE (los dos acaban igual: versículo, silencio, mirada a cámar
 - A "La verdad": él a cámara dice una verdad de la vida y la aterriza; anime solo de apoyo.
 - B "La historia": él cuenta la historia corta de alguien sin nombre ("Había un hombre que…"); él abre y cierra, el anime es la imagen. Razón: en motivación la historia llega mucho más lejos que hablar a cámara (58 contra 21 veces, datos de afuera, 25 dic.).
 - No se cambian en 20 videos; después se puede quedar uno solo.
+# FORMATO ELEGIDO (2 ene. 2027): talking head + B-roll, como los 13 videos de Daniel Alberto que mandó
+Son LOS MISMOS 13 que ya había pasado en noviembre (`zk/ESTILO_SL.md`, "Referencia principal"). Sus palabras: "el b roll es apoyo… escenas, películas, anime… pero principalmente seguimos una estructura… nuestro estilo y edición me gusta". Pide análisis ANTES de crear. Vistos y transcritos completos.
+## Qué hacen (medido)
+- 9–65 s. 11 de 13 con él hablando; en esos, su cara ocupa ≈64 % (24 cuadros por video). 2 son solo imagen y tipografía (9 y 17 s).
+- Estructura: tesis en 0–3 s con título grande → explica como un amigo ("Verás…") → frase clave en tarjeta clara o imagen → una acción o un número concreto (cuaderno, 7 h de pantalla = 14 años) → despedida fija ("Probablemente ya nunca nos volvamos a ver…").
+- Imagen: siempre el mismo cuarto, micro, luz cálida lateral, camiseta oscura, manos que hablan, cuaderno. Subtítulo pequeño en el pecho; título grande solo en la frase que pesa. Luz roja o cian en el dolor.
+- **El B-roll es ÉL viviendo: gimnasio, tina fría, cama, teclado, dibujo, 5:18 am. Ni anime ni películas en ninguno de los 13.** Es justo lo que lo hace parecer alguien a quien seguir.
+- Guiones: fuertes los cortos (La flojera no existe 20 s; La manera en la que vives 17 s; Tu indisciplina 31 s; Tu cerebro está muriendo 40 s). Los de 45–65 s repiten la misma idea varias veces y dan consejos comunes: ahí se le puede ganar.
+- No sabemos las vistas de esos 13: falta comprobar que funcionan.
+## Por qué no funcionó en noviembre (no repetir)
+258–559 vistas: 8–10 ideas por video, primera frase tibia, luz plana, demasiado anime (sacado de edits ajenos), cuadro 0 sin acción. Ahora tiene luces y micrófono.
+## Propuesta (PENDIENTE)
+- Formato 1: él a cámara ≈65 % + B-roll, 30–45 s, UNA idea. Formato 2: frase sola de 15–20 s, todo imagen y letra, con su voz.
+- Nuestro: versículo + silencio en lugar de la despedida; título y subtítulos de la casa; guion con imagen concreta o historia mínima (hablar a cámara a secas llega menos).
+- B-roll: la mitad suyo (una tarde graba 20–25 tomas que sirven de biblioteca) y el resto anime o cine, poco y transformado.
