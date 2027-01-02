@@ -33,3 +33,8 @@ Ejemplo 2 (PENDIENTE): "Nadie te cuenta lo que pasa después de caerte" → Prov
 - Recuerdo: mismo lugar, luz y ropa; una frase suya; el versículo y el silencio mirando a cámara (su "Siuu").
 - Víctor: "la gente no sigue contenido, sigue a un personaje… eres tú con el volumen subido" (Bernardo, 20 mil → 3,6 M); "Nike jamás moverá lo que mueve Cristiano"; grabar sin teleprompter, frase por frase, 4–5 veces; repetir lo que gana; idea y gancho antes que edición; no cambiar ropa, lugar ni estilo.
 - Punto abierto: a Cristiano lo admiran por lo que le VEN hacer. Haría falta mostrar algo real de su vida (entrenar, su día). Choca con la regla 38 (no usar experiencias personales): lo decide él. Nunca inventar nada.
+## Cantidad y grabación (2 ene., PENDIENTE)
+- Preguntó cómo llega Víctor a buenas visitas sin hacer tanto contenido. Notas: "el 90 % de las visitas de un mes vienen de un único vídeo"; 2–4 por semana, cada uno como si fuera el único del mes; 80 % ideas ya probadas; el ganador se repite en varias versiones; cada video flojo daña al siguiente.
+- Propuesta: SL baja de 14 a 3 por semana durante la prueba (20 videos = ≈7 semanas; primer corte a los 6).
+- Quiere memorizar en vez de leer. Recomendado: memorizar la idea y grabar frase por frase, no el texto entero.
+- A plantear más adelante: cuenta "intoxicada" (≈264 mil seguidores en Facebook y 1–3 mil vistas). Víctor en casos así abre cuenta nueva. No decidir aún.
