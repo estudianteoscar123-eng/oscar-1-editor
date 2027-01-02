@@ -21,3 +21,6 @@ Respuestas (5 preguntas): versículo = **remate final** · público = **cualquie
 - Cada versículo se comprueba con el filtro `biblia` en su contexto antes de dárselo.
 - Sustituye al retrato de personaje (regla 76) cuando él apruebe el ejemplo.
 ## Ejemplo enseñado (PENDIENTE): "Hay un cansancio que no se quita durmiendo" → Mateo 11:28
+## v3 (2 ene., su precisión): nicho = DESARROLLO PERSONAL, con motivación, crecimiento personal, reflexión y superación A LA VEZ
+No son 4 temas: son los 4 momentos de cada video, sobre UNA sola idea. Reflexión (verdad que incomoda) → crecimiento (lo que uno entiende) → superación (volver a levantarse, en una acción concreta) → motivación (empujón corto) + versículo → silencio. El primer ejemplo (Mateo 11:28) se quedaba solo en reflexión.
+Ejemplo 2 (PENDIENTE): "Nadie te cuenta lo que pasa después de caerte" → Proverbios 24:16. Ojo de contexto: ahí "caer" es la desgracia que golpea al justo, no repetir un pecado.
