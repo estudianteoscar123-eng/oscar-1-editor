@@ -29,7 +29,7 @@ def hombre(cx,pie,h):
 ch=lambda b,g,r: np.stack([b,g,r],-1)
 NOC=np.array([.085,.034,.012],np.float32)
 def A():
-    x0,top,piso=1690,-60,880; n=ruido(6,3,2.2,3); n2=ruido(6,5,4.5,9); d=np.abs(X-x0); w=7+6*np.clip((Y-top)/900,0,1); hz=bl((Y<piso).astype(np.float32),7)
+    x0,top,piso=1815,-60,880; n=ruido(6,3,2.2,3); n2=ruido(6,5,4.5,9); d=np.abs(X-x0); w=7+6*np.clip((Y-top)/900,0,1); hz=bl((Y<piso).astype(np.float32),7)
     core=np.exp(-(d/w)**2)*hz*4.2; hum=(.45+1.1*n)*np.clip(1.3-np.abs(Y-600)/1050,0,1)*(.42+.58*hz)
     halo=ch(.30*np.exp(-d/46)+.02*np.exp(-d/300),.52*np.exp(-d/78)+.16*np.exp(-d/190),.85*np.exp(-d/130)+.42*np.exp(-d/420)+.05*np.exp(-d/1000))*hum[...,None]
     k=np.clip((Y-piso)/(H-piso),0,1); D=X-x0; s1=np.exp(-(D/(15+610*k))**2); s2=np.exp(-(D/(13+330*k))**2); s3=np.exp(-(D/(11+190*k))**2); f=(1-hz)*(.42+1.15*n2)
