@@ -24,3 +24,12 @@ Respuestas (5 preguntas): versículo = **remate final** · público = **cualquie
 ## v3 (2 ene., su precisión): nicho = DESARROLLO PERSONAL, con motivación, crecimiento personal, reflexión y superación A LA VEZ
 No son 4 temas: son los 4 momentos de cada video, sobre UNA sola idea. Reflexión (verdad que incomoda) → crecimiento (lo que uno entiende) → superación (volver a levantarse, en una acción concreta) → motivación (empujón corto) + versículo → silencio. El primer ejemplo (Mateo 11:28) se quedaba solo en reflexión.
 Ejemplo 2 (PENDIENTE): "Nadie te cuenta lo que pasa después de caerte" → Proverbios 24:16. Ojo de contexto: ahí "caer" es la desgracia que golpea al justo, no repetir un pecado.
+# VISIÓN (2 ene., contada por él)
+"Me veo inspirando a la gente, que se enganche y conecte conmigo, que no se vea como si estuviera leyendo un guion… ser su ídolo, lograr lo que logró Cristiano Ronaldo." Quiere definir: qué somos, cómo nos conocerían, qué nos diferencia, cómo seríamos recordados y qué métodos de Víctor usar. Vistas y calidad visual, pero todo nace de la idea y el guion. NO escribir guiones hasta que confirme la visión.
+## Definición propuesta (PENDIENTE)
+- Somos: desarrollo personal que no suena a consejo; alguien que te dice la verdad de frente y te levanta.
+- Nos conocerían como: "el que dice lo que nadie te dice".
+- Diferencia: no habla desde arriba ni se esconde tras el anime; está del lado de la persona, y cada video acaba en un versículo.
+- Recuerdo: mismo lugar, luz y ropa; una frase suya; el versículo y el silencio mirando a cámara (su "Siuu").
+- Víctor: "la gente no sigue contenido, sigue a un personaje… eres tú con el volumen subido" (Bernardo, 20 mil → 3,6 M); "Nike jamás moverá lo que mueve Cristiano"; grabar sin teleprompter, frase por frase, 4–5 veces; repetir lo que gana; idea y gancho antes que edición; no cambiar ropa, lugar ni estilo.
+- Punto abierto: a Cristiano lo admiran por lo que le VEN hacer. Haría falta mostrar algo real de su vida (entrenar, su día). Choca con la regla 38 (no usar experiencias personales): lo decide él. Nunca inventar nada.
