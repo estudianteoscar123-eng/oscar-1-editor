@@ -39,3 +39,8 @@ Ejemplo 2 (PENDIENTE): "Nadie te cuenta lo que pasa después de caerte" → Prov
 - Quiere memorizar en vez de leer. Recomendado: memorizar la idea y grabar frase por frase, no el texto entero.
 - A plantear más adelante: cuenta "intoxicada" (≈264 mil seguidores en Facebook y 1–3 mil vistas). Víctor en casos así abre cuenta nueva. No decidir aún.
 - Su idea (2 ene.): grabar TODA la semana en un solo día, 14 videos ya hechos y programados. Respuesta: sí al día único; recomiendo empezar con 7 (1 diario) y programar por mitades para corregir con datos. PENDIENTE: 7 o 14.
+## Solo 2 formatos (2 ene., idea suya): no probar más, volverse el mejor en dos. Apoyo: Víctor, "si ya te funcionó algo, haz más de lo mismo"
+Propuesta PENDIENTE (los dos acaban igual: versículo, silencio, mirada a cámara; mismo lugar, luz y ropa):
+- A "La verdad": él a cámara dice una verdad de la vida y la aterriza; anime solo de apoyo.
+- B "La historia": él cuenta la historia corta de alguien sin nombre ("Había un hombre que…"); él abre y cierra, el anime es la imagen. Razón: en motivación la historia llega mucho más lejos que hablar a cámara (58 contra 21 veces, datos de afuera, 25 dic.).
+- No se cambian en 20 videos; después se puede quedar uno solo.
