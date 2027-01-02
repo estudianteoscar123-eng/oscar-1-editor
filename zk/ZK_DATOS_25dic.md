@@ -215,3 +215,8 @@ Metas en tiempo real: 5 s ≥ 90 · 10 s ≥ 80 · visto ≥ 57 %. Junto con los
 3. ¿Qué te pasaría si tocaras a Dios? — Éx 19:12; 2 S 6:6-7; Mc 5:25-34; Jn 20:27. Sigue a Moisés 376 mil y al molde "¿qué te pasaría si…?" (32 mil en 23 h). Giro: la mujer que lo tocó no murió, se sanó.
 4. ¿Cómo se ve un demonio de verdad? — Ap 16:13-14 (como ranas). Sigue a Diablo de verdad 58 mil.
 Prueba de un solo cambio: los 4 con UN ser enorme de frente + una persona, ≈40 s, publicados con 3 h o más de diferencia.
+
+## YouTube de ZK (página pública, 2 ene. 2027 00:59 UTC; los del 1 ene. llevaban ≈6 h)
+tocaras a Dios 109 mil · ángel/duermes 108 mil · reconocerías 67 mil · morir 13 mil · ángel de verdad 47 · volver Jesús 40 · veas a Dios 38 · qué tan grande 29 · más grande que este ángel 33 · universo 70 · perdonaría al diablo 84 · Adán 179 · no ha destruido al diablo 51 · Dios se durmiera 277 mil. Suma ≈1,15 M en 14 Shorts.
+- Las vistas de Shorts cuentan distinto que las de Facebook: no compararlas una a una. Falta saber seguidores, país y si el canal ya gana dinero.
+- Canal: se llama "Oscar", descripción vieja ("un misterio nuevo cada semana", hoy son 4 al día), sin portada visible. Desde la conexión se puede cambiar nombre (probar), descripción, palabras clave, país y subir portada; la foto de perfil la cambia él. Cupo de la API agotado hasta las 08:00 UTC.
