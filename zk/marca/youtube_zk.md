@@ -14,3 +14,5 @@ Suscríbete, que mañana te cuento otra.
 Hecho con ayuda de inteligencia artificial.
 
 **Elegida (2 ene.): La puerta, con versículo en vez de la frase: "La luz en las tinieblas resplandece" · Juan 1:5, pensada para celular** (todo dentro del centro de 1546×423 y probada a 390 px de ancho). Archivo: `portada_A_puerta.png`. Falta su visto bueno final para subirla junto con la descripción.
+
+**2 ene.: el usuario dijo "olvídalo". NO se cambia nada en YouTube** (ni portada ni descripción) salvo que lo vuelva a pedir. Los archivos quedan guardados.
