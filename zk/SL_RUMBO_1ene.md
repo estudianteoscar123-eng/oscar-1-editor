@@ -59,3 +59,9 @@ Son LOS MISMOS 13 que ya había pasado en noviembre (`zk/ESTILO_SL.md`, "Referen
 - Formato 1: él a cámara ≈65 % + B-roll, 30–45 s, UNA idea. Formato 2: frase sola de 15–20 s, todo imagen y letra, con su voz.
 - Nuestro: versículo + silencio en lugar de la despedida; título y subtítulos de la casa; guion con imagen concreta o historia mínima (hablar a cámara a secas llega menos).
 - B-roll: la mitad suyo (una tarde graba 20–25 tomas que sirven de biblioteca) y el resto anime o cine, poco y transformado.
+## CERRADO (2 ene., confirmado por él: "ahora creo que por fin entendiste")
+- **B-roll = escenas de anime y de películas que REPRESENTAN la frase exacta. Él NO se graba para el B-roll.** El personaje nunca se nombra.
+- Él a cámara lleva el video (≈65 %); cada escena dura 1–3 s, sin marca de otro editor, con el filtro de la casa. Así el centro es él y se cumple la norma de originalidad de Meta.
+- En la frase sola (formato 2) también sale su cara al abrir y al cerrar: no se hace nada solo con clips ajenos.
+- Estructura: frase que pica → explicar como amigo → frase clave → algo concreto → versículo y silencio. Una sola idea, 30–45 s.
+- Siguiente paso: las 100 ideas de SL (regla 81). Falta su orden.
