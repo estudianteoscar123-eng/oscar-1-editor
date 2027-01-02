@@ -38,3 +38,4 @@ Ejemplo 2 (PENDIENTE): "Nadie te cuenta lo que pasa después de caerte" → Prov
 - Propuesta: SL baja de 14 a 3 por semana durante la prueba (20 videos = ≈7 semanas; primer corte a los 6).
 - Quiere memorizar en vez de leer. Recomendado: memorizar la idea y grabar frase por frase, no el texto entero.
 - A plantear más adelante: cuenta "intoxicada" (≈264 mil seguidores en Facebook y 1–3 mil vistas). Víctor en casos así abre cuenta nueva. No decidir aún.
+- Su idea (2 ene.): grabar TODA la semana en un solo día, 14 videos ya hechos y programados. Respuesta: sí al día único; recomiendo empezar con 7 (1 diario) y programar por mitades para corregir con datos. PENDIENTE: 7 o 14.
