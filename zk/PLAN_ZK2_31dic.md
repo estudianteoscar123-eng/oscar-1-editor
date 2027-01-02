@@ -9,3 +9,9 @@ Mi propuesta: decidir tras la prueba de 8 (3 ene.). Empezar con los GANADORES en
 
 Tiempo diario estimado (solo ZK está medido, 1 h 40 min): ZK2 ≈50–60 min · SL ≈1 h · total ≈3,5–4 h mías, ≈30–40 min de él más grabar SL.
 Falta: página en inglés, clave de ElevenLabs, elegir voz en inglés, plan que alcance (≈160 mil letras al mes).
+
+## ElevenLabs conectado por Composio (2 ene. 2027, comprobado)
+- Cuenta `elevenlabs_welf-hank`. Funciona: lista modelos y voces. Voz de ZK = `htFfPSZGJwjBv1CL0aMD` ("Antonio - Confident, Gentle and Clear", 344.506 usos). Modelo `eleven_v4`, estabilidad 0,5 (Natural), similitud 0,5 (captura del usuario). Cuesta 1 crédito por letra.
+- **Bloqueado: la cuenta es GRATIS y ElevenLabs no deja usar voces de la biblioteca por la conexión ("paid_plan_required").** No se generó nada ni se gastaron créditos. MP3 de 192 pide plan Creator; las voces que él manda son MP3 de 128.
+- La clave no tiene permiso `user_read`: no puedo ver los créditos que quedan.
+- ZK gasta ≈2.530 letras al día (4 guiones del 1 ene.) = ≈76 mil al mes. Starter ≈6 USD, 30 mil (≈12 días). Creator ≈22 USD, 121 mil (alcanza el mes). Precios de otras webs, confirmar en la oficial. El plan gratis no incluye licencia comercial.
