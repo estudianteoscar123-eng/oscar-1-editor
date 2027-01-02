@@ -1,5 +1,5 @@
 # YouTube de ZK: portada y descripción (2 ene. 2027). PENDIENTES de aprobación; el usuario pidió tocar SOLO esas dos cosas
-Portada: `portada_youtube_zk.png` (2560×1440; escena `video-editor/src/yt/ZKBanner.tsx`). Canal UCR1xEZ64FIDGObOe4CSrrhw, cuenta Composio `youtube_ambit-nerver` (confirmar que es ese canal antes de escribir). Cupo de la API: se renueva a las 08:00 UTC.
+**La primera (ángel dibujado, texto rojo) la rechazó: "qué cosa tan asquerosa… cargada". Quiere branding DARK, marketing profesional, color, aspecto de 10 mil USD.** Opciones nuevas: `portada_A_puerta.png` (mi recomendada) y `portada_B_eclipse.png` (2560×1440; se hacen con `tools/marca/portada_luz.py` + html). Estilo: negro azulado, UNA luz que va de blanco a oro y a rojo, mucho vacío, letra fina, nada de dibujitos ni caras. Canal UCR1xEZ64FIDGObOe4CSrrhw, cuenta Composio `youtube_ambit-nerver` (confirmar que es ese canal antes de escribir). Cupo de la API: se renueva a las 08:00 UTC.
 Descripción anterior: "Las preguntas que la Biblia responde y nadie te explicó. Un misterio nuevo cada semana."
 Descripción nueva:
 
