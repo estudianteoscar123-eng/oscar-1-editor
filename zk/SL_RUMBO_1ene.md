@@ -1,4 +1,4 @@
-# SL: el rumbo (1 ene. 2027). PENDIENTE de que el usuario lo apruebe
+# SL: el rumbo (1 ene. 2027). v1: reemplazada abajo por el camino que eligió él
 Lo que dijo: se siente estancado en SL, no sabe a dónde apuntar, quiere marca personal con su cara (Fernanfloo, Willyrex), patrocinios y volver a su mejor época. Ya compró luces y micrófono.
 ## Hechos (datos propios)
 - Mejor época: jul. 2025–mar. 2026. Facebook: 156 reels de más de 100 mil y 10 de más de 1 M (de 1.673). Abr. 2026: la mediana cae a 1,4 mil.
@@ -10,3 +10,14 @@ Lo que dijo: se siente estancado en SL, no sabe a dónde apuntar, quiere marca p
 - Un solo formato (retrato, regla 76) durante 20 videos = 10 días, sin cambiarlo. Siempre igual: misma entrada suya, misma frase de cierre, misma luz y encuadre.
 - Se mide: se van antes de 3 s (<50 %) y comparten (≥2,5 %). A los 20 videos se decide con números.
 - Pregunta abierta para él: qué quiere que sienta o diga la gente al reconocerlo en la calle.
+
+# v2 — EL CAMINO QUE ELIGIÓ ÉL (2 ene. 2027)
+Sus palabras: "en cada video un versículo… en vez de hablar de anime, hablar de temas más profundos y maduros… el anime solo es material visual".
+Respuestas (5 preguntas): versículo = **remate final** · público = **cualquiera**, también quien no cree · temas = **soledad y vacío, culpa y perdón, propósito y carácter, familia/tiempo/muerte** · el personaje **nunca se nombra** · sensación final = **en silencio, pensando** (calmado, serio, maduro).
+- Una frase: verdades de la vida que nadie te dice, y un versículo que las explica.
+- Molde: verdad que incomoda (0–3 s) → cómo se ve en tu vida, en cosas concretas → el momento a solas → el versículo cae al final → silencio, sin explicarlo ni dar consejo.
+- Él es la imagen principal; el anime acompaña (norma de Meta y regla 64). Sin sermón: no se anuncia que es un video de fe.
+- Apoyo en datos propios: en la época buena de Facebook, Dios fue de los temas que más veces pasó de 100 mil (25 % de 89 videos).
+- Cada versículo se comprueba con el filtro `biblia` en su contexto antes de dárselo.
+- Sustituye al retrato de personaje (regla 76) cuando él apruebe el ejemplo.
+## Ejemplo enseñado (PENDIENTE): "Hay un cansancio que no se quita durmiendo" → Mateo 11:28
